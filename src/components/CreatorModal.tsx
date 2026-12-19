@@ -1,0 +1,132 @@
+import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { BookOpen, FileCheck2, Sparkles, X, Zap } from 'lucide-react';
+import { useAnimatedMount } from '../hooks/useAnimatedMount';
+import { BrandLogo } from './BrandLogo';
+
+interface CreatorModalProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+const HIGHLIGHTS = [
+  { label: 'Organized Lectures', icon: BookOpen },
+  { label: 'Sheet Solutions', icon: FileCheck2 },
+  { label: 'Quick Exam Practice', icon: Zap },
+];
+
+export function CreatorModal({ open, onClose }: CreatorModalProps) {
+  const { rendered, closing } = useAnimatedMount(open, 180);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
+
+  if (!rendered) return null;
+
+  return createPortal(
+    <div
+      className={`fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B0F19]/80 backdrop-blur-md ${
+        closing ? 'animate-modal-backdrop-out' : 'animate-modal-backdrop-in'
+      }`}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="creator-modal-title"
+    >
+      <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
+      <div
+        className={`relative z-10 w-full max-w-md rounded-2xl border border-white/[0.12] bg-[#131A29]/95 backdrop-blur-xl shadow-2xl shadow-black/60 overflow-hidden ${
+          closing ? 'animate-modal-spring-out' : 'animate-modal-spring-in'
+        }`}
+      >
+        {/* Subtle ambient top glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-40 rounded-full bg-[#3B82F6]/16 blur-3xl"
+        />
+
+        {/* Top Bar */}
+        <div className="relative flex items-center justify-between px-6 pt-5 pb-3">
+          <div className="flex items-center gap-2">
+            <BrandLogo size="sm" />
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close creator modal"
+            className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-white/[0.08] bg-[#0B0F19]/80 text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.18] transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        {/* Body */}
+        <div className="relative px-6 pb-6 pt-2 space-y-5">
+          <div className="flex items-start justify-between gap-3">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#60A5FA]">
+                <Sparkles className="w-3 h-3" aria-hidden="true" />
+                <span>Made by a fellow student</span>
+              </div>
+              <h2
+                id="creator-modal-title"
+                className="text-xl font-extrabold text-[#F8FAFC] tracking-tight"
+              >
+                Youssef Walid <span className="text-[#94A3B8] font-semibold">(LIDO)</span>
+              </h2>
+            </div>
+
+            <span className="shrink-0 mt-1 inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-[#3B82F6]/12 border border-[#3B82F6]/25 text-[#93C5FD]">
+              SIM · G12
+            </span>
+          </div>
+
+          <div className="rounded-xl border border-white/[0.07] bg-[#0B0F19]/70 p-4 space-y-3">
+            <p className="text-sm text-[#E2E8F0] leading-relaxed">
+              Built late at night so we don&apos;t have to hunt through 50 PDFs and messy group chats before the exam.
+            </p>
+            <div className="h-px bg-white/[0.06]" />
+            <p
+              dir="rtl"
+              className="text-sm text-[#94A3B8] font-arabic leading-relaxed text-right"
+            >
+              لو لقيت أي غلطة أو معاك ملخصات زيادة، ابعتلي في الجروب — وبالتوفيق لينا كلنا في الفاينل!
+            </p>
+          </div>
+
+          {/* 3 clean mini highlight pills */}
+          <div className="flex flex-wrap items-center gap-2">
+            {HIGHLIGHTS.map(({ label, icon: Icon }) => (
+              <span
+                key={label}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/[0.04] border border-white/[0.08] text-[#CBD5E1]"
+              >
+                <Icon className="w-3 h-3 text-[#60A5FA] shrink-0" aria-hidden="true" />
+                <span>{label}</span>
+              </span>
+            ))}
+          </div>
+
+          <div className="pt-1 flex justify-end">
+            <button
+              type="button"
+              onClick={onClose}
+              className="active:scale-[0.97] px-4 py-2 rounded-xl text-xs font-semibold border border-white/[0.1] bg-[#0B0F19] text-[#F8FAFC] hover:border-[#3B82F6]/50 hover:bg-[#161F31] transition-all cursor-pointer"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
+}

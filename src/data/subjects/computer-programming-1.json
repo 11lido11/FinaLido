@@ -1,0 +1,381 @@
+{
+  "id": "computer-programming-1",
+  "title": "Computer Programming 1 — Java",
+  "titleAr": "البرمجة 1 — لغة Java",
+  "code": "SIM-PROG-1",
+  "description": "Core Java fundamentals from JVM compilation and operators to control flow, loops, and multi-dimensional arrays.",
+  "descriptionAr": "أساسيات لغة Java من بداية الـ JVM وأنواع البيانات حتى الشروط والحلقات والمصفوفات ثنائية البُعد.",
+  "status": "active",
+  "accentColor": "#2563EB",
+  "skills": [
+    {
+      "id": "java_basics_jvm",
+      "name": "Java Basics & JVM",
+      "nameAr": "أساسيات Java وبيئة JVM",
+      "description": "Source code compilation (.java -> .class bytecode) and JVM execution flow.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "الـ compiler (javac) بيحوّل الكود بتاعك من .java لملف bytecode امتداده .class. بعد كده الـ JVM بتشغّل الـ bytecode على أي نظام تشغيل (Write Once, Run Anywhere)."
+        },
+        {
+          "type": "formula",
+          "dir": "ltr",
+          "label": "Compilation & Run Pipeline",
+          "expression": "Main.java  --javac-->  Main.class (Bytecode)  --JVM (java)-->  Output"
+        }
+      ]
+    },
+    {
+      "id": "types_operators_precedence",
+      "name": "Types, Operators & Precedence",
+      "nameAr": "أنواع البيانات وأولويات العمليات",
+      "description": "Primitive types, integer division, modulo, and operator precedence rules.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "لما تقسم عدد صحيح int على int تاني، النتيجة بتكون int وبنشيل الكسر (Truncation مش Rounding). يعني 7 / 2 بتساوي 3 مش 3.5. ولو عايز الباقي استخدم %."
+        },
+        {
+          "type": "code",
+          "dir": "ltr",
+          "language": "java",
+          "title": "Integer Division vs Floating Division",
+          "code": "System.out.println(7 / 2);     // 3\nSystem.out.println(7 % 2);     // 1\nSystem.out.println(7.0 / 2);   // 3.5"
+        }
+      ]
+    },
+    {
+      "id": "casting_incdec_ascii",
+      "name": "Casting, ++/-- & ASCII",
+      "nameAr": "التحويل القسري والزيادة والنقصان و ASCII",
+      "description": "Explicit vs implicit casting, pre/post increment, and char-to-ASCII numeric values.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "الفرق الأساسي بين ++x و x++: في ++x (pre-increment) الزيادة بتحصل الأول وبعدين نستخدم القيمة الجديدة. أما x++ (post-increment) بنستخدم القيمة القديمة الأول وبعدين نزوّد."
+        },
+        {
+          "type": "bullets",
+          "dir": "ltr",
+          "items": [
+            "'A' = 65, 'Z' = 90",
+            "'a' = 97, 'z' = 122",
+            "'0' = 48, '9' = 57",
+            "(int) 3.9 evaluates to 3 (truncates decimal part)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scanner_math",
+      "name": "Scanner & Math Class",
+      "nameAr": "الإدخال بـ Scanner ودوال Math",
+      "description": "Reading console input safely with Scanner and using Math.pow, Math.sqrt, and rounding.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "بعد استدعاء nextInt() أو nextDouble() بيتبقى حرف سطر جديد (\\n) في الـ buffer، فلو ناديت nextLine() بعدها مباشرة هتقرا سطر فاضي. الحل إنك تعمل input.nextLine() زيادة عشان تمسح السطر الفاضي."
+        }
+      ]
+    },
+    {
+      "id": "relational_logical",
+      "name": "Relational & Logical Ops",
+      "nameAr": "العمليات المنطقية والمقارنات",
+      "description": "Boolean expressions with ==, !=, &&, ||, ! and short-circuit evaluation.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "في && (AND) لو الطرف الشمال false، الجافا مش بتحسب الطرف اليمين أصلاً (Short-circuit). وفي || (OR) لو الطرف الشمال true، برضه بتتجاهل اليمين."
+        }
+      ]
+    },
+    {
+      "id": "conditionals_switch",
+      "name": "Conditionals & Switch",
+      "nameAr": "الجمل الشرطية و Switch",
+      "description": "if / else-if ladders, nested conditions, ternary operator, and switch fall-through.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "في جملة switch متنساش break؛ لو نسيتها التنفيذ بيكمل على الـ cases اللي تحتها لحد ما يقابل break أو يخلص الـ switch (ودي اسمها fall-through)."
+        }
+      ]
+    },
+    {
+      "id": "loops_control",
+      "name": "Loops & Control Flow",
+      "nameAr": "الحلقات التكرارية والتحكم فيها",
+      "description": "for, while, do-while loops, break/continue, and loop tracing.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "كلمة break بتخرجك برا الحلقة كلها، بينما continue بتوقف الدورة الحالية بس وتنقل للدورة اللي بعدها."
+        }
+      ]
+    },
+    {
+      "id": "arrays_1d",
+      "name": "1D Arrays",
+      "nameAr": "المصفوفات أحادية البُعد",
+      "description": "Declaration, 0-based indexing, .length property, and array traversal.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "الـ index في المصفوفات دايماً يبدأ من 0 وينتهي عند length - 1. لو حاولت توصل للعنصر رقم arr.length هيطلعلك ArrayIndexOutOfBoundsException."
+        }
+      ]
+    },
+    {
+      "id": "arrays_2d",
+      "name": "2D Arrays",
+      "nameAr": "المصفوفات ثنائية البُعد",
+      "description": "Row/column indexing, matrix.length vs matrix[r].length, and nested loop traversal.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "في المصفوفة الثنائية arr[row][col]: التعبير arr.length بيدّيك عدد الصفوف (rows)، والتعبير arr[i].length بيدّيك عدد الأعمدة في الصف رقم i."
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "java-starter-module",
+      "title": "Starter Module — Core Expressions",
+      "titleAr": "الوحدة التمهيدية — التعبيرات الأساسية",
+      "order": 1,
+      "description": "Compact starter demo verifying bilingual blocks, code highlighting, formulas, and the smart trigger engine. Ready to be replaced with full lecture JSON files.",
+      "lessons": [
+        {
+          "id": "java-starter-demo",
+          "moduleId": "java-starter-module",
+          "title": "Demo: Types, Division & Pre/Post Increment",
+          "titleAr": "درس تجريبي: القسمة الصحيحة والزيادة القبلية والبعدية",
+          "order": 1,
+          "estimatedMinutes": 5,
+          "type": "lecture",
+          "isStarterDemo": true,
+          "skillIds": [
+            "types_operators_precedence",
+            "casting_incdec_ascii",
+            "java_basics_jvm"
+          ],
+          "tags": ["starter", "operators", "casting", "jvm"],
+          "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "dir": "ltr",
+              "title": "Starter Demo Content",
+              "text": "This concise lesson verifies FINALIDO's block renderer, RTL/LTR mixing, and 2-wrong remediation trigger. Replace this JSON file anytime to publish the complete SIM Java syllabus."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "1. القسمة الصحيحة مقابل العشرية (Integer Division)"
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "في لغة Java، نوع ناتج القسمة يعتمد على نوع الـ operands. لو الاتنين int، الجافا بتتجاهل الجزء العشري فوراً (Truncation) مش بتقرّب الناتج."
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "DivisionDemo.java",
+              "code": "int a = 9;\nint b = 4;\nSystem.out.println(a / b);           // 2\nSystem.out.println((double) a / b);  // 2.25\nSystem.out.println(a % b);           // 1"
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "2. الفرق بين ++x و x++ ورموز ASCII"
+            },
+            {
+              "type": "comparison",
+              "title": "Pre-Increment vs Post-Increment",
+              "dir": "ltr",
+              "columns": [
+                {
+                  "title": "++x (Pre-increment)",
+                  "items": [
+                    "Increments x first",
+                    "Evaluates to the NEW value",
+                    "int x = 5; int y = ++x; -> x=6, y=6"
+                  ]
+                },
+                {
+                  "title": "x++ (Post-increment)",
+                  "items": [
+                    "Evaluates to the OLD value first",
+                    "Increments x afterward",
+                    "int x = 5; int y = x++; -> x=6, y=5"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "dir": "ltr",
+              "caption": "Essential ASCII Ranges Used in Java Exams",
+              "headers": ["Character", "ASCII Decimal", "Note"],
+              "rows": [
+                ["'0' .. '9'", "48 .. 57", "Subtract '0' to convert digit char to int"],
+                ["'A' .. 'Z'", "65 .. 90", "Uppercase letters"],
+                ["'a' .. 'z'", "97 .. 122", "Lowercase = Uppercase + 32"]
+              ]
+            }
+          ],
+          "formulas": [
+            {
+              "id": "java-f1",
+              "title": "Digit Character to Integer",
+              "titleAr": "تحويل حرف رقمي إلى عدد صحيح",
+              "expression": "int digit = ch - '0';",
+              "variables": "ch in ['0'..'9']",
+              "note": "Example: '7' - '0' = 55 - 48 = 7.",
+              "skillId": "casting_incdec_ascii"
+            },
+            {
+              "id": "java-f2",
+              "title": "Uppercase to Lowercase",
+              "titleAr": "تحويل حرف كبير إلى صغير",
+              "expression": "char lower = (char) (upper + 32);",
+              "variables": "upper in ['A'..'Z']",
+              "note": "Explicit (char) cast is required because upper + 32 promotes to int.",
+              "skillId": "casting_incdec_ascii"
+            }
+          ],
+          "errata": [
+            {
+              "id": "java-e1",
+              "sourceRef": "Starter Demo Note — Precedence Trap",
+              "written": "System.out.println(\"Sum: \" + 5 + 3); -> Sum: 8",
+              "correct": "System.out.println(\"Sum: \" + 5 + 3); -> Sum: 53",
+              "note": "Evaluation goes left-to-right; once a String is involved, + becomes concatenation. Wrap (5 + 3) in parentheses to get Sum: 8."
+            }
+          ],
+          "workedExamples": [
+            {
+              "id": "java-ex1",
+              "title": "Trace Pre/Post Increment Expression",
+              "prompt": "Given `int x = 3;`, what is the value of `int r = x++ + ++x;` and the final value of `x`?",
+              "skillId": "casting_incdec_ascii",
+              "steps": [
+                {
+                  "type": "paragraph",
+                  "dir": "rtl",
+                  "text": "نمشي من الشمال لليمين خطوة بخطوة:"
+                },
+                {
+                  "type": "bullets",
+                  "dir": "ltr",
+                  "ordered": true,
+                  "items": [
+                    "First operand x++ returns 3, then x becomes 4.",
+                    "Second operand ++x increments x from 4 to 5, then returns 5.",
+                    "Add the two evaluated values: r = 3 + 5 = 8."
+                  ]
+                }
+              ],
+              "finalAnswer": "r = 8, x = 5"
+            }
+          ],
+          "questionIds": ["jq1", "jq2", "jq3", "jq4"]
+        }
+      ]
+    }
+  ],
+  "questionBank": [
+    {
+      "id": "jq1",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "java-starter-demo",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What does `(int) 7.9` evaluate to in Java?",
+      "options": [
+        { "id": "a", "text": "7" },
+        { "id": "b", "text": "8" },
+        { "id": "c", "text": "7.0" },
+        { "id": "d", "text": "Compilation error" }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Explicit narrowing casting to int truncates the fractional part; it does not round."
+    },
+    {
+      "id": "jq2",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "java-starter-demo",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "What is printed by the following snippet?",
+      "codeSnippet": "int x = 5;\nSystem.out.println(x++ + \" \" + ++x);",
+      "options": [
+        { "id": "a", "text": "5 7" },
+        { "id": "b", "text": "6 7" },
+        { "id": "c", "text": "5 6" },
+        { "id": "d", "text": "6 6" }
+      ],
+      "correctAnswer": "a",
+      "explanation": "x++ prints 5 then sets x to 6. Then ++x increments x from 6 to 7 and prints 7."
+    },
+    {
+      "id": "jq3",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "java-starter-demo",
+      "type": "short",
+      "difficulty": "easy",
+      "prompt": "What is the ASCII decimal value of uppercase letter 'A'?",
+      "correctAnswer": "65",
+      "explanation": "'A' has ASCII code 65 ('B' is 66, ..., 'Z' is 90; 'a' starts at 97)."
+    },
+    {
+      "id": "jq4",
+      "skillId": "types_operators_precedence",
+      "lessonId": "java-starter-demo",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What is the output of `System.out.println(9 / 4);`?",
+      "options": [
+        { "id": "a", "text": "2" },
+        { "id": "b", "text": "2.25" },
+        { "id": "c", "text": "2.0" },
+        { "id": "d", "text": "1" }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Both operands are integers, so Java performs integer division and truncates .25."
+    },
+    {
+      "id": "jq5",
+      "skillId": "types_operators_precedence",
+      "type": "short",
+      "difficulty": "easy",
+      "prompt": "What is the value of `17 % 5`?",
+      "correctAnswer": "2",
+      "explanation": "17 divided by 5 equals 3 with a remainder of 2."
+    },
+    {
+      "id": "jq6",
+      "skillId": "java_basics_jvm",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "The `javac` compiler directly translates a `.java` file into platform-specific machine code rather than bytecode.",
+      "correctAnswer": "false",
+      "explanation": "`javac` compiles `.java` into platform-independent `.class` bytecode, which the JVM executes."
+    }
+  ]
+}

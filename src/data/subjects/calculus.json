@@ -1,0 +1,13 @@
+{
+  "id": "calculus",
+  "title": "Calculus",
+  "titleAr": "التفاضل والتكامل",
+  "code": "SIM-MATH-1",
+  "description": "Limits, derivatives, differentiation rules, and integration fundamentals prepared as a modular JSON shell.",
+  "descriptionAr": "النهايات، التفاضل، قواعد الاشتقاق، وأساسيات التكامل — جاهز لإضافة ملفات المحتوى.",
+  "status": "coming_soon",
+  "accentColor": "#2563EB",
+  "skills": [],
+  "modules": [],
+  "questionBank": []
+}

@@ -1,0 +1,231 @@
+{
+  "id": "intro-computing-tech",
+  "title": "Introduction to Computing Technology",
+  "titleAr": "مقدمة في تكنولوجيا الحوسبة",
+  "code": "04170103",
+  "description": "Computer architecture, number systems & signed arithmetic, and information theory & lossless compression.",
+  "descriptionAr": "مكونات الحاسب المادية، أنظمة العد والعمليات الموقّعة، ونظرية المعلومات وضغط البيانات.",
+  "status": "active",
+  "accentColor": "#22C55E",
+  "skills": [
+    {
+      "id": "ict_hardware_arch",
+      "name": "Hardware & System Unit",
+      "nameAr": "المكونات المادية ووحدة النظام",
+      "description": "CPU registers, ALU/CU, memory hierarchy, storage, and I/O devices.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "وحدة المعالجة المركزية (CPU) فيها جزئين أساسيين: وحدة الحساب والمنطق (ALU) للعمليات الرياضية والمقارنات، ووحدة التحكم (CU) لتوجيه البيانات والتعليمات. أما RAM فهي متطايرة (Volatile) بعكس الـ ROM والتخزين الثانوي."
+        }
+      ]
+    },
+    {
+      "id": "ict_num_systems",
+      "name": "Number Systems & Conversions",
+      "nameAr": "أنظمة العد والتحويلات",
+      "description": "Binary, Octal, Decimal, Hexadecimal conversions and fractional base conversions.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "للتحويل من الثنائي (Binary) إلى السداسي عشر (Hex)، قسّم الرقم مجموعات من 4 خانات من اليمين لليسار (واستكمل بأصفار على الشمال). كل 4 bits بتساوي رقم Hex واحد."
+        },
+        {
+          "type": "formula",
+          "dir": "ltr",
+          "label": "Positional Expansion (Base b)",
+          "expression": "N = sum( d_i * b^i )"
+        }
+      ]
+    },
+    {
+      "id": "ict_twos_complement",
+      "name": "2's Complement & Overflow",
+      "nameAr": "المتمم الثاني والـ Overflow",
+      "description": "Representing signed integers, 2's complement negation, and detecting arithmetic overflow.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "لإيجاد المتمم الثاني (2's Complement) في n-bit: اعكس كل الخانات (0→1 و 1→0) وبعدين اجمع 1. الـ Overflow بيحصل لما تجمع رقمين بنفس الإشارة والناتج يطلع بإشارة عكسهم."
+        },
+        {
+          "type": "formula",
+          "dir": "ltr",
+          "label": "n-bit Signed Range (2's Complement)",
+          "expression": "[ -2^(n-1) , 2^(n-1) - 1 ]"
+        }
+      ]
+    },
+    {
+      "id": "ict_entropy_compression",
+      "name": "Entropy & Lossless Compression",
+      "nameAr": "الإنتروبي وضغط البيانات",
+      "description": "Shannon entropy, compression ratio, RLE, differential coding, and Huffman coding.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "الإنتروبي H هي الحد الأدنى النظري لمتوسط عدد الـ bits لكل رمز. كل ما احتمالية الرموز تكون متساوية أكتر، الإنتروبي تزيد ويصعب الضغط."
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "part-1-hardware",
+      "title": "Part 1: Hardware & System Unit",
+      "titleAr": "الجزء الأول: المكونات المادية ووحدة النظام",
+      "order": 1,
+      "description": "System Unit, Processing, Memory, Storage & I/O Devices.",
+      "lessons": []
+    },
+    {
+      "id": "part-2-number-systems",
+      "title": "Part 2: Number Systems & Signed Arithmetic",
+      "titleAr": "الجزء الثاني: أنظمة العد والعمليات الموقّعة",
+      "order": 2,
+      "description": "Number Systems, Conversions & Signed Arithmetic / 2's Complement.",
+      "lessons": [
+        {
+          "id": "ict-starter-shell",
+          "moduleId": "part-2-number-systems",
+          "title": "Starter Shell: 2's Complement & Errata Showcase",
+          "titleAr": "نموذج توضيحي: المتمم الثاني وتنبيهات الأخطاء",
+          "order": 1,
+          "estimatedMinutes": 4,
+          "type": "summary",
+          "isStarterDemo": true,
+          "skillIds": ["ict_num_systems", "ict_twos_complement"],
+          "tags": ["starter", "twos-complement", "errata", "binary"],
+          "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "dir": "ltr",
+              "title": "Modular Shell Ready for JSON Injection",
+              "text": "This single starter lesson demonstrates Errata Alerts, Formula Cards, Worked Examples, and the Smart Remediation Trigger for course 04170103. Drop full lecture JSON modules into src/data/subjects/intro-computing-tech.json anytime."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "تمثيل الأعداد السالبة بـ 2's Complement"
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "في نظام n-bit signed، الخانة الأكثر أهمية (MSB) على الشمال تحدد الإشارة (0 موجب، 1 سالب). ولإيجاد سالب أي عدد ثنائي، نطبّق المتمم الأول ثم نجمع 1."
+            },
+            {
+              "type": "formula",
+              "dir": "ltr",
+              "label": "8-bit 2's Complement Range",
+              "expression": "[-128, +127]  =  [-2^7, 2^7 - 1]",
+              "explanation": "Zero has a single unique representation: 00000000."
+            }
+          ],
+          "formulas": [
+            {
+              "id": "ict-f1",
+              "title": "2's Complement Signed Range",
+              "titleAr": "مدى الأعداد في المتمم الثاني",
+              "expression": "[-2^(n-1), 2^(n-1) - 1]",
+              "variables": "n = number of bits",
+              "note": "For n = 8 bits: -128 to +127.",
+              "skillId": "ict_twos_complement"
+            },
+            {
+              "id": "ict-f2",
+              "title": "Binary-to-Hex Grouping",
+              "titleAr": "التحويل من ثنائي إلى سداسي عشر",
+              "expression": "16 = 2^4  =>  4 bits per Hex digit",
+              "variables": "Group bits right-to-left",
+              "note": "Pad leftmost group with leading zeros if needed.",
+              "skillId": "ict_num_systems"
+            }
+          ],
+          "errata": [
+            {
+              "id": "ict-e1",
+              "sourceRef": "Starter Example — Common 8-bit Range Typo",
+              "written": "8-bit 2's complement range is [-127, +127]",
+              "correct": "8-bit 2's complement range is [-128, +127]",
+              "note": "Because zero only has one bit pattern (00000000) in 2's complement, the extra negative pattern (10000000) represents -128."
+            }
+          ],
+          "workedExamples": [
+            {
+              "id": "ict-ex1",
+              "title": "Represent -18 in 8-bit 2's Complement",
+              "prompt": "Find the 8-bit 2's complement binary representation of `-18`.",
+              "skillId": "ict_twos_complement",
+              "steps": [
+                {
+                  "type": "bullets",
+                  "dir": "ltr",
+                  "ordered": true,
+                  "items": [
+                    "Write +18 in 8-bit binary: 00010010",
+                    "Flip every bit (1's complement): 11101101",
+                    "Add 1: 11101101 + 1 = 11101110"
+                  ]
+                }
+              ],
+              "finalAnswer": "11101110"
+            }
+          ],
+          "questionIds": ["iq1", "iq2", "iq3"]
+        }
+      ]
+    },
+    {
+      "id": "part-3-information-compression",
+      "title": "Part 3: Information Theory & Compression",
+      "titleAr": "الجزء الثالث: نظرية المعلومات وضغط البيانات",
+      "order": 3,
+      "description": "Information Theory, Entropy, RLE, Differential & Huffman Coding.",
+      "lessons": []
+    }
+  ],
+  "questionBank": [
+    {
+      "id": "iq1",
+      "skillId": "ict_twos_complement",
+      "lessonId": "ict-starter-shell",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What is the exact range of an 8-bit signed integer using 2's complement?",
+      "options": [
+        { "id": "a", "text": "-128 to +127" },
+        { "id": "b", "text": "-127 to +127" },
+        { "id": "c", "text": "-128 to +128" },
+        { "id": "d", "text": "0 to 255" }
+      ],
+      "correctAnswer": "a",
+      "explanation": "In n-bit 2's complement, the range is [-2^(n-1), 2^(n-1) - 1], which is [-128, +127] for n = 8."
+    },
+    {
+      "id": "iq2",
+      "skillId": "ict_twos_complement",
+      "lessonId": "ict-starter-shell",
+      "type": "short",
+      "difficulty": "medium",
+      "prompt": "Write the 8-bit 2's complement representation of `-18` (no spaces).",
+      "correctAnswer": "11101110",
+      "explanation": "+18 is 00010010 -> 1's complement is 11101101 -> add 1 to get 11101110."
+    },
+    {
+      "id": "iq3",
+      "skillId": "ict_num_systems",
+      "lessonId": "ict-starter-shell",
+      "type": "short",
+      "difficulty": "easy",
+      "prompt": "Convert binary `10110101` to uppercase Hexadecimal.",
+      "correctAnswer": "B5",
+      "explanation": "Split into 4-bit groups: 1011 = B (11) and 0101 = 5, giving B5."
+    }
+  ]
+}

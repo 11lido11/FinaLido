@@ -1,0 +1,6 @@
+{
+  "name": "FINALIDO — SIM Study Platform",
+  "description": "Fast, offline-friendly static study hub for first-year SIM students (Faculty of Science, Alexandria University) by LIDO. Zero login, bilingual Arabic/English explanations, interactive quizzes, and smart weak-skill remediation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

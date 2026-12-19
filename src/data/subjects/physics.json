@@ -1,0 +1,13 @@
+{
+  "id": "physics",
+  "title": "Thermal Physics",
+  "titleAr": "الفيزياء الحرارية",
+  "code": "SIM-PHYS-1",
+  "description": "Temperature scales, laws of thermodynamics, heat transfer, and kinetic theory prepared as a modular JSON shell.",
+  "descriptionAr": "مقاييس الحرارة، قوانين الديناميكا الحرارية، انتقال الحرارة والنظرية الحركية — جاهز لإضافة المحتوى.",
+  "status": "coming_soon",
+  "accentColor": "#F59E0B",
+  "skills": [],
+  "modules": [],
+  "questionBank": []
+}
