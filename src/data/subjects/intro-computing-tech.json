@@ -3,229 +3,657 @@
   "title": "Introduction to Computing Technology",
   "titleAr": "مقدمة في تكنولوجيا الحوسبة",
   "code": "04170103",
-  "description": "Computer architecture, number systems & signed arithmetic, and information theory & lossless compression.",
-  "descriptionAr": "مكونات الحاسب المادية، أنظمة العد والعمليات الموقّعة، ونظرية المعلومات وضغط البيانات.",
+  "description": "Computer fundamentals, hardware & system unit, secondary storage, I/O devices, number systems, binary & 2's complement arithmetic, information theory, entropy, and lossless data compression (RLE, Differential Encoding, Huffman).",
+  "descriptionAr": "أساسيات الحاسب، وحدة النظام والمعالج والذاكرة، وحدات التخزين، أجهزة الإدخال والإخراج، الأنظمة العددية، الحساب الثنائي ومتمم الاثنين، نظرية المعلومات، والضغط غير الفاقد.",
   "status": "active",
   "accentColor": "#22C55E",
   "skills": [
     {
-      "id": "ict_hardware_arch",
-      "name": "Hardware & System Unit",
-      "nameAr": "المكونات المادية ووحدة النظام",
-      "description": "CPU registers, ALU/CU, memory hierarchy, storage, and I/O devices.",
-      "simplifiedExplanation": [
-        {
-          "type": "paragraph",
-          "dir": "rtl",
-          "text": "وحدة المعالجة المركزية (CPU) فيها جزئين أساسيين: وحدة الحساب والمنطق (ALU) للعمليات الرياضية والمقارنات، ووحدة التحكم (CU) لتوجيه البيانات والتعليمات. أما RAM فهي متطايرة (Volatile) بعكس الـ ROM والتخزين الثانوي."
-        }
-      ]
+      "id": "ict-fundamentals",
+      "name": "Computer Fundamentals & Generations",
+      "nameAr": "أساسيات الحاسب والأجيال والبرمجيات",
+      "description": "Core operations (IPOS + communications), data vs. information, data hierarchy, computer generations (1st–5th), computer types, and software categories.",
+      "simplifiedExplanation": "الكمبيوتر جهاز إلكتروني مبرمج بياخد بيانات خام (Data)، يعالجها وتتحول لمعلومات مفهومة (Information)، ويقدر يخزنها ويتواصل بيها."
     },
     {
-      "id": "ict_num_systems",
+      "id": "ict-system-unit",
+      "name": "System Unit, CPU, Memory & Ports",
+      "nameAr": "وحدة النظام والمعالج والذاكرة والنواقل والمنافذ",
+      "description": "Motherboard, CPU internal units (ALU, FPU, Control, Decode, Prefetch, Bus Interface), pipelining, microcode, Moore's Law, RAM/ROM/Cache/Flash, buses, and ports.",
+      "simplifiedExplanation": "المعالج (CPU) هو العقل اللي بينفذ التعليمات، والـ RAM ذاكرة شغل مؤقتة، والنواقل (Buses) هي الطرق اللي بتمشي فيها البيانات."
+    },
+    {
+      "id": "ict-storage",
+      "name": "Secondary Storage Systems",
+      "nameAr": "وحدات التخزين الثانوية",
+      "description": "Storage devices vs. media, volatility, random vs. sequential access, HDD geometry (tracks, sectors, clusters, cylinders), SSDs, optical discs, flash cards, holographic and magnetic tape.",
+      "simplifiedExplanation": "التخزين الثانوي غير متطاير (البيانات مبتروحش بعد فصل الكهرباء). الـ HDD ميكانيكي والـ SSD أسرع ومبني على ذاكرة فلاش."
+    },
+    {
+      "id": "ict-io-devices",
+      "name": "Input & Output Devices",
+      "nameAr": "أجهزة الإدخال والإخراج",
+      "description": "Keyboards, pointing devices, scanners, OCR, barcode/QR, RFID, biometrics, cameras, audio input, display technologies (CRT, LCD, OLED, e-paper), printers, and audio output.",
+      "simplifiedExplanation": "أجهزة الإدخال بتدخل البيانات للكمبيوتر، وأجهزة الإخراج بتطلع النتائج إما مؤقتة على الشاشة (Soft copy) أو مطبوعة (Hard copy)."
+    },
+    {
+      "id": "ict-number-systems",
       "name": "Number Systems & Conversions",
-      "nameAr": "أنظمة العد والتحويلات",
-      "description": "Binary, Octal, Decimal, Hexadecimal conversions and fractional base conversions.",
-      "simplifiedExplanation": [
-        {
-          "type": "paragraph",
-          "dir": "rtl",
-          "text": "للتحويل من الثنائي (Binary) إلى السداسي عشر (Hex)، قسّم الرقم مجموعات من 4 خانات من اليمين لليسار (واستكمل بأصفار على الشمال). كل 4 bits بتساوي رقم Hex واحد."
-        },
-        {
-          "type": "formula",
-          "dir": "ltr",
-          "label": "Positional Expansion (Base b)",
-          "expression": "N = sum( d_i * b^i )"
-        }
-      ]
+      "nameAr": "الأنظمة العددية والتحويلات",
+      "description": "Positional notation, Binary/Octal/Decimal/Hexadecimal conversions including fractions, direct 3-bit/4-bit grouping, bit capacity, and encoding units.",
+      "simplifiedExplanation": "كل 3 خانات Binary تساوي خانة Octal واحدة، وكل 4 خانات Binary تساوي خانة Hex واحدة."
     },
     {
-      "id": "ict_twos_complement",
-      "name": "2's Complement & Overflow",
-      "nameAr": "المتمم الثاني والـ Overflow",
-      "description": "Representing signed integers, 2's complement negation, and detecting arithmetic overflow.",
-      "simplifiedExplanation": [
-        {
-          "type": "paragraph",
-          "dir": "rtl",
-          "text": "لإيجاد المتمم الثاني (2's Complement) في n-bit: اعكس كل الخانات (0→1 و 1→0) وبعدين اجمع 1. الـ Overflow بيحصل لما تجمع رقمين بنفس الإشارة والناتج يطلع بإشارة عكسهم."
-        },
-        {
-          "type": "formula",
-          "dir": "ltr",
-          "label": "n-bit Signed Range (2's Complement)",
-          "expression": "[ -2^(n-1) , 2^(n-1) - 1 ]"
-        }
-      ]
+      "id": "ict-binary-arithmetic",
+      "name": "Binary Arithmetic & Signed 2's Complement",
+      "nameAr": "الجمع والطرح الثنائي ومتمم الاثنين",
+      "description": "Fixed-width binary addition and overflow, Signed Magnitude, 1's Complement, 2's Complement ranges, Sign Extension, and subtraction using 2's complement.",
+      "simplifiedExplanation": "في الطرح بـ 2's complement نوحّد عدد الـ bits، نعمل 2's complement للسالب ونجمع؛ لو طلع Carry نشيله والرقم موجب، لو مطلعش فالرقم سالب."
     },
     {
-      "id": "ict_entropy_compression",
-      "name": "Entropy & Lossless Compression",
-      "nameAr": "الإنتروبي وضغط البيانات",
-      "description": "Shannon entropy, compression ratio, RLE, differential coding, and Huffman coding.",
-      "simplifiedExplanation": [
-        {
-          "type": "paragraph",
-          "dir": "rtl",
-          "text": "الإنتروبي H هي الحد الأدنى النظري لمتوسط عدد الـ bits لكل رمز. كل ما احتمالية الرموز تكون متساوية أكتر، الإنتروبي تزيد ويصعب الضغط."
-        }
-      ]
+      "id": "ict-information-theory",
+      "name": "Information Theory, Self-Information & Entropy",
+      "nameAr": "نظرية المعلومات والانتروبي",
+      "description": "Fixed-length bounds (log2 N), self-information I(s) = -log2 P(s), Shannon entropy H, redundancy, and compression ratios.",
+      "simplifiedExplanation": "الحرف الأقل احتمالاً بيدي معلومات أكبر (Self-information أعلى). الانتروبي H هي أقل متوسط bits/symbol للضغط بدون فقدان بيانات."
+    },
+    {
+      "id": "ict-compression",
+      "name": "Data Compression: RLE, DE & Huffman",
+      "nameAr": "ضغط البيانات: RLE والتشفير التفاضلي وهوفمان",
+      "description": "Symmetric/asymmetric and lossy/lossless compression, RLE (! flag for runs >= 4), Differential Encoding, DE+RLE, prefix codes, and Huffman coding.",
+      "simplifiedExplanation": "الـ RLE بيختصر التكرار 4 مرات أو أكتر (رمز!عدد)، والـ DE بيخزن الفروق المتتالية، وHuffman بيدي أقصر كود لأكتر حرف تكراراً."
     }
   ],
   "modules": [
     {
-      "id": "part-1-hardware",
-      "title": "Part 1: Hardware & System Unit",
-      "titleAr": "الجزء الأول: المكونات المادية ووحدة النظام",
+      "id": "ict-mod-1",
+      "title": "Hardware, Software & System Architecture",
+      "titleAr": "أساسيات الحاسب والهاردوير ووحدة النظام",
       "order": 1,
-      "description": "System Unit, Processing, Memory, Storage & I/O Devices.",
-      "lessons": []
-    },
-    {
-      "id": "part-2-number-systems",
-      "title": "Part 2: Number Systems & Signed Arithmetic",
-      "titleAr": "الجزء الثاني: أنظمة العد والعمليات الموقّعة",
-      "order": 2,
-      "description": "Number Systems, Conversions & Signed Arithmetic / 2's Complement.",
+      "description": "Covers Lectures 1–4 plus Revision 1 and Sheets #1, #2, #5, and #7.",
       "lessons": [
         {
-          "id": "ict-starter-shell",
-          "moduleId": "part-2-number-systems",
-          "title": "Starter Shell: 2's Complement & Errata Showcase",
-          "titleAr": "نموذج توضيحي: المتمم الثاني وتنبيهات الأخطاء",
+          "id": "ict-lec-1",
+          "moduleId": "ict-mod-1",
+          "title": "Lecture 1: Introduction to Computers & Generations",
+          "titleAr": "المحاضرة 1: مقدمة في الحاسب والأجيال",
           "order": 1,
-          "estimatedMinutes": 4,
-          "type": "summary",
-          "isStarterDemo": true,
-          "skillIds": ["ict_num_systems", "ict_twos_complement"],
-          "tags": ["starter", "twos-complement", "errata", "binary"],
+          "estimatedMinutes": 35,
+          "type": "lecture",
+          "skillIds": ["ict-fundamentals"],
+          "tags": ["generations", "IPOS", "software", "hierarchy"],
+          "isStarterDemo": false,
           "blocks": [
+            { "type": "heading", "level": 2, "text": "Five Basic Operations & Data Hierarchy", "textAr": "العمليات الخمس الأساسية وتدرج البيانات" },
+            { "type": "paragraph", "text": "A computer is a programmable electronic device performing Input, Processing, Output, Storage, and Communications. Raw facts are Data; processed meaningful data is Information.", "textAr": "الكمبيوتر جهاز إلكتروني مبرمج ينفذ: الإدخال، المعالجة، الإخراج، التخزين، والاتصالات. البيانات خام، وبعد معالجتها تصبح معلومات." },
+            { "type": "formula", "expression": "Bit -> Byte -> Field -> Record -> File -> Database", "label": "Data Hierarchy", "labelAr": "هرم البيانات" },
             {
-              "type": "callout",
-              "variant": "info",
-              "dir": "ltr",
-              "title": "Modular Shell Ready for JSON Injection",
-              "text": "This single starter lesson demonstrates Errata Alerts, Formula Cards, Worked Examples, and the Smart Remediation Trigger for course 04170103. Drop full lecture JSON modules into src/data/subjects/intro-computing-tech.json anytime."
+              "type": "table",
+              "headers": ["Generation", "Years", "Core Technology", "Key Examples"],
+              "rows": [
+                ["1st", "1946–1957", "Vacuum tubes", "ENIAC, EDVAC"],
+                ["2nd", "1958–1963", "Transistors", "Smaller, cheaper, more reliable"],
+                ["3rd", "1964–1970", "Integrated Circuits (ICs)", "Monitors and keyboards"],
+                ["4th", "1971–2000", "Microprocessors", "IBM PC, Apple, Internet"],
+                ["5th", "2000–Present", "AI, Nanotechnology", "Voice recognition, gesture control"]
+              ]
             },
             {
-              "type": "heading",
-              "level": 2,
-              "dir": "rtl",
-              "text": "تمثيل الأعداد السالبة بـ 2's Complement"
-            },
-            {
-              "type": "paragraph",
-              "dir": "rtl",
-              "text": "في نظام n-bit signed، الخانة الأكثر أهمية (MSB) على الشمال تحدد الإشارة (0 موجب، 1 سالب). ولإيجاد سالب أي عدد ثنائي، نطبّق المتمم الأول ثم نجمع 1."
-            },
-            {
-              "type": "formula",
-              "dir": "ltr",
-              "label": "8-bit 2's Complement Range",
-              "expression": "[-128, +127]  =  [-2^7, 2^7 - 1]",
-              "explanation": "Zero has a single unique representation: 00000000."
+              "type": "comparison",
+              "columns": [
+                { "title": "System Software", "items": ["Operating Systems (Windows, Linux, macOS)", "Utility programs (antivirus, file managers)"] },
+                { "title": "Application Software", "items": ["Word processors, Excel, Photoshop", "Presentation tools & games"] }
+              ]
             }
+          ],
+          "formulas": [],
+          "errata": [
+            {
+              "id": "ict-err-sh1-q3-5",
+              "sourceRef": "Section#2 - solution .pdf (Sheet #1, Q3 #5)",
+              "written": "circular boards called blades",
+              "correct": "circuit boards called blades",
+              "note": "خطأ مطبعي في ملف حل الشيت الأول."
+            }
+          ],
+          "workedExamples": [],
+          "questionIds": []
+        },
+        {
+          "id": "ict-lec-2",
+          "moduleId": "ict-mod-1",
+          "title": "Lecture 2: System Unit, CPU, Memory & Ports",
+          "titleAr": "المحاضرة 2: وحدة النظام والمعالج والذاكرة والمنافذ",
+          "order": 2,
+          "estimatedMinutes": 45,
+          "type": "lecture",
+          "skillIds": ["ict-system-unit"],
+          "tags": ["CPU", "RAM", "cache", "buses", "ports", "pipelining"],
+          "isStarterDemo": false,
+          "blocks": [
+            { "type": "heading", "level": 2, "text": "CPU Internal Units & Performance", "textAr": "وحدات المعالج الداخلية والأداء" },
+            {
+              "type": "bullets",
+              "ordered": false,
+              "items": [
+                "Control Unit: coordinates and controls CPU operations.",
+                "Decode Unit: translates instructions from the prefetch unit into microcode.",
+                "ALU: integer arithmetic and logical operations; FPU handles floating-point.",
+                "Prefetch Unit: predicts and retrieves upcoming instructions/data from cache or RAM.",
+                "Bus Interface Unit: moves instructions and data in and out of the CPU.",
+                "Pipelining: overlaps stages of multiple instructions to increase throughput.",
+                "Moore's Law: transistor density doubles roughly every 18 months."
+              ]
+            },
+            { "type": "formula", "expression": "Bus Throughput (Bandwidth) = Bus Width × Bus Speed", "label": "Bus Bandwidth", "labelAr": "عرض نطاق الناقل" },
+            { "type": "callout", "variant": "info", "title": "Memory vs. Storage & Ports", "text": "Memory (RAM/ROM/Cache/Flash) is chip-based; Storage is long-term nonvolatile. USB supports up to 127 devices with Plug and Play, replacing legacy serial/parallel ports; MIDI connects musical instruments.", "textAr": "الذاكرة شرائح (RAM متطايرة)، والتخزين طويل المدى. الـ USB يدعم حتى 127 جهازاً، ومنفذ MIDI للآلات الموسيقية." }
           ],
           "formulas": [
             {
-              "id": "ict-f1",
-              "title": "2's Complement Signed Range",
-              "titleAr": "مدى الأعداد في المتمم الثاني",
-              "expression": "[-2^(n-1), 2^(n-1) - 1]",
-              "variables": "n = number of bits",
-              "note": "For n = 8 bits: -128 to +127.",
-              "skillId": "ict_twos_complement"
-            },
-            {
-              "id": "ict-f2",
-              "title": "Binary-to-Hex Grouping",
-              "titleAr": "التحويل من ثنائي إلى سداسي عشر",
-              "expression": "16 = 2^4  =>  4 bits per Hex digit",
-              "variables": "Group bits right-to-left",
-              "note": "Pad leftmost group with leading zeros if needed.",
-              "skillId": "ict_num_systems"
+              "id": "ict-f-bus",
+              "title": "Bus Throughput",
+              "titleAr": "معدل نقل الناقل",
+              "expression": "Bandwidth = Bus Width × Bus Speed",
+              "variables": ["Bus Width: bits transferred simultaneously", "Bus Speed: transfers per second"],
+              "note": "Measured in bps/MBps; wider and faster buses move more data.",
+              "skillId": "ict-system-unit"
             }
           ],
           "errata": [
             {
-              "id": "ict-e1",
-              "sourceRef": "Starter Example — Common 8-bit Range Typo",
-              "written": "8-bit 2's complement range is [-127, +127]",
-              "correct": "8-bit 2's complement range is [-128, +127]",
-              "note": "Because zero only has one bit pattern (00000000) in 2's complement, the extra negative pattern (10000000) represents -128."
+              "id": "ict-err-sh2-imgs",
+              "sourceRef": "Section#4.pdf & Solution (Sheet #2, Q1 #21 & Q3 #10)",
+              "written": "References missing figures",
+              "correct": "Q1 #21 = DIMM RAM memory module; Q3 #10 = USB hub",
+              "note": "الصورتين مش ظاهرين في ملف الـ PDF لكن الإجابتين مؤكدتين في الحل."
             }
           ],
-          "workedExamples": [
+          "workedExamples": [],
+          "questionIds": []
+        },
+        {
+          "id": "ict-lec-3",
+          "moduleId": "ict-mod-1",
+          "title": "Lecture 3: Secondary Storage Systems",
+          "titleAr": "المحاضرة 3: وحدات التخزين الثانوية",
+          "order": 3,
+          "estimatedMinutes": 40,
+          "type": "lecture",
+          "skillIds": ["ict-storage"],
+          "tags": ["HDD", "SSD", "optical", "NTFS", "holographic", "tape"],
+          "isStarterDemo": false,
+          "blocks": [
+            { "type": "heading", "level": 2, "text": "Storage Concepts & Technologies", "textAr": "مفاهيم وتقنيات التخزين" },
             {
-              "id": "ict-ex1",
-              "title": "Represent -18 in 8-bit 2's Complement",
-              "prompt": "Find the 8-bit 2's complement binary representation of `-18`.",
-              "skillId": "ict_twos_complement",
-              "steps": [
-                {
-                  "type": "bullets",
-                  "dir": "ltr",
-                  "ordered": true,
-                  "items": [
-                    "Write +18 in 8-bit binary: 00010010",
-                    "Flip every bit (1's complement): 11101101",
-                    "Add 1: 11101101 + 1 = 11101110"
-                  ]
-                }
-              ],
-              "finalAnswer": "11101110"
+              "type": "table",
+              "headers": ["Medium / Tech", "Key Feature", "Access / Laser"],
+              "rows": [
+                ["HDD (Magnetic)", "Tracks, sectors, clusters, cylinders; SATA interface", "Random access (seek time)"],
+                ["SSD / Flash", "Nonvolatile chips, no moving parts, shock-resistant", "Random access"],
+                ["CD / CD-R / CD-RW", "Polycarbonate disc; groove track; burning", "Infrared laser (phase change for RW)"],
+                ["Holographic Disc", "3D storage; splits blue laser into 2 beams", "Page detector read"],
+                ["Magnetic Tape", "Cartridge tape backup", "Sequential access"]
+              ]
+            },
+            { "type": "callout", "variant": "tip", "title": "Windows Disk Terms", "text": "Partitions are logical drives (e.g., C:, recovery partition). Current Windows recommends NTFS, which governs cluster size, max drive size, and max file size.", "textAr": "التقسيمات تسمى logical drives، ونظام الملفات الموصى به في ويندوز هو NTFS." }
+          ],
+          "formulas": [],
+          "errata": [],
+          "workedExamples": [],
+          "questionIds": []
+        },
+        {
+          "id": "ict-lec-4",
+          "moduleId": "ict-mod-1",
+          "title": "Lecture 4: Input & Output Devices",
+          "titleAr": "المحاضرة 4: أجهزة الإدخال والإخراج",
+          "order": 4,
+          "estimatedMinutes": 40,
+          "type": "lecture",
+          "skillIds": ["ict-io-devices"],
+          "tags": ["OCR", "RFID", "LCD", "OLED", "CRT", "printers"],
+          "isStarterDemo": false,
+          "blocks": [
+            { "type": "heading", "level": 2, "text": "Displays & Printers Comparison", "textAr": "مقارنة الشاشات والطابعات" },
+            {
+              "type": "comparison",
+              "columns": [
+                { "title": "Displays (Soft Copy)", "items": ["CRT: analog signals hitting phosphor screen", "LCD: liquid crystals + fluorescent backlighting", "OLED: organic layers emit light (no backlight needed)", "E-paper: thin, paper-like reflective display"] },
+                { "title": "Printers (Hard Copy)", "items": ["Impact: dot-matrix (continuous fanfold paper)", "Nonimpact: ink-jet (sprays droplets) & laser (business standard)", "Quality: dpi (resolution); Speed: ppm"] }
+              ]
+            },
+            {
+              "type": "bullets",
+              "ordered": false,
+              "items": [
+                "Optical zoom uses lenses without losing quality (unlike digital zoom).",
+                "RFID tags use radio waves (need range, NOT line of sight).",
+                "OCR turns scanned image text into editable characters.",
+                "QR codes are 2D matrix barcodes; biometrics verify unique biological traits."
+              ]
             }
           ],
-          "questionIds": ["iq1", "iq2", "iq3"]
+          "formulas": [],
+          "errata": [
+            {
+              "id": "ict-err-sh7-q1-8",
+              "sourceRef": "Section#5 - solution .pdf (Sheet #7, Q1 #8)",
+              "written": "F, printer - scanners",
+              "correct": "F — Monitors produce soft copy; printers produce hard copy.",
+              "note": "التصحيح المكتوب في ملف الحل غلط؛ الصواب التبديل بين soft copy وhard copy (أو monitors وprinters)."
+            }
+          ],
+          "workedExamples": [],
+          "questionIds": []
         }
       ]
     },
     {
-      "id": "part-3-information-compression",
-      "title": "Part 3: Information Theory & Compression",
-      "titleAr": "الجزء الثالث: نظرية المعلومات وضغط البيانات",
+      "id": "ict-mod-2",
+      "title": "Number Systems & Signed Arithmetic",
+      "titleAr": "الأنظمة العددية والعمليات الحسابية الثنائية",
+      "order": 2,
+      "description": "Covers Lecture 5 (Number Systems), Lecture 6 (Arithmetic & 2's Complement), and Sheets #6 (2019/2020) & #4 (2025/2026).",
+      "lessons": [
+        {
+          "id": "ict-lec-5",
+          "moduleId": "ict-mod-2",
+          "title": "Lecture 5: Data Representation & Number Systems",
+          "titleAr": "المحاضرة 5: تمثيل البيانات والأنظمة العددية",
+          "order": 5,
+          "estimatedMinutes": 50,
+          "type": "lecture",
+          "skillIds": ["ict-number-systems"],
+          "tags": ["binary", "octal", "hex", "ASCII", "Unicode", "conversions"],
+          "isStarterDemo": false,
+          "blocks": [
+            { "type": "heading", "level": 2, "text": "Positional Notation & Direct Grouping", "textAr": "التدوين الموضعي والتحويل المباشر" },
+            { "type": "formula", "expression": "(d_{k}...d_1 d_0)_b = Σ d_i × b^i", "label": "Base-b to Decimal", "labelAr": "التحويل إلى عشري" },
+            { "type": "bullets", "ordered": false, "items": ["Binary ↔ Octal: group every 3 bits from the binary point.", "Binary ↔ Hexadecimal: group every 4 bits from the binary point.", "Max unsigned decimal in n bits = 2^n - 1.", "ASCII (7-bit), Extended ASCII (8-bit), ISO-8859, Unicode (up to 32-bit)."] }
+          ],
+          "formulas": [
+            { "id": "ict-f-max-u", "title": "Max Unsigned Value", "titleAr": "أكبر عدد موجب في n خانة", "expression": "Max = 2^n - 1", "variables": ["n: number of bits"], "note": "Examples: 2 bits→3, 4 bits→15, 5 bits→31, 8 bits→255.", "skillId": "ict-number-systems" },
+            { "id": "ict-f-req-bits", "title": "Required Bits", "titleAr": "عدد الـ bits المطلوب لتمثيل M", "expression": "n = ceil(log2(M + 1))", "variables": ["M: non-negative decimal integer"], "note": "For M=17 -> 5 bits; M=1120 -> 11 bits.", "skillId": "ict-number-systems" }
+          ],
+          "errata": [
+            { "id": "ict-err-l5-ae1", "sourceRef": "Lecture_5.pdf", "written": "(AE1)_16 = (101011110 0001)_2", "correct": "(AE1)_16 = (1010 1110 0001)_2", "note": "الـ E اتكتبت 5 bits (11110) بدل 4 bits (1110)." },
+            { "id": "ict-err-l5-11af", "sourceRef": "Lecture_5.pdf", "written": "(11AF)_16 = (1 0001 1010 11111)_2", "correct": "(11AF)_16 = (0001 0001 1010 1111)_2 = (10657)_8", "note": "الـ F اتكتبت 5 وحايد بدل 4، لكن الناتج Octal (10657)_8 صح." },
+            { "id": "ict-err-l5-typos", "sourceRef": "Lecture_5.pdf", "written": "ACSII & duplicate S_0 × b^0", "correct": "ASCII & single S_0 × b^0 term", "note": "أخطاء كتابية في عنوان الجدول والمعادلة." },
+            { "id": "ict-err-sh6old-q7j", "sourceRef": "Section#6.pdf (Q7 j / Solution Q4 j)", "written": "(01121111)_2", "correct": "Invalid binary number (contains digit 2)", "note": "النظام الثنائي لا يحتوي إلا على 0 و1." },
+            { "id": "ict-err-sh6old-sol-hex", "sourceRef": "section#6 - solution .pdf (Q4 m & n)", "written": "(110110110)_2 = (186)_16 ; (110110101)_2 = (185)_16", "correct": "(1B6)_16 and (1B5)_16", "note": "لخبطة في الحل بين الحرف B (1011) والرقم 8 (1000)." }
+          ],
+          "workedExamples": [
+            {
+              "id": "ict-ex-l5-1",
+              "title": "Hex to Binary to Octal: (11AF)_16",
+              "prompt": "Convert (11AF)_16 to Binary and Octal.",
+              "steps": [
+                { "type": "paragraph", "text": "Expand each Hex digit to 4 bits: 1→0001, 1→0001, A→1010, F→1111." },
+                { "type": "paragraph", "text": "Binary: 0001 0001 1010 1111." },
+                { "type": "paragraph", "text": "Regroup into 3 bits from right: 001 | 000 | 110 | 101 | 111 -> 1 0 6 5 7." }
+              ],
+              "finalAnswer": "(0001000110101111)_2 = (10657)_8",
+              "skillId": "ict-number-systems"
+            }
+          ],
+          "questionIds": ["ict-sh6o-01", "ict-sh6o-02", "ict-sh6o-03", "ict-sh6o-04", "ict-sh6o-05"]
+        },
+        {
+          "id": "ict-lec-6",
+          "moduleId": "ict-mod-2",
+          "title": "Lecture 6: Binary Arithmetic & 2's Complement",
+          "titleAr": "المحاضرة 6: الحساب الثنائي ومتمم الاثنين",
+          "order": 6,
+          "estimatedMinutes": 55,
+          "type": "lecture",
+          "skillIds": ["ict-binary-arithmetic"],
+          "tags": ["addition", "overflow", "2s-complement", "signed-magnitude", "sign-extension"],
+          "isStarterDemo": false,
+          "blocks": [
+            { "type": "heading", "level": 2, "text": "Signed Number Ranges (n bits)", "textAr": "مدى الأعداد السالبة في n خانة" },
+            {
+              "type": "table",
+              "headers": ["Representation", "Range", "Zeroes"],
+              "rows": [
+                ["Signed Magnitude", "-(2^(n-1)-1) to +(2^(n-1)-1)", "Two (+0 and -0)"],
+                ["1's Complement", "-(2^(n-1)-1) to +(2^(n-1)-1)", "Two (+0 and -0)"],
+                ["2's Complement", "-2^(n-1) to +(2^(n-1)-1)", "Single zero"]
+              ]
+            },
+            { "type": "callout", "variant": "warning", "title": "Subtraction via 2's Complement", "text": "1) Pad both numbers to equal bit width. 2) Take 2's complement (invert bits + 1) of the subtrahend. 3) Add. If carry out = 1, discard it (positive result). If carry out = 0, result is negative (take 2's complement to read magnitude).", "textAr": "لو طلع Carry في الآخر نشيله والرقم موجب؛ لو مطلعش Carry الرقم سالب وقيمته هي الـ 2's complement للناتج." }
+          ],
+          "formulas": [
+            { "id": "ict-f-2s-range", "title": "2's Complement Range", "titleAr": "مدى متمم الاثنين", "expression": "[-2^(n-1), 2^(n-1) - 1]", "variables": ["n: total bits including sign bit"], "note": "For 8 bits: -128 to +127.", "skillId": "ict-binary-arithmetic" }
+          ],
+          "errata": [
+            { "id": "ict-err-l6-1564", "sourceRef": "Lecture_6.pdf", "written": "(1564)_10 = (1 1 0 0 0 0 1 1 0 0)_2", "correct": "(11000011100)_2 (11 bits)", "note": "سقطت خانة من الناتج المكتوب (10 bits بتساوي 780 فقط)." },
+            { "id": "ict-err-l6-range", "sourceRef": "Lecture_6.pdf", "written": "2^{n-1} to 2^{n-1}-1", "correct": "-2^{n-1} to 2^{n-1}-1", "note": "سقطت إشارة السالب من الحد الأدنى لـ 2's Complement." },
+            { "id": "ict-err-l6-zero", "sourceRef": "Lecture_6.pdf", "written": "+0 = 000000000 (9 zeros)", "correct": "+0 = 00000000 (8 zeros)", "note": "زيادة صفر في تمثيل 8-bit Signed Magnitude." },
+            { "id": "ict-err-sh4-q4e", "sourceRef": "Section#7 - solution .pdf (Q4 e)", "written": "11111 + 11111 = 1111110 (7 bits)", "correct": "11111 + 11111 = 111110 (6 bits = 62)", "note": "زيادة واحد في الناتج الثنائي في ملف الحل." },
+            { "id": "ict-err-sh4-diff", "sourceRef": "Section#7.pdf vs Section#7 - solution .pdf", "written": "Q4(f,g) & Q5(h,l) differ between sheet and solution PDF", "correct": "Q4(f) sheet=10010110 vs sol=11001110; Q4(g) sheet=110101010 vs sol=111101010; Q5(h) sheet -140 (invalid 8-bit signed) vs sol +90; Q5(l) sheet 10110-1111=+7 vs sol 10110-10111=-1", "note": "تم التوضيح للرقمين في بنك الأسئلة." }
+          ],
+          "workedExamples": [
+            {
+              "id": "ict-ex-l6-1",
+              "title": "2's Complement Negative Case: (0111)_2 - (1110)_2",
+              "prompt": "Compute (111)_2 - (1110)_2 using 4-bit 2's complement.",
+              "steps": [
+                { "type": "paragraph", "text": "Pad to 4 bits: A = 0111 (7), B = 1110 (14)." },
+                { "type": "paragraph", "text": "2's complement of B: invert 1110 → 0001, add 1 → 0010." },
+                { "type": "paragraph", "text": "Add: 0111 + 0010 = 1001 (carry = 0, so negative)." },
+                { "type": "paragraph", "text": "Magnitude via 2's complement of 1001: 0110 + 1 = 0111 (7)." }
+              ],
+              "finalAnswer": "(1001)_2 = (-7)_10",
+              "skillId": "ict-binary-arithmetic"
+            }
+          ],
+          "questionIds": ["ict-sh4-q4i", "ict-sh4-q4j", "ict-sh4-q5h", "ict-sh4-q5l"]
+        }
+      ]
+    },
+    {
+      "id": "ict-mod-3",
+      "title": "Information Theory & Data Compression",
+      "titleAr": "نظرية المعلومات وضغط البيانات",
       "order": 3,
-      "description": "Information Theory, Entropy, RLE, Differential & Huffman Coding.",
-      "lessons": []
+      "description": "Covers lecture_7.pdf (titled Lecture 9: Information Theory), Lecture_8.pdf (RLE, DE, Huffman), and Sheet #6 (2025/2026).",
+      "lessons": [
+        {
+          "id": "ict-lec-7",
+          "moduleId": "ict-mod-3",
+          "title": "Lecture 7 (Slide: Lecture 9): Information Theory & Entropy",
+          "titleAr": "المحاضرة 7: نظرية المعلومات والانتروبي",
+          "order": 7,
+          "estimatedMinutes": 50,
+          "type": "lecture",
+          "skillIds": ["ict-information-theory"],
+          "tags": ["entropy", "self-information", "redundancy", "fixed-length", "compression-ratio"],
+          "isStarterDemo": false,
+          "blocks": [
+            { "type": "heading", "level": 2, "text": "Core Equations", "textAr": "المعادلات الأساسية" },
+            { "type": "formula", "expression": "I(s) = -log2 P(s) = log2(1 / P(s))", "label": "Self-Information (bits)", "labelAr": "المعلومات الذاتية" },
+            { "type": "formula", "expression": "H = -Σ P(s_i) · log2 P(s_i)  [bits/symbol]", "label": "Shannon Entropy", "labelAr": "انتروبي شانون" },
+            { "type": "formula", "expression": "Redundancy = log2(N) - H   |   CR = (Size_after / Size_before) × 100%", "label": "Redundancy & Compression Ratio", "labelAr": "التكرار ونسبة الضغط" }
+          ],
+          "formulas": [
+            { "id": "ict-f-fixed", "title": "Min Fixed-Length Bits", "titleAr": "الحد الأدنى للطول الثابت", "expression": "L >= log2(N)  (practical integer: ceil(log2 N))", "variables": ["N: number of unique symbols"], "note": "Used as baseline X1 before entropy comparison.", "skillId": "ict-information-theory" },
+            { "id": "ict-f-entropy", "title": "Shannon Entropy", "titleAr": "انتروبي شانون", "expression": "H = Σ P(s_i) · log2(1 / P(s_i))", "variables": ["P(s_i): probability of symbol s_i"], "note": "Lower bound on average bits per symbol for lossless coding.", "skillId": "ict-information-theory" }
+          ],
+          "errata": [
+            { "id": "ict-err-l7-title", "sourceRef": "lecture_7.pdf (Slide 1)", "written": "Filename lecture_7.pdf, Slide title 'Lecture 9'", "correct": "Logically comes before Lecture_8.pdf (Huffman).", "note": "اختلاف ترقيم الملف عن عنوان السلايد." },
+            { "id": "ict-err-l7-pb", "sourceRef": "lecture_7.pdf", "written": "[-log2 P(s_a)] + [-log2 P(s_a)]", "correct": "[-log2 P(s_a)] + [-log2 P(s_b)]", "note": "تكرار P(s_a) بدل P(s_b)." },
+            { "id": "ict-err-l7-ntsc", "sourceRef": "lecture_7.pdf", "written": "NTSC = 30 MB/s", "correct": "30 × 640 × 480 × 3 = 27.648 MB/s (≈ 27.6 MB/s)", "note": "مقرّبة في السلايد إلى 30 MB/s." },
+            { "id": "ict-err-sh8-q1b", "sourceRef": "section#8 - solution .pdf (Q1 b)", "written": "file size = 2.3 * 17 = 25.3 bits", "correct": "3 * 17 = 51 bits", "note": "خطأ في الضرب؛ السطر السابق نفسه يحسب 3 bits/symbol." },
+            { "id": "ict-err-sh8-q3a", "sourceRef": "section#8 - solution .pdf (Q3 a)", "written": "H = 1.9 bits/sym (20.9 bits)", "correct": "H = 1.9363 bits/sym (21.30 bits)", "note": "تقريب مبكر أدى لانحراف النتيجة." }
+          ],
+          "workedExamples": [
+            {
+              "id": "ict-ex-l7-1",
+              "title": "Full Entropy & CR: AABBCDDDCAD",
+              "prompt": "Find fixed-length size, self-information, entropy, redundancy, and CR for AABBCDDDCAD (N=11).",
+              "steps": [
+                { "type": "paragraph", "text": "Counts: A=3, B=2, C=2, D=4 (4 unique symbols → log2(4) = 2 bits/sym → X1 = 22 bits)." },
+                { "type": "paragraph", "text": "Self-info: I(A)=1.8745, I(B)=I(C)=2.4594, I(D)=1.4594 bits." },
+                { "type": "paragraph", "text": "H = (3×1.8745 + 2×2.4594 + 2×2.4594 + 4×1.4594) / 11 = 1.9363 bits/sym → X2 = 21.30 bits." }
+              ],
+              "finalAnswer": "H = 1.9363 bits/sym | X2 = 21.30 bits | Redundancy = 0.0637 | CR(X2/X1) = 96.81%",
+              "skillId": "ict-information-theory"
+            }
+          ],
+          "questionIds": ["ict-sh8-q1b", "ict-sh8-q1c", "ict-sh8-q2b", "ict-sh8-q3c", "ict-sh8-q4d"]
+        },
+        {
+          "id": "ict-lec-8",
+          "moduleId": "ict-mod-3",
+          "title": "Lecture 8: RLE, Differential Encoding & Huffman",
+          "titleAr": "المحاضرة 8: ضغط RLE والتشفير التفاضلي وهوفمان",
+          "order": 8,
+          "estimatedMinutes": 55,
+          "type": "lecture",
+          "skillIds": ["ict-compression"],
+          "tags": ["RLE", "differential-encoding", "huffman", "prefix-code"],
+          "isStarterDemo": false,
+          "blocks": [
+            { "type": "heading", "level": 2, "text": "Lossless Algorithms Summary", "textAr": "ملخص خوارزميات الضغط غير الفاقد" },
+            {
+              "type": "bullets",
+              "ordered": false,
+              "items": [
+                "RLE (flag !): replace consecutive runs of 4 or more identical symbols with symbol!count (e.g., DDDDD → D!5).",
+                "Differential Encoding (DE): keep d_0 = x_0, then store d_i = x_i - x_{i-1}. Combine DE then RLE for smooth data.",
+                "Huffman Coding: repeatedly merge the two lowest-frequency nodes into a binary tree (0/1 branches); yields optimal prefix-free codes."
+              ]
+            }
+          ],
+          "formulas": [
+            { "id": "ict-f-de", "title": "Differential Encoding", "titleAr": "التشفير التفاضلي", "expression": "d_0 = x_0 ;  d_i = x_i - x_{i-1}", "variables": ["x_i: original sample value", "d_i: encoded difference"], "note": "Run RLE on the DE sequence, NOT on the raw sequence.", "skillId": "ict-compression" }
+          ],
+          "errata": [
+            { "id": "ict-err-l8-ratio", "sourceRef": "Lecture_8.pdf", "written": "3:7 (42.3%)", "correct": "3/7 × 100% = 42.86% (≈ 42.9%)", "note": "حجم 11.14 KB مظبوط لكن النسبة الصح 42.86%." },
+            { "id": "ict-err-l8-de", "sourceRef": "Lecture_8.pdf", "written": "... 10 5", "correct": "... 1; 0!5", "note": "سقوط الفاصلة المنقوطة وعلامة !." },
+            { "id": "ict-err-l8-huff", "sourceRef": "Lecture_8.pdf", "written": "1.33 KB / total 8.30 KB", "correct": "1.34 KB / total 8.32 KB", "note": "فرق تقريب بسيط." },
+            { "id": "ict-err-sh8-q5e", "sourceRef": "section#8 - solution .pdf (Q5 e)", "written": "Row 3 has +9; Row 4 all +245; RLE applied to raw rows 1 & 5", "correct": "Row 3 has -9; Row 4 alternates +245, -245; RLE(DE) row 1 = 0!4, 10, 0, 0, 0, -3, 0!4; row 5 = 255, 0!12", "note": "سقوط إشارات سالبة وتطبيق RLE على المصفوفة الأصلية بدل ناتج DE." },
+            { "id": "ict-err-sh8-q7a", "sourceRef": "section#8 - solution .pdf (Q7 a)", "written": "Table: O=30%, 0=15%", "correct": "O=15% (3/20), 0=30% (6/20)", "note": "تم التبديل بين نسب O و0 داخل الجدول رغم صحة العد أعلى الجدول." }
+          ],
+          "workedExamples": [
+            {
+              "id": "ict-ex-l8-huff6b",
+              "title": "Huffman: Sheet #6 Q6(b) (30 KB ASCII, 7-bit)",
+              "prompt": "Frequencies: B=40%, M=38%, L=13% (blank cell in sheet PDF), S=7%, O=2%. Find new size and CR.",
+              "steps": [
+                { "type": "paragraph", "text": "Codes: B=0 (1b), M=11 (2b), L=101 (3b), S=1001 (4b), O=1000 (4b)." },
+                { "type": "paragraph", "text": "New sizes (KB): B=1.7143, M=3.2571, L=1.6714, S=1.2000, O=0.3429." }
+              ],
+              "finalAnswer": "Total = 8.1857 KB | CR = 27.29% (Avg length = 1.91 bits/sym)",
+              "skillId": "ict-compression"
+            }
+          ],
+          "questionIds": ["ict-sh8-q5e", "ict-sh8-q6a", "ict-sh8-q6b", "ict-sh8-q6c", "ict-sh8-q7a", "ict-sh8-q7b"]
+        }
+      ]
     }
   ],
   "questionBank": [
     {
-      "id": "iq1",
-      "skillId": "ict_twos_complement",
-      "lessonId": "ict-starter-shell",
-      "type": "mcq",
-      "difficulty": "easy",
-      "prompt": "What is the exact range of an 8-bit signed integer using 2's complement?",
-      "options": [
-        { "id": "a", "text": "-128 to +127" },
-        { "id": "b", "text": "-127 to +127" },
-        { "id": "c", "text": "-128 to +128" },
-        { "id": "d", "text": "0 to 255" }
-      ],
-      "correctAnswer": "a",
-      "explanation": "In n-bit 2's complement, the range is [-2^(n-1), 2^(n-1) - 1], which is [-128, +127] for n = 8."
+      "id": "ict-sh6o-01",
+      "skillId": "ict-number-systems",
+      "lessonId": "ict-lec-5",
+      "type": "short",
+      "prompt": "[Sheet #6 Old Q3] What is the highest unsigned decimal number representable by 2, 4, 5, and 8 bits?",
+      "correctAnswer": "3, 15, 31, 255",
+      "explanation": "Use 2^n - 1: n=2→3, n=4→15, n=5→31, n=8→255.",
+      "difficulty": "easy"
     },
     {
-      "id": "iq2",
-      "skillId": "ict_twos_complement",
-      "lessonId": "ict-starter-shell",
+      "id": "ict-sh6o-02",
+      "skillId": "ict-number-systems",
+      "lessonId": "ict-lec-5",
       "type": "short",
-      "difficulty": "medium",
-      "prompt": "Write the 8-bit 2's complement representation of `-18` (no spaces).",
-      "correctAnswer": "11101110",
-      "explanation": "+18 is 00010010 -> 1's complement is 11101101 -> add 1 to get 11101110."
+      "prompt": "[Sheet #6 Old Q4] How many bits are required to represent 17, 35, 49, 114, 132, 205, and 1120?",
+      "correctAnswer": "5, 6, 6, 7, 8, 8, 11",
+      "explanation": "Smallest n where 2^n - 1 >= M: 17→5(31), 35→6(63), 49→6(63), 114→7(127), 132→8(255), 205→8(255), 1120→11(2047).",
+      "difficulty": "easy"
     },
     {
-      "id": "iq3",
-      "skillId": "ict_num_systems",
-      "lessonId": "ict-starter-shell",
+      "id": "ict-sh6o-03",
+      "skillId": "ict-number-systems",
+      "lessonId": "ict-lec-5",
       "type": "short",
-      "difficulty": "easy",
-      "prompt": "Convert binary `10110101` to uppercase Hexadecimal.",
-      "correctAnswer": "B5",
-      "explanation": "Split into 4-bit groups: 1011 = B (11) and 0101 = 5, giving B5."
+      "prompt": "[Sheet #6 Old Q7 j] Convert (01121111)_2 to Hexadecimal.",
+      "correctAnswer": "Invalid binary number",
+      "explanation": "Binary only allows digits 0 and 1; digit '2' makes this number invalid.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ict-sh6o-04",
+      "skillId": "ict-number-systems",
+      "lessonId": "ict-lec-5",
+      "type": "short",
+      "prompt": "[Sheet #6 Old Q7 m] Convert (110110110)_2 to Octal and Hexadecimal.",
+      "correctAnswer": "(666)_8 = (1B6)_16",
+      "explanation": "3-bit groups: 110|110|110 = 666_8. 4-bit groups: 0001|1011|0110 = 1B6_16 (= 438_10). Note: solution PDF wrongly wrote 186_16.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ict-sh6o-05",
+      "skillId": "ict-number-systems",
+      "lessonId": "ict-lec-5",
+      "type": "short",
+      "prompt": "[Sheet #6 Old Q7 n] Convert (110110101)_2 to Octal and Hexadecimal.",
+      "correctAnswer": "(665)_8 = (1B5)_16",
+      "explanation": "3-bit groups: 110|110|101 = 665_8. 4-bit groups: 0001|1011|0101 = 1B5_16 (= 437_10). Note: solution PDF wrongly wrote 185_16.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ict-sh4-q4i",
+      "skillId": "ict-binary-arithmetic",
+      "lessonId": "ict-lec-6",
+      "type": "short",
+      "prompt": "[Sheet #4 Q4 i] Perform (1111 1111)_2 + (11011)_2 using 8 bits, and express the truncated result in Octal.",
+      "correctAnswer": "(00011010)_2 = (32)_8, Overflow = 1",
+      "explanation": "255 + 27 = 282 = (1 0001 1010)_2 = (432)_8. Truncating to 8 bits leaves (0001 1010)_2 = (32)_8 with overflow bit 1.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ict-sh4-q4j",
+      "skillId": "ict-binary-arithmetic",
+      "lessonId": "ict-lec-6",
+      "type": "short",
+      "prompt": "[Sheet #4 Q4 j] Perform (1 1011 0110)_2 + (10 1101)_2 using 9 bits, and express in Hex.",
+      "correctAnswer": "(111100011)_2 = (1E3)_16, No Overflow",
+      "explanation": "438 + 45 = 483 = (1 1110 0011)_2 (fits in 9 bits) = (1E3)_16.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ict-sh4-q5h",
+      "skillId": "ict-binary-arithmetic",
+      "lessonId": "ict-lec-6",
+      "type": "short",
+      "prompt": "[Sheet #4 Q5 h] Compare sheet vs solution for (1110011)_2 - (11001)_2 using 8-bit 2's complement.",
+      "correctAnswer": "(01011010)_2 (+90)",
+      "explanation": "Solution PDF computes 01110011 - 00011001 = (01011010)_2 = +90. Note: Sheet PDF printed an extra leading minus sign (-115 - 25 = -140), which overflows 8-bit signed range [-128, 127].",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ict-sh4-q5l",
+      "skillId": "ict-binary-arithmetic",
+      "lessonId": "ict-lec-6",
+      "type": "short",
+      "prompt": "[Sheet #4 Q5 l] Compute 5-bit 2's complement subtraction: sheet (10110)_2 - (1111)_2 vs solution (10110)_2 - (10111)_2.",
+      "correctAnswer": "Sheet: (00111)_2 (+7) | Solution: (11111)_2 (-1)",
+      "explanation": "In 5 bits: 22 - 15 = +7 = (00111)_2 (sheet text), while 22 - 23 = -1 = (11111)_2 (solution PDF). Both 3-bit and 4-bit widths are invalid.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ict-sh8-q1b",
+      "skillId": "ict-information-theory",
+      "lessonId": "ict-lec-7",
+      "type": "short",
+      "prompt": "[Sheet #6 Q1 b] Calculate fixed-length bits/symbol and total file size for ZPMQWWWERRRFZZZPQ.",
+      "correctAnswer": "3 bits/symbol, 51 bits",
+      "explanation": "Length = 17, unique symbols = 8 → log2(8) = 3 bits/sym → 3 × 17 = 51 bits (fixes solution PDF typo 2.3 × 17 = 25.3).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ict-sh8-q1c",
+      "skillId": "ict-information-theory",
+      "lessonId": "ict-lec-7",
+      "type": "short",
+      "prompt": "[Sheet #6 Q1 c] Calculate fixed-length bits/symbol and file size for MMMZZZZZZZPPPPPQQWWWEEEERRRAAF.",
+      "correctAnswer": "3.17 bits/symbol (ceil: 4), 95.10 bits (ceil: 120 bits)",
+      "explanation": "Length = 30, unique = 9 → log2(9) = 3.1699 bits/sym (practical integer: 4 bits/sym). 3.1699×30 = 95.10 bits; 4×30 = 120 bits.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ict-sh8-q2b",
+      "skillId": "ict-information-theory",
+      "lessonId": "ict-lec-7",
+      "type": "short",
+      "prompt": "[Sheet #6 Q2 b] Find self-information of each symbol in QRRE1EEQQW111 (N=13).",
+      "correctAnswer": "1: 1.7004, Q: 2.1155, E: 2.1155, R: 2.7004, W: 3.7004 bits",
+      "explanation": "Counts: 1=4/13, Q=3/13, E=3/13, R=2/13, W=1/13. I(s) = log2(1/P(s)). W has the highest self-information; 1 has the lowest.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ict-sh8-q3c",
+      "skillId": "ict-information-theory",
+      "lessonId": "ict-lec-7",
+      "type": "short",
+      "prompt": "[Sheet #6 Q3 c & Q4 c] Calculate Entropy, compressed size, and CR vs fixed-length for ZPMQWWWERRRFZZZPQ (N=17).",
+      "correctAnswer": "H = 2.8222 bits/sym, 47.98 bits, CR = 94.07%",
+      "explanation": "Counts: Z=4, W=3, R=3, P=2, Q=2, M=1, E=1, F=1 (8 unique → X1 = 51 bits). H = 2.8222 → X2 = 47.9771 bits. CR(X2/X1) = 94.07% (vs 8-bit: 35.28%).",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ict-sh8-q4d",
+      "skillId": "ict-information-theory",
+      "lessonId": "ict-lec-7",
+      "type": "short",
+      "prompt": "[Sheet #6 Q4 d] Calculate fixed-length size, Entropy, and CR for 'HELLO WELCOME TO SIM' (N=20, incl. 3 spaces).",
+      "correctAnswer": "H = 3.2710 bits/sym, 65.42 bits, CR(raw) = 94.55%, CR(4-bit) = 81.77%",
+      "explanation": "11 unique symbols: E=3, L=3, O=3, space=3, M=2, H=W=C=T=S=I=1. log2(11)=3.4594 (X1 raw=69.19 bits; ceil 4-bit=80 bits). X2 = 65.42 bits.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ict-sh8-q5e",
+      "skillId": "ict-compression",
+      "lessonId": "ict-lec-8",
+      "type": "short",
+      "prompt": "[Sheet #6 Q5 e] Apply Differential Encoding (DE) then RLE (! flag, runs >= 4) to rows 1, 3, 4, and 5 of the matrix.",
+      "correctAnswer": "R1: 0!4, 10, 0, 0, 0, -3, 0!4 | R3: 0, 100, -100, 30, -20, -10, 7, 2, -9, 12, -12, 20, -13 | R4: 0, 255, 245, -245... -255 | R5: 255, 0!12",
+      "explanation": "Row 2 DE has no runs >=4: 0, 7, -2, 65, -58, 87, -43, -9, 65, 11, 36, 92, -251. Row 3 fixes missing minus on -9. Row 4 alternates +245 and -245 (ends with -255). Row 1 & 5 apply RLE on DE output, not raw values.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ict-sh8-q6a",
+      "skillId": "ict-compression",
+      "lessonId": "ict-lec-8",
+      "type": "short",
+      "prompt": "[Sheet #6 Q6 a] Apply Huffman coding to 30 KB Extended-ASCII (8-bit): A=27%, B=33%, C=20%, D=20%.",
+      "correctAnswer": "7.50 KB, CR = 25.00%",
+      "explanation": "All 4 symbols receive 2-bit codes (e.g., B=11, A=10, C=00, D=01). Avg len = 2.0 bits/sym → 30 × (2/8) = 7.50 KB (25.00%).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ict-sh8-q6b",
+      "skillId": "ict-compression",
+      "lessonId": "ict-lec-8",
+      "type": "short",
+      "prompt": "[Sheet #6 Q6 b] Apply Huffman coding to 30 KB ASCII (7-bit): B=40%, M=38%, L=13%, S=7%, O=2%.",
+      "correctAnswer": "8.19 KB (8.1857 KB), CR = 27.29%",
+      "explanation": "Codes: B=0 (1b), M=11 (2b), L=101 (3b), S=1001 (4b), O=1000 (4b). Avg len = 1.91 bits/sym → 30 × (1.91/7) = 8.1857 KB.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ict-sh8-q6c",
+      "skillId": "ict-compression",
+      "lessonId": "ict-lec-8",
+      "type": "short",
+      "prompt": "[Sheet #6 Q6 c] Apply Huffman coding to 120 KB Unicode (32-bit): T=53%, O=12%, I=10%, A=9%, N=8%, S=7%, E=1%.",
+      "correctAnswer": "8.175 KB, CR = 6.81%",
+      "explanation": "Codes: T=1 (1b), O=010 (3b), I=001 (3b), A=000 (3b), N=0110 (4b), S=01111 (5b), E=01110 (5b). Avg len = 2.18 bits/sym → 120 × (2.18/32) = 8.175 KB. (PDF shows I/O as 1/0 due to OCR.)",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ict-sh8-q7a",
+      "skillId": "ict-compression",
+      "lessonId": "ict-lec-8",
+      "type": "short",
+      "prompt": "[Sheet #6 Q7 a] Compare Fixed (3-bit), Entropy, and Huffman for HEEELLLLLLLOOO000000 (20 chars).",
+      "correctAnswer": "Fixed: 60 bits | Entropy: 41.77 bits (69.61%) | Huffman: 44 bits (73.33%)",
+      "explanation": "Counts: L=7 (35%), 0=6 (30%), E=3 (15%), O=3 (15%), H=1 (5%). H=2.0884 bits/sym. Huffman codes {L,0,O}=2b, {E,H}=3b → avg 2.20 bits/sym → 44 bits.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ict-sh8-q7b",
+      "skillId": "ict-compression",
+      "lessonId": "ict-lec-8",
+      "type": "short",
+      "prompt": "[Sheet #6 Q7 b] Compare Fixed (3-bit), Entropy, and Huffman for PPPWWPPZZQZZQZZPPRRQWWPPP (25 chars).",
+      "correctAnswer": "Fixed: 75 bits | Entropy: 52.61 bits (70.15%) | Huffman: 54 bits (72.00%)",
+      "explanation": "Counts: P=10 (40%), Z=6 (24%), W=4 (16%), Q=3 (12%), R=2 (8%). H=2.1045 bits/sym. Huffman codes: P=0(1b), Z=10(2b), W=110(3b), Q=1111(4b), R=1110(4b) → avg 2.16 bits/sym → 54 bits.",
+      "difficulty": "hard"
     }
   ]
 }
