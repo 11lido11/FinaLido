@@ -10,6 +10,7 @@ import computerProgramming1 from './subjects/computer-programming-1.json';
 import introComputingTech from './subjects/intro-computing-tech.json';
 import calculus from './subjects/calculus.json';
 import physics from './subjects/physics.json';
+import psychology from './subjects/psychology.json';
 
 /**
  * Single static registry for all SIM subjects.
@@ -21,6 +22,7 @@ export const SUBJECT_REGISTRY: readonly Subject[] = [
   introComputingTech as Subject,
   calculus as Subject,
   physics as Subject,
+  psychology as Subject,
 ];
 
 export function getAllSubjects(): readonly Subject[] {
