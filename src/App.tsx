@@ -540,7 +540,7 @@ export default function App() {
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 font-semibold text-[#E2E8F0]">
               <img
-                src="/logo-icon.png"
+                src="/logo-nav.png"
                 alt="FINALIDO"
                 width={22}
                 height={22}
