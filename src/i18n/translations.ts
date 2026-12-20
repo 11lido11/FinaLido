@@ -242,6 +242,13 @@ export interface Translations {
     exitQuiz: string;
     noWeakSkillsToast: string;
   };
+  section: {
+    label: string;
+    all: string;
+    /** Display names for known `question.section` values; unknown values fall back to the raw label. */
+    names: Record<string, string>;
+    noneInSelection: string;
+  };
   exam: {
     title: string;
     subtitle: string;
@@ -801,6 +808,16 @@ export const translations: Record<UILang, Translations> = {
       activeQuizHeader: 'جلسة التدريب',
       exitQuiz: 'إنهاء الجلسة',
       noWeakSkillsToast: 'مفيش مهارات ضعيفة حالياً عشان تبدأ مراجعة!',
+    },
+    section: {
+      label: 'السكشن',
+      all: 'الكل',
+      names: {
+        'Sheet #6 Old': 'شيت 6 القديم',
+        'Sheet #4': 'شيت 4',
+        'Sheet #6 / #8': 'شيت 6 و 8',
+      },
+      noneInSelection: 'مفيش أسئلة في السكشن ده بالاختيارات الحالية — جرّب سكشن تاني أو "الكل".',
     },
     exam: {
       title: 'وضع الامتحان',
@@ -1366,6 +1383,16 @@ export const translations: Record<UILang, Translations> = {
       activeQuizHeader: 'Practice Session',
       exitQuiz: 'Exit Session',
       noWeakSkillsToast: 'No weak skills queued right now!',
+    },
+    section: {
+      label: 'Section',
+      all: 'All',
+      names: {
+        'Sheet #6 Old': 'Sheet #6 Old',
+        'Sheet #4': 'Sheet #4',
+        'Sheet #6 / #8': 'Sheet #6 / #8',
+      },
+      noneInSelection: 'No questions in this section for the current selection — try another section or "All".',
     },
     exam: {
       title: 'Exam Mode',
