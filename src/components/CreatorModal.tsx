@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { BookOpen, FileCheck2, Sparkles, X, Zap } from 'lucide-react';
 import { useAnimatedMount } from '../hooks/useAnimatedMount';
-import { BrandLogo } from './BrandLogo';
 
 interface CreatorModalProps {
   open: boolean;
@@ -54,9 +53,10 @@ export function CreatorModal({ open, onClose }: CreatorModalProps) {
         />
 
         {/* Top Bar */}
-        <div className="relative flex items-center justify-between px-6 pt-5 pb-3">
-          <div className="flex items-center gap-2">
-            <BrandLogo size="sm" />
+        <div className="relative flex items-center justify-between px-6 pt-5 pb-2">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#60A5FA]">
+            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Made by a fellow student</span>
           </div>
           <button
             type="button"
@@ -69,20 +69,22 @@ export function CreatorModal({ open, onClose }: CreatorModalProps) {
         </div>
 
         {/* Body */}
-        <div className="relative px-6 pb-6 pt-2 space-y-5">
+        <div className="relative px-6 pb-6 pt-1 space-y-5">
+          <div className="flex justify-center">
+            <img
+              src="/logo-full.jpeg"
+              alt="FINALIDO Study Platform"
+              className="max-w-[220px] w-full rounded-2xl border border-white/10 mx-auto shadow-[0_12px_36px_-12px_rgba(34,211,238,0.28)]"
+            />
+          </div>
+
           <div className="flex items-start justify-between gap-3">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#60A5FA]">
-                <Sparkles className="w-3 h-3" aria-hidden="true" />
-                <span>Made by a fellow student</span>
-              </div>
-              <h2
-                id="creator-modal-title"
-                className="text-xl font-extrabold text-[#F8FAFC] tracking-tight"
-              >
-                Youssef Walid <span className="text-[#94A3B8] font-semibold">(LIDO)</span>
-              </h2>
-            </div>
+            <h2
+              id="creator-modal-title"
+              className="text-xl font-extrabold text-[#F8FAFC] tracking-tight pt-0.5"
+            >
+              Youssef Walid <span className="text-[#94A3B8] font-semibold">(LIDO)</span>
+            </h2>
 
             <span className="shrink-0 mt-1 inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-[#3B82F6]/12 border border-[#3B82F6]/25 text-[#93C5FD]">
               SIM · G12

@@ -1,15 +1,12 @@
-// FINALIDO zero-dependency Service Worker
-// Network-first for HTML & JSON curriculum; cache-first / SWR for hashed assets & icons.
-const CACHE_NAME = 'finalido-static-v1';
+// FINALIDO zero-dependency Service Worker (v2 brand assets)
+// Network-first for HTML, JSON, and brand logos; cache-first / SWR for hashed assets.
+const CACHE_NAME = 'finalido-v2';
 const APP_SHELL = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/icon.svg',
-  '/pwa-192x192.png',
-  '/pwa-512x512.png',
-  '/pwa-maskable-512x512.png',
-  '/apple-touch-icon.png',
+  '/logo-icon.png',
+  '/logo-full.jpeg',
 ];
 
 self.addEventListener('install', (event) => {
@@ -45,9 +42,11 @@ self.addEventListener('fetch', (event) => {
   const accept = request.headers.get('accept') || '';
   const isHTML = request.mode === 'navigate' || accept.includes('text/html');
   const isJSON = url.pathname.endsWith('.json');
+  const isBrandAsset =
+    url.pathname === '/logo-icon.png' || url.pathname === '/logo-full.jpeg';
 
-  // Network-first for HTML and curriculum/manifest JSON
-  if (isHTML || isJSON) {
+  // Network-first for HTML, curriculum/manifest JSON, and brand logo assets
+  if (isHTML || isJSON || isBrandAsset) {
     event.respondWith(
       fetch(request)
         .then((response) => {
