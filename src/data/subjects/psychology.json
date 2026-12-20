@@ -223,6 +223,607 @@
       ],
       "correctAnswer": "a",
       "explanation": "الضوضاء وظروف السكن (بيئية)، الدخل المحدود (اقتصادية)، والتوتر وتغيّر الحالة المزاجية (نفسية) — وهو مثال على تفاعل العوامل معاً."
-    }
+    } , 
+    {
+    "id": "psy-qb-01",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "علم النفس يدرس السلوك والعمليات العقلية.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ علم النفس يدرس السلوك والعمليات العقلية."
+  },
+  {
+    "id": "psy-qb-02",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "يقتصر علم النفس على دراسة الاضطرابات النفسية.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ يدرس علم النفس السلوك والعمليات العقلية في الأحوال العادية وغير العادية."
+  },
+  {
+    "id": "psy-qb-03",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "يسعى علم النفس إلى وصف السلوك وتفسيره والتنبؤ به.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ من أهداف علم النفس وصف السلوك وتفسيره والتنبؤ به."
+  },
+  {
+    "id": "psy-qb-04",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "لا يستخدم علماء النفس الملاحظة في البحث العلمي.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ تُعد الملاحظة إحدى أدوات البحث في علم النفس."
+  },
+  {
+    "id": "psy-qb-05",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "السلوك الظاهر يشمل الأفعال والحركات التي يمكن ملاحظتها.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ السلوك الظاهر يشمل الأفعال والحركات التي يمكن ملاحظتها."
+  },
+  {
+    "id": "psy-qb-06",
+    "skillId": "psy-skill-processing-miller",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "التفكير والذاكرة من أمثلة السلوك الظاهر مباشرة.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ التفكير والذاكرة عمليتان عقليتان لا تلاحظان مباشرة."
+  },
+  {
+    "id": "psy-qb-07",
+    "skillId": "psy-skill-behavior-factors",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "يمكن أن تؤثر البيئة والخبرة في السلوك الإنساني.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ البيئة والخبرة تؤثران في السلوك الإنساني."
+  },
+  {
+    "id": "psy-qb-08",
+    "skillId": "psy-skill-individual-differences",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "جميع الأفراد يستجيبون للموقف الواحد بالطريقة نفسها.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ تختلف الاستجابات تبعًا للفروق الفردية والخبرات والسياق."
+  },
+  {
+    "id": "psy-qb-09",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "علم النفس منفصل تماما عن علم الأحياء.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ يرتبط علم النفس بعلم الأحياء في دراسة الدماغ والجهاز العصبي."
+  },
+  {
+    "id": "psy-qb-10",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "يمكن تطبيق المعرفة النفسية في التعليم والصحة والعمل.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ يمكن تطبيق المعرفة النفسية في التعليم والصحة والعمل."
+  },
+  {
+    "id": "psy-qb-11",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "الجوع والعطش من الحاجات الفسيولوجية الأساسية.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ الجوع والعطش من الحاجات الفسيولوجية الأساسية."
+  },
+  {
+    "id": "psy-qb-12",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "الحاجة إلى الانتماء من الحاجات الاجتماعية.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ الحاجة إلى الانتماء من الحاجات الاجتماعية."
+  },
+  {
+    "id": "psy-qb-13",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "الدافعية لا تؤثر في توجيه السلوك.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ تساعد الدافعية على تنشيط السلوك وتوجيهه واستمراره."
+  },
+  {
+    "id": "psy-qb-14",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "تتساوى دوافع جميع الأشخاص في كل المواقف.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ تختلف الدوافع في شدتها وأولويتها باختلاف الأشخاص والمواقف."
+  },
+  {
+    "id": "psy-qb-15",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "قد يكون السلوك مدفوعًا بأكثر من دافع واحد.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ قد يكون السلوك مدفوعًا بأكثر من دافع واحد."
+  },
+  {
+    "id": "psy-qb-16",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "الحاجة إلى التقدير تعني الحاجة إلى الطعام فقط.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ تتعلق الحاجة إلى التقدير بالاحترام والكفاءة والاعتراف بالقيمة."
+  },
+  {
+    "id": "psy-qb-17",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "تحقيق الذات يرتبط بتنمية الإمكانات الشخصية.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ تحقيق الذات يرتبط بتنمية الإمكانات الشخصية."
+  },
+  {
+    "id": "psy-qb-18",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "الدوافع كلها فطرية ولا تتأثر بالتعلم.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ هناك دوافع فطرية وأخرى مكتسبة تتأثر بالتعلم والخبرة."
+  },
+  {
+    "id": "psy-qb-19",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "الأمان من الحاجات التي قد تؤثر في سلوك الفرد.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ الأمان من الحاجات التي قد تؤثر في سلوك الفرد."
+  },
+  {
+    "id": "psy-qb-20",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "لا توجد علاقة بين الأهداف الشخصية والدافعية.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ يمكن للأهداف الشخصية أن تنظم الدافعية وتوجه الجهد."
+  },
+  {
+    "id": "psy-qb-21",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "التعلم قد يؤدي إلى تغير نسبي مستمر في السلوك أو المعرفة.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ التعلم قد يؤدي إلى تغير نسبي مستمر في السلوك أو المعرفة."
+  },
+  {
+    "id": "psy-qb-22",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "التكرار وحده يضمن فهم أي معلومة فهما عميقًا.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ الفهم يتطلب معالجة المعنى والربط والتطبيق، وليس التكرار وحده."
+  },
+  {
+    "id": "psy-qb-23",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "يمكن أن يحدث التعلم من خلال الملاحظة.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ يمكن أن يحدث التعلم من خلال الملاحظة."
+  },
+  {
+    "id": "psy-qb-24",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "التعزيز قد يزيد احتمال تكرار سلوك معين.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ التعزيز قد يزيد احتمال تكرار سلوك معين."
+  },
+  {
+    "id": "psy-qb-25",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "العقاب والتعزيز مصطلحان لهما المعنى نفسه.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ التعزيز يزيد احتمال السلوك، بينما يهدف العقاب إلى خفضه."
+  },
+  {
+    "id": "psy-qb-26",
+    "skillId": "psy-skill-attention",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "الانتباه يساعد على اختيار المعلومات التي نعالجها.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ الانتباه يساعد على اختيار المعلومات التي نعالجها."
+  },
+  {
+    "id": "psy-qb-27",
+    "skillId": "psy-skill-processing-miller",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "الذاكرة لا علاقة لها باسترجاع المعلومات.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ يشمل عمل الذاكرة ترميز المعلومات وتخزينها واسترجاعها."
+  },
+  {
+    "id": "psy-qb-28",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "التفكير من العمليات العقلية التي يدرسها علم النفس.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ التفكير من العمليات العقلية التي يدرسها علم النفس."
+  },
+  {
+    "id": "psy-qb-29",
+    "skillId": "psy-skill-processing-miller",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "اتخاذ القرار لا يتأثر بالخبرات السابقة.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ قد تؤثر الخبرات السابقة والمعرفة والانفعالات في اتخاذ القرار."
+  },
+  {
+    "id": "psy-qb-30",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "التغذية الراجعة قد تساعد على تحسين التعلم.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ التغذية الراجعة قد تساعد على تحسين التعلم."
+  },
+  {
+    "id": "psy-qb-31",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "يمر الإنسان بتغيرات نمائية خلال مراحل الحياة.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ يمر الإنسان بتغيرات نمائية خلال مراحل الحياة."
+  },
+  {
+    "id": "psy-qb-32",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "يتوقف النمو النفسي تمامًا بعد الطفولة.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ يستمر النمو والتغير النفسي عبر مراحل الحياة."
+  },
+  {
+    "id": "psy-qb-33",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "المراهقة مرحلة قد تشهد تغيرات جسمية واجتماعية ونفسية.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ المراهقة مرحلة قد تشهد تغيرات جسمية واجتماعية ونفسية."
+  },
+  {
+    "id": "psy-qb-34",
+    "skillId": "psy-skill-behavior-factors",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "الوراثة والبيئة قد تتفاعلان في النمو.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ الوراثة والبيئة قد تتفاعلان في النمو."
+  },
+  {
+    "id": "psy-qb-35",
+    "skillId": "psy-skill-individual-differences",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "جميع الأطفال ينمون بالسرعة نفسها في كل جانب.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ توجد فروق فردية في معدلات النمو ومجالاته."
+  },
+  {
+    "id": "psy-qb-36",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "الشخصية تشمل أنماطًا من التفكير والشعور والسلوك.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ الشخصية تشمل أنماطًا من التفكير والشعور والسلوك."
+  },
+  {
+    "id": "psy-qb-37",
+    "skillId": "psy-skill-individual-differences",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "الانطواء يعني بالضرورة الإصابة باضطراب نفسي.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ الانطواء سمة شخصية ولا يعني بحد ذاته اضطرابًا نفسيًا."
+  },
+  {
+    "id": "psy-qb-38",
+    "skillId": "psy-skill-individual-differences",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "سمات الشخصية ثابتة تمامًا ولا تتغير أبدًا.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ قد تتسم السمات بالاستقرار النسبي مع إمكان تغيرها بمرور الوقت."
+  },
+  {
+    "id": "psy-qb-39",
+    "skillId": "psy-skill-individual-differences",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "الثقة بالنفس والاستقرار الانفعالي من السمات التي قد تختلف بين الأفراد.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ الثقة بالنفس والاستقرار الانفعالي من السمات التي قد تختلف بين الأفراد."
+  },
+  {
+    "id": "psy-qb-40",
+    "skillId": "psy-skill-behavior-factors",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "الخبرات الاجتماعية لا تؤثر في تشكيل الشخصية.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ قد تسهم الخبرات الاجتماعية والتربية والبيئة في تشكيل الشخصية."
+  },
+  {
+    "id": "psy-qb-41",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "الفرح والحزن والخوف والغضب أمثلة لانفعالات.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ الفرح والحزن والخوف والغضب أمثلة لانفعالات."
+  },
+  {
+    "id": "psy-qb-42",
+    "skillId": "psy-skill-processing-miller",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "الانفعالات لا تؤثر مطلقًا في التفكير.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ قد تؤثر الانفعالات في الانتباه والتذكر واتخاذ القرار."
+  },
+  {
+    "id": "psy-qb-43",
+    "skillId": "psy-skill-behavior-factors",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "يمكن أن تصاحب الانفعال تغيرات فسيولوجية.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ يمكن أن تصاحب الانفعال تغيرات فسيولوجية."
+  },
+  {
+    "id": "psy-qb-44",
+    "skillId": "psy-skill-behavior-factors",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "كل الأشخاص يعبرون عن الانفعال نفسه بالطريقة نفسها.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ يختلف التعبير الانفعالي باختلاف الأشخاص والثقافات والسياقات."
+  },
+  {
+    "id": "psy-qb-45",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "تنظيم الانفعالات يعني منع الشعور بأي انفعال.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ يعني تنظيم الانفعالات إدارة الاستجابات الانفعالية بطرق مناسبة."
+  },
+  {
+    "id": "psy-qb-46",
+    "skillId": "psy-skill-processing-miller",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "الإدراك يتضمن تفسير المعلومات الحسية.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ الإدراك يتضمن تفسير المعلومات الحسية."
+  },
+  {
+    "id": "psy-qb-47",
+    "skillId": "psy-skill-processing-miller",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "الإحساس والإدراك مترادفان تماما.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ الإحساس استقبال المثيرات، والإدراك تنظيمها وتفسيرها."
+  },
+  {
+    "id": "psy-qb-48",
+    "skillId": "psy-skill-processing-miller",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "قد يختلف تفسير شخصين للموقف نفسه.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ قد يختلف تفسير شخصين للموقف نفسه."
+  },
+  {
+    "id": "psy-qb-49",
+    "skillId": "psy-skill-processing-miller",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "الخبرة السابقة لا تؤثر في الإدراك.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ قد تؤثر الخبرة السابقة والتوقعات والسياق في الإدراك."
+  },
+  {
+    "id": "psy-qb-50",
+    "skillId": "psy-skill-attention",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "الانتباه الانتقائي يساعد على التركيز على بعض المثيرات دون غيرها.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ الانتباه الانتقائي يساعد على التركيز على بعض المثيرات دون غيرها."
+  },
+  {
+    "id": "psy-qb-51",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "تركز المدرسة السلوكية على السلوك القابل للملاحظة.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ تركز المدرسة السلوكية على السلوك القابل للملاحظة."
+  },
+  {
+    "id": "psy-qb-52",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "تهتم المدرسة المعرفية بالتفكير والذاكرة والإدراك.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ تهتم المدرسة المعرفية بالتفكير والذاكرة والإدراك."
+  },
+  {
+    "id": "psy-qb-53",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "تركز المدرسة الإنسانية على النمو وتحقيق الإمكانات.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ تركز المدرسة الإنسانية على النمو وتحقيق الإمكانات."
+  },
+  {
+    "id": "psy-qb-54",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "التحليل النفسي لا يهتم بالعمليات اللاواعية.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ يؤكد التحليل النفسي دور العمليات اللاواعية والخبرات المبكرة."
+  },
+  {
+    "id": "psy-qb-55",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "يدرس المنظور البيولوجي علاقة الدماغ والجهاز العصبي بالسلوك.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ يدرس المنظور البيولوجي علاقة الدماغ والجهاز العصبي بالسلوك."
+  },
+  {
+    "id": "psy-qb-56",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "علم النفس التربوي لا يستفيد منه المعلمون.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ يساعد علم النفس التربوي في فهم التعلم والدافعية والفروق الفردية."
+  },
+  {
+    "id": "psy-qb-57",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "يُستخدم علم النفس التجاري في فهم سلوك المستهلك.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ يُستخدم علم النفس التجاري في فهم سلوك المستهلك."
+  },
+  {
+    "id": "psy-qb-58",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "علم النفس التنظيمي لا علاقة له ببيئة العمل.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ يدرس علم النفس التنظيمي السلوك في العمل والأداء والعلاقات المهنية."
+  },
+  {
+    "id": "psy-qb-59",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "easy",
+    "prompt": "يمكن أن تسهم تطبيقات علم النفس في دعم الصحة النفسية.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "true",
+    "explanation": "صواب؛ يمكن أن تسهم تطبيقات علم النفس في دعم الصحة النفسية."
+  },
+  {
+    "id": "psy-qb-60",
+    "skillId": "psy-skill-foundations",
+    "type": "tf",
+    "difficulty": "medium",
+    "prompt": "تقتصر تطبيقات علم النفس على العيادات النفسية.",
+    "options": [{ "id": "true", "text": "صح" }, { "id": "false", "text": "خطأ" }],
+    "correctAnswer": "false",
+    "explanation": "خطأ؛ تمتد تطبيقاته إلى التعليم والأسرة والعمل والتسويق وغيرها."
+  }
   ]
 }
+
