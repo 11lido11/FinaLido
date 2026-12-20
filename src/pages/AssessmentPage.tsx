@@ -185,7 +185,7 @@ export function AssessmentPage({
           <button
             type="button"
             onClick={() => onOpenExamMode(mode === 'weak' ? undefined : subjectId)}
-            className="active:scale-[0.97] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/[0.12] bg-[#070B14] text-xs font-semibold text-[#F8FAFC] hover:border-[#06B6D4]/55 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+            className="active:scale-[0.97] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/[0.12] bg-[#070B14] text-xs font-semibold text-[#F8FAFC] hover:border-[#06B6D4]/55 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Timer className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
             <span>{t.exam.title}</span>
@@ -222,7 +222,7 @@ export function AssessmentPage({
                       setMode(item.id);
                       setDifficultyFilter('all');
                     }}
-                    className={`px-4 py-3 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                    className={`px-4 py-3 rounded-xl border text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                       mode === item.id
                         ? 'btn-primary-tech'
                         : 'border-white/[0.08] bg-[#070B14]/75 text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.18]'
@@ -341,7 +341,7 @@ export function AssessmentPage({
                         type="button"
                         aria-pressed={questionOrder === opt.id}
                         onClick={() => setQuestionOrder(opt.id)}
-                        className={`active:scale-[0.97] px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                        className={`active:scale-[0.97] px-3.5 py-2 rounded-xl border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                           questionOrder === opt.id
                             ? 'btn-primary-tech'
                             : 'border-white/[0.08] bg-[#070B14]/75 text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.18]'
@@ -395,7 +395,7 @@ export function AssessmentPage({
                           disabled={empty}
                           aria-pressed={active}
                           onClick={() => setDifficultyFilter(chip.id)}
-                          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition-all tabular-nums ${
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition-colors tabular-nums ${
                             active
                               ? chip.activeClass
                               : 'border-white/[0.08] bg-[#070B14]/75 text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.2]'

@@ -82,7 +82,7 @@ export function SettingsDrawer({
   return (
     <div
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="fixed inset-0 z-50 flex justify-end bg-[#070B14]/82 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex justify-end bg-[#070B14]/90 md:bg-[#070B14]/84 md:backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="settings-drawer-title"
@@ -172,8 +172,8 @@ export function SettingsDrawer({
                     }`}
                   >
                     <span
-                      className={`absolute top-0.5 w-4.5 h-4.5 rounded-full bg-[#F8FAFC] transition-all ${
-                        soundEnabled ? 'left-0.5' : 'right-0.5'
+                      className={`absolute top-0.5 left-0.5 w-4.5 h-4.5 rounded-full bg-[#F8FAFC] transition-transform duration-150 ${
+                        soundEnabled ? 'translate-x-0' : 'translate-x-5'
                       }`}
                     />
                   </button>

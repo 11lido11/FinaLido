@@ -354,6 +354,28 @@ export function MascotProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => clearSleepTimer, [clearSleepTimer]);
 
+  // Silent idle preloading of mascot PNGs so initial render stays fast on mobile
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const preload = () => {
+      for (const src of Object.values(MASCOT_IMAGES)) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+      }
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout?: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === 'function') {
+      const id = w.requestIdleCallback(preload, { timeout: 2000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(preload, 1200);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   const commitState = useCallback((next: MascotEngineState) => {
     stateRef.current = next;
     setState(next);

@@ -101,7 +101,7 @@ export function MobileBottomSheet({
   return (
     <div
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="fixed inset-0 z-50 md:hidden flex flex-col justify-end bg-[#070B14]/82 backdrop-blur-sm"
+      className="fixed inset-0 z-50 md:hidden flex flex-col justify-end bg-[#070B14]/90"
       role="dialog"
       aria-modal="true"
       aria-label={t.nav.openMenuAria}

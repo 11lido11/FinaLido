@@ -154,7 +154,7 @@ export function DashboardStrip({
         <div
           role="region"
           aria-label={t.stats.reviewBannerAria}
-          className="amber-review-pulse rounded-2xl border border-[#F59E0B]/30 bg-[#0F1624]/90 backdrop-blur-md p-4 sm:px-5 sm:py-4"
+          className="amber-review-pulse rounded-2xl border border-[#F59E0B]/30 bg-[#0F1624]/95 md:backdrop-blur-sm p-4 sm:px-5 sm:py-4"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex flex-col gap-1.5 min-w-0">

@@ -90,11 +90,9 @@
     radial-gradient(ellipse 55% 42% at 50% -6%, rgba(6, 182, 212, 0.11), transparent 72%);
 }
 
-/* Clean layered translucent glass card lifting off #070B14 */
+/* Clean layered Dark-Tech card lifting off #070B14 (blur desktop-only for 60fps mobile) */
 .surface-card {
-  background: rgba(15, 22, 36, 0.82);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(15, 22, 36, 0.94);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
@@ -102,21 +100,27 @@
 }
 
 .surface-card-interactive {
-  background: rgba(15, 22, 36, 0.82);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(15, 22, 36, 0.94);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
     0 4px 16px -4px rgba(0, 0, 0, 0.45);
   transition: transform 190ms cubic-bezier(0.16, 1, 0.3, 1),
     border-color 190ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 190ms ease,
-    box-shadow 190ms cubic-bezier(0.16, 1, 0.3, 1);
+    background-color 190ms ease;
+}
+
+@media (min-width: 768px) {
+  .surface-card,
+  .surface-card-interactive {
+    background: rgba(15, 22, 36, 0.85);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
 }
 
 .surface-card-interactive:hover {
-  background: rgba(20, 29, 47, 0.92);
+  background: rgba(20, 29, 47, 0.94);
   border-color: rgba(6, 182, 212, 0.38);
   transform: translateY(-2px);
   box-shadow:
@@ -165,17 +169,8 @@
   text-wrap: balance;
 }
 
-@keyframes subtle-amber-pulse {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.18), inset 0 1px 0 rgba(245, 158, 11, 0.12);
-  }
-  50% {
-    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.08), inset 0 1px 0 rgba(245, 158, 11, 0.18);
-  }
-}
-
 .amber-review-pulse {
-  animation: subtle-amber-pulse 3.4s ease-in-out infinite;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.18), inset 0 1px 0 rgba(245, 158, 11, 0.14);
 }
 
 @keyframes toast-enter {
@@ -386,21 +381,32 @@
 }
 
 .aurora-blob-blue {
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.03) 45%, transparent 72%);
-  animation: aurora-drift-a 16s ease-in-out infinite;
-  will-change: transform, opacity;
+  background: radial-gradient(circle closest-side, rgba(59, 130, 246, 0.11) 0%, rgba(59, 130, 246, 0.04) 48%, transparent 100%);
 }
 
 .aurora-blob-indigo {
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.09) 0%, rgba(6, 182, 212, 0.03) 48%, transparent 72%);
-  animation: aurora-drift-b 20s ease-in-out infinite;
-  will-change: transform, opacity;
+  background: radial-gradient(circle closest-side, rgba(16, 185, 129, 0.1) 0%, rgba(6, 182, 212, 0.035) 50%, transparent 100%);
 }
 
 .aurora-blob-cyan {
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, rgba(16, 185, 129, 0.03) 48%, transparent 74%);
-  animation: aurora-drift-c 18s ease-in-out infinite;
-  will-change: transform, opacity;
+  background: radial-gradient(circle closest-side, rgba(6, 182, 212, 0.11) 0%, rgba(16, 185, 129, 0.035) 50%, transparent 100%);
+}
+
+@media (min-width: 768px) {
+  .aurora-blob-blue {
+    animation: aurora-drift-a 16s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .aurora-blob-indigo {
+    animation: aurora-drift-b 20s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .aurora-blob-cyan {
+    animation: aurora-drift-c 18s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
 }
 
 /* Cursor-tracking spotlight card (Linear / Raycast style) */
@@ -517,6 +523,13 @@
   animation: progress-sheen-move 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+@media (max-width: 767px) {
+  .progress-fill-animated::after,
+  .btn-shimmer::after {
+    display: none;
+  }
+}
+
 /* Gentle periodic shimmer sweep on primary CTA */
 @keyframes btn-shimmer-sweep {
   0%, 62% {
@@ -554,15 +567,13 @@
   animation: btn-shimmer-sweep 5.5s ease-in-out infinite;
 }
 
-/* Tactile button sparkle & icon micro-interactions */
+/* Tactile button sparkle & icon micro-interactions (GPU transform only) */
 .sparkles-btn:hover .sparkles-icon {
   transform: rotate(18deg) scale(1.14);
-  filter: drop-shadow(0 0 6px rgba(96, 165, 250, 0.75));
 }
 
 .sparkles-icon {
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 240ms ease;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Lecture top scroll reading progress bar */
@@ -730,11 +741,13 @@
 
 .animate-mascot-pop {
   animation: mascot-pop-kf 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
 }
 
 .animate-mascot-bubble {
   animation: mascot-bubble-in-kf 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
   transform-origin: bottom center;
+  will-change: transform, opacity;
 }
 
 /* Gentle rose ring pulse for exams 0–1 day away or currently in progress */

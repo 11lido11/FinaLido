@@ -36,7 +36,7 @@ export function CreatorModal({ open, onClose }: CreatorModalProps) {
   return createPortal(
     <div
       dir={isRTL ? 'rtl' : 'ltr'}
-      className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto bg-[#070B14]/82 backdrop-blur-md ${
+      className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto bg-[#070B14]/92 md:bg-[#070B14]/84 md:backdrop-blur-sm ${
         closing ? 'animate-modal-backdrop-out' : 'animate-modal-backdrop-in'
       }`}
       role="dialog"
@@ -46,7 +46,7 @@ export function CreatorModal({ open, onClose }: CreatorModalProps) {
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
       <div
-        className={`relative z-10 my-auto w-full max-w-[420px] sm:max-w-[460px] max-h-[calc(100vh-2rem)] overflow-y-auto rounded-2xl border border-white/[0.12] bg-[#0F1624]/95 backdrop-blur-xl shadow-2xl shadow-black/70 ${
+        className={`relative z-10 my-auto w-full max-w-[420px] sm:max-w-[460px] max-h-[calc(100vh-2rem)] overflow-y-auto rounded-2xl border border-white/[0.12] bg-[#0F1624]/98 md:bg-[#0F1624]/95 md:backdrop-blur-sm shadow-2xl shadow-black/70 ${
           closing ? 'animate-modal-spring-out' : 'animate-modal-spring-in'
         }`}
       >
@@ -54,7 +54,7 @@ export function CreatorModal({ open, onClose }: CreatorModalProps) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl"
         >
-          <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-40 rounded-full bg-[#06B6D4]/16 blur-3xl" />
+          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-56 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(6,182,212,0.18)_0%,transparent_70%)]" />
         </div>
 
         <div className="relative p-4 sm:p-5 space-y-3">
@@ -78,7 +78,8 @@ export function CreatorModal({ open, onClose }: CreatorModalProps) {
               src={`${import.meta.env.BASE_URL}mascot/lido-peak.png`}
               alt="Lido mascot"
               draggable={false}
-              className="w-32 h-32 sm:w-36 sm:h-36 mx-auto object-contain select-none drop-shadow-[0_8px_20px_rgba(34,211,238,0.2)]"
+              decoding="async"
+              className="w-32 h-32 sm:w-36 sm:h-36 mx-auto object-contain select-none"
             />
           </div>
 
@@ -127,7 +128,7 @@ export function CreatorModal({ open, onClose }: CreatorModalProps) {
             <button
               type="button"
               onClick={onClose}
-              className="active:scale-[0.97] px-5 py-1.5 rounded-xl text-xs font-bold border border-white/[0.12] bg-[#070B14] text-[#F8FAFC] hover:border-[#06B6D4]/55 hover:bg-[#141D2F] transition-all cursor-pointer"
+              className="active:scale-[0.97] px-5 py-1.5 rounded-xl text-xs font-bold border border-white/[0.12] bg-[#070B14] text-[#F8FAFC] hover:border-[#06B6D4]/55 hover:bg-[#141D2F] transition-colors cursor-pointer"
             >
               {t.creator.closeBtn}
             </button>

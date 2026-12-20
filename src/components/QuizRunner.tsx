@@ -641,7 +641,7 @@ export function QuizRunner({
         </div>
         <div className="w-full h-1.5 rounded-full bg-[#070B14] overflow-hidden">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#3B82F6] via-[#06B6D4] to-[#10B981] progress-glow-cyan transition-all duration-500 ease-out"
+            className="h-full rounded-full bg-gradient-to-r from-[#3B82F6] via-[#06B6D4] to-[#10B981] progress-glow-cyan transition-[width] duration-500 ease-out"
             style={{ width: `${pct}%` }}
           />
         </div>

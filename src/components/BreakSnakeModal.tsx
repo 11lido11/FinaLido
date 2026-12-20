@@ -206,7 +206,7 @@ export function BreakSnakeModal({ open, onClose }: BreakSnakeModalProps) {
       }
     }
 
-    // Glowing pulsing food orb
+    // Glowing pulsing food orb (fast fake glow: soft translucent halo circle, zero shadowBlur)
     const food = foodRef.current;
     if (food) {
       const pulse = 0.88 + 0.14 * Math.sin(pulseTime / 210);
@@ -214,9 +214,18 @@ export function BreakSnakeModal({ open, onClose }: BreakSnakeModalProps) {
       const cy = food.y * cell + cell / 2;
       const r = cell * 0.34 * pulse;
 
-      ctx.save();
-      ctx.shadowColor = food.color;
-      ctx.shadowBlur = 14 * pulse;
+      ctx.globalAlpha = 0.24;
+      ctx.fillStyle = food.color;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 1.65, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.globalAlpha = 0.4;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 1.25, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.globalAlpha = 1;
       ctx.fillStyle = food.color;
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -226,13 +235,11 @@ export function BreakSnakeModal({ open, onClose }: BreakSnakeModalProps) {
       ctx.beginPath();
       ctx.arc(cx - r * 0.28, cy - r * 0.28, r * 0.24, 0, Math.PI * 2);
       ctx.fill();
-      ctx.restore();
     }
 
-    // Snake segments (Cyan -> Emerald neon gradient)
+    // Snake segments (Cyan -> Emerald neon gradient with zero-blur fake halo glow)
     const snake = snakeRef.current;
     const len = snake.length;
-    ctx.save();
     for (let i = len - 1; i >= 0; i -= 1) {
       const seg = snake[i];
       const t = len <= 1 ? 0 : i / (len - 1);
@@ -247,13 +254,20 @@ export function BreakSnakeModal({ open, onClose }: BreakSnakeModalProps) {
       const sw = cell - pad * 2;
       const sh = cell - pad * 2;
 
-      ctx.shadowColor = `rgba(${rr}, ${gg}, ${bb}, ${i === 0 ? 0.55 : 0.28})`;
-      ctx.shadowBlur = i === 0 ? 10 : 6;
+      if (i === 0) {
+        ctx.fillStyle = `rgba(${rr}, ${gg}, ${bb}, 0.24)`;
+        drawRoundedRect(ctx, sx - 2.5, sy - 2.5, sw + 5, sh + 5, cell * 0.44);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = `rgba(${rr}, ${gg}, ${bb}, 0.14)`;
+        drawRoundedRect(ctx, sx - 1.5, sy - 1.5, sw + 3, sh + 3, cell * 0.34);
+        ctx.fill();
+      }
+
       ctx.fillStyle = `rgb(${rr}, ${gg}, ${bb})`;
       drawRoundedRect(ctx, sx, sy, sw, sh, i === 0 ? cell * 0.34 : cell * 0.28);
       ctx.fill();
     }
-    ctx.restore();
 
     // Two tiny eyes on the head facing current travel direction
     if (snake.length > 0) {
@@ -405,34 +419,45 @@ export function BreakSnakeModal({ open, onClose }: BreakSnakeModalProps) {
     }
   }, [stopLoop]);
 
-  // Unified requestAnimationFrame loop (pulsing render + delta-accumulated ticks)
-  // Rapid direction changes never reset the tick timer because input only pushes to queueRef.
+  // Unified requestAnimationFrame loop runs STRICTLY while modal is open AND phase === 'playing'.
+  // When idle/paused/gameover/closed, draw once and consume 0% CPU/GPU.
   useEffect(() => {
     if (!rendered || !open) return;
+    if (phase !== 'playing') {
+      drawBoard(0);
+      return;
+    }
+
     lastFrameTimeRef.current = null;
     tickAccumulatorRef.current = 0;
 
     const frame = (time: number) => {
-      if (phaseRef.current === 'playing') {
-        if (lastFrameTimeRef.current === null) {
-          lastFrameTimeRef.current = time;
-        }
-        const delta = Math.min(250, Math.max(0, time - lastFrameTimeRef.current));
-        lastFrameTimeRef.current = time;
-        tickAccumulatorRef.current += delta;
-
-        const tickMs = getTickIntervalMs(scoreRef.current);
-        if (tickAccumulatorRef.current >= tickMs) {
-          tickAccumulatorRef.current %= tickMs;
-          advanceOneTick();
-        }
-      } else {
+      if (phaseRef.current !== 'playing') {
         lastFrameTimeRef.current = null;
         tickAccumulatorRef.current = 0;
+        rafRef.current = null;
+        return;
+      }
+
+      if (lastFrameTimeRef.current === null) {
+        lastFrameTimeRef.current = time;
+      }
+      const delta = Math.min(250, Math.max(0, time - lastFrameTimeRef.current));
+      lastFrameTimeRef.current = time;
+      tickAccumulatorRef.current += delta;
+
+      const tickMs = getTickIntervalMs(scoreRef.current);
+      if (tickAccumulatorRef.current >= tickMs) {
+        tickAccumulatorRef.current %= tickMs;
+        advanceOneTick();
       }
 
       drawBoard(time);
-      rafRef.current = window.requestAnimationFrame(frame);
+      if (phaseRef.current === 'playing') {
+        rafRef.current = window.requestAnimationFrame(frame);
+      } else {
+        rafRef.current = null;
+      }
     };
 
     rafRef.current = window.requestAnimationFrame(frame);
@@ -444,7 +469,7 @@ export function BreakSnakeModal({ open, onClose }: BreakSnakeModalProps) {
       lastFrameTimeRef.current = null;
       tickAccumulatorRef.current = 0;
     };
-  }, [rendered, open, drawBoard, advanceOneTick]);
+  }, [rendered, open, phase, drawBoard, advanceOneTick]);
 
   // Break elapsed timer (counts while actively playing)
   useEffect(() => {
@@ -599,7 +624,7 @@ export function BreakSnakeModal({ open, onClose }: BreakSnakeModalProps) {
     <div
       dir={isRTL ? 'rtl' : 'ltr'}
       data-testid="break-snake-modal"
-      className={`fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/80 backdrop-blur-md ${
+      className={`fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/90 md:backdrop-blur-sm ${
         closing ? 'animate-modal-backdrop-out' : 'animate-modal-backdrop-in'
       }`}
       role="dialog"
@@ -609,7 +634,7 @@ export function BreakSnakeModal({ open, onClose }: BreakSnakeModalProps) {
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
       <div
-        className={`relative z-10 w-full max-w-[420px] max-h-[100dvh] rounded-2xl border border-cyan-500/25 bg-[#0B1220]/96 backdrop-blur-xl shadow-2xl shadow-black/75 overflow-hidden ${
+        className={`relative z-10 w-full max-w-[420px] max-h-[100dvh] rounded-2xl border border-cyan-500/25 bg-[#0B1220]/98 shadow-2xl shadow-black/75 overflow-hidden ${
           closing ? 'animate-modal-spring-out' : 'animate-modal-spring-in'
         }`}
       >
@@ -755,7 +780,7 @@ export function BreakSnakeModal({ open, onClose }: BreakSnakeModalProps) {
 
             {/* Start Overlay */}
             {phase === 'start' && (
-              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#060b14]/65 backdrop-blur-[2px] p-4 text-center">
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#060b14]/78 p-4 text-center">
                 <p className="text-xs text-[#CBD5E1] max-w-[265px] leading-relaxed text-balance">
                   {lang === 'ar'
                     ? 'استخدم الأسهم أو WASD، أو اسحب على الشاشة للتحكم.'
@@ -774,7 +799,7 @@ export function BreakSnakeModal({ open, onClose }: BreakSnakeModalProps) {
 
             {/* Paused Overlay */}
             {phase === 'paused' && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#060b14]/72 backdrop-blur-[3px] p-4 text-center">
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#060b14]/84 p-4 text-center">
                 <p className="text-sm font-bold text-[#F8FAFC]">
                   {lang === 'ar' ? 'اللعبة واقفة مؤقتاً' : 'Paused'}
                 </p>
@@ -791,7 +816,7 @@ export function BreakSnakeModal({ open, onClose }: BreakSnakeModalProps) {
 
             {/* Game Over Overlay */}
             {phase === 'gameover' && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#060b14]/82 backdrop-blur-[3px] p-4 text-center">
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#060b14]/88 p-4 text-center">
                 {isNewHigh && (
                   <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-amber-500/20 px-3 py-0.5 text-[11px] font-bold text-amber-200">
                     <Trophy className="w-3 h-3" aria-hidden="true" />

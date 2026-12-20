@@ -119,7 +119,7 @@ export function ExplorePage({
             <button
               type="button"
               onClick={() => onNavigate({ name: 'lab', tab: 'converter' })}
-              className="active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#10B981]/35 bg-[#10B981]/12 text-xs font-semibold text-[#34D399] hover:border-[#10B981] transition-all cursor-pointer"
+              className="active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#10B981]/35 bg-[#10B981]/12 text-xs font-semibold text-[#34D399] hover:border-[#10B981] transition-colors cursor-pointer"
             >
               <Cpu className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t.quickTools.labTitle}</span>
@@ -127,7 +127,7 @@ export function ExplorePage({
             <button
               type="button"
               onClick={() => onNavigate({ name: 'mistakes' })}
-              className="active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/[0.1] bg-[#070B14] text-xs font-semibold text-[#CBD5E1] hover:border-[#F59E0B]/55 transition-all cursor-pointer"
+              className="active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/[0.1] bg-[#070B14] text-xs font-semibold text-[#CBD5E1] hover:border-[#F59E0B]/55 transition-colors cursor-pointer"
             >
               <Archive className="w-3.5 h-3.5 text-[#FBBF24]" aria-hidden="true" />
               <span>{t.quickTools.mistakesTitle}</span>
@@ -140,7 +140,7 @@ export function ExplorePage({
             <button
               type="button"
               onClick={() => onNavigate({ name: 'exam' })}
-              className="active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/[0.1] bg-[#070B14] text-xs font-semibold text-[#CBD5E1] hover:border-[#06B6D4]/55 transition-all cursor-pointer"
+              className="active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/[0.1] bg-[#070B14] text-xs font-semibold text-[#CBD5E1] hover:border-[#06B6D4]/55 transition-colors cursor-pointer"
             >
               <Timer className="w-3.5 h-3.5 text-[#22D3EE]" aria-hidden="true" />
               <span>{t.quickTools.examTitle}</span>
@@ -148,7 +148,7 @@ export function ExplorePage({
             <button
               type="button"
               onClick={() => onNavigate({ name: 'schedule' })}
-              className="active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#06B6D4]/30 bg-[#06B6D4]/10 text-xs font-semibold text-[#67E8F9] hover:border-[#10B981]/50 hover:text-[#6EE7B7] transition-all cursor-pointer"
+              className="active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#06B6D4]/30 bg-[#06B6D4]/10 text-xs font-semibold text-[#67E8F9] hover:border-[#10B981]/50 hover:text-[#6EE7B7] transition-colors cursor-pointer"
             >
               <CalendarDays className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t.explore.scheduleCta}</span>
@@ -191,7 +191,7 @@ export function ExplorePage({
                 role="tab"
                 aria-selected={filter === tab.id}
                 onClick={() => setFilter(tab.id)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   filter === tab.id
                     ? 'bg-gradient-to-r from-[#3B82F6] to-[#06B6D4] text-[#F8FAFC] shadow-[0_2px_10px_-2px_rgba(6,182,212,0.5)]'
                     : 'text-[#94A3B8] hover:text-[#F8FAFC]'
@@ -216,7 +216,7 @@ export function ExplorePage({
             <button
               type="button"
               onClick={() => window.print()}
-              className="print-hide active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.1] bg-[#0F1624] text-xs font-medium text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#06B6D4]/45 transition-all cursor-pointer"
+              className="print-hide active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.1] bg-[#0F1624] text-xs font-medium text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#06B6D4]/45 transition-colors cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t.common.printPdf}</span>
@@ -384,7 +384,7 @@ export function ExplorePage({
                     }
                     className={`${
                       isRTL ? 'text-right' : 'text-left'
-                    } rounded-2xl border p-4 flex items-center gap-3.5 transition-all cursor-pointer ${
+                    } rounded-2xl border p-4 flex items-center gap-3.5 transition-colors cursor-pointer ${
                       status === 'mastered'
                         ? 'border-[#10B981]/40 bg-[#10B981]/10 hover:border-[#10B981]'
                         : status === 'needs_review'

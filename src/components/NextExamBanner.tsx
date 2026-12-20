@@ -45,7 +45,7 @@ export function NextExamBanner({ hiddenExamIds, onNavigate }: NextExamBannerProp
         <button
           type="button"
           onClick={() => onNavigate({ name: 'schedule' })}
-          className="active:scale-[0.97] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border border-[#06B6D4]/35 bg-[#06B6D4]/12 text-[#67E8F9] hover:border-[#06B6D4]/65 hover:bg-[#06B6D4]/18 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+          className="active:scale-[0.97] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border border-[#06B6D4]/35 bg-[#06B6D4]/12 text-[#67E8F9] hover:border-[#06B6D4]/65 hover:bg-[#06B6D4]/18 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <span>{t.schedule.fullScheduleCta}</span>
           <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
@@ -64,7 +64,7 @@ export function NextExamBanner({ hiddenExamIds, onNavigate }: NextExamBannerProp
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#10B981]/10 blur-3xl"
+          className="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-[radial-gradient(circle_closest-side,rgba(16,185,129,0.14)_0%,transparent_100%)]"
         />
         <div className="relative flex items-center gap-3.5">
           <span className="w-11 h-11 rounded-xl bg-[#10B981]/14 border border-[#10B981]/30 flex items-center justify-center shrink-0">
@@ -82,7 +82,7 @@ export function NextExamBanner({ hiddenExamIds, onNavigate }: NextExamBannerProp
         <button
           type="button"
           onClick={() => onNavigate({ name: 'schedule' })}
-          className="relative active:scale-[0.97] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border border-white/[0.1] bg-[#070B14]/80 text-[#E2E8F0] hover:border-[#10B981]/45 hover:text-[#F8FAFC] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+          className="relative active:scale-[0.97] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border border-white/[0.1] bg-[#070B14]/80 text-[#E2E8F0] hover:border-[#10B981]/45 hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <span>{t.schedule.fullScheduleCta}</span>
           <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
@@ -103,8 +103,10 @@ export function NextExamBanner({ hiddenExamIds, onNavigate }: NextExamBannerProp
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full opacity-[0.12] blur-3xl transition-colors duration-500"
-        style={{ backgroundColor: countdown.accentColor }}
+        className="pointer-events-none absolute -right-24 -top-24 w-80 h-80 rounded-full opacity-[0.16]"
+        style={{
+          background: `radial-gradient(circle closest-side, ${countdown.accentColor} 0%, transparent 100%)`,
+        }}
       />
 
       <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -115,7 +117,7 @@ export function NextExamBanner({ hiddenExamIds, onNavigate }: NextExamBannerProp
             >
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  countdown.urgency === 'critical' ? 'animate-pulse' : ''
+                  countdown.urgency === 'critical' ? 'md:animate-pulse' : ''
                 }`}
                 style={{ backgroundColor: countdown.accentColor }}
                 aria-hidden="true"
@@ -158,7 +160,7 @@ export function NextExamBanner({ hiddenExamIds, onNavigate }: NextExamBannerProp
             <button
               type="button"
               onClick={() => onNavigate({ name: 'schedule' })}
-              className="group/sched active:scale-[0.97] inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border border-[#06B6D4]/35 bg-[#06B6D4]/12 text-[#67E8F9] hover:border-[#10B981]/55 hover:bg-[#10B981]/14 hover:text-[#6EE7B7] transition-all whitespace-nowrap cursor-pointer"
+              className="group/sched active:scale-[0.97] inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border border-[#06B6D4]/35 bg-[#06B6D4]/12 text-[#67E8F9] hover:border-[#10B981]/55 hover:bg-[#10B981]/14 hover:text-[#6EE7B7] transition-colors whitespace-nowrap cursor-pointer"
             >
               <span>{t.schedule.fullScheduleCta}</span>
               <ArrowRight
@@ -171,7 +173,7 @@ export function NextExamBanner({ hiddenExamIds, onNavigate }: NextExamBannerProp
               <button
                 type="button"
                 onClick={() => onNavigate({ name: 'subject', subjectId: entry.linkedSubjectId! })}
-                className="active:scale-[0.97] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-white/[0.1] bg-[#070B14]/75 text-[#E2E8F0] hover:border-white/[0.22] transition-all whitespace-nowrap cursor-pointer"
+                className="active:scale-[0.97] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-white/[0.1] bg-[#070B14]/75 text-[#E2E8F0] hover:border-white/[0.22] transition-colors whitespace-nowrap cursor-pointer"
               >
                 <span>{t.schedule.studyQuizCta}</span>
                 <ArrowRight className="w-3 h-3 rtl:rotate-180" aria-hidden="true" />
@@ -203,7 +205,7 @@ export function NextExamBanner({ hiddenExamIds, onNavigate }: NextExamBannerProp
                 key={item.id}
                 type="button"
                 onClick={() => onNavigate({ name: 'schedule' })}
-                className="group/pill inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#070B14]/80 border border-white/[0.08] hover:border-[#06B6D4]/45 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                className="group/pill inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#070B14]/80 border border-white/[0.08] hover:border-[#06B6D4]/45 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span
                   className="w-2 h-2 rounded-full shrink-0"

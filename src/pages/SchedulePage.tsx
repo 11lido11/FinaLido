@@ -110,7 +110,7 @@ export function SchedulePage({
     if (status === 'ongoing') {
       return (
         <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F43F5E]/15 border border-[#F43F5E]/40 text-[#FB7185]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#F43F5E] animate-pulse" aria-hidden="true" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#F43F5E] md:animate-pulse" aria-hidden="true" />
           <span>{t.schedule.statusInProgress}</span>
         </span>
       );
@@ -192,7 +192,7 @@ export function SchedulePage({
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-12 w-72 h-72 rounded-full bg-[#06B6D4]/10 blur-3xl"
+            className="pointer-events-none absolute -top-32 -right-20 w-88 h-88 rounded-full bg-[radial-gradient(circle_closest-side,rgba(6,182,212,0.14)_0%,transparent_100%)]"
           />
 
           <div className="relative flex flex-wrap items-center justify-between gap-3">
@@ -208,7 +208,7 @@ export function SchedulePage({
             <button
               type="button"
               onClick={() => window.print()}
-              className="active:scale-[0.97] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-white/[0.1] bg-[#070B14] text-xs font-medium text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#06B6D4]/45 transition-all cursor-pointer"
+              className="active:scale-[0.97] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-white/[0.1] bg-[#070B14] text-xs font-medium text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#06B6D4]/45 transition-colors cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t.common.printPdf}</span>
@@ -326,7 +326,7 @@ export function SchedulePage({
                 type="button"
                 onClick={onShowAllHidden}
                 title={t.schedule.restoreAllTitle}
-                className="active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F59E0B]/12 border border-[#F59E0B]/35 text-[#FBBF24] hover:bg-[#F59E0B]/20 hover:border-[#F59E0B]/55 transition-all cursor-pointer"
+                className="active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F59E0B]/12 border border-[#F59E0B]/35 text-[#FBBF24] hover:bg-[#F59E0B]/20 hover:border-[#F59E0B]/55 transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t.schedule.showHidden(hiddenExamIds.length)}</span>
@@ -455,7 +455,7 @@ export function SchedulePage({
                         onClick={() =>
                           onNavigate({ name: 'subject', subjectId: entry.linkedSubjectId! })
                         }
-                        className="group/cta active:scale-[0.97] w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border border-[#06B6D4]/32 bg-[#06B6D4]/10 text-[#67E8F9] hover:border-[#10B981]/50 hover:bg-[#10B981]/14 hover:text-[#6EE7B7] transition-all cursor-pointer"
+                        className="group/cta active:scale-[0.97] w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border border-[#06B6D4]/32 bg-[#06B6D4]/10 text-[#67E8F9] hover:border-[#10B981]/50 hover:bg-[#10B981]/14 hover:text-[#6EE7B7] transition-colors cursor-pointer"
                       >
                         <span>{t.schedule.studyQuizCta}</span>
                         <ArrowRight

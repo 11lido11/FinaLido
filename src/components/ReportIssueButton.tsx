@@ -49,7 +49,7 @@ export function ReportIssueButton({
             'info'
           );
         }}
-        className={`active:scale-[0.97] inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#10B981]/50 hover:bg-[#10B981]/12 transition-all whitespace-nowrap ${
+        className={`active:scale-[0.97] inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#10B981]/50 hover:bg-[#10B981]/12 transition-colors whitespace-nowrap ${
           compact ? 'px-2.5 py-1 text-[11px] font-medium' : 'px-3 py-1.5 text-xs font-medium'
         }`}
       >
@@ -62,7 +62,7 @@ export function ReportIssueButton({
         onClick={handleCopy}
         title={t.common.copy}
         aria-label={t.common.copy}
-        className={`active:scale-[0.97] inline-flex items-center gap-1 rounded-lg border border-white/[0.07] bg-transparent text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.16] transition-all cursor-pointer ${
+        className={`active:scale-[0.97] inline-flex items-center gap-1 rounded-lg border border-white/[0.07] bg-transparent text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.16] transition-colors cursor-pointer ${
           compact ? 'px-2 py-1 text-[11px]' : 'px-2.5 py-1.5 text-xs'
         }`}
       >

@@ -342,7 +342,7 @@ export function CommandPalette({
   return (
     <div
       dir={isRTL ? 'rtl' : 'ltr'}
-      className={`fixed inset-0 z-50 flex items-start justify-center pt-[10vh] px-4 bg-[#070B14]/82 backdrop-blur-md ${
+      className={`fixed inset-0 z-50 flex items-start justify-center pt-[10vh] px-4 bg-[#070B14]/90 md:bg-[#070B14]/84 md:backdrop-blur-sm ${
         closing ? 'animate-modal-backdrop-out' : 'animate-modal-backdrop-in'
       }`}
       role="dialog"
@@ -351,7 +351,7 @@ export function CommandPalette({
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
       <div
-        className={`relative z-10 w-full max-w-xl rounded-2xl border border-white/[0.1] bg-[#0F1624]/95 backdrop-blur-xl shadow-2xl shadow-black/65 overflow-hidden ${
+        className={`relative z-10 w-full max-w-xl rounded-2xl border border-white/[0.1] bg-[#0F1624]/98 shadow-2xl shadow-black/65 overflow-hidden ${
           closing ? 'animate-modal-spring-out' : 'animate-modal-spring-in'
         }`}
       >

@@ -412,7 +412,7 @@ export function ExamPage({
                   key={String(cnt)}
                   type="button"
                   onClick={() => setCountChoice(cnt)}
-                  className={`active:scale-[0.97] px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer tabular-nums ${
+                  className={`active:scale-[0.97] px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors cursor-pointer tabular-nums ${
                     countChoice === cnt
                       ? 'btn-primary-tech'
                       : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.18]'
@@ -446,7 +446,7 @@ export function ExamPage({
                   key={mins}
                   type="button"
                   onClick={() => setTimerChoice(mins)}
-                  className={`active:scale-[0.97] px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer tabular-nums ${
+                  className={`active:scale-[0.97] px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors cursor-pointer tabular-nums ${
                     timerChoice === mins
                       ? 'btn-primary-tech'
                       : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.18]'
@@ -481,7 +481,7 @@ export function ExamPage({
                       type="button"
                       aria-pressed={questionOrder === opt.id}
                       onClick={() => setQuestionOrder(opt.id)}
-                      className={`active:scale-[0.97] px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                      className={`active:scale-[0.97] px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                         questionOrder === opt.id
                           ? 'btn-primary-tech'
                           : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.18]'
@@ -535,7 +535,7 @@ export function ExamPage({
                         disabled={empty}
                         aria-pressed={active}
                         onClick={() => setDifficultyFilter(chip.id)}
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition-all tabular-nums ${
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition-colors tabular-nums ${
                           active
                             ? chip.activeClass
                             : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.2]'
@@ -656,7 +656,7 @@ export function ExamPage({
                   setMobilePaletteOpen(false);
                 }}
                 aria-label={lang === 'ar' ? `سؤال ${idx + 1}` : `Question ${idx + 1}`}
-                className={`h-9 rounded-lg border text-xs font-mono font-semibold tabular-nums transition-all cursor-pointer ${cls}`}
+                className={`h-9 rounded-lg border text-xs font-mono font-semibold tabular-nums transition-colors cursor-pointer ${cls}`}
               >
                 {idx + 1}
               </button>
@@ -748,7 +748,7 @@ export function ExamPage({
                   }))
                 }
                 aria-pressed={isCurrentFlagged}
-                className={`active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-all cursor-pointer ${
+                className={`active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
                   isCurrentFlagged
                     ? 'border-[#F59E0B] bg-[#F59E0B]/15 text-[#FBBF24]'
                     : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC]'
@@ -795,7 +795,7 @@ export function ExamPage({
                       onClick={() =>
                         setUserAnswers((prev) => ({ ...prev, [currentQ.id]: opt.id }))
                       }
-                      className={`w-full text-left px-4 py-3 rounded-xl border text-sm font-medium transition-all flex items-center gap-3 cursor-pointer ${
+                      className={`w-full text-left px-4 py-3 rounded-xl border text-sm font-medium transition-colors flex items-center gap-3 cursor-pointer ${
                         selected
                           ? 'border-[#06B6D4] bg-[#06B6D4]/16 text-[#F8FAFC]'
                           : 'border-white/[0.08] bg-[#070B14]/90 text-[#F8FAFC] hover:border-[#06B6D4]/45'
@@ -835,7 +835,7 @@ export function ExamPage({
                       onClick={() =>
                         setUserAnswers((prev) => ({ ...prev, [currentQ.id]: val }))
                       }
-                      className={`px-4 py-3.5 rounded-xl border text-sm font-semibold capitalize transition-all cursor-pointer ${
+                      className={`px-4 py-3.5 rounded-xl border text-sm font-semibold capitalize transition-colors cursor-pointer ${
                         selected
                           ? 'border-[#06B6D4] bg-[#06B6D4]/16 text-[#F8FAFC]'
                           : 'border-white/[0.08] bg-[#070B14]/90 text-[#F8FAFC] hover:border-[#06B6D4]/45'
@@ -914,7 +914,7 @@ export function ExamPage({
         {/* Mobile Question Palette Drawer */}
         {mobilePaletteOpen && (
           <div
-            className="fixed inset-0 z-50 flex items-end bg-[#070B14]/82 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-50 flex items-end bg-[#070B14]/90 lg:hidden"
             role="dialog"
             aria-modal="true"
             aria-label={t.exam.questionGridTitle}
@@ -940,7 +940,7 @@ export function ExamPage({
         {/* Submit Confirmation Modal */}
         {confirmSubmitOpen && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070B14]/82 backdrop-blur-sm animate-modal-backdrop-in"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070B14]/90 md:bg-[#070B14]/84 md:backdrop-blur-sm animate-modal-backdrop-in"
             role="dialog"
             aria-modal="true"
             aria-labelledby="submit-exam-title"
@@ -1123,7 +1123,7 @@ export function ExamPage({
                   </div>
                   <div className="h-2 rounded-full bg-[#070B14] overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all duration-700 ease-out ${color}`}
+                      className={`h-full rounded-full transition-[width] duration-700 ease-out ${color}`}
                       style={{ width: barsAnimated ? `${row.accuracy}%` : '0%' }}
                     />
                   </div>
@@ -1150,7 +1150,7 @@ export function ExamPage({
                 key={f.id}
                 type="button"
                 onClick={() => setReviewFilter(f.id)}
-                className={`px-3 py-1 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                   reviewFilter === f.id
                     ? 'bg-gradient-to-r from-[#3B82F6] to-[#06B6D4] text-[#F8FAFC]'
                     : 'text-[#94A3B8] hover:text-[#F8FAFC]'

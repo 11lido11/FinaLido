@@ -50,7 +50,7 @@ export function RemediationModal({
   return (
     <div
       dir={isRTL ? 'rtl' : 'ltr'}
-      className={`fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070B14]/82 backdrop-blur-md ${
+      className={`fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070B14]/92 md:bg-[#070B14]/84 md:backdrop-blur-sm ${
         closing ? 'animate-modal-backdrop-out' : 'animate-modal-backdrop-in'
       }`}
       role="dialog"
@@ -59,7 +59,7 @@ export function RemediationModal({
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
       <div
-        className={`relative z-10 w-full max-w-xl rounded-2xl border border-[#F59E0B]/35 bg-[#0F1624]/95 backdrop-blur-xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col ${
+        className={`relative z-10 w-full max-w-xl rounded-2xl border border-[#F59E0B]/35 bg-[#0F1624]/98 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col ${
           closing ? 'animate-modal-spring-out' : 'animate-modal-spring-in'
         }`}
       >
@@ -69,7 +69,8 @@ export function RemediationModal({
               src={`${import.meta.env.BASE_URL}mascot/lido-alert.png`}
               alt="Lido alert"
               draggable={false}
-              className="w-20 h-20 sm:w-24 sm:h-24 object-contain shrink-0 select-none drop-shadow-[0_6px_16px_rgba(245,158,11,0.28)]"
+              decoding="async"
+              className="w-20 h-20 sm:w-24 sm:h-24 object-contain shrink-0 select-none"
             />
             <div className="space-y-1.5 min-w-0">
               <div className="flex items-center gap-2 text-xs font-medium text-[#F59E0B]">

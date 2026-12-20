@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Archive,
   BookOpen,
@@ -45,7 +45,9 @@ import { RemediationModal } from './components/RemediationModal';
 import { SettingsDrawer } from './components/SettingsDrawer';
 import { ToastContainer, type ToastItem } from './components/Toast';
 import { LidoMascot } from './components/LidoMascot';
-import { BreakSnakeModal } from './components/BreakSnakeModal';
+const BreakSnakeModal = lazy(() =>
+  import('./components/BreakSnakeModal').then((m) => ({ default: m.BreakSnakeModal }))
+);
 import { HomePage } from './pages/HomePage';
 import { SubjectPage } from './pages/SubjectPage';
 import { LecturePage } from './pages/LecturePage';
@@ -356,13 +358,13 @@ export default function App() {
         aria-hidden="true"
         className="print-hide pointer-events-none fixed inset-x-0 top-0 h-[660px] overflow-hidden"
       >
-        <div className="aurora-blob-blue absolute -top-44 left-[6%] w-[520px] h-[520px] rounded-full blur-3xl" />
-        <div className="aurora-blob-indigo absolute -top-52 right-[4%] w-[500px] h-[500px] rounded-full blur-3xl" />
-        <div className="aurora-blob-cyan absolute top-12 left-[36%] w-[440px] h-[380px] rounded-full blur-3xl" />
+        <div className="aurora-blob-blue absolute -top-44 left-[6%] w-[520px] h-[520px] rounded-full" />
+        <div className="aurora-blob-indigo absolute -top-52 right-[4%] w-[500px] h-[500px] rounded-full" />
+        <div className="aurora-blob-cyan absolute top-12 left-[36%] w-[440px] h-[380px] rounded-full" />
       </div>
 
       {/* Persistent Top Navbar */}
-      <header className="print-hide sticky top-0 z-40 h-14 sm:h-16 border-b border-white/[0.07] bg-[#070B14]/82 backdrop-blur-xl">
+      <header className="print-hide sticky top-0 z-40 h-14 sm:h-16 border-b border-white/[0.07] bg-[#070B14]/95 md:bg-[#070B14]/88 md:backdrop-blur-sm">
         <div className={`${containerWidth} mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4`}>
           {/* Brand + Breadcrumb */}
           <div className="flex items-center gap-3 min-w-0">
@@ -588,7 +590,7 @@ export default function App() {
       {/* Footer */}
       <footer
         dir={isRTL ? 'rtl' : 'ltr'}
-        className="print-hide relative z-10 border-t border-white/[0.07] bg-[#070B14]/90 backdrop-blur-md pt-6 pb-20 md:pb-6"
+        className="print-hide relative z-10 border-t border-white/[0.07] bg-[#070B14]/95 md:bg-[#070B14]/90 md:backdrop-blur-sm pt-6 pb-20 md:pb-6"
       >
         <div className={`${containerWidth} mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#94A3B8]`}>
           <div className="flex flex-wrap items-center gap-3">
@@ -618,7 +620,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setBreakOpen(true)}
-                className="inline-flex items-center gap-1.5 bg-slate-900/70 border border-cyan-500/25 text-cyan-200/90 hover:border-cyan-400/60 hover:bg-slate-800/80 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-all cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 bg-slate-900/80 border border-cyan-500/25 text-cyan-200/90 hover:border-cyan-400/60 hover:bg-slate-800/90 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Gamepad2 className="w-3.5 h-3.5 text-cyan-300 shrink-0" aria-hidden="true" />
                 <span>{isRTL ? 'عايز أفصل شوية' : 'Take a Break'}</span>
@@ -634,7 +636,7 @@ export default function App() {
       <nav
         dir={isRTL ? 'rtl' : 'ltr'}
         aria-label={t.nav.mobileNavAria}
-        className="print-hide md:hidden fixed bottom-0 inset-x-0 z-30 h-14 border-t border-white/[0.08] bg-[#070B14]/92 backdrop-blur-xl px-1 grid grid-cols-6 items-center"
+        className="print-hide md:hidden fixed bottom-0 inset-x-0 z-30 h-14 border-t border-white/[0.08] bg-[#070B14]/96 px-1 grid grid-cols-6 items-center"
       >
         {[
           { label: t.nav.home, icon: Home, active: route.name === 'home', onClick: () => navigate({ name: 'home' }) },
@@ -689,7 +691,11 @@ export default function App() {
       />
 
       <CreatorModal open={creatorOpen} onClose={() => setCreatorOpen(false)} />
-      <BreakSnakeModal open={breakOpen} onClose={() => setBreakOpen(false)} />
+      {breakOpen && (
+        <Suspense fallback={null}>
+          <BreakSnakeModal open={breakOpen} onClose={() => setBreakOpen(false)} />
+        </Suspense>
+      )}
 
       <MobileBottomSheet
         open={mobileSheetOpen}

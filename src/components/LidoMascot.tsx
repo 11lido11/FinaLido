@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { BookOpen, Flame, Sparkles, X } from 'lucide-react';
 import { MASCOT_IMAGES, type MascotMode, useMascot } from '../context/MascotContext';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -9,11 +9,11 @@ interface LidoMascotProps {
 }
 
 const BUBBLE_ACCENT_CLASS: Record<MascotMode, string> = {
-  sleep: 'border-white/[0.12] bg-[#0F1624]/95',
-  notice: 'border-[#06B6D4]/45 bg-[#0F1624]/96',
-  clap: 'border-[#10B981]/45 bg-[#0F1624]/96',
-  wow: 'border-[#F59E0B]/50 bg-[#0F1624]/96',
-  alert: 'border-[#F59E0B]/55 bg-[#0F1624]/96',
+  sleep: 'border-white/[0.12] bg-[#0F1624]/96',
+  notice: 'border-[#06B6D4]/45 bg-[#0F1624]/97',
+  clap: 'border-[#10B981]/45 bg-[#0F1624]/97',
+  wow: 'border-[#F59E0B]/50 bg-[#0F1624]/97',
+  alert: 'border-[#F59E0B]/55 bg-[#0F1624]/97',
 };
 
 const MODE_EMOJI_FALLBACK: Record<MascotMode, string> = {
@@ -24,7 +24,10 @@ const MODE_EMOJI_FALLBACK: Record<MascotMode, string> = {
   alert: '🚨',
 };
 
-export function LidoMascot({ onReviewConcept, suppressBubble = false }: LidoMascotProps) {
+export const LidoMascot = memo(function LidoMascot({
+  onReviewConcept,
+  suppressBubble = false,
+}: LidoMascotProps) {
   const {
     mode,
     streak,
@@ -52,11 +55,6 @@ export function LidoMascot({ onReviewConcept, suppressBubble = false }: LidoMasc
   const dismissAria = lang === 'ar' ? 'إغلاق رسالة ليدو' : 'Dismiss Lido message';
   const avatarAlt = lang === 'ar' ? 'ليدو مساعد المذاكرة' : 'Lido study mascot';
 
-  const sizeClass =
-    mode === 'sleep'
-      ? 'w-20 h-20 sm:w-28 sm:h-28 lg:w-32 lg:h-32'
-      : 'w-24 h-24 sm:w-32 sm:h-32 lg:w-36 lg:h-36';
-
   return (
     <div
       dir={isRTL ? 'rtl' : 'ltr'}
@@ -73,7 +71,7 @@ export function LidoMascot({ onReviewConcept, suppressBubble = false }: LidoMasc
           key={`bubble-${reactionTick}`}
           role={isAlert ? 'alert' : 'status'}
           aria-live="polite"
-          className={`pointer-events-auto animate-mascot-bubble relative max-w-[235px] sm:max-w-[280px] rounded-2xl border px-3.5 py-2.5 backdrop-blur-xl shadow-[0_14px_32px_-12px_rgba(0,0,0,0.85)] ${BUBBLE_ACCENT_CLASS[mode]}`}
+          className={`pointer-events-auto animate-mascot-bubble relative max-w-[235px] sm:max-w-[280px] rounded-2xl border px-3.5 py-2.5 md:backdrop-blur-sm shadow-[0_14px_32px_-12px_rgba(0,0,0,0.85)] ${BUBBLE_ACCENT_CLASS[mode]}`}
         >
           <button
             type="button"
@@ -120,7 +118,7 @@ export function LidoMascot({ onReviewConcept, suppressBubble = false }: LidoMasc
         </div>
       )}
 
-      {/* Borderless transparent PNG mascot avatar sitting directly on the dark canvas */}
+      {/* Borderless transparent PNG mascot with fixed layout box; animates strictly via GPU transform/opacity */}
       <button
         key={`avatar-${mode}-${reactionTick}`}
         type="button"
@@ -128,8 +126,10 @@ export function LidoMascot({ onReviewConcept, suppressBubble = false }: LidoMasc
           if (showBubble) dismissBubble();
         }}
         aria-label={showBubble ? dismissAria : avatarAlt}
-        className={`pointer-events-auto relative shrink-0 flex items-center justify-center bg-transparent border-0 p-0 shadow-none focus-visible:rounded-xl transition-all duration-300 ease-out hover:scale-105 cursor-pointer ${sizeClass} ${
-          mode === 'sleep' ? 'opacity-90 hover:opacity-100' : 'animate-mascot-pop opacity-100'
+        className={`pointer-events-auto relative shrink-0 w-24 h-24 sm:w-32 sm:h-32 lg:w-36 lg:h-36 flex items-center justify-center bg-transparent border-0 p-0 shadow-none focus-visible:rounded-xl will-change-transform origin-bottom transition-[transform,opacity] duration-300 ease-out hover:scale-105 cursor-pointer ${
+          mode === 'sleep'
+            ? 'scale-[0.84] opacity-90 hover:opacity-100'
+            : 'scale-100 animate-mascot-pop opacity-100'
         }`}
       >
         {!imageFailed ? (
@@ -137,7 +137,8 @@ export function LidoMascot({ onReviewConcept, suppressBubble = false }: LidoMasc
             src={imageSrc}
             alt={avatarAlt}
             draggable={false}
-            className="w-full h-full object-contain select-none drop-shadow-[0_8px_18px_rgba(34,211,238,0.22)]"
+            decoding="async"
+            className="w-full h-full object-contain select-none"
             onError={() =>
               setFailedSrcs((prev) =>
                 prev[imageSrc] ? prev : { ...prev, [imageSrc]: true }
@@ -152,4 +153,4 @@ export function LidoMascot({ onReviewConcept, suppressBubble = false }: LidoMasc
       </button>
     </div>
   );
-}
+});

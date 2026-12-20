@@ -183,11 +183,11 @@ export function HomePage({
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-28 -right-12 w-72 h-72 rounded-full bg-[#06B6D4]/10 blur-3xl"
+            className="pointer-events-none absolute -top-36 -right-20 w-88 h-88 rounded-full bg-[radial-gradient(circle_closest-side,rgba(6,182,212,0.13)_0%,transparent_100%)]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 -left-16 w-60 h-60 rounded-full bg-[#10B981]/8 blur-3xl"
+            className="pointer-events-none absolute -bottom-32 -left-24 w-72 h-72 rounded-full bg-[radial-gradient(circle_closest-side,rgba(16,185,129,0.11)_0%,transparent_100%)]"
           />
 
           <div className="relative space-y-4">
@@ -234,7 +234,7 @@ export function HomePage({
             <button
               type="button"
               onClick={onOpenCommandPalette}
-              className="active:scale-[0.97] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border border-white/[0.1] bg-[#070B14]/75 text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#06B6D4]/45 transition-all cursor-pointer whitespace-nowrap shrink-0"
+              className="active:scale-[0.97] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border border-white/[0.1] bg-[#070B14]/75 text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#06B6D4]/45 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <Search className="w-3.5 h-3.5 text-[#94A3B8]" aria-hidden="true" />
               <span>{t.nav.search}</span>
@@ -246,7 +246,7 @@ export function HomePage({
             <button
               type="button"
               onClick={onOpenCreatorModal}
-              className="sparkles-btn active:scale-[0.97] inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium border border-[#06B6D4]/22 bg-[#06B6D4]/[0.06] text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#06B6D4]/50 hover:bg-[#06B6D4]/12 transition-all cursor-pointer whitespace-nowrap shrink-0"
+              className="sparkles-btn active:scale-[0.97] inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-medium border border-[#06B6D4]/22 bg-[#06B6D4]/[0.06] text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#06B6D4]/50 hover:bg-[#06B6D4]/12 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <Sparkles className="sparkles-icon w-3.5 h-3.5 text-[#22D3EE] shrink-0" aria-hidden="true" />
               <span>{t.hero.creatorButton}</span>
@@ -344,7 +344,7 @@ export function HomePage({
                       lessonId: resumeTarget.lesson.id,
                     })
                   }
-                  className="group/open active:scale-[0.97] flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold bg-[#141D2F] border border-white/[0.1] text-[#F8FAFC] hover:border-[#06B6D4]/55 hover:bg-[#19253D] transition-all cursor-pointer"
+                  className="group/open active:scale-[0.97] flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold bg-[#141D2F] border border-white/[0.1] text-[#F8FAFC] hover:border-[#06B6D4]/55 hover:bg-[#19253D] transition-colors cursor-pointer"
                 >
                   <span>{resumeTarget.isResume ? t.hero.continueLabel : t.subject.startFirst}</span>
                   <ArrowRight
@@ -360,7 +360,7 @@ export function HomePage({
                       subjectId: resumeTarget.subject.id,
                     })
                   }
-                  className="active:scale-[0.97] px-3.5 py-2.5 rounded-lg text-xs font-medium border border-white/[0.08] bg-transparent text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-white/[0.18] transition-all cursor-pointer whitespace-nowrap"
+                  className="active:scale-[0.97] px-3.5 py-2.5 rounded-lg text-xs font-medium border border-white/[0.08] bg-transparent text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-white/[0.18] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {t.home.openSubject}
                 </button>
@@ -399,7 +399,7 @@ export function HomePage({
                 {t.quickTools.examTitle}
               </h3>
               <ArrowRight
-                className="w-3.5 h-3.5 rtl:rotate-180 text-[#64748B] group-hover:text-[#22D3EE] transition-all group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 shrink-0"
+                className="w-3.5 h-3.5 rtl:rotate-180 text-[#64748B] group-hover:text-[#22D3EE] transition-[color,transform] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 shrink-0"
                 aria-hidden="true"
               />
             </div>
@@ -431,7 +431,7 @@ export function HomePage({
                 )}
               </div>
               <ArrowRight
-                className="w-3.5 h-3.5 rtl:rotate-180 text-[#64748B] group-hover:text-[#FBBF24] transition-all group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 shrink-0"
+                className="w-3.5 h-3.5 rtl:rotate-180 text-[#64748B] group-hover:text-[#FBBF24] transition-[color,transform] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 shrink-0"
                 aria-hidden="true"
               />
             </div>
@@ -458,7 +458,7 @@ export function HomePage({
                 {t.quickTools.labTitle}
               </h3>
               <ArrowRight
-                className="w-3.5 h-3.5 rtl:rotate-180 text-[#64748B] group-hover:text-[#34D399] transition-all group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 shrink-0"
+                className="w-3.5 h-3.5 rtl:rotate-180 text-[#64748B] group-hover:text-[#34D399] transition-[color,transform] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 shrink-0"
                 aria-hidden="true"
               />
             </div>
@@ -510,7 +510,7 @@ export function HomePage({
                   onMouseMove={handleCardSpotlight}
                   onClick={() => onNavigate({ name: 'subject', subjectId: subject.id })}
                   style={{ '--stagger': idx } as React.CSSProperties}
-                  className={`group animate-stagger-item spotlight-card h-full rounded-2xl border border-dashed border-white/[0.11] bg-[#0B111E]/75 backdrop-blur-md p-5 sm:p-6 flex flex-col justify-between gap-5 transition-all ${theme.hoverBorder} hover:-translate-y-0.5 cursor-pointer`}
+                  className={`group animate-stagger-item spotlight-card h-full rounded-2xl border border-dashed border-white/[0.11] bg-[#0B111E]/95 md:bg-[#0B111E]/85 md:backdrop-blur-sm p-5 sm:p-6 flex flex-col justify-between gap-5 transition-[transform,border-color] ${theme.hoverBorder} hover:-translate-y-0.5 cursor-pointer`}
                 >
                   <div className="space-y-3.5">
                     <div className="flex items-start justify-between gap-3">
@@ -567,7 +567,7 @@ export function HomePage({
                         e.stopPropagation();
                         onNavigate({ name: 'subject', subjectId: subject.id });
                       }}
-                      className="active:scale-[0.97] inline-flex items-center gap-1 text-xs font-medium text-[#94A3B8] group-hover:text-[#F8FAFC] transition-all cursor-pointer"
+                      className="active:scale-[0.97] inline-flex items-center gap-1 text-xs font-medium text-[#94A3B8] group-hover:text-[#F8FAFC] transition-colors cursor-pointer"
                     >
                       <span>{t.common.open}</span>
                       <ArrowRight
@@ -682,7 +682,7 @@ export function HomePage({
                           subjectId: subject.id,
                         });
                       }}
-                      className={`active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-all whitespace-nowrap shrink-0 ${
+                      className={`active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors whitespace-nowrap shrink-0 ${
                         hasQuestions
                           ? 'border-[#06B6D4]/35 bg-[#06B6D4]/10 text-[#67E8F9] hover:border-[#10B981]/55 hover:bg-[#10B981]/14 hover:text-[#6EE7B7] hover:shadow-[0_0_16px_-4px_rgba(16,185,129,0.5)] cursor-pointer'
                           : 'border-white/[0.06] bg-white/[0.02] text-[#64748B] opacity-55 cursor-not-allowed'
@@ -698,7 +698,7 @@ export function HomePage({
                         e.stopPropagation();
                         onNavigate({ name: 'subject', subjectId: subject.id });
                       }}
-                      className="active:scale-[0.97] inline-flex items-center gap-1 text-xs font-bold text-[#E2E8F0] group-hover:text-[#22D3EE] transition-all whitespace-nowrap shrink-0 cursor-pointer ps-1"
+                      className="active:scale-[0.97] inline-flex items-center gap-1 text-xs font-bold text-[#E2E8F0] group-hover:text-[#22D3EE] transition-colors whitespace-nowrap shrink-0 cursor-pointer ps-1"
                     >
                       <span>{completedLessons > 0 ? t.common.continue : t.common.start}</span>
                       <ArrowRight

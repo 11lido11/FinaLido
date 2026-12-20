@@ -41,7 +41,7 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
           <div
             key={toast.id}
             role="status"
-            className={`pointer-events-auto animate-toast-enter flex items-center gap-3 px-4 py-3 rounded-xl bg-[#1E293B]/95 backdrop-blur-md border ${palette.border} shadow-2xl`}
+            className={`pointer-events-auto animate-toast-enter flex items-center gap-3 px-4 py-3 rounded-xl bg-[#1E293B]/98 md:backdrop-blur-sm border ${palette.border} shadow-2xl`}
           >
             {palette.icon}
             <p className="text-xs sm:text-sm font-medium text-[#F8FAFC] flex-1 leading-snug">

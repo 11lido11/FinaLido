@@ -53,7 +53,7 @@ export function ModeSwitch({
       role="group"
       dir="ltr"
       aria-label={t.nav.modeSwitchAria}
-      className="ltr-isolate relative inline-flex items-center p-1 rounded-full bg-[#0F1624]/90 border border-white/[0.08] shadow-inner backdrop-blur-md"
+      className="ltr-isolate relative inline-flex items-center p-1 rounded-full bg-[#0F1624]/95 border border-white/[0.08] shadow-inner md:backdrop-blur-sm"
     >
       <span
         aria-hidden="true"

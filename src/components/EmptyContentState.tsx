@@ -20,7 +20,7 @@ export function EmptyContentState({
   return (
     <div
       dir={isRTL ? 'rtl' : 'ltr'}
-      className={`rounded-2xl border border-dashed border-white/[0.14] bg-[#0F1624]/60 backdrop-blur-md flex flex-col items-center justify-center text-center ${
+      className={`rounded-2xl border border-dashed border-white/[0.14] bg-[#0F1624]/88 flex flex-col items-center justify-center text-center ${
         compact ? 'px-5 py-8' : 'px-6 py-14'
       }`}
     >

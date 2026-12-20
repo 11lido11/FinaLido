@@ -55,7 +55,6 @@ export function ProgressRing({
           strokeDashoffset={dashOffset}
           style={{
             transition: 'stroke-dashoffset 680ms cubic-bezier(0.22, 1, 0.36, 1)',
-            filter: clamped > 0 ? `drop-shadow(0 0 6px ${color}66)` : undefined,
           }}
         />
       </svg>

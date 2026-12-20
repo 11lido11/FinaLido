@@ -149,7 +149,7 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
                     <button
                       type="button"
                       onClick={() => onNavigate({ name: 'exam', subjectId: subject.id })}
-                      className="active:scale-[0.97] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-white/[0.12] bg-[#070B14] text-[#F8FAFC] hover:border-[#06B6D4]/50 transition-all cursor-pointer whitespace-nowrap"
+                      className="active:scale-[0.97] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-white/[0.12] bg-[#070B14] text-[#F8FAFC] hover:border-[#06B6D4]/50 transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <Timer className="w-3.5 h-3.5 text-[#22D3EE]" aria-hidden="true" />
                       <span>{t.subject.openExamMode}</span>
@@ -161,7 +161,7 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
                   <button
                     type="button"
                     onClick={() => onNavigate({ name: 'lab', tab: 'converter' })}
-                    className="active:scale-[0.97] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-[#10B981]/35 bg-[#10B981]/12 text-[#34D399] hover:border-[#10B981] transition-all cursor-pointer whitespace-nowrap"
+                    className="active:scale-[0.97] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-[#10B981]/35 bg-[#10B981]/12 text-[#34D399] hover:border-[#10B981] transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <Cpu className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{t.subject.openLab}</span>
@@ -262,7 +262,7 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
                                       }
                                       className={`group active:scale-[0.985] w-full ${
                                         isRTL ? 'text-right' : 'text-left'
-                                      } px-4 py-3.5 rounded-xl border border-white/[0.06] bg-[#070B14]/75 hover:border-[#06B6D4]/45 hover:bg-[#141D2F] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer`}
+                                      } px-4 py-3.5 rounded-xl border border-white/[0.06] bg-[#070B14]/75 hover:border-[#06B6D4]/45 hover:bg-[#141D2F] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer`}
                                     >
                                       <div className="flex items-start gap-3 min-w-0">
                                         {isDone ? (

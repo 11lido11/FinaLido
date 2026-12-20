@@ -306,7 +306,7 @@ export function LecturePage({
                     }
                   }}
                   aria-pressed={isCompleted}
-                  className={`active:scale-[0.97] inline-flex items-center gap-1.5 px-3.5 h-8 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                  className={`active:scale-[0.97] inline-flex items-center gap-1.5 px-3.5 h-8 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     isCompleted
                       ? 'bg-[#10B981] text-[#070B14] shadow-[0_0_16px_-4px_rgba(16,185,129,0.65)] hover:bg-[#059669]'
                       : 'btn-primary-tech'

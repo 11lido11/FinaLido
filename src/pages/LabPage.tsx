@@ -137,7 +137,7 @@ export function LabPage({ initialTab = 'converter', onNavigate, onToast }: LabPa
           <button
             type="button"
             onClick={() => window.print()}
-            className="active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.1] bg-[#070B14] text-xs font-medium text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#06B6D4]/45 transition-all cursor-pointer"
+            className="active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.1] bg-[#070B14] text-xs font-medium text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#06B6D4]/45 transition-colors cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{t.common.printPdf}</span>
@@ -287,7 +287,7 @@ function BaseConverterTab({ onCopy }: { onCopy: (v: string, label: string) => vo
                   key={b}
                   type="button"
                   onClick={() => setFromBase(b)}
-                  className={`active:scale-[0.97] py-2.5 rounded-xl border text-xs font-mono font-bold transition-all cursor-pointer ${
+                  className={`active:scale-[0.97] py-2.5 rounded-xl border text-xs font-mono font-bold transition-colors cursor-pointer ${
                     fromBase === b
                       ? 'btn-primary-tech'
                       : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC]'
