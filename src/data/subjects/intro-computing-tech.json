@@ -74,29 +74,399 @@
       "description": "Covers Lectures 1–4 plus Revision 1 and Sheets #1, #2, #5, and #7.",
       "lessons": [
         {
-          "id": "ict-lec-1",
-          "moduleId": "ict-mod-1",
-          "title": "Lecture 1: Introduction to Computers & Generations",
-          "titleAr": "المحاضرة 1: مقدمة في الحاسب والأجيال",
-          "order": 1,
-          "estimatedMinutes": 35,
-          "type": "lecture",
-          "skillIds": ["ict-fundamentals"],
-          "tags": ["generations", "IPOS", "software", "hierarchy"],
-          "isStarterDemo": false,
-          "blocks": [
-            { "type": "heading", "level": 2, "text": "Five Basic Operations & Data Hierarchy", "textAr": "العمليات الخمس الأساسية وتدرج البيانات" },
-            { "type": "paragraph", "text": "A computer is a programmable electronic device performing Input, Processing, Output, Storage, and Communications. Raw facts are Data; processed meaningful data is Information.", "textAr": "الكمبيوتر جهاز إلكتروني مبرمج ينفذ: الإدخال، المعالجة، الإخراج، التخزين، والاتصالات. البيانات خام، وبعد معالجتها تصبح معلومات." },
-            { "type": "formula", "expression": "Bit -> Byte -> Field -> Record -> File -> Database", "label": "Data Hierarchy", "labelAr": "هرم البيانات" },
-            {
-              "type": "table",
-              "headers": ["Generation", "Years", "Core Technology", "Key Examples"],
-              "rows": [
-                ["1st", "1946–1957", "Vacuum tubes", "ENIAC, EDVAC"],
-                ["2nd", "1958–1963", "Transistors", "Smaller, cheaper, more reliable"],
-                ["3rd", "1964–1970", "Integrated Circuits (ICs)", "Monitors and keyboards"],
-                ["4th", "1971–2000", "Microprocessors", "IBM PC, Apple, Internet"],
-                ["5th", "2000–Present", "AI, Nanotechnology", "Voice recognition, gesture control"]
+        [
+  {
+    "id": "ict-lec-1",
+    "moduleId": "ict-mod-1",
+    "title": "Lecture 1: Introduction to Computers & Generations",
+    "titleAr": "المحاضرة 1: مقدمة في الحاسب والأجيال",
+    "order": 1,
+    "estimatedMinutes": 35,
+    "type": "lecture",
+    "skillIds": ["ict-fundamentals"],
+    "tags": ["generations", "IPOS", "software", "hierarchy", "computer-types"],
+    "isStarterDemo": false,
+    "blocks": [
+      {
+        "type": "heading",
+        "level": 2,
+        "dir": "rtl",
+        "text": "1. يعني إيه كمبيوتر؟ والعمليات الخمس الأساسية (5 Basic Operations)"
+      },
+      {
+        "type": "paragraph",
+        "dir": "rtl",
+        "text": "الكمبيوتر (Computer) هو جهاز إلكتروني مبرمج بياخد بيانات خام (Data)، ينفذ عليها عمليات حسابية أو منطقية حسب تعليمات البرامج (Programs)، ويطلع نتائج مفهومة. الفرق الأساسي بين البيانات والمعلومات: الـ Data هي حقائق خام مش مرتبة (نصوص، صور، صوت، فيديو)، لكن أول ما تتعالج وتبقى ليها معنى ومفيدة للقرار بتتحول لـ Information — والعملية دي اسمها Information Processing."
+      },
+      {
+        "type": "bullets",
+        "dir": "rtl",
+        "items": [
+          "Input (الإدخال): إدخال البيانات للجهاز زي الكيبورد والماوس والسكانر.",
+          "Processing (المعالجة): تنفيذ العمليات على البيانات جوه الـ CPU والـ RAM.",
+          "Output (الإخراج): عرض النتائج النهائية على الشاشة أو الطابعة أو السماعات.",
+          "Storage (التخزين): حفظ البيانات والبرامج على المدى الطويل زي الهارد والـ SSD والفلاشة.",
+          "Communications (الاتصالات): إرسال واستقبال البيانات بين الأجهزة عبر الشبكات والإنترنت."
+        ]
+      },
+      {
+        "type": "formula",
+        "dir": "ltr",
+        "label": "Data Hierarchy — هرم البيانات من الأصغر للأكبر",
+        "expression": "Bit -> Byte -> Field -> Record -> File -> Database"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "dir": "rtl",
+        "text": "2. الأجيال الخمسة للحاسب (Computer Generations)"
+      },
+      {
+        "type": "table",
+        "dir": "ltr",
+        "caption": "مقارنة أجيال الحاسب الأساسية — التقنية الأساسية وأهم المميزات",
+        "headers": ["Generation", "Years", "Core Technology (التقنية)", "Key Notes & Examples"],
+        "rows": [
+          ["1st Gen", "1946–1957", "Vacuum tubes (صمامات مفرغة)", "ضخمة وبتسخن جداً؛ أمثلة: ENIAC, EDVAC"],
+          ["2nd Gen", "1958–1963", "Transistors (ترانزستورات)", "أصغر، أرخص، وأكتر اعتمادية من الجيل الأول"],
+          ["3rd Gen", "1964–1970", "Integrated Circuits / ICs (دوائر متكاملة)", "ظهرت الشاشات والكيبورد"],
+          ["4th Gen", "1971–2000", "Microprocessors (معالجات دقيقة)", "ظهور الكمبيوتر الشخصي IBM PC وApple والإنترنت"],
+          ["5th Gen", "2000–Present", "AI & Nanotechnology (ذكاء اصطناعي)", "التعرف على الصوت والإيماءات والأجهزة الذكية"]
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "dir": "rtl",
+        "text": "3. أنواع الكمبيوتر الستة (Six Categories of Computers)"
+      },
+      {
+        "type": "bullets",
+        "dir": "rtl",
+        "items": [
+          "Embedded Computers (مدمجة): بتبقى جوه منتجات تانية عشان وظيفة واحدة بس (غسالات، عربيات، تكييفات) ومينفعش تستخدمها ككمبيوتر عام.",
+          "Mobile Devices (موبايل): أجهزة صغيرة جداً فيها إمكانيات حوسبة وإنترنت زي الهواتف الذكية.",
+          "Personal Computers / PCs (شخصية): مصممة لشخص واحد في نفس الوقت — Desktop (tower / desktop / all-in-one)، وLaptop (clamshell design)، وTablet، وUMPCs.",
+          "Midrange Servers (سيرفرات متوسطة): بتخدم شبكة صغيرة وتستضيف برامج وبيانات لعدد من المستخدمين.",
+          "Mainframe Computers (مركزية كبيرة): الاختيار الأساسي للشركات والمؤسسات الضخمة لإدارة كميات هائلة من البيانات المركزية.",
+          "Supercomputers (خارقة): الأسرع والأغلى للأبحاث العلمية والمحاكاة المعقدة.",
+          "Thin Client / NC: جهاز بيعتمد على الشبكة في المعالجة والتخزين؛ أرخص وأأمن لكن لو الشبكة وقعت مش بيشتغل."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "dir": "rtl",
+        "text": "4. السوفتوير والمستخدمين (Software & Users)"
+      },
+      {
+        "type": "comparison",
+        "dir": "ltr",
+        "title": "System Software vs Application Software",
+        "columns": [
+          {
+            "title": "System Software (برمجيات النظام)",
+            "items": [
+              "Operating Systems (Windows, Linux, macOS) — بتشغّل الجهاز وتدير الهاردوير",
+              "Utility Programs (antivirus, file managers) — بتساعد في الصيانة والتنظيم"
+            ]
+          },
+          {
+            "title": "Application Software (التطبيقات)",
+            "items": [
+              "Word processors, Excel, Photoshop — برامج بيستخدمها اليوزر لإنجاز شغله",
+              "Presentation tools (PowerPoint) & Games — عروض تقديمية وألعاب"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "dir": "rtl",
+        "title": "فرق مهم جداً في الامتحان: Computer Users vs Professionals",
+        "text": "الـ End Users (Computer Users) هم الناس العادية اللي بتستخدم الكمبيوتر عشان تاخد معلومات (زي المحاسب أو الطالب). أما الـ Professionals فهما: Programmers (يكتبوا البرامج)، Systems Analysts (يصمموا الأنظمة للشركات)، Computer Operations (يديروا الشغل اليومي)، وSecurity Specialists (يحموا الشبكات من الاختراق)."
+      }
+    ],
+    "formulas": [],
+    "errata": [
+      {
+        "id": "ict-err-sh1-q3-5",
+        "sourceRef": "Section#2 - solution .pdf (Sheet #1, Q3 #5)",
+        "written": "circular boards called blades",
+        "correct": "circuit boards called blades",
+        "note": "خطأ مطبعي في ملف حل الشيت الأول؛ الصح circuit boards مش circular."
+      }
+    ],
+    "workedExamples": [],
+    "questionIds": []
+  },
+  {
+    "id": "ict-lec-2",
+    "moduleId": "ict-mod-1",
+    "title": "Lecture 2: System Unit, CPU, Memory & Ports",
+    "titleAr": "المحاضرة 2: وحدة النظام والمعالج والذاكرة والمنافذ",
+    "order": 2,
+    "estimatedMinutes": 45,
+    "type": "lecture",
+    "skillIds": ["ict-system-unit"],
+    "tags": ["CPU", "RAM", "ROM", "cache", "buses", "ports", "pipelining", "moores-law"],
+    "isStarterDemo": false,
+    "blocks": [
+      {
+        "type": "heading",
+        "level": 2,
+        "dir": "rtl",
+        "text": "1. تمثيل البيانات جوه وحدة النظام (Data Representation)"
+      },
+      {
+        "type": "paragraph",
+        "dir": "rtl",
+        "text": "الكمبيوتر الرقمي (Digital Computer) مش بيفهم غير حالتين اتنين بس: 0 و 1 (off و on). أصغر وحدة بيانات هي الـ Bit، وكل 8 bits مع بعض بيعملوا Byte واحد. وللنصوص بنستخدم ASCII، ولتكبير السعات بنستخدم الوحدات: KB = 1,024 Bytes وبعدها MB, GB, TB, PB, EB, ZB, YB."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "dir": "rtl",
+        "text": "2. البوردة والمعالج (Motherboard & CPU Internal Units)"
+      },
+      {
+        "type": "paragraph",
+        "dir": "rtl",
+        "text": "الـ Motherboard (أو System Board) هي اللوحة الأساسية جوه الـ System Unit وكل القطع والأجهزة بتتوصل بيها. أما الـ CPU (المعالج / Microprocessor) فهو العقل اللي بينفذ أغلب العمليات، وممكن يكون فيه أكتر من نواة (Dual-core = 2 cores، Quad-core = 4 cores). وكل تعليمة بلغة الآلة بتتقسم لتعليمات أصغر اسمها Microcode."
+      },
+      {
+        "type": "bullets",
+        "dir": "rtl",
+        "items": [
+          "Control Unit (وحدة التحكم): بتنسق وتتحكم في كل العمليات جوه المعالج.",
+          "Decode Unit (وحدة فك التشفير): بتترجم التعليمات اللي جت من الـ Prefetch لـ Microcode تفهمها باقي الوحدات.",
+          "ALU (وحدة الحساب والمنطق): بتنفذ العمليات الحسابية الصحيحة (Integer) والمنطقية.",
+          "FPU (وحدة الفاصلة العائمة): مسؤولة عن حسابات الأعداد العشرية (Floating-point).",
+          "Prefetch Unit: بتتوقع وتجيب التعليمات والبيانات القادمة من الكاش أو الـ RAM قبل ما المعالج يحتاجها.",
+          "Bus Interface Unit: البوابة اللي بتدخل وتطلع البيانات بين الـ CPU وباقي الجهاز."
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "info",
+        "dir": "rtl",
+        "title": "Pipelining & Moore's Law (نقطتين أساسيتين في الصح والغلط)",
+        "text": "تقنية الـ Pipelining بتسمح إن تعليمة جديدة تبدأ تتنفذ أول ما اللي قبلها تنتقل للمرحلة التالية، فبتزود عدد الـ Machine Cycles في الثانية. أما Moore's Law فبيقول إن عدد الترانزستورات في المعالج بيتضاعف تقريباً كل 18 شهراً."
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "dir": "rtl",
+        "text": "3. الذاكرة مقابل التخزين والنواقل (Memory, Buses & Ports)"
+      },
+      {
+        "type": "comparison",
+        "dir": "ltr",
+        "title": "Memory Types (الذواكر) — كلها شرائح إلكترونية",
+        "columns": [
+          {
+            "title": "Volatile (متطايرة — بتضيع لما الكهرباء تفصل)",
+            "items": [
+              "RAM (SD-RAM): الذاكرة الرئيسية، بتشيل أجزاء النظام والبرامج الشغالة حالياً",
+              "Registers: أسرع ذاكرة جوه الـ CPU نفسه",
+              "Cache (L1 > L2 > L3): ذاكرة فائقة السرعة جوه أو قريب من المعالج"
+            ]
+          },
+          {
+            "title": "Non-Volatile (غير متطايرة — بتحتفظ بالبيانات)",
+            "items": [
+              "ROM: شرائح للقراءة فقط متخزن عليها بيانات/تعليمات ثابتة",
+              "Flash Memory: غير متطايرة بس ينفع تتمسح وتتبرمج تاني (Firmware / USB)"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "formula",
+        "dir": "ltr",
+        "label": "Bus Throughput (Bandwidth) — عرض نطاق الناقل",
+        "expression": "Bandwidth = Bus Width × Bus Speed"
+      },
+      {
+        "type": "paragraph",
+        "dir": "rtl",
+        "text": "كل مكان في الذاكرة ليه Address (عنوان) وبيشيل غالباً Byte واحد. بالنسبة للمنافذ (Ports): الـ USB هو المعيار الحديث حالياً (بيشغل Plug & Play ويدعم حتى 127 جهاز) وبدّل المنافذ القديمة زي Serial و Parallel؛ منفذ PS/2 للماوس والكيبورد القدام؛ ومنفذ MIDI لتوصيل الآلات الموسيقية مش الطابعات."
+      }
+    ],
+    "formulas": [
+      {
+        "id": "ict-f-bus",
+        "title": "Bus Throughput",
+        "titleAr": "معدل نقل الناقل (Bandwidth)",
+        "expression": "Bandwidth = Bus Width × Bus Speed",
+        "variables": "Bus Width: عدد الأسلاك/الـ bits اللي بتتنقل مع بعض | Bus Speed: سرعة النقل في الثانية",
+        "note": "كل ما الـ Bus كان أعرض وأسرع، كل ما البيانات اللي بتتنقل في نفس الوقت زادت.",
+        "skillId": "ict-system-unit"
+      }
+    ],
+    "errata": [
+      {
+        "id": "ict-err-sh2-imgs",
+        "sourceRef": "Section#4.pdf & Solution (Sheet #2, Q1 #21 & Q3 #10)",
+        "written": "References missing figures",
+        "correct": "Q1 #21 = DIMM RAM memory module; Q3 #10 = USB hub",
+        "note": "الصورتين مش ظاهرين في ملف الـ PDF لكن الإجابتين مؤكدتين في الحل."
+      }
+    ],
+    "workedExamples": [],
+    "questionIds": []
+  },
+  {
+    "id": "ict-lec-3",
+    "moduleId": "ict-mod-1",
+    "title": "Lecture 3: Secondary Storage Systems",
+    "titleAr": "المحاضرة 3: وحدات التخزين الثانوية",
+    "order": 3,
+    "estimatedMinutes": 40,
+    "type": "lecture",
+    "skillIds": ["ict-storage"],
+    "tags": ["HDD", "SSD", "optical", "NTFS", "holographic", "tape", "partitioning"],
+    "isStarterDemo": false,
+    "blocks": [
+      {
+        "type": "heading",
+        "level": 2,
+        "dir": "rtl",
+        "text": "1. خصائص أي نظام تخزين (Storage System Basics)"
+      },
+      {
+        "type": "bullets",
+        "dir": "rtl",
+        "items": [
+          "أي نظام تخزين بيتكون من جزئين: Storage Device (المشغل/القارئ) و Storage Medium (الوسيط اللي البيانات متخزنة عليه فعلاً).",
+          "كل وسائط التخزين الثانوي Non-volatile (غير متطايرة — البيانات بتفضل موجودة حتى بعد قفل الجهاز).",
+          "الوصول للبيانات غالباً Random Access (مباشر لأي مكان فوراً) زي الهارد والـ SSD، وأحياناً Sequential Access (بالترتيب) زي الأشرطة المغناطيسية.",
+          "Logical vs Physical Representation: الشكل الـ Logical هو طريقة عرض الملفات والفولدرات لليوزر، والـ Physical هو طريقة تخزينها الحقيقية على القرص."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "dir": "rtl",
+        "text": "2. مقارنة تقنيات التخزين (Magnetic vs SSD vs Optical)"
+      },
+      {
+        "type": "table",
+        "dir": "ltr",
+        "caption": "ملخص تقنيات التخزين الثانوية وأهم الفروق",
+        "headers": ["Technology (التقنية)", "Key Features (المميزات)", "Access / Laser (الوصول / الليزر)"],
+        "rows": [
+          ["HDD (Magnetic)", "أقراص معدنية؛ متقسمة Tracks → Sectors → Clusters → Cylinders؛ تتوصل غالباً بـ SATA", "Random Access (seek + rotational delay + transfer)"],
+          ["SSD / Flash", "شرائح Flash بدون أجزاء متحركة؛ أسرع، طاقة أقل، ومقاوم للصدمات", "Random Access"],
+          ["CD (650 MB)", "قرص Polycarbonate؛ مسار حلزوني واحد (Pits & Lands)؛ الكتابة اسمها Burning", "Infrared laser (RW: Phase Change)"],
+          ["DVD (4.7 GB)", "نفس الفكرة بسعة أكبر (single-layer)", "Red laser"],
+          ["Blu-ray / BD (25 GB)", "أعلى سعة في الأقراص الضوئية العادية", "Blue-violet laser"],
+          ["Holographic Disc", "تخزين ثلاثي الأبعاد 3D؛ سعة ضخمة جداً", "Splits blue laser into 2 beams"],
+          ["Magnetic Tape", "لأرشفة البيانات والنسخ الاحتياطي Backup", "Sequential Access"]
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "dir": "rtl",
+        "text": "3. التقسيم وأنظمة الملفات (Partitioning & File Systems)"
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "dir": "rtl",
+        "title": "مفاهيم Disk Access Time و Partitioning",
+        "text": "الـ Disk Access Time هو إجمالي الوقت اللي بياخده الهارد للقراءة أو الكتابة (seek time + rotational delay + data movement time). أما الـ Partitioning فهو تقسيم الهارد الواحد لأقراص وهمية مستقلة (Logical Drives زي C: أو Recovery Partition) لزيادة الكفاءة أو تشغيل نظامين تشغيل (Dual boot). ونظام الملفات (FAT, FAT32, NTFS) هو اللي بيحدد حجم الـ Cluster وأقصى حجم للملف والقرص."
+      }
+    ],
+    "formulas": [],
+    "errata": [],
+    "workedExamples": [],
+    "questionIds": []
+  },
+  {
+    "id": "ict-lec-4",
+    "moduleId": "ict-mod-1",
+    "title": "Lecture 4: Input & Output Devices",
+    "titleAr": "المحاضرة 4: أجهزة الإدخال والإخراج",
+    "order": 4,
+    "estimatedMinutes": 40,
+    "type": "lecture",
+    "skillIds": ["ict-io-devices"],
+    "tags": ["keyboard", "mouse", "OCR", "RFID", "QR", "LCD", "OLED", "CRT", "printers"],
+    "isStarterDemo": false,
+    "blocks": [
+      {
+        "type": "heading",
+        "level": 2,
+        "dir": "rtl",
+        "text": "1. أجهزة الإدخال (Input Devices)"
+      },
+      {
+        "type": "bullets",
+        "dir": "rtl",
+        "items": [
+          "Keyboards (لوحات المفاتيح): لإدخال الحروف والأوامر (Alphanumeric, Numeric keypad, Function keys, Arrows).",
+          "Pointing Devices (أجهزة التأشير): الماوس (الضوئي/الليزر بيتتبع الحركة بالضوء مش بكرة زي القديم)، القلم الرقمي Stylus، التابلت الجرافيكي، وTouch Screens.",
+          "Scanners & OCR: السكانر بيحول المستند الورقي لصورة رقمية (دقته بتتقاس بـ dpi)، ومع تقنية OCR بيتحول النص اللي في الصورة لنص قابل للتعديل.",
+          "Barcode & QR Codes: الـ Barcode خطوط بعرض مختلف، والـ QR code مصفوفة ثنائية الأبعاد (2D).",
+          "RFID Tags: بتستخدم موجات الراديو لتخزين ونقل البيانات — الميزة إن الـ Tag محتاج يكون جوه المدى (Range) بس، مش لازم Line of sight قدام القارئ.",
+          "Digital Cameras & Biometrics: في الكاميرات ركّز على Optical Zoom (بعدسات ومن غير فقدان جودة) مش Digital Zoom؛ وأجهزة الـ Biometrics بتتحقق من هوية الشخص بصفة حيوية فريدة (بصمة/عين)."
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "dir": "rtl",
+        "text": "2. مقارنة الشاشات والطابعات (Displays & Printers Comparison)"
+      },
+      {
+        "type": "comparison",
+        "dir": "ltr",
+        "title": "Displays (Soft Copy / عرض مؤقت) vs Printers (Hard Copy / مطبوع)",
+        "columns": [
+          {
+            "title": "Displays (الشاشات — Soft Copy)",
+            "items": [
+              "CRT: إشارات تناظرية (Analog) بتضرب شاشة فوسفورية",
+              "LCD: بلورات سائلة (Liquid Crystals) وبتحتاج Backlighting",
+              "OLED: طبقات عضوية بتنور لوحدها عند مرور تيار (بدون Backlight وأقل استهلاكاً للطاقة)",
+              "E-paper: رفيعة وعاكسة شبه الورق الحقيقي"
+            ]
+          },
+          {
+            "title": "Printers (الطابعات — Hard Copy)",
+            "items": [
+              "Impact (تصادمية): زي Dot-matrix (بتلمس الورق وبتستخدم ورق متصل)",
+              "Nonimpact (غير تصادمية): زي Ink-jet (بترش حبر) وLaser (الأكثر انتشاراً في الشغل)",
+              "جودة الطباعة: dpi (resolution) | سرعة الطباعة: ppm (pages per minute)"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "info",
+        "dir": "rtl",
+        "title": "أجهزة الصوت (Audio Input / Output)",
+        "text": "إدخال الصوت بيكون بالمايكروفون ومع أنظمة Speech Recognition يتحول لكلمات مكتوبة؛ وإخراج الصوت الأشهر هو الـ Computer Speakers والسماعات (Headset = سماعات رأس ومعاها مايك)."
+      }
+    ],
+    "formulas": [],
+    "errata": [
+      {
+        "id": "ict-err-sh7-q1-8",
+        "sourceRef": "Section#5 - solution .pdf (Sheet #7, Q1 #8)",
+        "written": "F, printer - scanners",
+        "correct": "F — Monitors produce soft copy; printers produce hard copy.",
+        "note": "التصحيح المكتوب في ملف الحل غلط؛ الصح التبديل بين soft copy و hard copy."
+      }
+    ],
+    "workedExamples": [],
+    "questionIds": []
+  }
+]
               ]
             },
             {
