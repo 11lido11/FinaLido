@@ -53,14 +53,14 @@ export const MASCOT_COMMENTS = {
   },
   clapStreak: {
     ar: [
-      'تمام تمام، خدت بالي!',
+      'دا انت مذاكر بقا !',
       'اتنين ورا بعض.. شكلها جد!',
       'تسقيفة ليك، مكملين!',
       'أهو ده الكلام، اتنين صح!',
       'التركيز اشتغل رسمي!',
     ],
     en: [
-      'Oh, I see you! Two in a row!',
+      'Oh, you actually studied!',
       'Nice! Back-to-back clean hits!',
       'Clapping for that — keep pushing!',
       'Two straight! Focus mode ON.',
@@ -86,7 +86,7 @@ export const MASCOT_COMMENTS = {
   wow: {
     ar: [
       'إيه الجمدان ده؟!',
-      'أنت مذاكر ولا إيه؟!',
+      'لا كده الامتحان هيخاف منك!',
       'عظمة على عظمة!',
       'يا عم اهدى علينا شوية!',
       'ده أنت ناوي تقفّل المادة بجد!',
@@ -215,38 +215,12 @@ export function applyMascotAnswer(
 
   if (!isCorrect) {
     const nextWrongMap: Record<string, number> = { ...state.wrongCountBySkill };
-    let skillWrongCount = 0;
     if (normalizedSkillId) {
-      skillWrongCount = (nextWrongMap[normalizedSkillId] ?? 0) + 1;
-      nextWrongMap[normalizedSkillId] = skillWrongCount;
+      nextWrongMap[normalizedSkillId] = (nextWrongMap[normalizedSkillId] ?? 0) + 1;
     }
 
-    if (normalizedSkillId && skillWrongCount >= 2) {
-      const picked = pickComment(
-        'alert',
-        lang,
-        state.shownCategories,
-        state.lastCommentByCategory,
-        rng
-      );
-      return {
-        nextState: {
-          mode: 'alert',
-          streak: 0,
-          wrongCountBySkill: nextWrongMap,
-          activeSkillId: normalizedSkillId,
-          messagePoolKey: 'alert',
-          messageIndex: picked.index,
-          message: picked.comment,
-          messageKey: `alert-${picked.index}-${nextTick}`,
-          reactionTick: nextTick,
-          shownCategories: picked.shownCategories,
-          lastCommentByCategory: picked.lastCommentByCategory,
-        },
-        autoSleepMs: null,
-      };
-    }
-
+    // Separate RemediationModal (with lido-alert.png) handles the 2-mistakes warning,
+    // so the floating corner mascot always returns quietly to sleep on any wrong answer.
     return {
       nextState: {
         mode: 'sleep',

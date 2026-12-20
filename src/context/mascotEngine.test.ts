@@ -87,32 +87,41 @@ test('correct streak progresses sleep -> notice (4500) -> clapStreak (4500) -> w
   assert.equal(res.nextState.streak, 5);
   assert.notEqual(res.nextState.message, wowMsg4);
   assert.equal(res.nextState.reactionTick, tick3 + 2);
+  assert.ok((MASCOT_COMMENTS.wow.ar as readonly string[]).includes('لا كده الامتحان هيخاف منك!'));
+  assert.ok(!(MASCOT_COMMENTS.wow.ar as readonly string[]).includes('أنت مذاكر ولا إيه؟!'));
 });
 
-test('wrong answer resets streak, 1st miss sleeps, 2nd miss same skill alerts with no auto-sleep, correct recovers with clapMastery', () => {
+test('wrong answer resets streak, returns floating mascot immediately to sleep (even on 2nd miss since RemediationModal alerts), and correct recovers with clapMastery', () => {
   let state = createInitialMascotState();
 
-  // Build streak 1 first
+  // Build streak 3 first (wow)
   state = applyMascotAnswer(state, true, 'skill-x', 'en').nextState;
-  assert.equal(state.streak, 1);
+  state = applyMascotAnswer(state, true, 'skill-x', 'en').nextState;
+  assert.equal(state.message, 'Oh, you actually studied!');
+  state = applyMascotAnswer(state, true, 'skill-x', 'en').nextState;
+  assert.equal(state.mode, 'wow');
+  assert.equal(state.streak, 3);
+  const wowTick = state.reactionTick;
 
-  // 1st wrong on skill-y -> sleep, streak 0
+  // 1st wrong on skill-y -> immediately sleep, streak 0, reactionTick incremented
   let res = applyMascotAnswer(state, false, 'skill-y', 'en');
   assert.equal(res.nextState.mode, 'sleep');
   assert.equal(res.nextState.streak, 0);
   assert.equal(res.nextState.message, null);
   assert.equal(res.nextState.activeSkillId, null);
   assert.equal(res.nextState.wrongCountBySkill['skill-y'], 1);
+  assert.equal(res.nextState.reactionTick, wowTick + 1);
   assert.equal(res.autoSleepMs, null);
   state = res.nextState;
 
-  // 2nd wrong on skill-y -> alert, stays visible (autoSleepMs === null)
+  // 2nd wrong on skill-y -> floating mascot stays quietly in sleep while wrongCount tracks 2
   res = applyMascotAnswer(state, false, 'skill-y', 'en');
-  assert.equal(res.nextState.mode, 'alert');
+  assert.equal(res.nextState.mode, 'sleep');
   assert.equal(res.nextState.streak, 0);
-  assert.equal(res.nextState.activeSkillId, 'skill-y');
-  assert.equal(res.nextState.message, MASCOT_COMMENTS.alert.en[0]);
+  assert.equal(res.nextState.activeSkillId, null);
+  assert.equal(res.nextState.message, null);
   assert.equal(res.nextState.wrongCountBySkill['skill-y'], 2);
+  assert.equal(res.nextState.reactionTick, wowTick + 2);
   assert.equal(res.autoSleepMs, null);
   state = res.nextState;
 
@@ -126,12 +135,19 @@ test('wrong answer resets streak, 1st miss sleeps, 2nd miss same skill alerts wi
   assert.equal(res.autoSleepMs, 5000);
   state = res.nextState;
 
-  // Next correct on a clean skill -> streak === 2 -> clapStreak
-  res = applyMascotAnswer(state, true, 'skill-z', 'en');
+  // Next correct on a clean skill -> streak === 2 -> clapStreak (subsequent trigger picks randomly from pool)
+  res = applyMascotAnswer(state, true, 'skill-z', 'ar');
   assert.equal(res.nextState.mode, 'clap');
   assert.equal(res.nextState.streak, 2);
-  assert.equal(res.nextState.message, MASCOT_COMMENTS.clapStreak.en[0]);
+  assert.ok((MASCOT_COMMENTS.clapStreak.ar as readonly string[]).includes(res.nextState.message ?? ''));
   assert.equal(res.autoSleepMs, 4500);
+
+  // Fresh AR session verifies exact first clapStreak AR primary comment
+  let arState = createInitialMascotState();
+  arState = applyMascotAnswer(arState, true, 's1', 'ar').nextState;
+  arState = applyMascotAnswer(arState, true, 's2', 'ar').nextState;
+  assert.equal(arState.mode, 'clap');
+  assert.equal(arState.message, 'دا انت مذاكر بقا !');
 });
 
 test('wrong answer with no skillId resets streak and goes to sleep safely', () => {
