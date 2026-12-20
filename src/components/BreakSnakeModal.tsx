@@ -1,0 +1,813 @@
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react';
+import { createPortal } from 'react-dom';
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  Clock,
+  Pause,
+  Play,
+  RotateCcw,
+  Trophy,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react';
+import {
+  BREAK_NUDGE_SECONDS,
+  SNAKE_GRID_SIZE,
+  createInitialSnake,
+  enqueueDirection,
+  formatBreakTimer,
+  getTickIntervalMs,
+  loadSnakeHighScore,
+  saveSnakeHighScore,
+  spawnFoodOnFreeTile,
+  stepSnake,
+  type GridPoint,
+  type SnakeDirection,
+  type SnakeFood,
+} from '../engine/snakeEngine';
+import { useAnimatedMount } from '../hooks/useAnimatedMount';
+import { useLanguage } from '../i18n/LanguageContext';
+
+interface BreakSnakeModalProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+type GamePhase = 'start' | 'playing' | 'paused' | 'gameover';
+
+const GAME_OVER_LINES = {
+  ar: [
+    'خسرت؟ طب يلا نرجع للمذاكرة بقى',
+    'فصلة لطيفة! جاهز تكمل؟',
+    'أحسن من إنك تفتح تيك توك!',
+    'مخك فاق كده؟ نكمّل فاينل؟',
+  ],
+  en: [
+    'Game over — back to studying?',
+    'Nice reset! Ready to lock in?',
+    'Still better than doomscrolling!',
+    'Brain refreshed? Back to finals!',
+  ],
+} as const;
+
+let snakeAudioCtx: AudioContext | null = null;
+function playBlip(kind: 'eat' | 'over'): void {
+  try {
+    if (typeof window === 'undefined') return;
+    const Ctor =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Ctor) return;
+    if (!snakeAudioCtx || snakeAudioCtx.state === 'closed') {
+      snakeAudioCtx = new Ctor();
+    }
+    if (snakeAudioCtx.state === 'suspended') {
+      void snakeAudioCtx.resume().catch(() => {});
+    }
+    const now = snakeAudioCtx.currentTime;
+    const osc = snakeAudioCtx.createOscillator();
+    const gain = snakeAudioCtx.createGain();
+    if (kind === 'eat') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(780, now + 0.07);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+      osc.connect(gain);
+      gain.connect(snakeAudioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    } else {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.exponentialRampToValueAtTime(110, now + 0.22);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+      osc.connect(gain);
+      gain.connect(snakeAudioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.26);
+    }
+  } catch {
+    // Never throw if audio is blocked or unsupported
+  }
+}
+
+function drawRoundedRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number
+) {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+}
+
+export function BreakSnakeModal({ open, onClose }: BreakSnakeModalProps) {
+  const { lang, isRTL } = useLanguage();
+  const { rendered, closing } = useAnimatedMount(open, 180);
+
+  const [phase, setPhase] = useState<GamePhase>('start');
+  const [score, setScore] = useState(0);
+  const [highScore, setHighScore] = useState(() => loadSnakeHighScore());
+  const [isNewHigh, setIsNewHigh] = useState(false);
+  const [soundOn, setSoundOn] = useState(true);
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [gameOverLineIdx, setGameOverLineIdx] = useState(0);
+
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const snakeRef = useRef<GridPoint[]>(createInitialSnake());
+  const directionRef = useRef<SnakeDirection>('right');
+  const queueRef = useRef<SnakeDirection[]>([]);
+  const foodRef = useRef<SnakeFood | null>(spawnFoodOnFreeTile(snakeRef.current));
+  const scoreRef = useRef(0);
+  const highScoreRef = useRef(highScore);
+  const soundOnRef = useRef(soundOn);
+  const phaseRef = useRef<GamePhase>('start');
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const tickTimerRef = useRef<number | null>(null);
+  const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    highScoreRef.current = highScore;
+  }, [highScore]);
+
+  useEffect(() => {
+    soundOnRef.current = soundOn;
+  }, [soundOn]);
+
+  useEffect(() => {
+    phaseRef.current = phase;
+  }, [phase]);
+
+  const stopLoop = useCallback(() => {
+    if (tickTimerRef.current !== null) {
+      window.clearTimeout(tickTimerRef.current);
+      tickTimerRef.current = null;
+    }
+  }, []);
+
+  const drawBoard = useCallback((pulseTime = 0) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const cssSize = Math.max(180, Math.round(rect.width || 340));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetW = Math.round(cssSize * dpr);
+    const targetH = Math.round(cssSize * dpr);
+
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Deep obsidian board background
+    ctx.fillStyle = '#060b14';
+    ctx.fillRect(0, 0, cssSize, cssSize);
+
+    const cell = cssSize / SNAKE_GRID_SIZE;
+
+    // Subtle Dark-Tech grid lines & intersection dots
+    ctx.strokeStyle = 'rgba(34, 211, 238, 0.055)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let i = 1; i < SNAKE_GRID_SIZE; i += 1) {
+      const pos = Math.round(i * cell) + 0.5;
+      ctx.moveTo(pos, 0);
+      ctx.lineTo(pos, cssSize);
+      ctx.moveTo(0, pos);
+      ctx.lineTo(cssSize, pos);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(34, 211, 238, 0.09)';
+    for (let y = 1; y < SNAKE_GRID_SIZE; y += 2) {
+      for (let x = 1; x < SNAKE_GRID_SIZE; x += 2) {
+        ctx.fillRect(x * cell - 1, y * cell - 1, 2, 2);
+      }
+    }
+
+    // Glowing pulsing food orb
+    const food = foodRef.current;
+    if (food) {
+      const pulse = 0.88 + 0.14 * Math.sin(pulseTime / 210);
+      const cx = food.x * cell + cell / 2;
+      const cy = food.y * cell + cell / 2;
+      const r = cell * 0.34 * pulse;
+
+      ctx.save();
+      ctx.shadowColor = food.color;
+      ctx.shadowBlur = 14 * pulse;
+      ctx.fillStyle = food.color;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+      ctx.beginPath();
+      ctx.arc(cx - r * 0.28, cy - r * 0.28, r * 0.24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Snake segments (Cyan -> Emerald neon gradient)
+    const snake = snakeRef.current;
+    const len = snake.length;
+    ctx.save();
+    for (let i = len - 1; i >= 0; i -= 1) {
+      const seg = snake[i];
+      const t = len <= 1 ? 0 : i / (len - 1);
+      // Interpolate #22d3ee (34,211,238) -> #10b981 (16,185,129)
+      const rr = Math.round(34 + (16 - 34) * t);
+      const gg = Math.round(211 + (185 - 211) * t);
+      const bb = Math.round(238 + (129 - 238) * t);
+
+      const pad = i === 0 ? 1.2 : 1.8;
+      const sx = seg.x * cell + pad;
+      const sy = seg.y * cell + pad;
+      const sw = cell - pad * 2;
+      const sh = cell - pad * 2;
+
+      ctx.shadowColor = `rgba(${rr}, ${gg}, ${bb}, ${i === 0 ? 0.55 : 0.28})`;
+      ctx.shadowBlur = i === 0 ? 10 : 6;
+      ctx.fillStyle = `rgb(${rr}, ${gg}, ${bb})`;
+      drawRoundedRect(ctx, sx, sy, sw, sh, i === 0 ? cell * 0.34 : cell * 0.28);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Two tiny eyes on the head facing current travel direction
+    if (snake.length > 0) {
+      const head = snake[0];
+      const dir = directionRef.current;
+      const cx = head.x * cell + cell / 2;
+      const cy = head.y * cell + cell / 2;
+      const offset = cell * 0.19;
+      const forward = cell * 0.17;
+      let e1 = { x: cx, y: cy };
+      let e2 = { x: cx, y: cy };
+      if (dir === 'right') {
+        e1 = { x: cx + forward, y: cy - offset };
+        e2 = { x: cx + forward, y: cy + offset };
+      } else if (dir === 'left') {
+        e1 = { x: cx - forward, y: cy - offset };
+        e2 = { x: cx - forward, y: cy + offset };
+      } else if (dir === 'up') {
+        e1 = { x: cx - offset, y: cy - forward };
+        e2 = { x: cx + offset, y: cy - forward };
+      } else {
+        e1 = { x: cx - offset, y: cy + forward };
+        e2 = { x: cx + offset, y: cy + forward };
+      }
+
+      const eyeR = Math.max(1.8, cell * 0.11);
+      const pupilR = Math.max(0.9, eyeR * 0.5);
+      for (const eye of [e1, e2]) {
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.arc(eye.x, eye.y, eyeR, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#060b14';
+        ctx.beginPath();
+        ctx.arc(eye.x, eye.y, pupilR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }, []);
+
+  const resetRoundState = useCallback(() => {
+    const initSnake = createInitialSnake();
+    snakeRef.current = initSnake;
+    directionRef.current = 'right';
+    queueRef.current = [];
+    foodRef.current = spawnFoodOnFreeTile(initSnake);
+    scoreRef.current = 0;
+    setScore(0);
+    setIsNewHigh(false);
+    drawBoard(performance.now());
+  }, [drawBoard]);
+
+  const startGame = useCallback(() => {
+    stopLoop();
+    resetRoundState();
+    setPhase('playing');
+  }, [resetRoundState, stopLoop]);
+
+  const togglePause = useCallback(() => {
+    if (phaseRef.current === 'playing') {
+      stopLoop();
+      setPhase('paused');
+    } else if (phaseRef.current === 'paused') {
+      setPhase('playing');
+    }
+  }, [stopLoop]);
+
+  const queueDirection = useCallback((dir: SnakeDirection) => {
+    if (phaseRef.current !== 'playing') return;
+    queueRef.current = enqueueDirection(directionRef.current, queueRef.current, dir);
+  }, []);
+
+  // Reset cleanly whenever modal opens/closes
+  useEffect(() => {
+    if (open) {
+      stopLoop();
+      const loadedHigh = loadSnakeHighScore();
+      setHighScore(loadedHigh);
+      highScoreRef.current = loadedHigh;
+      setElapsedSeconds(0);
+      setPhase('start');
+      resetRoundState();
+    } else {
+      stopLoop();
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    }
+  }, [open, resetRoundState, stopLoop]);
+
+  // Subtle pulsing render loop while modal is visible
+  useEffect(() => {
+    if (!rendered || !open) return;
+    const render = (time: number) => {
+      drawBoard(time);
+      rafRef.current = window.requestAnimationFrame(render);
+    };
+    rafRef.current = window.requestAnimationFrame(render);
+    return () => {
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+  }, [rendered, open, drawBoard]);
+
+  // Game tick loop (only while phase === 'playing' and modal is open)
+  useEffect(() => {
+    if (!open || phase !== 'playing') {
+      stopLoop();
+      return;
+    }
+
+    const scheduleNext = () => {
+      tickTimerRef.current = window.setTimeout(() => {
+        if (phaseRef.current !== 'playing') return;
+
+        const result = stepSnake(
+          snakeRef.current,
+          directionRef.current,
+          queueRef.current,
+          foodRef.current,
+          SNAKE_GRID_SIZE
+        );
+
+        directionRef.current = result.direction;
+        queueRef.current = result.directionQueue;
+
+        if (result.gameOver) {
+          stopLoop();
+          if (soundOnRef.current) playBlip('over');
+          if (scoreRef.current > highScoreRef.current) {
+            const saved = saveSnakeHighScore(scoreRef.current);
+            highScoreRef.current = saved;
+            setHighScore(saved);
+            setIsNewHigh(true);
+          }
+          setGameOverLineIdx(Math.floor(Math.random() * GAME_OVER_LINES.en.length));
+          setPhase('gameover');
+          return;
+        }
+
+        snakeRef.current = result.snake;
+
+        if (result.ateFood) {
+          const nextScore = scoreRef.current + 1;
+          scoreRef.current = nextScore;
+          setScore(nextScore);
+          if (soundOnRef.current) playBlip('eat');
+
+          if (nextScore > highScoreRef.current) {
+            const saved = saveSnakeHighScore(nextScore);
+            highScoreRef.current = saved;
+            setHighScore(saved);
+            setIsNewHigh(true);
+          }
+
+          const nextFood = spawnFoodOnFreeTile(snakeRef.current, SNAKE_GRID_SIZE);
+          foodRef.current = nextFood;
+          if (!nextFood) {
+            stopLoop();
+            setGameOverLineIdx(Math.floor(Math.random() * GAME_OVER_LINES.en.length));
+            setPhase('gameover');
+            return;
+          }
+        }
+
+        drawBoard(performance.now());
+        scheduleNext();
+      }, getTickIntervalMs(scoreRef.current));
+    };
+
+    scheduleNext();
+    return stopLoop;
+  }, [open, phase, drawBoard, stopLoop]);
+
+  // Break elapsed timer (counts while actively playing)
+  useEffect(() => {
+    if (!open || phase !== 'playing') return;
+    const id = window.setInterval(() => {
+      setElapsedSeconds((s) => s + 1);
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [open, phase]);
+
+  // Auto-pause when tab becomes hidden
+  useEffect(() => {
+    if (!open) return;
+    const onVisibility = () => {
+      if (document.hidden && phaseRef.current === 'playing') {
+        stopLoop();
+        setPhase('paused');
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, [open, stopLoop]);
+
+  // Keyboard controls (active ONLY while modal is open)
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const key = e.key;
+      const lower = key.toLowerCase();
+
+      if (key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (
+        key === 'ArrowUp' ||
+        key === 'ArrowDown' ||
+        key === 'ArrowLeft' ||
+        key === 'ArrowRight' ||
+        key === ' '
+      ) {
+        e.preventDefault();
+      }
+
+      if (key === 'Enter') {
+        if (phaseRef.current === 'start' || phaseRef.current === 'gameover') {
+          e.preventDefault();
+          startGame();
+        }
+        return;
+      }
+
+      if (key === ' ' || lower === 'p') {
+        if (phaseRef.current === 'playing' || phaseRef.current === 'paused') {
+          e.preventDefault();
+          togglePause();
+        }
+        return;
+      }
+
+      if (key === 'ArrowUp' || lower === 'w') queueDirection('up');
+      else if (key === 'ArrowDown' || lower === 's') queueDirection('down');
+      else if (key === 'ArrowLeft' || lower === 'a') queueDirection('left');
+      else if (key === 'ArrowRight' || lower === 'd') queueDirection('right');
+    };
+
+    window.addEventListener('keydown', onKeyDown, { passive: false });
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose, queueDirection, startGame, togglePause]);
+
+  const handleTouchStart = (e: TouchEvent<HTMLCanvasElement>) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLCanvasElement>) => {
+    const start = touchStartRef.current;
+    const touch = e.changedTouches[0];
+    touchStartRef.current = null;
+    if (!start || !touch) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    const threshold = 22;
+    if (Math.abs(dx) < threshold && Math.abs(dy) < threshold) return;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      queueDirection(dx > 0 ? 'right' : 'left');
+    } else {
+      queueDirection(dy > 0 ? 'down' : 'up');
+    }
+  };
+
+  if (!rendered) return null;
+
+  const isFiveMinNudge = elapsedSeconds >= BREAK_NUDGE_SECONDS;
+  const gameOverLine = GAME_OVER_LINES[lang][gameOverLineIdx] ?? GAME_OVER_LINES[lang][0];
+
+  return createPortal(
+    <div
+      dir={isRTL ? 'rtl' : 'ltr'}
+      data-testid="break-snake-modal"
+      className={`fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/80 backdrop-blur-md ${
+        closing ? 'animate-modal-backdrop-out' : 'animate-modal-backdrop-in'
+      }`}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="break-snake-title"
+    >
+      <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
+
+      <div
+        className={`relative z-10 w-full max-w-[420px] rounded-2xl border border-cyan-500/25 bg-[#0B1220]/96 backdrop-blur-xl shadow-2xl shadow-black/75 overflow-hidden ${
+          closing ? 'animate-modal-spring-out' : 'animate-modal-spring-in'
+        }`}
+      >
+        <div className="p-3.5 sm:p-4 space-y-2.5 sm:space-y-3">
+          {/* Header */}
+          <div className="flex items-center justify-between gap-2">
+            <h2
+              id="break-snake-title"
+              className="text-sm sm:text-base font-bold text-[#F8FAFC] tracking-tight"
+            >
+              {lang === 'ar' ? 'فصلة سريعة • Snake' : 'Quick Break • Snake'}
+            </h2>
+
+            <div className="flex items-center gap-1.5 shrink-0">
+              {(phase === 'playing' || phase === 'paused') && (
+                <button
+                  type="button"
+                  onClick={togglePause}
+                  aria-label={
+                    phase === 'paused'
+                      ? lang === 'ar'
+                        ? 'كمّل لعب'
+                        : 'Resume'
+                      : lang === 'ar'
+                      ? 'إيقاف مؤقت'
+                      : 'Pause'
+                  }
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-white/[0.1] bg-[#070B14]/85 text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-cyan-400/50 transition-colors cursor-pointer"
+                >
+                  {phase === 'paused' ? (
+                    <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                  ) : (
+                    <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                  )}
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setSoundOn((s) => !s)}
+                aria-label={
+                  soundOn
+                    ? lang === 'ar'
+                      ? 'كتم الصوت'
+                      : 'Mute sound'
+                    : lang === 'ar'
+                    ? 'تشغيل الصوت'
+                    : 'Enable sound'
+                }
+                aria-pressed={soundOn}
+                className={`inline-flex items-center justify-center w-8 h-8 rounded-lg border transition-colors cursor-pointer ${
+                  soundOn
+                    ? 'border-cyan-500/30 bg-[#070B14]/85 text-[#22D3EE] hover:border-cyan-400/60'
+                    : 'border-white/[0.08] bg-[#070B14]/65 text-[#64748B] hover:text-[#CBD5E1]'
+                }`}
+              >
+                {soundOn ? (
+                  <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
+                ) : (
+                  <VolumeX className="w-3.5 h-3.5" aria-hidden="true" />
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={lang === 'ar' ? 'إغلاق' : 'Close'}
+                className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-white/[0.1] bg-[#070B14]/85 text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.25] transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          {/* Compact HUD Stats */}
+          <div className="grid grid-cols-3 gap-2 text-center">
+            <div className="rounded-xl border border-white/[0.08] bg-[#060b14]/90 px-2 py-1.5">
+              <p className="text-[10px] font-medium text-[#94A3B8]">
+                {lang === 'ar' ? 'السكور' : 'Score'}
+              </p>
+              <p
+                data-testid="snake-score"
+                className="ltr-isolate font-mono text-sm font-bold text-[#22D3EE] tabular-nums"
+              >
+                {score}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-white/[0.08] bg-[#060b14]/90 px-2 py-1.5">
+              <p className="inline-flex items-center justify-center gap-1 text-[10px] font-medium text-[#94A3B8]">
+                <Trophy className="w-2.5 h-2.5 text-[#FBBF24]" aria-hidden="true" />
+                <span>{lang === 'ar' ? 'أعلى سكور' : 'Best'}</span>
+              </p>
+              <p
+                data-testid="snake-best"
+                className="ltr-isolate font-mono text-sm font-bold text-[#FBBF24] tabular-nums"
+              >
+                {highScore}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-white/[0.08] bg-[#060b14]/90 px-2 py-1.5">
+              <p className="inline-flex items-center justify-center gap-1 text-[10px] font-medium text-[#94A3B8]">
+                <Clock className="w-2.5 h-2.5 text-[#10B981]" aria-hidden="true" />
+                <span>{lang === 'ar' ? 'الوقت' : 'Break'}</span>
+              </p>
+              <p className="ltr-isolate font-mono text-sm font-bold text-[#E2E8F0] tabular-nums">
+                {formatBreakTimer(elapsedSeconds)}
+              </p>
+            </div>
+          </div>
+
+          {/* 5-Minute Non-Blocking Break Nudge */}
+          {isFiveMinNudge && (
+            <div className="rounded-full border border-amber-500/35 bg-amber-500/12 px-3 py-1 text-center text-[11px] font-semibold text-amber-300">
+              {lang === 'ar'
+                ? 'فصلت 5 دقايق.. نرجع نلمّ المنهج؟'
+                : '5 min break hit — back to the grind?'}
+            </div>
+          )}
+
+          {/* Canvas Container */}
+          <div className="relative max-w-[330px] sm:max-w-[360px] w-full aspect-square mx-auto rounded-xl border border-cyan-500/30 bg-[#060b14] overflow-hidden shadow-[0_0_28px_-12px_rgba(34,211,238,0.45)]">
+            <canvas
+              ref={canvasRef}
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              className="block w-full h-full touch-none select-none"
+              style={{ touchAction: 'none' }}
+              aria-label={lang === 'ar' ? 'لوحة لعبة الثعبان' : 'Snake game board'}
+            />
+
+            {/* Start Overlay */}
+            {phase === 'start' && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#060b14]/65 backdrop-blur-[2px] p-4 text-center">
+                <p className="text-xs text-[#CBD5E1] max-w-[230px] leading-relaxed">
+                  {lang === 'ar'
+                    ? 'استخدم الأسهم أو WASD، أو اسحب على الشاشة للتحكم.'
+                    : 'Use Arrow keys / WASD, or swipe on the board to steer.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={startGame}
+                  className="btn-primary-tech active:scale-[0.97] inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold cursor-pointer"
+                >
+                  <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+                  <span>{lang === 'ar' ? 'ابدأ الفصلة' : 'Start'}</span>
+                </button>
+              </div>
+            )}
+
+            {/* Paused Overlay */}
+            {phase === 'paused' && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#060b14]/72 backdrop-blur-[3px] p-4 text-center">
+                <p className="text-sm font-bold text-[#F8FAFC]">
+                  {lang === 'ar' ? 'اللعبة واقفة مؤقتاً' : 'Paused'}
+                </p>
+                <button
+                  type="button"
+                  onClick={togglePause}
+                  className="btn-primary-tech active:scale-[0.97] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer"
+                >
+                  <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+                  <span>{lang === 'ar' ? 'كمّل لعب' : 'Resume'}</span>
+                </button>
+              </div>
+            )}
+
+            {/* Game Over Overlay */}
+            {phase === 'gameover' && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#060b14]/82 backdrop-blur-[3px] p-4 text-center">
+                {isNewHigh && (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/50 bg-amber-500/20 px-3 py-0.5 text-[11px] font-bold text-amber-200">
+                    <Trophy className="w-3 h-3" aria-hidden="true" />
+                    <span>{lang === 'ar' ? 'رقم قياسي جديد!' : 'New High Score!'}</span>
+                  </span>
+                )}
+
+                <div className="space-y-1">
+                  <p className="ltr-isolate font-mono text-2xl font-extrabold text-[#22D3EE] tabular-nums">
+                    {score}
+                  </p>
+                  <p className="text-[11px] text-[#94A3B8] tabular-nums">
+                    {lang === 'ar' ? `أعلى سكور: ${highScore}` : `Best: ${highScore}`}
+                  </p>
+                </div>
+
+                <p className="text-xs font-medium text-[#E2E8F0] max-w-[240px] leading-relaxed">
+                  {gameOverLine}
+                </p>
+
+                <div className="grid grid-cols-2 gap-2 w-full max-w-[280px] pt-1">
+                  <button
+                    type="button"
+                    onClick={startGame}
+                    className="btn-primary-tech active:scale-[0.97] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer whitespace-nowrap"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{lang === 'ar' ? 'العب تاني' : 'Play Again'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="active:scale-[0.97] inline-flex items-center justify-center px-3 py-2 rounded-xl text-xs font-semibold border border-white/[0.14] bg-slate-900/90 text-[#E2E8F0] hover:border-cyan-400/50 transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    {lang === 'ar' ? 'رجّعني للمذاكرة' : 'Back to Studying'}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Mobile D-Pad Controls (compact cross layout for thumb play) */}
+          <div
+            dir="ltr"
+            className="md:hidden flex flex-col items-center gap-1.5 pt-0.5 select-none"
+            aria-label={lang === 'ar' ? 'أزرار التحكم' : 'Directional controls'}
+          >
+            <button
+              type="button"
+              onClick={() => queueDirection('up')}
+              aria-label={lang === 'ar' ? 'أعلى' : 'Up'}
+              className="w-11 h-10 rounded-xl border border-cyan-500/25 bg-slate-900/80 text-cyan-200 active:bg-cyan-500/25 active:scale-95 flex items-center justify-center cursor-pointer"
+            >
+              <ArrowUp className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => queueDirection('left')}
+                aria-label={lang === 'ar' ? 'يسار' : 'Left'}
+                className="w-11 h-10 rounded-xl border border-cyan-500/25 bg-slate-900/80 text-cyan-200 active:bg-cyan-500/25 active:scale-95 flex items-center justify-center cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => queueDirection('down')}
+                aria-label={lang === 'ar' ? 'أسفل' : 'Down'}
+                className="w-11 h-10 rounded-xl border border-cyan-500/25 bg-slate-900/80 text-cyan-200 active:bg-cyan-500/25 active:scale-95 flex items-center justify-center cursor-pointer"
+              >
+                <ArrowDown className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => queueDirection('right')}
+                aria-label={lang === 'ar' ? 'يمين' : 'Right'}
+                className="w-11 h-10 rounded-xl border border-cyan-500/25 bg-slate-900/80 text-cyan-200 active:bg-cyan-500/25 active:scale-95 flex items-center justify-center cursor-pointer"
+              >
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          {/* Subtle desktop keyboard hint */}
+          <p className="hidden md:block text-center text-[10px] text-[#64748B]">
+            {lang === 'ar'
+              ? 'الأسهم / WASD للتحكم · Space أو P للإيقاف المؤقت · Esc للإغلاق'
+              : 'Arrows / WASD to move · Space or P to pause · Esc to close'}
+          </p>
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
+}

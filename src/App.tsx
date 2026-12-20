@@ -5,6 +5,7 @@ import {
   CalendarDays,
   ChevronRight,
   Cpu,
+  Gamepad2,
   Home,
   Menu,
   Search,
@@ -44,6 +45,7 @@ import { RemediationModal } from './components/RemediationModal';
 import { SettingsDrawer } from './components/SettingsDrawer';
 import { ToastContainer, type ToastItem } from './components/Toast';
 import { LidoMascot } from './components/LidoMascot';
+import { BreakSnakeModal } from './components/BreakSnakeModal';
 import { HomePage } from './pages/HomePage';
 import { SubjectPage } from './pages/SubjectPage';
 import { LecturePage } from './pages/LecturePage';
@@ -71,6 +73,7 @@ export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [creatorOpen, setCreatorOpen] = useState(false);
+  const [breakOpen, setBreakOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [celebrationKey, setCelebrationKey] = useState(0);
   const [remediation, setRemediation] = useState<RemediationState>({
@@ -610,6 +613,17 @@ export default function App() {
               <Sparkles className="w-3 h-3" aria-hidden="true" />
               <span>{t.footer.creatorLink}</span>
             </button>
+
+            {route.name !== 'exam' && (
+              <button
+                type="button"
+                onClick={() => setBreakOpen(true)}
+                className="inline-flex items-center gap-1.5 bg-slate-900/70 border border-cyan-500/25 text-cyan-200/90 hover:border-cyan-400/60 hover:bg-slate-800/80 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-all cursor-pointer whitespace-nowrap"
+              >
+                <Gamepad2 className="w-3.5 h-3.5 text-cyan-300 shrink-0" aria-hidden="true" />
+                <span>{isRTL ? 'عايز أفصل شوية' : 'Take a Break'}</span>
+              </button>
+            )}
           </div>
 
           <p className="leading-relaxed">{t.footer.tagline}</p>
@@ -675,6 +689,7 @@ export default function App() {
       />
 
       <CreatorModal open={creatorOpen} onClose={() => setCreatorOpen(false)} />
+      <BreakSnakeModal open={breakOpen} onClose={() => setBreakOpen(false)} />
 
       <MobileBottomSheet
         open={mobileSheetOpen}
