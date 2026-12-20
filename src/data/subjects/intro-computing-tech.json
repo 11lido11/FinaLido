@@ -626,21 +626,270 @@
       "order": 2,
       "description": "Covers Lecture 5 (Number Systems), Lecture 6 (Arithmetic & 2's Complement), and Sheets #6 (2019/2020) & #4 (2025/2026).",
       "lessons": [
-        {
-          "id": "ict-lec-5",
-          "moduleId": "ict-mod-2",
-          "title": "Lecture 5: Data Representation & Number Systems",
-          "titleAr": "المحاضرة 5: تمثيل البيانات والأنظمة العددية",
-          "order": 5,
-          "estimatedMinutes": 50,
-          "type": "lecture",
-          "skillIds": ["ict-number-systems"],
-          "tags": ["binary", "octal", "hex", "ASCII", "Unicode", "conversions"],
-          "isStarterDemo": false,
-          "blocks": [
-            { "type": "heading", "level": 2, "text": "Positional Notation & Direct Grouping", "textAr": "التدوين الموضعي والتحويل المباشر" },
-            { "type": "formula", "expression": "(d_{k}...d_1 d_0)_b = Σ d_i × b^i", "label": "Base-b to Decimal", "labelAr": "التحويل إلى عشري" },
-            { "type": "bullets", "ordered": false, "items": ["Binary ↔ Octal: group every 3 bits from the binary point.", "Binary ↔ Hexadecimal: group every 4 bits from the binary point.", "Max unsigned decimal in n bits = 2^n - 1.", "ASCII (7-bit), Extended ASCII (8-bit), ISO-8859, Unicode (up to 32-bit)."] }
+        [
+  {
+    "id": "ict-lec-5",
+    "moduleId": "ict-mod-2",
+    "title": "Lecture 5: Data Representation & Number Systems",
+    "titleAr": "المحاضرة 5: تمثيل البيانات والأنظمة العددية",
+    "order": 5,
+    "estimatedMinutes": 50,
+    "type": "lecture",
+    "skillIds": ["ict-number-systems"],
+    "tags": ["binary", "octal", "hex", "ASCII", "Unicode", "conversions"],
+    "isStarterDemo": false,
+    "blocks": [
+      {
+        "type": "heading",
+        "level": 2,
+        "dir": "rtl",
+        "text": "1. التدوين الموضعي والتحويل للنظام العشري (Positional Notation)"
+      },
+      {
+        "type": "paragraph",
+        "dir": "rtl",
+        "text": "في أي نظام عددي أساسه b، قيمة كل خانة بتعتمد على مكانها (Weight). لتحويل أي رقم من أساس b للعشري (Decimal)، بنضرب كل خانة في b مرفوعة لأس ترتيبها (من اليمين للشمال: 0, 1, 2... وللكسور من الشمال لليمين: -1, -2...)."
+      },
+      {
+        "type": "formula",
+        "dir": "ltr",
+        "label": "Base-b to Decimal — التحويل إلى عشري",
+        "expression": "(d_k ... d_1 d_0)_b = Σ d_i × b^i"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "dir": "rtl",
+        "text": "2. التجميع المباشر وأنظمة الترميز (Grouping & Encoding)"
+      },
+      {
+        "type": "bullets",
+        "dir": "rtl",
+        "items": [
+          "Binary ↔ Octal: قسّم خانات الـ Binary لمجموعات كل مجموعة 3 bits من العلامة (لأن 2^3 = 8).",
+          "Binary ↔ Hexadecimal: قسّم خانات الـ Binary لمجموعات كل مجموعة 4 bits من العلامة (لأن 2^4 = 16).",
+          "أكبر رقم عشري بدون إشارة (Unsigned) في n خانة هو 2^n - 1.",
+          "الترميز النصي: ASCII (7-bit)، Extended ASCII (8-bit)، ISO-8859، وUnicode (حتى 32-bit لدعم اللغات والرموز)."
+        ]
+      },
+      {
+        "type": "callout",
+        "variant": "tip",
+        "dir": "rtl",
+        "title": "خلي بالك في الامتحان",
+        "text": "النظام الثنائي مفيهوش غير 0 و1 فقط؛ أي رقم فيه 2 أو أكبر (زي 01121111) يعتبر Invalid binary number. وفي التحويل لـ Hex ركّز بين الحروف A..F والأرقام (مثلاً B = 11 مش 8)."
+      }
+    ],
+    "formulas": [
+      {
+        "id": "ict-f-max-u",
+        "title": "Max Unsigned Value",
+        "titleAr": "أكبر عدد موجب في n خانة",
+        "expression": "Max = 2^n - 1",
+        "variables": "n: عدد الـ bits",
+        "note": "أمثلة: 2 bits → 3، 4 bits → 15، 5 bits → 31، 8 bits → 255.",
+        "skillId": "ict-number-systems"
+      },
+      {
+        "id": "ict-f-req-bits",
+        "title": "Required Bits",
+        "titleAr": "عدد الـ bits المطلوب لتمثيل M",
+        "expression": "n = ceil(log2(M + 1))",
+        "variables": "M: عدد صحيح غير سالب",
+        "note": "مثال: M = 17 يحتاج 5 bits؛ و M = 1120 يحتاج 11 bits.",
+        "skillId": "ict-number-systems"
+      }
+    ],
+    "errata": [
+      {
+        "id": "ict-err-l5-ae1",
+        "sourceRef": "Lecture_5.pdf",
+        "written": "(AE1)_16 = (101011110 0001)_2",
+        "correct": "(AE1)_16 = (1010 1110 0001)_2",
+        "note": "الـ E اتكتبت 5 bits (11110) بدل 4 bits (1110)."
+      },
+      {
+        "id": "ict-err-l5-11af",
+        "sourceRef": "Lecture_5.pdf",
+        "written": "(11AF)_16 = (1 0001 1010 11111)_2",
+        "correct": "(11AF)_16 = (0001 0001 1010 1111)_2 = (10657)_8",
+        "note": "الـ F اتكتبت 5 وحايد بدل 4، لكن الناتج Octal (10657)_8 صح."
+      },
+      {
+        "id": "ict-err-l5-typos",
+        "sourceRef": "Lecture_5.pdf",
+        "written": "ACSII & duplicate S_0 × b^0",
+        "correct": "ASCII & single S_0 × b^0 term",
+        "note": "أخطاء كتابية في عنوان الجدول والمعادلة."
+      },
+      {
+        "id": "ict-err-sh6old-q7j",
+        "sourceRef": "Section#6.pdf (Q7 j / Solution Q4 j)",
+        "written": "(01121111)_2",
+        "correct": "Invalid binary number (contains digit 2)",
+        "note": "النظام الثنائي لا يحتوي إلا على 0 و1."
+      },
+      {
+        "id": "ict-err-sh6old-sol-hex",
+        "sourceRef": "section#6 - solution .pdf (Q4 m & n)",
+        "written": "(110110110)_2 = (186)_16 ; (110110101)_2 = (185)_16",
+        "correct": "(1B6)_16 and (1B5)_16",
+        "note": "لخبطة في الحل بين الحرف B (1011) والرقم 8 (1000)."
+      }
+    ],
+    "workedExamples": [
+      {
+        "id": "ict-ex-l5-1",
+        "title": "Hex to Binary to Octal: (11AF)_16",
+        "prompt": "Convert (11AF)_16 to Binary and Octal. — حوّل الرقم لثنائي وثماني.",
+        "steps": [
+          {
+            "type": "paragraph",
+            "dir": "rtl",
+            "text": "فك كل خانة Hex لـ 4 bits: 1 → 0001، 1 → 0001، A → 1010، F → 1111."
+          },
+          {
+            "type": "paragraph",
+            "dir": "ltr",
+            "text": "Binary: 0001 0001 1010 1111"
+          },
+          {
+            "type": "paragraph",
+            "dir": "rtl",
+            "text": "أعد التجميع كل 3 bits من اليمين: 001 | 000 | 110 | 101 | 111 → 1 0 6 5 7."
+          }
+        ],
+        "finalAnswer": "(0001000110101111)_2 = (10657)_8",
+        "skillId": "ict-number-systems"
+      }
+    ],
+    "questionIds": ["ict-sh6o-01", "ict-sh6o-02", "ict-sh6o-03", "ict-sh6o-04", "ict-sh6o-05"]
+  },
+  {
+    "id": "ict-lec-6",
+    "moduleId": "ict-mod-2",
+    "title": "Lecture 6: Binary Arithmetic & 2's Complement",
+    "titleAr": "المحاضرة 6: الحساب الثنائي ومتمم الاثنين",
+    "order": 6,
+    "estimatedMinutes": 55,
+    "type": "lecture",
+    "skillIds": ["ict-binary-arithmetic"],
+    "tags": ["addition", "overflow", "2s-complement", "signed-magnitude", "sign-extension"],
+    "isStarterDemo": false,
+    "blocks": [
+      {
+        "type": "heading",
+        "level": 2,
+        "dir": "rtl",
+        "text": "1. مدى الأعداد الموقعة (Signed Number Ranges)"
+      },
+      {
+        "type": "table",
+        "dir": "ltr",
+        "caption": "مقارنة طرق تمثيل الأعداد السالبة في n خانة",
+        "headers": ["Representation", "Range (المدى)", "Zeroes (تمثيل الصفر)"],
+        "rows": [
+          ["Signed Magnitude", "-(2^(n-1)-1) to +(2^(n-1)-1)", "Two (+0 and -0)"],
+          ["1's Complement", "-(2^(n-1)-1) to +(2^(n-1)-1)", "Two (+0 and -0)"],
+          ["2's Complement", "-2^(n-1) to +(2^(n-1)-1)", "Single zero (صفر واحد)"]
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "dir": "rtl",
+        "text": "2. الطرح باستخدام 2's Complement و Sign Extension"
+      },
+      {
+        "type": "callout",
+        "variant": "warning",
+        "dir": "rtl",
+        "title": "خطوات الطرح بمتمم الاثنين",
+        "text": "1) وحّد عدد الـ bits للرقمين (Sign Extension). 2) هات 2's complement للمطروح (اعكس البتات وزوّد 1). 3) اجمع. لو طلع Carry out = 1 شيله والنتيجة موجبة؛ لو Carry out = 0 النتيجة سالبة وهات 2's complement للناتج عشان تعرف قيمته."
+      }
+    ],
+    "formulas": [
+      {
+        "id": "ict-f-2s-range",
+        "title": "2's Complement Range",
+        "titleAr": "مدى متمم الاثنين",
+        "expression": "[-2^(n-1), 2^(n-1) - 1]",
+        "variables": "n: إجمالي عدد الـ bits شامل خانة الإشارة",
+        "note": "مثال في 8 bits: من -128 إلى +127.",
+        "skillId": "ict-binary-arithmetic"
+      }
+    ],
+    "errata": [
+      {
+        "id": "ict-err-l6-1564",
+        "sourceRef": "Lecture_6.pdf",
+        "written": "(1564)_10 = (1 1 0 0 0 0 1 1 0 0)_2",
+        "correct": "(11000011100)_2 (11 bits)",
+        "note": "سقطت خانة من الناتج المكتوب (10 bits بتساوي 780 فقط)."
+      },
+      {
+        "id": "ict-err-l6-range",
+        "sourceRef": "Lecture_6.pdf",
+        "written": "2^{n-1} to 2^{n-1}-1",
+        "correct": "-2^{n-1} to 2^{n-1}-1",
+        "note": "سقطت إشارة السالب من الحد الأدنى لـ 2's Complement."
+      },
+      {
+        "id": "ict-err-l6-zero",
+        "sourceRef": "Lecture_6.pdf",
+        "written": "+0 = 000000000 (9 zeros)",
+        "correct": "+0 = 00000000 (8 zeros)",
+        "note": "زيادة صفر في تمثيل 8-bit Signed Magnitude."
+      },
+      {
+        "id": "ict-err-sh4-q4e",
+        "sourceRef": "Section#7 - solution .pdf (Q4 e)",
+        "written": "11111 + 11111 = 1111110 (7 bits)",
+        "correct": "11111 + 11111 = 111110 (6 bits = 62)",
+        "note": "زيادة واحد في الناتج الثنائي في ملف الحل."
+      },
+      {
+        "id": "ict-err-sh4-diff",
+        "sourceRef": "Section#7.pdf vs Section#7 - solution .pdf",
+        "written": "Q4(f,g) & Q5(h,l) differ between sheet and solution PDF",
+        "correct": "Q4(f) sheet=10010110 vs sol=11001110; Q4(g) sheet=110101010 vs sol=111101010; Q5(h) sheet -140 (invalid 8-bit signed) vs sol +90; Q5(l) sheet 10110-1111=+7 vs sol 10110-10111=-1",
+        "note": "تم التوضيح للرقمين في بنك الأسئلة."
+      }
+    ],
+    "workedExamples": [
+      {
+        "id": "ict-ex-l6-1",
+        "title": "2's Complement Negative Case: (0111)_2 - (1110)_2",
+        "prompt": "Compute (111)_2 - (1110)_2 using 4-bit 2's complement. — احسب الطرح في 4 خانات.",
+        "steps": [
+          {
+            "type": "paragraph",
+            "dir": "ltr",
+            "text": "Pad to 4 bits: A = 0111 (7), B = 1110 (14)."
+          },
+          {
+            "type": "paragraph",
+            "dir": "rtl",
+            "text": "متمم الاثنين لـ B: اعكس 1110 → 0001، ثم أضف 1 → 0010."
+          },
+          {
+            "type": "paragraph",
+            "dir": "rtl",
+            "text": "اجمع: 0111 + 0010 = 1001 (مفيش Carry، إذن الناتج سالب)."
+          },
+          {
+            "type": "paragraph",
+            "dir": "rtl",
+            "text": "القيمة المطلقة بمتمم الاثنين لـ 1001: 0110 + 1 = 0111 (7)."
+          }
+        ],
+        "finalAnswer": "(1001)_2 = (-7)_10",
+        "skillId": "ict-binary-arithmetic"
+      }
+    ],
+    "questionIds": ["ict-sh4-q4i", "ict-sh4-q4j", "ict-sh4-q5h", "ict-sh4-q5l"]
+  }
+]
           ],
           "formulas": [
             { "id": "ict-f-max-u", "title": "Max Unsigned Value", "titleAr": "أكبر عدد موجب في n خانة", "expression": "Max = 2^n - 1", "variables": ["n: number of bits"], "note": "Examples: 2 bits→3, 4 bits→15, 5 bits→31, 8 bits→255.", "skillId": "ict-number-systems" },
