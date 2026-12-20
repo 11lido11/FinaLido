@@ -73,8 +73,7 @@
       "order": 1,
       "description": "Covers Lectures 1–4 plus Revision 1 and Sheets #1, #2, #5, and #7.",
       "lessons": [
-        {
-        [
+       
   {
     "id": "ict-lec-1",
     "moduleId": "ict-mod-1",
