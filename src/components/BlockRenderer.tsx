@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, Copy, Info, Lightbulb, AlertTriangle, AlertCircle } from 'lucide-react';
 import type { ContentBlock } from '../types/curriculum';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface BlockRendererProps {
   blocks: readonly ContentBlock[];
@@ -19,16 +20,17 @@ function CodeBlockView({
   title?: string;
   onCopied?: (label: string) => void;
 }) {
+  const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
-      onCopied?.(`Copied ${title ?? 'code snippet'} to clipboard`);
+      onCopied?.(t.lecture.copiedCode(title ?? (language ?? 'code')));
       setTimeout(() => setCopied(false), 1600);
     } catch {
-      onCopied?.('Unable to copy automatically — select text to copy');
+      onCopied?.(t.lecture.copyFailed);
     }
   };
 
@@ -52,17 +54,17 @@ function CodeBlockView({
           type="button"
           onClick={handleCopy}
           className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-slate-800/80 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-          aria-label={`Copy ${title ?? 'code'} snippet`}
+          aria-label={t.lecture.copyCodeAria(title ?? 'code')}
         >
           {copied ? (
             <>
               <Check className="w-3.5 h-3.5 text-[#22C55E]" aria-hidden="true" />
-              <span className="text-[#22C55E]">Copied</span>
+              <span className="text-[#22C55E]">{t.common.copied}</span>
             </>
           ) : (
             <>
               <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Copy</span>
+              <span>{t.common.copy}</span>
             </>
           )}
         </button>
@@ -76,6 +78,7 @@ function CodeBlockView({
 
 /**
  * Safe declarative content block renderer. Never uses dangerouslySetInnerHTML.
+ * Educational content stays bilingual (EN + AR) regardless of UI language toggle.
  */
 export function BlockRenderer({
   blocks,
@@ -91,7 +94,7 @@ export function BlockRenderer({
       {blocks.map((block, index) => {
         const key = block.id ?? `${block.type}-${index}`;
         const effectiveDir =
-          block.dir === 'rtl' && language === 'en' ? 'ltr' : block.dir;
+          block.dir === 'rtl' && language === 'en' ? 'ltr' : block.dir ?? 'auto';
 
         switch (block.type) {
           case 'heading': {
@@ -115,7 +118,7 @@ export function BlockRenderer({
                 key={key}
                 dir={effectiveDir}
                 className={`text-[15px] leading-[1.85] text-[#E2E8F0] ${
-                  effectiveDir === 'rtl' ? 'text-right font-arabic' : 'text-left'
+                  effectiveDir === 'rtl' ? 'text-right font-arabic' : effectiveDir === 'ltr' ? 'text-left' : 'text-start'
                 }`}
               >
                 {block.text}
@@ -133,7 +136,7 @@ export function BlockRenderer({
                 } ${effectiveDir === 'rtl' ? 'pr-5 text-right font-arabic' : 'pl-5 text-left'}`}
               >
                 {block.items.map((item, i) => (
-                  <li key={i} className="pl-1">
+                  <li key={i} className="ps-1">
                     {item}
                   </li>
                 ))}
@@ -168,7 +171,9 @@ export function BlockRenderer({
                   {block.expression}
                 </div>
                 {block.explanation && (
-                  <p className="text-xs text-[#94A3B8] leading-relaxed">{block.explanation}</p>
+                  <p dir="auto" className="text-xs text-[#94A3B8] leading-relaxed">
+                    {block.explanation}
+                  </p>
                 )}
               </div>
             );
@@ -251,7 +256,9 @@ export function BlockRenderer({
                   {block.title && (
                     <p className={`text-sm font-semibold ${styles.titleColor}`}>{block.title}</p>
                   )}
-                  <p className="text-sm leading-relaxed text-[#E2E8F0]">{block.text}</p>
+                  <p dir="auto" className="text-sm leading-relaxed text-[#E2E8F0]">
+                    {block.text}
+                  </p>
                 </div>
               </div>
             );
@@ -274,7 +281,7 @@ export function BlockRenderer({
                       </h4>
                       <ul className="space-y-1.5 text-sm text-[#94A3B8]">
                         {col.items.map((it, ii) => (
-                          <li key={ii} className="leading-relaxed">
+                          <li key={ii} dir="auto" className="leading-relaxed">
                             {it}
                           </li>
                         ))}

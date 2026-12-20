@@ -16,7 +16,8 @@ export type RouteView =
     }
   | { name: 'mistakes' }
   | { name: 'exam'; subjectId?: string }
-  | { name: 'lab'; tab?: LabTabId };
+  | { name: 'lab'; tab?: LabTabId }
+  | { name: 'schedule' };
 
 export function parseHash(hash: string): RouteView {
   const raw = hash.replace(/^#/, '') || '/';
@@ -87,6 +88,10 @@ export function parseHash(hash: string): RouteView {
     return { name: 'lab', tab };
   }
 
+  if (segments[0] === 'schedule') {
+    return { name: 'schedule' };
+  }
+
   return { name: 'home' };
 }
 
@@ -122,6 +127,8 @@ export function buildHash(route: RouteView): string {
       return `#/exam${route.subjectId ? `?subject=${encodeURIComponent(route.subjectId)}` : ''}`;
     case 'lab':
       return `#/lab${route.tab && route.tab !== 'converter' ? `?tab=${route.tab}` : ''}`;
+    case 'schedule':
+      return '#/schedule';
   }
 }
 

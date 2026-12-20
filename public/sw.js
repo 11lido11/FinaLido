@@ -1,6 +1,6 @@
-// FINALIDO zero-dependency Service Worker (v3 Arabic-first UI & logo harmony)
+// FINALIDO zero-dependency Service Worker (v6 Bilingual AR/EN UI Switcher & Exam Schedule)
 // Network-first for HTML, JSON, and brand logos; cache-first / SWR for hashed assets.
-const CACHE_NAME = 'finalido-v3';
+const CACHE_NAME = 'finalido-v6';
 const APP_SHELL = [
   '/',
   '/index.html',

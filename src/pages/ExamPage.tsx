@@ -27,6 +27,7 @@ import type { QuizAnswerRecord, StudentProgress } from '../types/progress';
 import { QuizRunner } from '../components/QuizRunner';
 import { ReportIssueButton } from '../components/ReportIssueButton';
 import { handleCardSpotlight } from '../utils/spotlight';
+import { useLanguage } from '../i18n/LanguageContext';
 import type { RouteView } from '../engine/router';
 
 interface ExamPageProps {
@@ -59,8 +60,8 @@ function formatClock(totalSeconds: number): string {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
-function readableAnswer(q: Question, raw: string): string {
-  if (!raw || !raw.trim()) return 'بدون إجابة';
+function readableAnswer(q: Question, raw: string, noAnswerLabel: string): string {
+  if (!raw || !raw.trim()) return noAnswerLabel;
   if (q.type === 'mcq' && q.options) {
     const match = q.options.find((o) => o.id.toLowerCase() === raw.trim().toLowerCase());
     return match ? match.text : raw;
@@ -84,6 +85,7 @@ export function ExamPage({
   onToast,
   onCelebrate,
 }: ExamPageProps) {
+  const { lang, isRTL, t } = useLanguage();
   const subjects = getAllSubjects();
   const activeSubjects = useMemo(
     () => subjects.filter((s) => s.questionBank.length > 0),
@@ -134,10 +136,12 @@ export function ExamPage({
     countChoice === 'all' ? pool.length : Math.min(countChoice, pool.length);
 
   const examLabel = useMemo(() => {
-    if (subjectChoice === 'all') return 'محاكاة شاملة للترم الأول';
+    if (subjectChoice === 'all') {
+      return lang === 'ar' ? 'محاكاة شاملة للترم الأول' : 'Full Term 1 Mock Exam';
+    }
     const sub = activeSubjects.find((s) => s.id === subjectChoice);
-    return sub ? sub.title : 'محاكي الامتحان';
-  }, [subjectChoice, activeSubjects]);
+    return sub ? sub.title : t.exam.title;
+  }, [subjectChoice, activeSubjects, lang, t]);
 
   const submitExam = useCallback(
     (autoExpired = false) => {
@@ -175,14 +179,16 @@ export function ExamPage({
           subjectId: resolvedSubId,
           skillId: q.skillId,
           isCorrect,
-          userAnswer: ans || '(بدون إجابة)',
+          userAnswer: ans || `(${t.exam.noAnswer})`,
         });
       }
 
       nextProg = appendQuizSession(nextProg, {
         subjectId: subjectChoice === 'all' ? 'all' : subjectChoice,
         mode: 'subject',
-        label: `${examLabel}${timerChoice > 0 ? ` · ${timerChoice}m` : ' · بدون تايمر'}`,
+        label: `${examLabel}${
+          timerChoice > 0 ? ` · ${timerChoice}m` : lang === 'ar' ? ' · بدون تايمر' : ' · Untimed'
+        }`,
         answers: records,
         now,
       });
@@ -198,12 +204,15 @@ export function ExamPage({
       const correctCount = records.filter((r) => r.isCorrect).length;
       const pct = records.length > 0 ? Math.round((correctCount / records.length) * 100) : 0;
       if (autoExpired) {
-        onToast('الوقت خلص! اتسلّم الامتحان تلقائي.', 'warning');
+        onToast(t.exam.timeUpToast, 'warning');
       } else if (pct >= 75) {
         onCelebrate();
-        onToast(`عاش! نتيجتك ${pct}%`, 'success');
+        onToast(lang === 'ar' ? `عاش! نتيجتك ${pct}%` : `Nice! You scored ${pct}%`, 'success');
       } else {
-        onToast(`اتسلّم الامتحان — نتيجتك ${pct}%`, 'info');
+        onToast(
+          lang === 'ar' ? `اتسلّم الامتحان — نتيجتك ${pct}%` : `Exam submitted — ${pct}%`,
+          'info'
+        );
       }
 
       window.setTimeout(() => setBarsAnimated(true), 80);
@@ -215,11 +224,13 @@ export function ExamPage({
       examLabel,
       examStartedAt,
       flagged,
+      lang,
       onCelebrate,
       onRecordVaultAnswer,
       onToast,
       onUpdateProgress,
       subjectChoice,
+      t,
       timerChoice,
       userAnswers,
     ]
@@ -270,7 +281,7 @@ export function ExamPage({
   // ---------------- SETUP SCREEN ----------------
   if (phase === 'setup') {
     return (
-      <div dir="rtl" className="space-y-6 pb-20 pt-4 max-w-4xl mx-auto">
+      <div dir={isRTL ? 'rtl' : 'ltr'} className="space-y-6 pb-20 pt-4 max-w-4xl mx-auto">
         <header
           onMouseMove={handleCardSpotlight}
           className="surface-card spotlight-card rounded-2xl p-6 sm:p-8 space-y-4"
@@ -280,8 +291,8 @@ export function ExamPage({
             onClick={() => onNavigate({ name: 'home' })}
             className="active:scale-[0.97] inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
           >
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>رجوع للرئيسية</span>
+            <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
+            <span>{t.common.backToHome}</span>
           </button>
 
           <div className="flex items-start gap-3">
@@ -290,10 +301,10 @@ export function ExamPage({
             </span>
             <div className="space-y-1">
               <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F8FAFC] tracking-tight">
-                محاكي الامتحان
+                {t.exam.title}
               </h1>
               <p className="text-sm text-[#94A3B8] max-w-2xl leading-relaxed">
-                جو امتحان حقيقي: من غير إجابات فورية، تايمر شغال، إمكانية تحديد أسئلة للمراجعة، وتقرير كامل بنقط قوتك وضعفك في الآخر.
+                {t.exam.subtitle}
               </p>
             </div>
           </div>
@@ -303,21 +314,31 @@ export function ExamPage({
           {/* Subject selector */}
           <div className="space-y-2">
             <label htmlFor="exam-subject" className="block text-sm font-semibold text-[#F8FAFC]">
-              1. نطاق الامتحان
+              1. {t.exam.selectSubject}
             </label>
             <select
               id="exam-subject"
-              dir="ltr"
+              dir={isRTL ? 'rtl' : 'ltr'}
               value={subjectChoice}
               onChange={(e) => setSubjectChoice(e.target.value)}
-              className="ltr-isolate w-full sm:max-w-md px-3.5 py-2.5 rounded-xl border border-white/[0.1] bg-[#070B14] text-sm text-[#F8FAFC] focus:border-[#06B6D4] focus:outline-none text-left"
+              className={`w-full sm:max-w-md px-3.5 py-2.5 rounded-xl border border-white/[0.1] bg-[#070B14] text-sm text-[#F8FAFC] focus:border-[#06B6D4] focus:outline-none ${
+                isRTL ? 'text-right' : 'text-left'
+              }`}
             >
               <option value="all">
-                All Active Subjects ({activeSubjects.reduce((s, x) => s + x.questionBank.length, 0)} Qs)
+                {t.exam.allSubjects} (
+                {isRTL
+                  ? t.common.questionsCount(
+                      activeSubjects.reduce((s, x) => s + x.questionBank.length, 0)
+                    )
+                  : `${activeSubjects.reduce((s, x) => s + x.questionBank.length, 0)} Qs`}
+                )
               </option>
               {activeSubjects.map((s) => (
                 <option key={s.id} value={s.id}>
-                  {s.title} ({s.questionBank.length} Qs)
+                  {isRTL
+                    ? `\u2066${s.title}\u2069 (${t.common.questionsCount(s.questionBank.length)})`
+                    : `${s.title} (${s.questionBank.length} Qs)`}
                 </option>
               ))}
             </select>
@@ -325,7 +346,7 @@ export function ExamPage({
 
           {/* Count selector */}
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-[#F8FAFC]">2. عدد الأسئلة</p>
+            <p className="text-sm font-semibold text-[#F8FAFC]">2. {t.exam.selectCount}</p>
             <div className="flex flex-wrap gap-2">
               {([10, 20, 30, 'all'] as const).map((cnt) => (
                 <button
@@ -340,26 +361,26 @@ export function ExamPage({
                 >
                   {cnt === 'all' ? (
                     <>
-                      الكل (<span className="font-mono ltr-isolate">{pool.length}</span>)
+                      {t.common.all} (<span className="font-mono ltr-isolate">{pool.length}</span>)
                     </>
                   ) : (
-                    <>
-                      <span className="font-mono ltr-isolate">{cnt}</span> سؤال
-                    </>
+                    t.common.questionsCount(cnt)
                   )}
                 </button>
               ))}
             </div>
             {countChoice !== 'all' && countChoice > pool.length && pool.length > 0 && (
               <p className="text-xs text-[#F59E0B]">
-                الاختيار ده فيه حالياً <span className="font-mono ltr-isolate">{pool.length}</span> سؤال — الامتحان هيشملهم كلهم.
+                {lang === 'ar'
+                  ? `الاختيار ده فيه حالياً ${pool.length} سؤال — الامتحان هيشملهم كلهم.`
+                  : `This selection has ${pool.length} questions — the exam will include all of them.`}
               </p>
             )}
           </div>
 
           {/* Timer selector */}
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-[#F8FAFC]">3. مدة الامتحان</p>
+            <p className="text-sm font-semibold text-[#F8FAFC]">3. {t.exam.selectDuration}</p>
             <div className="flex flex-wrap gap-2">
               {([10, 15, 30, 45, 0] as const).map((mins) => (
                 <button
@@ -373,10 +394,11 @@ export function ExamPage({
                   }`}
                 >
                   {mins === 0 ? (
-                    'بدون تايمر'
+                    lang === 'ar' ? 'بدون تايمر' : 'Untimed'
                   ) : (
                     <>
-                      <span className="font-mono ltr-isolate">{mins}</span> دقيقة
+                      <span className="font-mono ltr-isolate">{mins}</span>{' '}
+                      {lang === 'ar' ? 'دقيقة' : 'min'}
                     </>
                   )}
                 </button>
@@ -386,13 +408,16 @@ export function ExamPage({
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-white/[0.08]">
             <p className="text-xs text-[#94A3B8] tabular-nums">
-              <span className="font-mono ltr-isolate text-[#F8FAFC]">{effectiveCount}</span> سؤال عشوائي ·{' '}
+              {t.common.questionsCount(effectiveCount)} ·{' '}
               {timerChoice > 0 ? (
                 <>
-                  مدة <span className="font-mono ltr-isolate">{timerChoice}</span> دقيقة
+                  <span className="font-mono ltr-isolate">{timerChoice}</span>{' '}
+                  {lang === 'ar' ? 'دقيقة' : 'min'}
                 </>
-              ) : (
+              ) : lang === 'ar' ? (
                 'بدون وقت محدد'
+              ) : (
+                'Untimed'
               )}
             </p>
             <button
@@ -402,7 +427,7 @@ export function ExamPage({
               className="btn-primary-tech btn-shimmer active:scale-[0.97] inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
               <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-              <span>ابدأ الامتحان</span>
+              <span>{t.exam.startExam}</span>
             </button>
           </div>
         </div>
@@ -415,25 +440,27 @@ export function ExamPage({
     const missedIds = new Set(finalRecords.filter((r) => !r.isCorrect).map((r) => r.questionId));
     const missedQuestions = deck.filter((q) => missedIds.has(q.id));
     return (
-      <div dir="rtl" className="space-y-5 pb-20 pt-4 max-w-4xl mx-auto">
+      <div dir={isRTL ? 'rtl' : 'ltr'} className="space-y-5 pb-20 pt-4 max-w-4xl mx-auto">
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => setPhase('report')}
             className="active:scale-[0.97] inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
           >
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>رجوع لتقرير الامتحان</span>
+            <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
+            <span>{t.common.back}</span>
           </button>
           <span className="text-xs font-medium text-[#F59E0B]">
-            إعادة <span className="font-mono ltr-isolate">{missedQuestions.length}</span> سؤال غلط
+            {lang === 'ar'
+              ? `إعادة ${missedQuestions.length} سؤال غلط`
+              : `Retrying ${missedQuestions.length} missed questions`}
           </span>
         </div>
         <QuizRunner
           questions={missedQuestions}
           subjectId={deckSubjectMap[missedQuestions[0]?.id ?? ''] ?? ''}
           mode="weak"
-          label={`الأسئلة الغلط · ${examLabel}`}
+          label={`${t.exam.filterWrongOnly} · ${examLabel}`}
           progress={progress}
           onUpdateProgress={onUpdateProgress}
           onRecordVaultAnswer={onRecordVaultAnswer}
@@ -483,7 +510,7 @@ export function ExamPage({
                   setCurrentIdx(idx);
                   setMobilePaletteOpen(false);
                 }}
-                aria-label={`سؤال ${idx + 1}`}
+                aria-label={lang === 'ar' ? `سؤال ${idx + 1}` : `Question ${idx + 1}`}
                 className={`h-9 rounded-lg border text-xs font-mono font-semibold tabular-nums transition-all cursor-pointer ${cls}`}
               >
                 {idx + 1}
@@ -495,22 +522,22 @@ export function ExamPage({
         <div className="flex flex-wrap gap-3 text-[11px] text-[#94A3B8] pt-2 border-t border-white/[0.06]">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-sm bg-[#10B981]/40 border border-[#10B981]/70" />
-            مجاوب ({answeredCount})
+            {lang === 'ar' ? 'مجاوب' : 'Answered'} ({answeredCount})
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-sm bg-[#F59E0B]/40 border border-[#F59E0B]" />
-            محدد ({flaggedCount})
+            {t.exam.flaggedCount(flaggedCount)}
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-sm bg-[#070B14] border border-white/[0.2]" />
-            لسه ({unansweredCount})
+            {t.exam.unansweredLabel} ({unansweredCount})
           </span>
         </div>
       </div>
     );
 
     return (
-      <div dir="rtl" className="space-y-5 pb-20 pt-4 max-w-6xl mx-auto">
+      <div dir={isRTL ? 'rtl' : 'ltr'} className="space-y-5 pb-20 pt-4 max-w-6xl mx-auto">
         {/* Top Live Exam Strip */}
         <div className="surface-card rounded-2xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
@@ -518,10 +545,7 @@ export function ExamPage({
               {examLabel}
             </span>
             <span className="text-xs text-[#94A3B8] tabular-nums hidden sm:inline">
-              <span className="font-mono ltr-isolate">
-                {answeredCount}/{deck.length}
-              </span>{' '}
-              مجاوب
+              {t.exam.answeredProgress(answeredCount, deck.length)}
             </span>
           </div>
 
@@ -529,7 +553,7 @@ export function ExamPage({
             {timerChoice > 0 && (
               <div
                 aria-live="off"
-                title="الوقت المتبقي"
+                title={t.exam.timeRemaining}
                 className={`ltr-isolate inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-mono text-xs sm:text-sm font-bold tabular-nums ${
                   isLowTime
                     ? 'amber-review-pulse border-[#F59E0B] bg-[#F59E0B]/15 text-[#FBBF24]'
@@ -547,7 +571,7 @@ export function ExamPage({
               className="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.1] bg-[#070B14] text-xs font-medium text-[#CBD5E1] cursor-pointer"
             >
               <Grid className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>الخريطة</span>
+              <span>{t.exam.questionGridTitle}</span>
             </button>
 
             <button
@@ -555,7 +579,7 @@ export function ExamPage({
               onClick={() => setConfirmSubmitOpen(true)}
               className="active:scale-[0.97] px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#10B981] text-[#070B14] hover:bg-[#059669] transition-colors cursor-pointer"
             >
-              تسليم الامتحان
+              {t.exam.submitExam}
             </button>
           </div>
         </div>
@@ -565,8 +589,7 @@ export function ExamPage({
           <div className="lg:col-span-8 surface-card rounded-2xl p-5 sm:p-8 space-y-6">
             <div className="flex items-center justify-between gap-3">
               <span className="text-xs font-semibold text-[#22D3EE] tabular-nums">
-                سؤال <span className="font-mono ltr-isolate">{currentIdx + 1}</span> من{' '}
-                <span className="font-mono ltr-isolate">{deck.length}</span>
+                {t.quiz.questionOf(currentIdx + 1, deck.length)}
               </span>
               <button
                 type="button"
@@ -584,7 +607,7 @@ export function ExamPage({
                 }`}
               >
                 <Flag className={`w-3.5 h-3.5 ${isCurrentFlagged ? 'fill-current' : ''}`} aria-hidden="true" />
-                <span>{isCurrentFlagged ? 'محدد للمراجعة' : 'تحديد للمراجعة'}</span>
+                <span>{isCurrentFlagged ? t.exam.unflagQuestion : t.exam.flagQuestion}</span>
               </button>
             </div>
 
@@ -610,7 +633,7 @@ export function ExamPage({
                 dir="ltr"
                 className="ltr-isolate grid grid-cols-1 gap-2.5"
                 role="radiogroup"
-                aria-label="اختيارات السؤال"
+                aria-label={lang === 'ar' ? 'اختيارات السؤال' : 'Question options'}
               >
                 {displayOptions.map((opt, idx) => {
                   const letter = String.fromCharCode(65 + idx);
@@ -651,7 +674,7 @@ export function ExamPage({
                 dir="ltr"
                 className="ltr-isolate grid grid-cols-2 gap-3"
                 role="radiogroup"
-                aria-label="صح أو غلط"
+                aria-label={lang === 'ar' ? 'صح أو غلط' : 'True or False'}
               >
                 {(['true', 'false'] as const).map((val) => {
                   const selected = currentVal === val;
@@ -683,7 +706,9 @@ export function ExamPage({
                   htmlFor={`exam-short-${currentQ.id}`}
                   className="block text-xs text-[#94A3B8]"
                 >
-                  اكتب إجابتك (التصحيح بيظهر بعد التسليم)
+                  {lang === 'ar'
+                    ? 'اكتب إجابتك (التصحيح بيظهر بعد التسليم)'
+                    : 'Type your answer (graded after submission)'}
                 </label>
                 <input
                   id={`exam-short-${currentQ.id}`}
@@ -693,7 +718,7 @@ export function ExamPage({
                   onChange={(e) =>
                     setUserAnswers((prev) => ({ ...prev, [currentQ.id]: e.target.value }))
                   }
-                  placeholder="Type your answer..."
+                  placeholder={t.quiz.typeAnswerPlaceholder}
                   className="ltr-isolate w-full px-4 py-3 rounded-xl border border-white/[0.1] bg-[#070B14] text-sm font-mono text-[#F8FAFC] focus:border-[#06B6D4] focus:outline-none text-left"
                 />
               </div>
@@ -706,8 +731,8 @@ export function ExamPage({
                 onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
                 className="active:scale-[0.97] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-white/[0.08] bg-[#070B14] text-xs font-semibold text-[#F8FAFC] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
               >
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>السابق</span>
+                <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
+                <span>{t.exam.prev}</span>
               </button>
 
               {currentIdx + 1 < deck.length ? (
@@ -716,8 +741,8 @@ export function ExamPage({
                   onClick={() => setCurrentIdx((i) => Math.min(deck.length - 1, i + 1))}
                   className="btn-primary-tech active:scale-[0.97] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
                 >
-                  <span>التالي</span>
-                  <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{t.exam.next}</span>
+                  <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
                 </button>
               ) : (
                 <button
@@ -725,7 +750,7 @@ export function ExamPage({
                   onClick={() => setConfirmSubmitOpen(true)}
                   className="active:scale-[0.97] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#10B981] text-[#070B14] hover:bg-[#059669] cursor-pointer"
                 >
-                  <span>مراجعة وتسليم</span>
+                  <span>{t.exam.submitExam}</span>
                 </button>
               )}
             </div>
@@ -733,7 +758,7 @@ export function ExamPage({
 
           {/* Desktop Question Palette */}
           <aside className="hidden lg:block lg:col-span-4 surface-card rounded-2xl p-5 space-y-3 sticky top-20">
-            <h2 className="text-sm font-bold text-[#F8FAFC]">خريطة الأسئلة</h2>
+            <h2 className="text-sm font-bold text-[#F8FAFC]">{t.exam.questionGridTitle}</h2>
             {renderPaletteGrid()}
           </aside>
         </div>
@@ -744,16 +769,16 @@ export function ExamPage({
             className="fixed inset-0 z-50 flex items-end bg-[#070B14]/82 backdrop-blur-sm lg:hidden"
             role="dialog"
             aria-modal="true"
-            aria-label="خريطة الأسئلة"
+            aria-label={t.exam.questionGridTitle}
           >
             <div className="flex-1" onClick={() => setMobilePaletteOpen(false)} aria-hidden="true" />
             <div className="animate-sheet-enter w-full bg-[#0F1624] border-t border-white/[0.1] rounded-t-2xl p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-bold text-[#F8FAFC]">خريطة الأسئلة</h2>
+                <h2 className="text-sm font-bold text-[#F8FAFC]">{t.exam.questionGridTitle}</h2>
                 <button
                   type="button"
                   onClick={() => setMobilePaletteOpen(false)}
-                  aria-label="إغلاق خريطة الأسئلة"
+                  aria-label={t.common.close}
                   className="p-1.5 rounded-lg text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
                 >
                   <X className="w-5 h-5" aria-hidden="true" />
@@ -774,25 +799,17 @@ export function ExamPage({
           >
             <div className="animate-modal-spring-in surface-card rounded-2xl p-6 max-w-sm w-full space-y-4">
               <h2 id="submit-exam-title" className="text-lg font-bold text-[#F8FAFC]">
-                تأكيد تسليم الامتحان
+                {t.exam.confirmSubmitTitle}
               </h2>
               <div className="space-y-2 text-sm text-[#94A3B8]">
-                <p>
-                  إنت جاوبت على{' '}
-                  <strong className="ltr-isolate font-mono text-[#F8FAFC] tabular-nums">
-                    {answeredCount} / {deck.length}
-                  </strong>{' '}
-                  سؤال.
-                </p>
+                <p>{t.exam.answeredProgress(answeredCount, deck.length)}</p>
                 {unansweredCount > 0 && (
                   <p className="text-xs font-medium text-[#FBBF24] bg-[#F59E0B]/12 border border-[#F59E0B]/30 rounded-lg px-3 py-2">
-                    في <span className="font-mono ltr-isolate">{unansweredCount}</span> سؤال بدون إجابة وهيتحسبوا غلط ويتحفظوا في كراسة الغلطات.
+                    {t.exam.confirmSubmitDesc(unansweredCount)}
                   </p>
                 )}
                 {flaggedCount > 0 && (
-                  <p className="text-xs text-[#CBD5E1]">
-                    عندك <span className="font-mono ltr-isolate">{flaggedCount}</span> سؤال محددين للمراجعة.
-                  </p>
+                  <p className="text-xs text-[#CBD5E1]">{t.exam.flaggedCount(flaggedCount)}</p>
                 )}
               </div>
               <div className="grid grid-cols-2 gap-2.5 pt-2">
@@ -801,14 +818,14 @@ export function ExamPage({
                   onClick={() => setConfirmSubmitOpen(false)}
                   className="px-4 py-2 rounded-xl border border-white/[0.1] bg-[#070B14] text-xs font-semibold text-[#F8FAFC] cursor-pointer"
                 >
-                  كمّل حل
+                  {t.exam.continueExam}
                 </button>
                 <button
                   type="button"
                   onClick={() => submitExam(false)}
                   className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#10B981] text-[#070B14] hover:bg-[#059669] cursor-pointer"
                 >
-                  سلّم دلوقتي
+                  {t.exam.confirmSubmitYes}
                 </button>
               </div>
             </div>
@@ -840,12 +857,12 @@ export function ExamPage({
     });
 
   return (
-    <div dir="rtl" className="space-y-6 pb-20 pt-4 max-w-4xl mx-auto">
+    <div dir={isRTL ? 'rtl' : 'ltr'} className="space-y-6 pb-20 pt-4 max-w-4xl mx-auto">
       <header className="surface-card rounded-2xl p-6 sm:p-8 space-y-5 animate-quiz-explanation">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
             <p className="text-xs font-semibold text-[#22D3EE]">
-              تقرير الامتحان · <span dir="ltr" className="ltr-isolate">{examLabel}</span>
+              {t.exam.resultsTitle} · <span dir="ltr" className="ltr-isolate">{examLabel}</span>
             </p>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-[#F8FAFC] tabular-nums">
               <span className="ltr-isolate font-mono">
@@ -864,15 +881,17 @@ export function ExamPage({
               </span>
             </h1>
             <p className="text-xs text-[#94A3B8] tabular-nums">
-              الوقت المستغرق:{' '}
+              {t.exam.timeUsed}:{' '}
               <span className="font-mono ltr-isolate">{formatClock(elapsedSeconds)}</span>
               {timerChoice > 0 ? (
                 <>
                   {' '}
                   / <span className="font-mono ltr-isolate">{timerChoice}:00</span>
                 </>
-              ) : (
+              ) : lang === 'ar' ? (
                 ' (بدون تايمر)'
+              ) : (
+                ' (Untimed)'
               )}
             </p>
           </div>
@@ -886,7 +905,7 @@ export function ExamPage({
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>
-                  أعد الأسئلة الغلط (<span className="font-mono ltr-isolate">{missedCount}</span>)
+                  {t.exam.filterWrongOnly} (<span className="font-mono ltr-isolate">{missedCount}</span>)
                 </span>
               </button>
             )}
@@ -895,17 +914,21 @@ export function ExamPage({
               onClick={() => setPhase('setup')}
               className="active:scale-[0.97] px-4 py-2 rounded-xl border border-white/[0.1] bg-[#070B14] text-xs font-semibold text-[#F8FAFC] hover:border-[#06B6D4]/50 cursor-pointer"
             >
-              امتحان جديد
+              {t.exam.newExamSetup}
             </button>
           </div>
         </div>
 
         {/* Weak Skills Alert */}
         {weakRows.length > 0 && (
-          <div className="rounded-xl border border-[#F59E0B]/35 border-r-4 border-r-[#F59E0B] bg-[#F59E0B]/10 p-4 space-y-2">
+          <div
+            className={`rounded-xl border border-[#F59E0B]/35 ${
+              isRTL ? 'border-r-4 border-r-[#F59E0B]' : 'border-l-4 border-l-[#F59E0B]'
+            } bg-[#F59E0B]/10 p-4 space-y-2`}
+          >
             <div className="flex items-center gap-2 text-sm font-semibold text-[#FBBF24]">
               <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>أضعف المهارات</span>
+              <span>{t.stats.reviewBannerTitle}</span>
             </div>
             <div className="flex flex-wrap gap-2">
               {weakRows.map((w) => {
@@ -930,7 +953,7 @@ export function ExamPage({
 
         {/* Animated Skill Breakdown Bars */}
         <div className="space-y-3 pt-2">
-          <h2 className="text-sm font-bold text-[#F8FAFC]">تحليل المهارات</h2>
+          <h2 className="text-sm font-bold text-[#F8FAFC]">{t.exam.subjectBreakdown}</h2>
           <div className="space-y-3">
             {breakdown.map((row) => {
               const info = getSkillById(row.skillId);
@@ -966,13 +989,13 @@ export function ExamPage({
       {/* Filterable Question Review */}
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-bold text-[#F8FAFC]">مراجعة الأسئلة</h2>
+          <h2 className="text-lg font-bold text-[#F8FAFC]">{t.exam.reviewAnswers}</h2>
           <div className="inline-flex p-1 rounded-full bg-[#070B14] border border-white/[0.08]">
             {(
               [
-                { id: 'all', label: `الكل (${deck.length})` },
-                { id: 'wrong', label: `الغلط (${missedCount})` },
-                { id: 'flagged', label: `المحددة (${finalFlaggedIds.size})` },
+                { id: 'all', label: `${t.exam.filterAllReview} (${deck.length})` },
+                { id: 'wrong', label: `${t.exam.filterWrongOnly} (${missedCount})` },
+                { id: 'flagged', label: `${t.exam.filterFlaggedOnly} (${finalFlaggedIds.size})` },
               ] as const
             ).map((f) => (
               <button
@@ -994,7 +1017,9 @@ export function ExamPage({
         <div className="space-y-3">
           {reviewItems.length === 0 ? (
             <div className="surface-card rounded-2xl p-6 text-center text-sm text-[#94A3B8]">
-              مفيش أسئلة مطابقة للتصفية دي.
+              {lang === 'ar'
+                ? 'مفيش أسئلة مطابقة للتصفية دي.'
+                : 'No questions match this filter.'}
             </div>
           ) : (
             reviewItems.map(({ question, index, record, isFlagged }) => {
@@ -1002,8 +1027,16 @@ export function ExamPage({
               return (
                 <article
                   key={question.id}
-                  className={`surface-card rounded-2xl p-5 space-y-3 border-r-4 ${
-                    record?.isCorrect ? 'border-r-[#10B981]' : 'border-r-[#EF4444]'
+                  className={`surface-card rounded-2xl p-5 space-y-3 ${
+                    isRTL ? 'border-r-4' : 'border-l-4'
+                  } ${
+                    record?.isCorrect
+                      ? isRTL
+                        ? 'border-r-[#10B981]'
+                        : 'border-l-[#10B981]'
+                      : isRTL
+                      ? 'border-r-[#EF4444]'
+                      : 'border-l-[#EF4444]'
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -1022,7 +1055,7 @@ export function ExamPage({
                       {isFlagged && (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F59E0B]/15 text-[#FBBF24] text-[10px] font-semibold">
                           <Flag className="w-3 h-3 fill-current" aria-hidden="true" />
-                          محدد
+                          {t.exam.flaggedLabel}
                         </span>
                       )}
                     </div>
@@ -1052,22 +1085,22 @@ export function ExamPage({
                           : 'border-[#EF4444]/30 bg-[#EF4444]/8 text-[#FCA5A5]'
                       }`}
                     >
-                      <span className="block text-[10px] opacity-85 mb-0.5">إجابتك</span>
+                      <span className="block text-[10px] opacity-85 mb-0.5">{t.quiz.yourAnswer}</span>
                       <span dir="ltr" className="ltr-isolate font-mono break-words block text-left">
-                        {readableAnswer(question, record?.userAnswer ?? '')}
+                        {readableAnswer(question, record?.userAnswer ?? '', t.exam.noAnswer)}
                       </span>
                     </div>
                     <div className="rounded-lg border border-[#10B981]/30 bg-[#10B981]/8 p-2.5 text-[#86EFAC]">
-                      <span className="block text-[10px] opacity-85 mb-0.5">الإجابة الصح</span>
+                      <span className="block text-[10px] opacity-85 mb-0.5">{t.quiz.correctAnswer}</span>
                       <span dir="ltr" className="ltr-isolate font-mono break-words block text-left">
-                        {readableAnswer(question, question.correctAnswer)}
+                        {readableAnswer(question, question.correctAnswer, t.exam.noAnswer)}
                       </span>
                     </div>
                   </div>
 
                   <p
-                    dir="ltr"
-                    className="ltr-isolate text-xs sm:text-sm text-[#CBD5E1] leading-relaxed text-left"
+                    dir="auto"
+                    className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed"
                   >
                     {question.explanation}
                   </p>

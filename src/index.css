@@ -40,8 +40,24 @@
     line-height: 1.7;
   }
 
+  html[lang="ar"] {
+    --font-sans: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-display: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+    font-family: var(--font-sans);
+  }
+
+  html[lang="en"] {
+    --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+    --font-display: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+    font-family: var(--font-sans);
+  }
+
   [dir="rtl"] {
     font-family: var(--font-arabic);
+  }
+
+  [dir="ltr"] {
+    font-family: var(--font-sans);
   }
 
   .font-display {
@@ -670,6 +686,26 @@
   .celebration-spark {
     display: none !important;
   }
+
+  .exam-ring-pulse {
+    animation: none !important;
+  }
+}
+
+/* Gentle rose ring pulse for exams 0–1 day away or currently in progress */
+@keyframes exam-ring-pulse-kf {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.035);
+    opacity: 0.9;
+  }
+}
+
+.exam-ring-pulse {
+  animation: exam-ring-pulse-kf 2.2s ease-in-out infinite;
 }
 
 /* ---------- Clean Print / Save PDF Stylesheet ---------- */
@@ -708,6 +744,12 @@
     padding-bottom: 6px;
     margin-bottom: 14px;
     letter-spacing: 0.01em;
+  }
+
+  .print-only-schedule {
+    display: block !important;
+    color: #0f172a !important;
+    background: #ffffff !important;
   }
 
   .surface-card,

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import {
   Download,
+  Globe,
   Languages,
   RotateCcw,
   Smartphone,
@@ -12,6 +13,7 @@ import {
 import type { StudentProgress, UILanguage } from '../types/progress';
 import { exportProgressJSON, parseImportedProgress } from '../engine/storage';
 import { usePWAInstall } from '../hooks/usePWAInstall';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface SettingsDrawerProps {
   open: boolean;
@@ -32,6 +34,7 @@ export function SettingsDrawer({
   onImportProgress,
   onResetProgress,
 }: SettingsDrawerProps) {
+  const { lang, isRTL, setLang, t } = useLanguage();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{
@@ -55,7 +58,7 @@ export function SettingsDrawer({
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
-    setStatusMessage({ type: 'ok', text: 'تم حفظ نسخة احتياطية من تقدمك.' });
+    setStatusMessage({ type: 'ok', text: t.settings.exportedToast });
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -67,9 +70,9 @@ export function SettingsDrawer({
       const result = parseImportedProgress(text);
       if (result.ok) {
         onImportProgress(result.progress);
-        setStatusMessage({ type: 'ok', text: 'تم استرجاع تقدمك بنجاح.' });
+        setStatusMessage({ type: 'ok', text: t.settings.importedToast });
       } else {
-        setStatusMessage({ type: 'error', text: result.error });
+        setStatusMessage({ type: 'error', text: result.error || t.settings.importErrorToast });
       }
     };
     reader.readAsText(file);
@@ -78,22 +81,26 @@ export function SettingsDrawer({
 
   return (
     <div
-      dir="rtl"
+      dir={isRTL ? 'rtl' : 'ltr'}
       className="fixed inset-0 z-50 flex justify-end bg-[#070B14]/82 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="settings-drawer-title"
     >
       <div className="flex-1" onClick={onClose} aria-hidden="true" />
-      <aside className="w-full max-w-sm bg-[#0F1624] border-r border-white/[0.08] h-full flex flex-col">
+      <aside
+        className={`w-full max-w-sm bg-[#0F1624] h-full flex flex-col ${
+          isRTL ? 'border-r border-white/[0.08]' : 'border-l border-white/[0.08]'
+        }`}
+      >
         <div className="flex items-center justify-between px-6 py-5 border-b border-white/[0.07]">
           <h2 id="settings-drawer-title" className="text-base font-bold text-[#F8FAFC]">
-            الإعدادات
+            {t.settings.title}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label="إغلاق الإعدادات"
+            aria-label={t.settings.closeAria}
             className="p-1.5 rounded-md text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#070B14] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -101,6 +108,45 @@ export function SettingsDrawer({
         </div>
 
         <div className="p-6 space-y-6 overflow-y-auto flex-1">
+          {/* Site-wide UI Language */}
+          <section className="space-y-2.5">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
+              <Globe className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
+              <span>{t.settings.uiLanguageTitle}</span>
+            </div>
+            <p className="text-xs text-[#94A3B8] leading-relaxed">
+              {t.settings.uiLanguageDesc}
+            </p>
+            <div dir="ltr" className="ltr-isolate grid grid-cols-2 gap-2 pt-1">
+              <button
+                type="button"
+                aria-pressed={lang === 'ar'}
+                onClick={() => setLang('ar')}
+                className={`px-3 py-2.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                  lang === 'ar'
+                    ? 'btn-primary-tech'
+                    : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC]'
+                }`}
+              >
+                AR · العربية
+              </button>
+              <button
+                type="button"
+                aria-pressed={lang === 'en'}
+                onClick={() => setLang('en')}
+                className={`px-3 py-2.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                  lang === 'en'
+                    ? 'btn-primary-tech'
+                    : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC]'
+                }`}
+              >
+                EN · English
+              </button>
+            </div>
+          </section>
+
+          <hr className="border-white/[0.07]" />
+
           {/* Sound effects toggle */}
           {onToggleSound && (
             <>
@@ -112,7 +158,7 @@ export function SettingsDrawer({
                     ) : (
                       <VolumeX className="w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
                     )}
-                    <span>المؤثرات الصوتية</span>
+                    <span>{t.settings.soundTitle}</span>
                   </div>
                   <button
                     type="button"
@@ -126,28 +172,28 @@ export function SettingsDrawer({
                     }`}
                   >
                     <span
-                      className={`absolute top-0.5 w-4.5 h-4.5 rounded-full bg-[#F8FAFC] transition-transform ${
+                      className={`absolute top-0.5 w-4.5 h-4.5 rounded-full bg-[#F8FAFC] transition-all ${
                         soundEnabled ? 'left-0.5' : 'right-0.5'
                       }`}
                     />
                   </button>
                 </div>
                 <p className="text-xs text-[#94A3B8] leading-relaxed">
-                  تشغيل صوت خفيف عند الإجابة الصح أو الغلط في الكويزات.
+                  {t.settings.soundDesc}
                 </p>
               </section>
               <hr className="border-white/[0.07]" />
             </>
           )}
 
-          {/* Language / Direction toggle */}
+          {/* Lesson Content Display Preference */}
           <section className="space-y-2.5">
             <div className="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
               <Languages className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
-              <span>لغة الشرح داخل الدروس</span>
+              <span>{t.settings.lessonLangTitle}</span>
             </div>
             <p className="text-xs text-[#94A3B8] leading-relaxed">
-              الأكواد والمعادلات والأرقام الثنائية دايماً ثابتة من الشمال لليمين.
+              {t.settings.lessonLangDesc}
             </p>
             <div className="grid grid-cols-2 gap-2 pt-1">
               <button
@@ -159,7 +205,7 @@ export function SettingsDrawer({
                     : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC]'
                 }`}
               >
-                عربي + إنجليزي
+                {t.settings.lessonBilingual}
               </button>
               <button
                 type="button"
@@ -170,7 +216,7 @@ export function SettingsDrawer({
                     : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC]'
                 }`}
               >
-                إنجليزي بس
+                {t.settings.lessonEnglishOnly}
               </button>
             </div>
           </section>
@@ -179,9 +225,9 @@ export function SettingsDrawer({
 
           {/* Export / Import */}
           <section className="space-y-3">
-            <h3 className="text-sm font-semibold text-[#F8FAFC]">نسخة احتياطية من تقدمك</h3>
+            <h3 className="text-sm font-semibold text-[#F8FAFC]">{t.settings.backupTitle}</h3>
             <p className="text-xs text-[#94A3B8] leading-relaxed">
-              تقدمك محفوظ على جهازك بس. تقدر تصدّر نسخة وتسترجعها في أي وقت على جهاز تاني.
+              {t.settings.backupDesc}
             </p>
             <div className="grid grid-cols-1 gap-2.5">
               <button
@@ -190,7 +236,7 @@ export function SettingsDrawer({
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-white/[0.1] bg-[#070B14] text-[#F8FAFC] hover:border-[#06B6D4]/55 transition-colors cursor-pointer"
               >
                 <Download className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
-                <span>تصدير نسخة احتياطية</span>
+                <span>{t.settings.exportBtn}</span>
               </button>
 
               <button
@@ -199,7 +245,7 @@ export function SettingsDrawer({
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-white/[0.1] bg-[#070B14] text-[#F8FAFC] hover:border-[#06B6D4]/55 transition-colors cursor-pointer"
               >
                 <Upload className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
-                <span>استرجاع نسخة</span>
+                <span>{t.settings.importBtn}</span>
               </button>
               <input
                 ref={fileInputRef}
@@ -217,30 +263,30 @@ export function SettingsDrawer({
               <section className="space-y-2.5">
                 <div className="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
                   <Smartphone className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
-                  <span>تثبيت التطبيق</span>
+                  <span>{t.settings.pwaTitle}</span>
                 </div>
                 {pwa.isInstallable ? (
                   <>
                     <p className="text-xs text-[#94A3B8] leading-relaxed">
-                      ثبّت <span dir="ltr" className="ltr-isolate font-display font-semibold text-[#E2E8F0]">FINALIDO</span> على جهازك عشان يفتح معاك بسرعة حتى من غير نت.
+                      {t.settings.pwaDesc}
                     </p>
                     <button
                       type="button"
                       onClick={async () => {
                         const accepted = await pwa.install();
                         if (accepted) {
-                          setStatusMessage({ type: 'ok', text: 'تم تثبيت التطبيق بنجاح!' });
+                          setStatusMessage({ type: 'ok', text: t.settings.pwaInstalled });
                         }
                       }}
                       className="btn-primary-tech w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer"
                     >
                       <Download className="w-4 h-4" aria-hidden="true" />
-                      <span>تثبيت التطبيق</span>
+                      <span>{t.settings.pwaInstallBtn}</span>
                     </button>
                   </>
                 ) : (
                   <p className="text-xs text-[#94A3B8] leading-relaxed rounded-xl border border-white/[0.08] bg-[#070B14] p-3">
-                    على آيفون/آيباد: دوس على زر <strong className="text-[#F8FAFC]">Share</strong> في <span dir="ltr" className="ltr-isolate">Safari</span> وبعدين اختار <strong className="text-[#F8FAFC]">Add to Home Screen</strong>.
+                    {t.settings.pwaHint}
                   </p>
                 )}
               </section>
@@ -251,9 +297,9 @@ export function SettingsDrawer({
 
           {/* Safe Reset Progress */}
           <section className="space-y-3">
-            <h3 className="text-sm font-semibold text-[#F8FAFC]">تصفير التقدم</h3>
+            <h3 className="text-sm font-semibold text-[#F8FAFC]">{t.settings.resetTitle}</h3>
             <p className="text-xs text-[#94A3B8] leading-relaxed">
-              بيمسح الدروس المكتملة والعلامات المرجعية ونتائج الكويزات من المتصفح ده.
+              {t.settings.resetDesc}
             </p>
             {!confirmReset ? (
               <button
@@ -262,12 +308,12 @@ export function SettingsDrawer({
                 className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-[#EF4444]/40 bg-[#EF4444]/10 text-[#F87171] hover:border-[#EF4444] transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" aria-hidden="true" />
-                <span>تصفير التقدم</span>
+                <span>{t.settings.resetBtn}</span>
               </button>
             ) : (
               <div className="rounded-xl border border-[#EF4444]/50 bg-[#EF4444]/10 p-3.5 space-y-3">
                 <p className="text-xs font-medium text-[#F8FAFC] leading-relaxed">
-                  متأكد؟ مش هتقدر ترجّع التقدم إلا لو معاك نسخة احتياطية.
+                  {t.settings.resetConfirmDesc}
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   <button
@@ -275,18 +321,18 @@ export function SettingsDrawer({
                     onClick={() => setConfirmReset(false)}
                     className="px-3 py-2 rounded-lg text-xs font-semibold border border-white/[0.1] bg-[#070B14] text-[#F8FAFC] cursor-pointer"
                   >
-                    إلغاء
+                    {t.common.cancel}
                   </button>
                   <button
                     type="button"
                     onClick={() => {
                       onResetProgress();
                       setConfirmReset(false);
-                      setStatusMessage({ type: 'ok', text: 'تم تصفير كل التقدم على جهازك.' });
+                      setStatusMessage({ type: 'ok', text: t.settings.resetDoneToast });
                     }}
                     className="px-3 py-2 rounded-lg text-xs font-bold bg-[#EF4444] text-[#F8FAFC] hover:bg-[#DC2626] cursor-pointer"
                   >
-                    أيوه، صفّر
+                    {t.settings.resetConfirmBtn}
                   </button>
                 </div>
               </div>

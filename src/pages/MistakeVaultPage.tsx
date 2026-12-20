@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   Archive,
-  ArrowRight,
+  ArrowLeft,
   CheckCircle2,
   Eye,
   EyeOff,
@@ -16,6 +16,7 @@ import type { StudentProgress } from '../types/progress';
 import { QuizRunner } from '../components/QuizRunner';
 import { ReportIssueButton } from '../components/ReportIssueButton';
 import { handleCardSpotlight } from '../utils/spotlight';
+import { useLanguage } from '../i18n/LanguageContext';
 import type { RouteView } from '../engine/router';
 
 interface MistakeVaultPageProps {
@@ -63,6 +64,7 @@ export function MistakeVaultPage({
   onToast,
   onCelebrate,
 }: MistakeVaultPageProps) {
+  const { lang, isRTL, t } = useLanguage();
   const subjects = getAllSubjects();
   const [subjectFilter, setSubjectFilter] = useState<string>('all');
   const [skillFilter, setSkillFilter] = useState<string>('all');
@@ -116,15 +118,15 @@ export function MistakeVaultPage({
 
   if (retryDeck) {
     return (
-      <div dir="rtl" className="space-y-5 pb-20 pt-4 max-w-4xl mx-auto">
+      <div dir={isRTL ? 'rtl' : 'ltr'} className="space-y-5 pb-20 pt-4 max-w-4xl mx-auto">
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => setRetryDeck(null)}
             className="active:scale-[0.97] inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
           >
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>رجوع لكراسة الغلطات</span>
+            <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
+            <span>{t.mistakes.backToList}</span>
           </button>
           <span className="text-xs font-medium text-[#F59E0B]">{retryDeck.label}</span>
         </div>
@@ -147,7 +149,7 @@ export function MistakeVaultPage({
   }
 
   return (
-    <div dir="rtl" className="space-y-6 pb-20 pt-4 max-w-5xl mx-auto">
+    <div dir={isRTL ? 'rtl' : 'ltr'} className="space-y-6 pb-20 pt-4 max-w-5xl mx-auto">
       <header
         onMouseMove={handleCardSpotlight}
         className="surface-card spotlight-card rounded-2xl p-6 sm:p-8 space-y-4"
@@ -158,8 +160,8 @@ export function MistakeVaultPage({
             onClick={() => onNavigate({ name: 'home' })}
             className="active:scale-[0.97] inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
           >
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>رجوع للرئيسية</span>
+            <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
+            <span>{t.common.backToHome}</span>
           </button>
 
           {enriched.length > 0 && (
@@ -168,7 +170,7 @@ export function MistakeVaultPage({
                 type="button"
                 onClick={() =>
                   setRetryDeck({
-                    label: `كراسة الغلطات (${enriched.length} سؤال)`,
+                    label: `${t.mistakes.title} (${enriched.length})`,
                     subjectId: enriched[0].subject.id,
                     questions: enriched.map((e) => e.question),
                   })
@@ -177,7 +179,7 @@ export function MistakeVaultPage({
               >
                 <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
                 <span>
-                  راجع الكل (<span className="font-mono ltr-isolate">{enriched.length}</span>)
+                  {t.mistakes.practiceAllDue} (<span className="font-mono ltr-isolate">{enriched.length}</span>)
                 </span>
               </button>
 
@@ -188,28 +190,30 @@ export function MistakeVaultPage({
                   className="active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium border border-[#EF4444]/35 bg-[#EF4444]/10 text-[#F87171] hover:border-[#EF4444] transition-all cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>مسح الكراسة</span>
+                  <span>{t.mistakes.clearAllBtn}</span>
                 </button>
               ) : (
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#EF4444]/50 bg-[#EF4444]/15">
-                  <span className="text-[11px] font-medium text-[#F8FAFC]">نمسح الكل؟</span>
+                  <span className="text-[11px] font-medium text-[#F8FAFC]">
+                    {lang === 'ar' ? 'نمسح الكل؟' : 'Clear all?'}
+                  </span>
                   <button
                     type="button"
                     onClick={() => {
                       onClearVault();
                       setConfirmClear(false);
-                      onToast('اتمسحت كراسة الغلطات', 'warning');
+                      onToast(t.mistakes.clearedToast, 'warning');
                     }}
                     className="px-2 py-1 rounded-md text-[11px] font-semibold bg-[#EF4444] text-[#F8FAFC] cursor-pointer"
                   >
-                    أيوه
+                    {lang === 'ar' ? 'أيوه' : 'Yes'}
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmClear(false)}
                     className="px-2 py-1 rounded-md text-[11px] font-medium border border-white/[0.12] text-[#CBD5E1] cursor-pointer"
                   >
-                    إلغاء
+                    {t.common.cancel}
                   </button>
                 </div>
               )}
@@ -223,11 +227,10 @@ export function MistakeVaultPage({
           </span>
           <div className="space-y-1">
             <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F8FAFC] tracking-tight">
-              كراسة الغلطات
+              {t.mistakes.title}
             </h1>
             <p className="text-sm text-[#94A3B8] max-w-2xl leading-relaxed">
-              أي سؤال تغلط فيه بيتحفظ هنا تلقائي. جاوبه صح{' '}
-              <strong className="text-[#F8FAFC]">مرتين ورا بعض</strong> وهيخرج من الكراسة ويتحسب متقن.
+              {t.mistakes.subtitle}
             </p>
           </div>
         </div>
@@ -236,17 +239,15 @@ export function MistakeVaultPage({
       {enriched.length === 0 ? (
         <div className="surface-card rounded-2xl p-10 text-center space-y-3">
           <CheckCircle2 className="w-10 h-10 text-[#10B981] mx-auto" aria-hidden="true" />
-          <h2 className="text-lg font-bold text-[#F8FAFC]">لسه مفيش غلطات محفوظة — عاش!</h2>
-          <p className="text-sm text-[#94A3B8] max-w-md mx-auto">
-            أي سؤال يقف معاك في كويز الدرس أو كويز المادة أو محاكي الامتحان هيتجمعلك هنا للمراجعة المركزة.
-          </p>
+          <h2 className="text-lg font-bold text-[#F8FAFC]">{t.mistakes.emptyTitle}</h2>
+          <p className="text-sm text-[#94A3B8] max-w-md mx-auto">{t.mistakes.emptyDesc}</p>
           <button
             type="button"
             onClick={() => onNavigate({ name: 'assessment' })}
             className="btn-primary-tech active:scale-[0.97] mt-2 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer"
           >
             <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-            <span>ابدأ كويز تدريبي</span>
+            <span>{t.mistakes.goToAssessment}</span>
           </button>
         </div>
       ) : (
@@ -267,7 +268,7 @@ export function MistakeVaultPage({
                       : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC]'
                   }`}
                 >
-                  كل المواد (<span className="font-mono ltr-isolate">{enriched.length}</span>)
+                  {t.mistakes.allSubjects} (<span className="font-mono ltr-isolate">{enriched.length}</span>)
                 </button>
                 {subjectOptions.map((sub) => (
                   <button
@@ -294,7 +295,10 @@ export function MistakeVaultPage({
                   type="button"
                   onClick={() =>
                     setRetryDeck({
-                      label: `مراجعة مفلترة (${filtered.length} سؤال)`,
+                      label:
+                        lang === 'ar'
+                          ? `مراجعة مفلترة (${filtered.length} سؤال)`
+                          : `Filtered Review (${filtered.length})`,
                       subjectId: filtered[0].subject.id,
                       questions: filtered.map((e) => e.question),
                     })
@@ -303,7 +307,8 @@ export function MistakeVaultPage({
                 >
                   <RotateCcw className="w-3 h-3" aria-hidden="true" />
                   <span>
-                    راجع المفلتر (<span className="font-mono ltr-isolate">{filtered.length}</span>)
+                    {lang === 'ar' ? 'راجع المفلتر' : 'Practice filtered'} (
+                    <span className="font-mono ltr-isolate">{filtered.length}</span>)
                   </span>
                 </button>
               )}
@@ -320,7 +325,7 @@ export function MistakeVaultPage({
                       : 'border-white/[0.07] bg-transparent text-[#94A3B8] hover:text-[#F8FAFC]'
                   }`}
                 >
-                  كل المهارات
+                  {lang === 'ar' ? 'كل المهارات' : 'All skills'}
                 </button>
                 {skillOptions.map((sk) => (
                   <button
@@ -367,15 +372,10 @@ export function MistakeVaultPage({
                       </span>
                     </div>
                     <div className="flex items-center gap-2 text-[11px] tabular-nums">
-                      <span className="text-[#F87171]">
-                        غلطت فيها <span className="font-mono ltr-isolate">{entry.wrongCount}×</span>
-                      </span>
+                      <span className="text-[#F87171]">{t.mistakes.wrongTimes(entry.wrongCount)}</span>
                       <span className="text-[#94A3B8]">·</span>
                       <span className="text-[#34D399]">
-                        <span className="font-mono ltr-isolate">
-                          {entry.consecutiveCorrectAfterMiss}/2
-                        </span>{' '}
-                        للإتقان
+                        {t.mistakes.recoveryProgress(entry.consecutiveCorrectAfterMiss, 2)}
                       </span>
                     </div>
                   </div>
@@ -412,12 +412,12 @@ export function MistakeVaultPage({
                       {isRevealed ? (
                         <>
                           <EyeOff className="w-3.5 h-3.5 text-[#94A3B8]" aria-hidden="true" />
-                          <span>إخفاء الإجابة</span>
+                          <span>{lang === 'ar' ? 'إخفاء الإجابة' : 'Hide Answer'}</span>
                         </>
                       ) : (
                         <>
                           <Eye className="w-3.5 h-3.5 text-[#22D3EE]" aria-hidden="true" />
-                          <span>إظهار الإجابة</span>
+                          <span>{lang === 'ar' ? 'إظهار الإجابة' : 'Show Answer'}</span>
                         </>
                       )}
                     </button>
@@ -439,7 +439,7 @@ export function MistakeVaultPage({
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                         <div className="rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/8 p-3 space-y-1">
                           <span className="text-[10px] font-semibold text-[#F87171]">
-                            آخر إجابة ليك
+                            {t.mistakes.lastWrongLabel}
                           </span>
                           <p dir="ltr" className="ltr-isolate font-mono text-[#FCA5A5] break-words text-left">
                             {formatReadableAnswer(question, entry.lastWrongAnswer)}
@@ -447,14 +447,14 @@ export function MistakeVaultPage({
                         </div>
                         <div className="rounded-lg border border-[#10B981]/30 bg-[#10B981]/8 p-3 space-y-1">
                           <span className="text-[10px] font-semibold text-[#34D399]">
-                            الإجابة الصح
+                            {t.quiz.correctAnswer}
                           </span>
                           <p dir="ltr" className="ltr-isolate font-mono text-[#86EFAC] break-words text-left">
                             {formatReadableAnswer(question, question.correctAnswer)}
                           </p>
                         </div>
                       </div>
-                      <p dir="ltr" className="ltr-isolate text-xs sm:text-sm text-[#CBD5E1] leading-relaxed text-left">
+                      <p dir="auto" className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
                         {question.explanation}
                       </p>
                     </div>

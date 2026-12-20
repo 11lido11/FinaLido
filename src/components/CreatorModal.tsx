@@ -2,19 +2,15 @@ import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { BookOpen, FileCheck2, Sparkles, X, Zap } from 'lucide-react';
 import { useAnimatedMount } from '../hooks/useAnimatedMount';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface CreatorModalProps {
   open: boolean;
   onClose: () => void;
 }
 
-const HIGHLIGHTS = [
-  { label: 'محاضرات مرتّبة', icon: BookOpen },
-  { label: 'حلول الشيتات', icon: FileCheck2 },
-  { label: 'تدريبات سريعة', icon: Zap },
-];
-
 export function CreatorModal({ open, onClose }: CreatorModalProps) {
+  const { isRTL, t } = useLanguage();
   const { rendered, closing } = useAnimatedMount(open, 180);
 
   useEffect(() => {
@@ -31,15 +27,22 @@ export function CreatorModal({ open, onClose }: CreatorModalProps) {
 
   if (!rendered) return null;
 
+  const highlights = [
+    { label: t.creator.highlight1, icon: BookOpen },
+    { label: t.creator.highlight2, icon: FileCheck2 },
+    { label: t.creator.highlight3, icon: Zap },
+  ];
+
   return createPortal(
     <div
-      dir="rtl"
+      dir={isRTL ? 'rtl' : 'ltr'}
       className={`fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070B14]/82 backdrop-blur-md ${
         closing ? 'animate-modal-backdrop-out' : 'animate-modal-backdrop-in'
       }`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="creator-modal-title"
+      aria-label={t.creator.modalAria}
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
       <div
@@ -47,29 +50,26 @@ export function CreatorModal({ open, onClose }: CreatorModalProps) {
           closing ? 'animate-modal-spring-out' : 'animate-modal-spring-in'
         }`}
       >
-        {/* Subtle ambient cyan/emerald top glow */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-40 rounded-full bg-[#06B6D4]/16 blur-3xl"
         />
 
-        {/* Top Bar */}
         <div className="relative flex items-center justify-between px-6 pt-5 pb-2">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#22D3EE]">
             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>من طالب زيك للدفعة</span>
+            <span>{t.creator.madeBy}</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="إغلاق"
+            aria-label={t.common.close}
             className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-white/[0.1] bg-[#070B14]/80 text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.2] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Body */}
         <div className="relative px-6 pb-6 pt-1 space-y-5">
           <div className="flex justify-center">
             <img
@@ -97,19 +97,17 @@ export function CreatorModal({ open, onClose }: CreatorModalProps) {
           </div>
 
           <div className="rounded-xl border border-white/[0.08] bg-[#070B14]/75 p-4 space-y-2.5">
-            <p className="text-sm text-[#E2E8F0] leading-[1.75]">
-              اتعملت عشان نلم المنهج في مكان واحد بدل الدوخة وسط عشرات الـ{' '}
-              <span dir="ltr" className="ltr-isolate font-mono text-[#67E8F9]">PDFs</span> وجروبات الواتساب ليلة الامتحان.
-            </p>
+            <p className="text-sm text-[#E2E8F0] leading-[1.75]">{t.creator.tagline}</p>
             <div className="h-px bg-white/[0.06]" />
             <p className="text-xs text-[#94A3B8] leading-relaxed">
-              لو لقيت أي غلطة أو معاك ملخصات زيادة، بلّغنا من داخل أي درس — وبالتوفيق لينا كلنا في الفاينل!
+              {isRTL
+                ? 'لو لقيت أي غلطة أو معاك ملخصات زيادة، بلّغنا من داخل أي درس — وبالتوفيق لينا كلنا في الفاينل!'
+                : 'Spotted a typo or have extra notes? Reach out from any lecture — good luck to everyone in finals!'}
             </p>
           </div>
 
-          {/* 3 clean mini highlight pills */}
           <div className="flex flex-wrap items-center gap-2">
-            {HIGHLIGHTS.map(({ label, icon: Icon }) => (
+            {highlights.map(({ label, icon: Icon }) => (
               <span
                 key={label}
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/[0.04] border border-white/[0.08] text-[#CBD5E1]"
@@ -126,7 +124,7 @@ export function CreatorModal({ open, onClose }: CreatorModalProps) {
               onClick={onClose}
               className="active:scale-[0.97] px-5 py-2 rounded-xl text-xs font-bold border border-white/[0.12] bg-[#070B14] text-[#F8FAFC] hover:border-[#06B6D4]/55 hover:bg-[#141D2F] transition-all cursor-pointer"
             >
-              تمام، إغلاق
+              {t.creator.closeBtn}
             </button>
           </div>
         </div>

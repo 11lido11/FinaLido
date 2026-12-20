@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   AlertTriangle,
-  ArrowRight,
+  ArrowLeft,
   Binary,
   Check,
   Copy,
@@ -26,6 +26,7 @@ import {
 } from '../engine/computingLab';
 import type { LabTabId, RouteView } from '../engine/router';
 import { handleCardSpotlight } from '../utils/spotlight';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface LabPageProps {
   initialTab?: LabTabId;
@@ -33,50 +34,8 @@ interface LabPageProps {
   onToast: (message: string, variant?: 'success' | 'info' | 'warning') => void;
 }
 
-const LAB_TABS: Array<{
-  id: LabTabId;
-  label: ReactNode;
-  shortLabel: ReactNode;
-}> = [
-  { id: 'converter', label: 'تحويل الأنظمة', shortLabel: 'التحويل' },
-  {
-    id: 'binary',
-    label: (
-      <span className="inline-flex items-center gap-1.5">
-        <span>جمع وطرح</span>
-        <span dir="ltr" className="ltr-isolate font-mono text-[0.95em]">
-          2&apos;s Complement
-        </span>
-      </span>
-    ),
-    shortLabel: (
-      <span dir="ltr" className="ltr-isolate font-mono">
-        2&apos;s Comp
-      </span>
-    ),
-  },
-  {
-    id: 'huffman',
-    label: (
-      <span className="inline-flex items-center gap-1.5">
-        <span dir="ltr" className="ltr-isolate">
-          Entropy
-        </span>
-        <span>و</span>
-        <span dir="ltr" className="ltr-isolate">
-          Huffman
-        </span>
-      </span>
-    ),
-    shortLabel: (
-      <span dir="ltr" className="ltr-isolate">
-        Huffman
-      </span>
-    ),
-  },
-];
-
 export function LabPage({ initialTab = 'converter', onNavigate, onToast }: LabPageProps) {
+  const { lang, isRTL, t } = useLanguage();
   const [activeTab, setActiveTab] = useState<LabTabId>(initialTab);
   const tabListRef = useRef<HTMLDivElement>(null);
   const tabBtnRefs = useRef<Partial<Record<LabTabId, HTMLButtonElement | null>>>({});
@@ -86,11 +45,54 @@ export function LabPage({ initialTab = 'converter', onNavigate, onToast }: LabPa
     ready: false,
   });
 
+  const labTabs: Array<{
+    id: LabTabId;
+    label: ReactNode;
+    shortLabel: ReactNode;
+  }> = [
+    { id: 'converter', label: t.lab.tabConverter, shortLabel: t.lab.tabConverterShort },
+    {
+      id: 'binary',
+      label: (
+        <span className="inline-flex items-center gap-1.5">
+          <span>{t.lab.tabBinaryPrefix}</span>
+          <span dir="ltr" className="ltr-isolate font-mono text-[0.95em]">
+            2&apos;s Complement
+          </span>
+        </span>
+      ),
+      shortLabel: (
+        <span dir="ltr" className="ltr-isolate font-mono">
+          2&apos;s Comp
+        </span>
+      ),
+    },
+    {
+      id: 'huffman',
+      label: (
+        <span className="inline-flex items-center gap-1.5">
+          <span dir="ltr" className="ltr-isolate">
+            Entropy
+          </span>
+          <span>{t.lab.tabHuffmanAnd}</span>
+          <span dir="ltr" className="ltr-isolate">
+            Huffman
+          </span>
+        </span>
+      ),
+      shortLabel: (
+        <span dir="ltr" className="ltr-isolate">
+          Huffman
+        </span>
+      ),
+    },
+  ];
+
   useEffect(() => {
     setActiveTab(initialTab);
   }, [initialTab]);
 
-  // Measure sliding underline inside dir="ltr" flex-row-reverse container so offsetLeft is always exact
+  // Measure sliding underline inside dir="ltr" container so offsetLeft is exact in both AR & EN
   useLayoutEffect(() => {
     const update = () => {
       const btn = tabBtnRefs.current[activeTab];
@@ -104,19 +106,19 @@ export function LabPage({ initialTab = 'converter', onNavigate, onToast }: LabPa
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', update);
     };
-  }, [activeTab]);
+  }, [activeTab, lang]);
 
   const copyText = async (value: string, label: string) => {
     try {
       await navigator.clipboard.writeText(value);
-      onToast(`اتنسخ ${label}`, 'success');
+      onToast(t.lab.copiedItem(label), 'success');
     } catch {
-      onToast('النسخ مش متاح في المتصفح ده', 'warning');
+      onToast(t.lab.copyFailed, 'warning');
     }
   };
 
   return (
-    <div dir="rtl" className="space-y-6 pb-20 pt-4 max-w-6xl mx-auto">
+    <div dir={isRTL ? 'rtl' : 'ltr'} className="space-y-6 pb-20 pt-4 max-w-6xl mx-auto">
       {/* Header */}
       <header
         onMouseMove={handleCardSpotlight}
@@ -128,8 +130,8 @@ export function LabPage({ initialTab = 'converter', onNavigate, onToast }: LabPa
             onClick={() => onNavigate({ name: 'home' })}
             className="active:scale-[0.97] inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
           >
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>رجوع للرئيسية</span>
+            <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
+            <span>{t.common.backToHome}</span>
           </button>
 
           <button
@@ -138,7 +140,7 @@ export function LabPage({ initialTab = 'converter', onNavigate, onToast }: LabPa
             className="active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.1] bg-[#070B14] text-xs font-medium text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-[#06B6D4]/45 transition-all cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>اطبع / PDF</span>
+            <span>{t.common.printPdf}</span>
           </button>
         </div>
 
@@ -148,60 +150,73 @@ export function LabPage({ initialTab = 'converter', onNavigate, onToast }: LabPa
           </span>
           <div className="space-y-1">
             <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F8FAFC] tracking-tight inline-flex flex-wrap items-baseline gap-x-2">
-              <span>مختبر</span>
-              <span dir="ltr" className="ltr-isolate font-display text-[#22D3EE]">
-                Computing Tech
-              </span>
+              {isRTL ? (
+                <>
+                  <span>{t.lab.titlePrefix}</span>
+                  <span dir="ltr" className="ltr-isolate font-display text-[#22D3EE]">
+                    Computing Tech
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span dir="ltr" className="ltr-isolate font-display text-[#22D3EE]">
+                    Computing Tech
+                  </span>
+                  <span>{t.lab.titlePrefix}</span>
+                </>
+              )}
             </h1>
             <p className="text-sm text-[#94A3B8] max-w-2xl leading-relaxed">
-              حاسبات تفاعلية مخصوصة لمادة{' '}
+              {t.lab.subtitleBeforeTech}{' '}
               <span dir="ltr" className="ltr-isolate font-medium text-[#CBD5E1]">
                 Intro to Computing Tech
               </span>{' '}
-              — تحويل الأنظمة بالخطوات، حسابات{' '}
+              {t.lab.subtitleMiddle}{' '}
               <span dir="ltr" className="ltr-isolate">
                 2&apos;s Complement
               </span>{' '}
-              بصف الـ carry، ورسم شجرة{' '}
+              {t.lab.subtitleAfterCarry}{' '}
               <span dir="ltr" className="ltr-isolate">
                 Huffman
               </span>{' '}
-              وتحليل الـ{' '}
+              {t.lab.subtitleBetween}{' '}
               <span dir="ltr" className="ltr-isolate">
                 Entropy
               </span>
-              .
+              {t.lab.subtitleEnd}
             </p>
           </div>
         </div>
 
-        {/* Animated sliding tab bar — dir="ltr" + flex-row-reverse keeps offsetLeft accurate */}
+        {/* Animated sliding tab bar — dir="ltr" keeps offsetLeft accurate in both AR & EN */}
         <div
           ref={tabListRef}
           dir="ltr"
           role="tablist"
-          aria-label="أدوات مختبر Computing Tech"
-          className="print-hide relative flex flex-row-reverse items-center justify-start gap-1 border-b border-white/[0.08] -mx-2 px-2 overflow-x-auto pt-1"
+          aria-label={t.lab.tabListAria}
+          className={`print-hide relative flex ${
+            isRTL ? 'flex-row-reverse' : 'flex-row'
+          } items-center justify-start gap-1 border-b border-white/[0.08] -mx-2 px-2 overflow-x-auto pt-1`}
         >
-          {LAB_TABS.map((t) => {
-            const active = activeTab === t.id;
+          {labTabs.map((tab) => {
+            const active = activeTab === tab.id;
             return (
               <button
-                key={t.id}
+                key={tab.id}
                 ref={(el) => {
-                  tabBtnRefs.current[t.id] = el;
+                  tabBtnRefs.current[tab.id] = el;
                 }}
-                dir="rtl"
+                dir={isRTL ? 'rtl' : 'ltr'}
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setActiveTab(t.id)}
+                onClick={() => setActiveTab(tab.id)}
                 className={`active:scale-[0.97] px-4 py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   active ? 'text-[#F8FAFC]' : 'text-[#94A3B8] hover:text-[#E2E8F0]'
                 }`}
               >
-                <span className="hidden sm:inline">{t.label}</span>
-                <span className="sm:hidden">{t.shortLabel}</span>
+                <span className="hidden sm:inline">{tab.label}</span>
+                <span className="sm:hidden">{tab.shortLabel}</span>
               </button>
             );
           })}
@@ -231,6 +246,7 @@ export function LabPage({ initialTab = 'converter', onNavigate, onToast }: LabPa
 
 /* ==================== TAB 1: BASE CONVERTER ==================== */
 function BaseConverterTab({ onCopy }: { onCopy: (v: string, label: string) => void }) {
+  const { isRTL, t } = useLanguage();
   const [input, setInput] = useState('255.625');
   const [fromBase, setFromBase] = useState<NumberBase>(10);
   const [stepTarget, setStepTarget] = useState<Exclude<NumberBase, 10>>(2);
@@ -250,7 +266,7 @@ function BaseConverterTab({ onCopy }: { onCopy: (v: string, label: string) => vo
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
           <div className="md:col-span-7 space-y-1.5">
             <label htmlFor="lab-base-input" className="block text-xs font-medium text-[#94A3B8]">
-              الرقم المطلوب تحويله (أعداد صحيحة، كسور، سالب، أو أرقام كبيرة)
+              {t.lab.numberToConvert}
             </label>
             <input
               id="lab-base-input"
@@ -264,7 +280,7 @@ function BaseConverterTab({ onCopy }: { onCopy: (v: string, label: string) => vo
           </div>
 
           <div className="md:col-span-5 space-y-1.5">
-            <span className="block text-xs font-medium text-[#94A3B8]">النظام الأساسي</span>
+            <span className="block text-xs font-medium text-[#94A3B8]">{t.lab.baseSystem}</span>
             <div dir="ltr" className="grid grid-cols-4 gap-1.5">
               {([10, 2, 8, 16] as NumberBase[]).map((b) => (
                 <button
@@ -286,7 +302,7 @@ function BaseConverterTab({ onCopy }: { onCopy: (v: string, label: string) => vo
 
         {/* Presets */}
         <div className="print-hide flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-[#94A3B8]">الأمثلة الجاهزة:</span>
+          <span className="text-[#94A3B8]">{t.lab.presetsLabel}</span>
           {[
             { label: '255.625 (Dec)', val: '255.625', base: 10 as NumberBase },
             { label: '101101.101 (Bin)', val: '101101.101', base: 2 as NumberBase },
@@ -339,8 +355,8 @@ function BaseConverterTab({ onCopy }: { onCopy: (v: string, label: string) => vo
                     <button
                       type="button"
                       onClick={() => handleCopy(b, val)}
-                      title="نسخ"
-                      aria-label={`نسخ ${getBaseLabel(b)}`}
+                      title={t.common.copy}
+                      aria-label={t.lab.copyAria(getBaseLabel(b))}
                       className="print-hide p-1 rounded-md text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.06] cursor-pointer"
                     >
                       {copiedBase === b ? (
@@ -400,8 +416,8 @@ function BaseConverterTab({ onCopy }: { onCopy: (v: string, label: string) => vo
             {/* Division steps */}
             <div className="surface-card rounded-2xl p-5 space-y-4 print-keep">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 dir="rtl" className="text-sm font-bold text-[#F8FAFC]">
-                  الخطوات: القسمة المتكررة (باقي القسمة)
+                <h3 dir={isRTL ? 'rtl' : 'ltr'} className="text-sm font-bold text-[#F8FAFC]">
+                  {t.lab.divisionStepsTitle}
                 </h3>
                 <div className="print-hide inline-flex p-0.5 rounded-lg bg-[#070B14] border border-white/[0.08]">
                   {([2, 8, 16] as Array<Exclude<NumberBase, 10>>).map((tb) => (
@@ -425,10 +441,10 @@ function BaseConverterTab({ onCopy }: { onCopy: (v: string, label: string) => vo
                 <table className="w-full text-xs font-mono text-left border-collapse">
                   <thead>
                     <tr className="border-b border-white/[0.08] text-[#94A3B8]">
-                      <th className="py-2 pr-3">Division</th>
-                      <th className="py-2 pr-3">Quotient</th>
-                      <th className="py-2 pr-3">Rem</th>
-                      <th className="py-2">Digit</th>
+                      <th className="py-2 pr-3">{t.lab.divisionCol}</th>
+                      <th className="py-2 pr-3">{t.lab.quotientCol}</th>
+                      <th className="py-2 pr-3">{t.lab.remCol}</th>
+                      <th className="py-2">{t.lab.digitCol}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/[0.05]">
@@ -445,8 +461,12 @@ function BaseConverterTab({ onCopy }: { onCopy: (v: string, label: string) => vo
                   </tbody>
                 </table>
               </div>
-              <p dir="rtl" className="text-[11px] text-[#94A3B8] text-right">
-                اقرأ باقي القسمة من <strong className="text-[#F8FAFC]">تحت لفوق</strong> (آخر رقم هو <span dir="ltr" className="ltr-isolate font-mono">MSB</span>).
+              <p
+                dir={isRTL ? 'rtl' : 'ltr'}
+                className={`text-[11px] text-[#94A3B8] ${isRTL ? 'text-right' : 'text-left'}`}
+              >
+                {t.lab.readBottomUp} <strong className="text-[#F8FAFC]">{t.lab.readBottomUpBold}</strong>{' '}
+                {t.lab.msbNotePrefix} <span dir="ltr" className="ltr-isolate font-mono">MSB</span>).
               </p>
 
               {result.hasFraction && result.multiplicationSteps[stepTarget].length > 0 && (
@@ -521,6 +541,7 @@ function BaseConverterTab({ onCopy }: { onCopy: (v: string, label: string) => vo
 
 /* ==================== TAB 2: BINARY ADDITION & 2'S COMPLEMENT ==================== */
 function BinaryComplementTab({ onCopy }: { onCopy: (v: string, label: string) => void }) {
+  const { isRTL, t } = useLanguage();
   const [opA, setOpA] = useState('1011');
   const [opB, setOpB] = useState('0110');
   const [op, setOp] = useState<'add' | 'sub'>('sub');
@@ -534,7 +555,7 @@ function BinaryComplementTab({ onCopy }: { onCopy: (v: string, label: string) =>
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
           <div className="sm:col-span-4 space-y-1.5">
             <label htmlFor="bin-a" className="block text-xs font-medium text-[#94A3B8]">
-              الرقم الأول <span dir="ltr" className="ltr-isolate font-mono">(A - Binary)</span>
+              {t.lab.firstNumber} <span dir="ltr" className="ltr-isolate font-mono">(A - Binary)</span>
             </label>
             <input
               id="bin-a"
@@ -548,7 +569,7 @@ function BinaryComplementTab({ onCopy }: { onCopy: (v: string, label: string) =>
           </div>
 
           <div className="sm:col-span-2 space-y-1.5">
-            <span className="block text-xs font-medium text-[#94A3B8]">العملية</span>
+            <span className="block text-xs font-medium text-[#94A3B8]">{t.lab.operation}</span>
             <div dir="ltr" className="grid grid-cols-2 gap-1.5">
               <button
                 type="button"
@@ -577,7 +598,7 @@ function BinaryComplementTab({ onCopy }: { onCopy: (v: string, label: string) =>
 
           <div className="sm:col-span-4 space-y-1.5">
             <label htmlFor="bin-b" className="block text-xs font-medium text-[#94A3B8]">
-              الرقم التاني <span dir="ltr" className="ltr-isolate font-mono">(B - Binary)</span>
+              {t.lab.secondNumber} <span dir="ltr" className="ltr-isolate font-mono">(B - Binary)</span>
             </label>
             <input
               id="bin-b"
@@ -592,7 +613,7 @@ function BinaryComplementTab({ onCopy }: { onCopy: (v: string, label: string) =>
 
           <div className="sm:col-span-2 space-y-1.5">
             <label htmlFor="bin-width" className="block text-xs font-medium text-[#94A3B8]">
-              عدد الـ Bits
+              {t.lab.bitWidth}
             </label>
             <select
               id="bin-width"
@@ -612,7 +633,7 @@ function BinaryComplementTab({ onCopy }: { onCopy: (v: string, label: string) =>
 
         {/* Presets */}
         <div className="print-hide flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-[#94A3B8]">الأمثلة الجاهزة:</span>
+          <span className="text-[#94A3B8]">{t.lab.presetsLabel}</span>
           {[
             { label: '1011 − 0110 (4b +)', a: '1011', b: '0110', o: 'sub' as const, w: 4 },
             { label: '0101 − 1010 (4b −)', a: '0101', b: '1010', o: 'sub' as const, w: 4 },
@@ -699,7 +720,7 @@ function BinaryComplementTab({ onCopy }: { onCopy: (v: string, label: string) =>
                           : 'bg-[#10B981]/15 border-[#10B981]/35 text-[#34D399]'
                       }`}
                     >
-                      Unsigned: {calc.unsignedOverflow ? 'الفيض / OVERFLOW' : 'تمام'}
+                      Unsigned: {calc.unsignedOverflow ? t.lab.overflowLabel : t.lab.okLabel}
                     </span>
                     <span
                       className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
@@ -708,7 +729,7 @@ function BinaryComplementTab({ onCopy }: { onCopy: (v: string, label: string) =>
                           : 'bg-[#10B981]/15 border-[#10B981]/35 text-[#34D399]'
                       }`}
                     >
-                      Signed: {calc.signedOverflow ? 'الفيض / OVERFLOW' : 'تمام'}
+                      Signed: {calc.signedOverflow ? t.lab.overflowLabel : t.lab.okLabel}
                     </span>
                   </div>
                 )}
@@ -771,8 +792,8 @@ function BinaryComplementTab({ onCopy }: { onCopy: (v: string, label: string) =>
           <div className="lg:col-span-5 space-y-4">
             <div className="surface-card rounded-2xl p-5 space-y-3 print-keep">
               <div className="flex items-center justify-between gap-2">
-                <h3 dir="rtl" className="text-sm font-bold text-[#F8FAFC]">
-                  تفسير النتيجة
+                <h3 dir={isRTL ? 'rtl' : 'ltr'} className="text-sm font-bold text-[#F8FAFC]">
+                  {t.lab.resultInterpretation}
                 </h3>
                 <button
                   type="button"
@@ -781,13 +802,13 @@ function BinaryComplementTab({ onCopy }: { onCopy: (v: string, label: string) =>
                       calc.op === 'sub' && calc.isNegativeResult
                         ? `-${calc.magnitudeBits}`
                         : calc.rawResult,
-                      'النتيجة بالثنائي'
+                      t.lab.binaryResultName
                     )
                   }
                   className="print-hide inline-flex items-center gap-1 text-[11px] text-[#22D3EE] hover:underline cursor-pointer"
                 >
                   <Copy className="w-3 h-3" aria-hidden="true" />
-                  <span>نسخ</span>
+                  <span>{t.common.copy}</span>
                 </button>
               </div>
 
@@ -859,6 +880,7 @@ function BinaryComplementTab({ onCopy }: { onCopy: (v: string, label: string) =>
 
 /* ==================== TAB 3: ENTROPY & HUFFMAN TREE VISUALIZER ==================== */
 function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void }) {
+  const { isRTL, t } = useLanguage();
   const [inputMode, setInputMode] = useState<'string' | 'table'>('string');
   const [rawString, setRawString] = useState('AABBCDDDCAD');
   const [caseSensitive, setCaseSensitive] = useState(true);
@@ -908,7 +930,7 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
                   : 'text-[#94A3B8]'
               }`}
             >
-              نص مباشر
+              {t.lab.modeDirectText}
             </button>
             <button
               type="button"
@@ -919,13 +941,13 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
                   : 'text-[#94A3B8]'
               }`}
             >
-              جدول تكرارات
+              {t.lab.modeFreqTable}
             </button>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <select
-              aria-label="Original encoding scheme"
+              aria-label={t.lab.encodingAria}
               dir="ltr"
               value={encoding}
               onChange={(e) => setEncoding(e.target.value as EncodingScheme)}
@@ -941,7 +963,7 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
               min="0"
               step="any"
               dir="ltr"
-              placeholder="Size KB (اختياري)"
+              placeholder={t.lab.sizeKbPlaceholder}
               value={fileSizeKB}
               onChange={(e) => setFileSizeKB(e.target.value)}
               className="ltr-isolate w-36 px-3 py-1.5 rounded-lg border border-white/[0.1] bg-[#070B14] text-xs font-mono text-[#F8FAFC] placeholder:text-[#64748B] focus:border-[#06B6D4] focus:outline-none"
@@ -953,7 +975,7 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label htmlFor="huff-raw" className="text-xs font-medium text-[#94A3B8]">
-                النص المطلوب ضغطه وتحليله
+                {t.lab.textToCompress}
               </label>
               <label className="inline-flex items-center gap-2 text-xs text-[#CBD5E1] cursor-pointer">
                 <input
@@ -962,7 +984,7 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
                   onChange={(e) => setCaseSensitive(e.target.checked)}
                   className="accent-[#06B6D4]"
                 />
-                حسّاس لحالة الحروف
+                {t.lab.caseSensitive}
               </label>
             </div>
             <input
@@ -976,7 +998,7 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
             />
 
             <div className="print-hide flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-[#94A3B8]">الأمثلة الجاهزة:</span>
+              <span className="text-[#94A3B8]">{t.lab.presetsLabel}</span>
               {['AABBCDDDCAD', 'MISSISSIPPI', 'O0OO0O0'].map((s) => (
                 <button
                   key={s}
@@ -1051,7 +1073,7 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.1] bg-[#070B14] text-xs font-semibold text-[#CBD5E1] hover:border-[#06B6D4]/45 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-              إضافة رمز
+              {t.lab.addSymbol}
             </button>
           </div>
         )}
@@ -1092,8 +1114,8 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
               </p>
             </div>
             <div className="surface-card rounded-2xl p-4 space-y-1">
-              <p dir="rtl" className="text-[11px] text-[#94A3B8] text-left">
-                نسبة الضغط
+              <p dir={isRTL ? 'rtl' : 'ltr'} className="text-[11px] text-[#94A3B8] text-left">
+                {t.lab.compressionRatioLabel}
               </p>
               <p className="font-mono text-lg font-bold text-[#34D399] tabular-nums">
                 {analysis.compressionRatioPct.toFixed(1)}%{' '}
@@ -1106,7 +1128,7 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
 
           {/* Code Table */}
           <div className="surface-card rounded-2xl p-5 space-y-3 print-keep overflow-x-auto" dir="ltr">
-            <h3 className="text-sm font-bold text-[#F8FAFC]">Symbol Probability &amp; Huffman Codes</h3>
+            <h3 className="text-sm font-bold text-[#F8FAFC]">{t.lab.symbolTableTitle}</h3>
             <table className="w-full text-xs font-mono text-left border-collapse min-w-[520px]">
               <thead>
                 <tr className="border-b border-white/[0.08] text-[#94A3B8]">
@@ -1135,15 +1157,15 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
             {analysis.encodedSample && (
               <div className="pt-3 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
                 <div className="min-w-0 flex-1 break-all text-[#94A3B8]">
-                  Encoded: <span className="text-[#34D399]">{analysis.encodedSample}</span>
+                  {t.lab.encodedLabel} <span className="text-[#34D399]">{analysis.encodedSample}</span>
                 </div>
                 <button
                   type="button"
-                  onClick={() => onCopy(analysis.encodedSample!.replace(/\s+/g, ''), 'البتات')}
+                  onClick={() => onCopy(analysis.encodedSample!.replace(/\s+/g, ''), t.lab.bitsName)}
                   className="print-hide inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-white/[0.08] bg-[#070B14] text-[#CBD5E1] hover:text-[#F8FAFC] cursor-pointer"
                 >
                   <Copy className="w-3 h-3" aria-hidden="true" />
-                  <span>نسخ</span>
+                  <span>{t.common.copy}</span>
                 </button>
               </div>
             )}
@@ -1153,16 +1175,14 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
           <div className="surface-card rounded-2xl p-5 space-y-3 print-keep" dir="ltr">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm font-bold text-[#F8FAFC]">Interactive Huffman Tree</h3>
-                <p className="text-[11px] text-[#94A3B8]">
-                  Deterministic merge order: lowest weight first, ties broken by creation order &amp; ASCII label.
-                </p>
+                <h3 className="text-sm font-bold text-[#F8FAFC]">{t.lab.treeTitle}</h3>
+                <p className="text-[11px] text-[#94A3B8]">{t.lab.treeSubtitle}</p>
               </div>
               <div className="print-hide inline-flex items-center gap-1">
                 <button
                   type="button"
                   onClick={() => setZoom((z) => Math.max(0.5, Number((z - 0.15).toFixed(2))))}
-                  aria-label="تصغير الشجرة"
+                  aria-label={t.lab.zoomOutAria}
                   className="p-1.5 rounded-lg border border-white/[0.08] bg-[#070B14] text-[#CBD5E1] hover:text-[#F8FAFC] cursor-pointer"
                 >
                   <ZoomOut className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1170,7 +1190,7 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
                 <button
                   type="button"
                   onClick={() => setZoom(1)}
-                  aria-label="إعادة الضبط"
+                  aria-label={t.lab.zoomResetAria}
                   className="px-2 py-1 rounded-lg border border-white/[0.08] bg-[#070B14] font-mono text-[11px] text-[#CBD5E1] cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3 inline mr-1" aria-hidden="true" />
@@ -1179,7 +1199,7 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
                 <button
                   type="button"
                   onClick={() => setZoom((z) => Math.min(2, Number((z + 0.15).toFixed(2))))}
-                  aria-label="تكبير الشجرة"
+                  aria-label={t.lab.zoomInAria}
                   className="p-1.5 rounded-lg border border-white/[0.08] bg-[#070B14] text-[#CBD5E1] hover:text-[#F8FAFC] cursor-pointer"
                 >
                   <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1194,7 +1214,7 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
                 viewBox={`0 0 ${analysis.svgWidth} ${analysis.svgHeight}`}
                 className="mx-auto block max-w-none print-huffman-svg"
                 role="img"
-                aria-label="Huffman coding binary tree"
+                aria-label={t.lab.treeAria}
               >
                 {/* Edges */}
                 {analysis.layoutEdges.map((edge, idx) => {

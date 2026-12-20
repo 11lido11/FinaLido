@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
-  ArrowLeft,
+  ArrowRight,
   CheckCircle2,
   Flame,
   RotateCcw,
@@ -20,6 +20,7 @@ import {
 } from '../engine/assessmentEngine';
 import { playCorrectTone, playWrongTone } from '../engine/soundEffects';
 import { getSkillById } from '../data/registry';
+import { useLanguage } from '../i18n/LanguageContext';
 import { ReportIssueButton } from './ReportIssueButton';
 
 interface QuizRunnerProps {
@@ -133,6 +134,7 @@ export function QuizRunner({
   onCelebrate,
   compact = false,
 }: QuizRunnerProps) {
+  const { lang, isRTL, t } = useLanguage();
   const [shuffleSeed, setShuffleSeed] = useState(0);
 
   // Stable order-independent question-set signature so parent re-renders never wipe an active quiz
@@ -367,7 +369,10 @@ export function QuizRunner({
         finalList.length > 0 ? Math.round((finalCorrect / finalList.length) * 100) : 0;
       if (finalList.length > 0 && finalPct >= 75) {
         onCelebrate?.();
-        onToast?.(`أداء جامد! دقة ${finalPct}%`, 'success');
+        onToast?.(
+          lang === 'ar' ? `أداء جامد! دقة ${finalPct}%` : `Awesome work! ${finalPct}% accuracy`,
+          'success'
+        );
       }
 
       setFinished(true);
@@ -385,6 +390,7 @@ export function QuizRunner({
     subjectId,
     mode,
     label,
+    lang,
     onUpdateProgress,
     onCelebrate,
     onToast,
@@ -420,20 +426,18 @@ export function QuizRunner({
   if (deck.length === 0) {
     return (
       <div
-        dir="rtl"
+        dir={isRTL ? 'rtl' : 'ltr'}
         className="rounded-2xl border border-dashed border-white/[0.12] bg-[#0F1624]/60 p-8 text-center"
       >
-        <p className="text-sm font-medium text-[#F8FAFC]">مفيش أسئلة متاحة للاختيار ده لسه.</p>
-        <p className="text-xs text-[#94A3B8] mt-1">
-          أسئلة التدريب للنقطة دي هتتضاف قريباً.
-        </p>
+        <p className="text-sm font-medium text-[#F8FAFC]">{t.quiz.noQuestionsTitle}</p>
+        <p className="text-xs text-[#94A3B8] mt-1">{t.quiz.noQuestionsDesc}</p>
         {onExit && (
           <button
             type="button"
             onClick={onExit}
             className="mt-4 px-4 py-2 text-xs font-medium rounded-lg border border-white/[0.08] bg-[#0F1624] text-[#F8FAFC] hover:border-[#06B6D4] cursor-pointer"
           >
-            رجوع
+            {t.common.back}
           </button>
         )}
       </div>
@@ -449,19 +453,19 @@ export function QuizRunner({
 
     return (
       <div
-        dir="rtl"
+        dir={isRTL ? 'rtl' : 'ltr'}
         className="surface-card rounded-2xl p-6 space-y-6 animate-quiz-explanation"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
           <div>
             <p className="text-xs text-[#94A3B8]">
-              النتيجة النهائية · <span dir="ltr" className="ltr-isolate">{label}</span>
+              {t.quiz.resultsTitle} · <span dir="ltr" className="ltr-isolate">{label}</span>
             </p>
             <h3 className="text-2xl font-bold text-[#F8FAFC] mt-1 tabular-nums">
               <span className="ltr-isolate font-mono">
                 {correctTotal} / {totalCount}
               </span>{' '}
-              إجابة صح (
+              {t.quiz.correctCountLabel} (
               <span className="ltr-isolate font-mono text-[#22D3EE]">{scorePct}%</span>)
             </h3>
           </div>
@@ -472,7 +476,7 @@ export function QuizRunner({
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold border border-white/[0.08] bg-[#070B14] text-[#F8FAFC] hover:border-[#06B6D4] transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>إعادة المحاولة</span>
+              <span>{t.quiz.retryQuiz}</span>
             </button>
             {onExit && (
               <button
@@ -480,14 +484,16 @@ export function QuizRunner({
                 onClick={onExit}
                 className="btn-primary-tech px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer"
               >
-                تمام
+                {t.common.done}
               </button>
             )}
           </div>
         </div>
 
         <div className="space-y-3">
-          <h4 className="text-sm font-semibold text-[#F8FAFC]">تحليل المهارات</h4>
+          <h4 className="text-sm font-semibold text-[#F8FAFC]">
+            {lang === 'ar' ? 'تحليل المهارات' : 'Skill Breakdown'}
+          </h4>
           <div className="divide-y divide-white/[0.06] rounded-xl border border-white/[0.08] bg-[#070B14]">
             {breakdown.map((row) => {
               const info = getSkillById(row.skillId);
@@ -498,11 +504,21 @@ export function QuizRunner({
                   className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
                   <div className="space-y-0.5">
-                    <p dir="ltr" className="ltr-isolate text-sm font-medium text-[#F8FAFC] text-right">
+                    <p
+                      dir="ltr"
+                      className={`ltr-isolate text-sm font-medium text-[#F8FAFC] ${
+                        isRTL ? 'text-right' : 'text-left'
+                      }`}
+                    >
                       {info?.skill.name ?? row.skillId}
                     </p>
-                    <p dir="ltr" className="ltr-isolate text-xs text-[#94A3B8] text-right">
-                      {info?.subject.title ?? 'موضوع تدريب'}
+                    <p
+                      dir="ltr"
+                      className={`ltr-isolate text-xs text-[#94A3B8] ${
+                        isRTL ? 'text-right' : 'text-left'
+                      }`}
+                    >
+                      {info?.subject.title ?? (lang === 'ar' ? 'موضوع تدريب' : 'Practice topic')}
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
@@ -522,15 +538,15 @@ export function QuizRunner({
                         className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/40 hover:border-[#F59E0B] cursor-pointer"
                       >
                         <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>راجعها دلوقتي</span>
+                        <span>{t.quiz.skillWeakBadge}</span>
                       </button>
                     ) : isGood ? (
                       <span className="inline-flex items-center gap-1 text-xs font-medium text-[#10B981]">
                         <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>ممتاز</span>
+                        <span>{t.quiz.skillMasteredBadge}</span>
                       </span>
                     ) : (
-                      <span className="text-xs text-[#94A3B8]">قيد التطوير</span>
+                      <span className="text-xs text-[#94A3B8]">{t.subject.inProgress}</span>
                     )}
                   </div>
                 </div>
@@ -551,7 +567,7 @@ export function QuizRunner({
 
   return (
     <div
-      dir="rtl"
+      dir={isRTL ? 'rtl' : 'ltr'}
       className={`surface-card rounded-2xl ${
         compact ? 'p-5 sm:p-6' : 'p-6 sm:p-8'
       } space-y-6 relative`}
@@ -561,8 +577,7 @@ export function QuizRunner({
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#94A3B8]">
           <div className="flex items-center gap-2.5">
             <span className="tabular-nums font-semibold text-[#F8FAFC]">
-              سؤال <span className="font-mono ltr-isolate">{currentIndex + 1}</span> من{' '}
-              <span className="font-mono ltr-isolate">{deck.length}</span>
+              {t.quiz.questionOf(currentIndex + 1, deck.length)}
             </span>
 
             {sessionStreak >= 3 && (
@@ -571,9 +586,7 @@ export function QuizRunner({
                 className="animate-streak-pulse inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#F59E0B]/15 border border-[#F59E0B]/35 text-[#FBBF24] tabular-nums"
               >
                 <Flame className="w-3 h-3" aria-hidden="true" />
-                <span>
-                  سلسلة صح: <span className="font-mono ltr-isolate">{sessionStreak}</span> 🔥
-                </span>
+                <span>{t.quiz.streakLabel(sessionStreak)}</span>
               </span>
             )}
           </div>
@@ -589,9 +602,9 @@ export function QuizRunner({
             <button
               type="button"
               onClick={toggleSound}
-              aria-label={soundEnabled ? 'كتم الصوت' : 'تشغيل الصوت'}
+              aria-label={t.quiz.soundToggleAria}
               aria-pressed={soundEnabled}
-              title="الصوت"
+              title={soundEnabled ? t.quiz.soundOn : t.quiz.soundOff}
               className={`inline-flex items-center justify-center w-7 h-7 rounded-md border transition-colors cursor-pointer ${
                 soundEnabled
                   ? 'border-white/[0.1] bg-[#070B14] text-[#22D3EE] hover:text-[#F8FAFC] hover:border-[#06B6D4]/45'
@@ -639,7 +652,7 @@ export function QuizRunner({
           dir="ltr"
           className="ltr-isolate grid grid-cols-1 gap-2.5"
           role="radiogroup"
-          aria-label="اختيارات الإجابة"
+          aria-label={lang === 'ar' ? 'اختيارات الإجابة' : 'Answer options'}
         >
           {displayOptions.map((opt, idx) => {
             const displayLetter = String.fromCharCode(65 + idx);
@@ -701,10 +714,10 @@ export function QuizRunner({
                 <div className="flex items-center gap-2 shrink-0">
                   {isAnswered && !isSelected && isCorrectOpt && (
                     <span
-                      dir="rtl"
+                      dir={isRTL ? 'rtl' : 'ltr'}
                       className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#10B981]/15 border border-[#10B981]/35 text-[#34D399]"
                     >
-                      الإجابة الصح
+                      {t.quiz.correctAnswer}
                     </span>
                   )}
                   {isAnswered && isCorrectOpt && (
@@ -725,7 +738,7 @@ export function QuizRunner({
           dir="ltr"
           className="ltr-isolate grid grid-cols-2 gap-3"
           role="radiogroup"
-          aria-label="صح أو غلط"
+          aria-label={lang === 'ar' ? 'صح أو غلط' : 'True or False'}
         >
           {(['true', 'false'] as const).map((val) => {
             const isSelected = selectedOption === val;
@@ -779,7 +792,7 @@ export function QuizRunner({
       {currentQ.type === 'short' && (
         <div className="space-y-2 relative">
           <label htmlFor={`short-answer-${currentQ.id}`} className="block text-xs text-[#94A3B8]">
-            اكتب إجابتك القصيرة (المسافات الزيادة وحالة الحروف بتتظبط تلقائي)
+            {t.quiz.fillBlankHint}
           </label>
           <div className="relative">
             {isAnswered && lastOutcomeCorrect && burstKey !== null && (
@@ -793,7 +806,7 @@ export function QuizRunner({
               disabled={isAnswered}
               value={shortInput}
               onChange={(e) => setShortInput(e.target.value)}
-              placeholder="Enter answer..."
+              placeholder={t.quiz.typeAnswerPlaceholder}
               className={`ltr-isolate w-full px-4 py-3 rounded-xl border bg-[#070B14] text-sm font-mono text-[#F8FAFC] placeholder:text-[#94A3B8]/60 focus:outline-none disabled:opacity-90 transition-colors text-left ${
                 isAnswered
                   ? lastOutcomeCorrect
@@ -828,19 +841,19 @@ export function QuizRunner({
               {lastOutcomeCorrect ? (
                 <>
                   <AnimatedCheckIcon className="w-3.5 h-3.5" />
-                  <span>صح عليك!</span>
+                  <span>{lang === 'ar' ? 'صح عليك!' : 'Correct!'}</span>
                 </>
               ) : (
                 <>
                   <AnimatedXIcon className="w-3.5 h-3.5" />
-                  <span>قريبة — شوف الفكرة</span>
+                  <span>{lang === 'ar' ? 'قريبة — شوف الفكرة' : 'Close — check the explanation'}</span>
                 </>
               )}
             </span>
 
             {currentQ.type === 'short' && !lastOutcomeCorrect && (
               <span className="text-xs px-2 py-0.5 rounded-md bg-[#070B14] border border-[#10B981]/35 text-[#34D399]">
-                الإجابة الصح:{' '}
+                {t.quiz.correctAnswer}:{' '}
                 <span dir="ltr" className="ltr-isolate font-mono">
                   {currentQ.correctAnswer}
                 </span>
@@ -849,8 +862,8 @@ export function QuizRunner({
           </div>
 
           <p
-            dir="ltr"
-            className="ltr-isolate text-sm text-[#F8FAFC]/90 leading-relaxed text-left"
+            dir="auto"
+            className="text-sm text-[#F8FAFC]/90 leading-relaxed"
           >
             {currentQ.explanation}
           </p>
@@ -870,9 +883,7 @@ export function QuizRunner({
 
           {pendingTriggerInfo && (
             <div className="pt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#EF4444]/20">
-              <p className="text-xs text-[#FBBF24]">
-                وقفتك مرتين ورا بعض — وقفة المراجعة السريعة جاهزة.
-              </p>
+              <p className="text-xs text-[#FBBF24]">{t.quiz.remediationTriggered}</p>
               <button
                 type="button"
                 onClick={() => {
@@ -886,7 +897,7 @@ export function QuizRunner({
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FBBF24] hover:underline cursor-pointer"
               >
                 <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>افتح المراجعة دلوقتي</span>
+                <span>{t.remediation.practiceBtn}</span>
               </button>
             </div>
           )}
@@ -901,12 +912,18 @@ export function QuizRunner({
           className="inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>إعادة ترتيب</span>
+          <span>{t.quiz.retryQuiz}</span>
         </button>
 
         <div className="flex items-center gap-3">
           <span className="hidden sm:inline text-[11px] text-[#64748B]">
-            {!isAnswered ? 'اضغط Enter لتأكيد الإجابة' : 'اضغط Enter للسؤال التالي'}
+            {!isAnswered
+              ? lang === 'ar'
+                ? 'اضغط Enter لتأكيد الإجابة'
+                : 'Press Enter to submit'
+              : lang === 'ar'
+              ? 'اضغط Enter للسؤال التالي'
+              : 'Press Enter for next'}
           </span>
 
           {!isAnswered ? (
@@ -916,7 +933,7 @@ export function QuizRunner({
               onClick={handleCheck}
               className="btn-primary-tech px-5 py-2.5 rounded-xl text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
-              تأكيد الإجابة
+              {t.quiz.submitAnswer}
             </button>
           ) : (
             <button
@@ -924,8 +941,10 @@ export function QuizRunner({
               onClick={handleNext}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#10B981] text-[#070B14] hover:bg-[#059669] transition-colors cursor-pointer shadow-[0_4px_14px_-4px_rgba(16,185,129,0.55)]"
             >
-              <span>{currentIndex + 1 >= deck.length ? 'النتيجة النهائية' : 'السؤال اللي بعده'}</span>
-              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <span>
+                {currentIndex + 1 >= deck.length ? t.quiz.finishQuiz : t.quiz.nextQuestion}
+              </span>
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
             </button>
           )}
         </div>

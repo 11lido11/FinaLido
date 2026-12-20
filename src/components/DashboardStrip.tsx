@@ -1,8 +1,9 @@
-import { AlertTriangle, ArrowLeft, CheckCircle2, Target, TrendingUp } from 'lucide-react';
+import { AlertTriangle, ArrowRight, CheckCircle2, Target, TrendingUp } from 'lucide-react';
 import type { StudentProgress } from '../types/progress';
 import { getSkillStatus, getWeakSkillIds } from '../engine/assessmentEngine';
 import { getSkillById, getTotalLessonsCount, getTotalSkillsCount } from '../data/registry';
 import { useCountUp } from '../hooks/useCountUp';
+import { useLanguage } from '../i18n/LanguageContext';
 import { handleCardSpotlight } from '../utils/spotlight';
 import { ProgressRing } from './ProgressRing';
 
@@ -17,6 +18,7 @@ export function DashboardStrip({
   onOpenSkillRemediation,
   onStartWeakQuiz,
 }: DashboardStripProps) {
+  const { isRTL, t } = useLanguage();
   const totalLessons = getTotalLessonsCount();
   const completedCount = progress.completedLessonIds.length;
   const completionPct =
@@ -38,10 +40,12 @@ export function DashboardStrip({
   const weakSkillIds = getWeakSkillIds(progress);
 
   return (
-    <section dir="rtl" aria-label="ملخص تقدمك في المذاكرة" className="space-y-5">
-      {/* 4 Compact Animated Glass Tiles */}
-      <div className="surface-card rounded-2xl grid grid-cols-2 md:grid-cols-4 md:divide-x md:divide-x-reverse divide-white/[0.06] overflow-hidden">
-        {/* Progress */}
+    <section dir={isRTL ? 'rtl' : 'ltr'} aria-label={t.stats.ariaLabel} className="space-y-5">
+      <div
+        className={`surface-card rounded-2xl grid grid-cols-2 md:grid-cols-4 md:divide-x ${
+          isRTL ? 'md:divide-x-reverse' : ''
+        } divide-white/[0.06] overflow-hidden`}
+      >
         <div
           onMouseMove={handleCardSpotlight}
           className="spotlight-card px-4 sm:px-5 py-4 flex items-center gap-3 min-h-[78px]"
@@ -52,11 +56,11 @@ export function DashboardStrip({
             strokeWidth={4}
             color="#10B981"
             trackColor="rgba(255,255,255,0.08)"
-            label={`نسبة الإنجاز ${completionPct}%`}
+            label={`${t.stats.completion} ${completionPct}%`}
           />
           <div className="min-w-0 leading-snug">
-            <p className="text-xs font-medium text-[#94A3B8]">نسبة الإنجاز</p>
-            <div className="flex items-baseline gap-1.5 mt-0.5 ltr-isolate justify-end">
+            <p className="text-xs font-medium text-[#94A3B8]">{t.stats.completion}</p>
+            <div dir="ltr" className="ltr-isolate inline-flex flex-row items-baseline gap-1.5 mt-0.5">
               <span className="text-lg font-bold font-mono text-[#F8FAFC] tabular-nums">
                 {animatedCompletion}%
               </span>
@@ -67,16 +71,17 @@ export function DashboardStrip({
           </div>
         </div>
 
-        {/* Skills Mastered */}
         <div
           onMouseMove={handleCardSpotlight}
-          className="spotlight-card px-4 sm:px-5 py-4 flex items-center gap-3 min-h-[78px] border-r border-white/[0.06] md:border-r-0"
+          className={`spotlight-card px-4 sm:px-5 py-4 flex items-center gap-3 min-h-[78px] ${
+            isRTL ? 'border-r border-white/[0.06] md:border-r-0' : 'border-l border-white/[0.06] md:border-l-0'
+          }`}
         >
           <span className="w-10 h-10 rounded-xl bg-[#06B6D4]/12 border border-[#06B6D4]/25 flex items-center justify-center shrink-0">
             <Target className="w-4.5 h-4.5 text-[#22D3EE]" aria-hidden="true" />
           </span>
           <div className="min-w-0 leading-snug">
-            <p className="text-xs font-medium text-[#94A3B8] truncate">المهارات اللي أتقنتها</p>
+            <p className="text-xs font-medium text-[#94A3B8] truncate">{t.stats.skillsMastered}</p>
             <div
               dir="ltr"
               className="ltr-isolate inline-flex flex-row items-baseline gap-1 font-mono tabular-nums mt-0.5"
@@ -88,7 +93,6 @@ export function DashboardStrip({
           </div>
         </div>
 
-        {/* Quiz Accuracy */}
         <div
           onMouseMove={handleCardSpotlight}
           className="spotlight-card px-4 sm:px-5 py-4 flex items-center gap-3 min-h-[78px] border-t border-white/[0.06] md:border-t-0"
@@ -97,8 +101,8 @@ export function DashboardStrip({
             <TrendingUp className="w-4.5 h-4.5 text-[#34D399]" aria-hidden="true" />
           </span>
           <div className="min-w-0 leading-snug">
-            <p className="text-xs font-medium text-[#94A3B8]">دقة الكويزات</p>
-            <div className="flex items-baseline gap-1.5 mt-0.5 ltr-isolate justify-end">
+            <p className="text-xs font-medium text-[#94A3B8]">{t.stats.quizAccuracy}</p>
+            <div dir="ltr" className="ltr-isolate inline-flex flex-row items-baseline gap-1.5 mt-0.5">
               <span className="text-lg font-bold font-mono text-[#F8FAFC] tabular-nums">
                 {accuracyPct !== null ? `${animatedAccuracy}%` : '—'}
               </span>
@@ -111,10 +115,11 @@ export function DashboardStrip({
           </div>
         </div>
 
-        {/* Review Queue */}
         <div
           onMouseMove={handleCardSpotlight}
-          className="spotlight-card px-4 sm:px-5 py-4 flex items-center gap-3 min-h-[78px] border-t border-r border-white/[0.06] md:border-t-0 md:border-r-0"
+          className={`spotlight-card px-4 sm:px-5 py-4 flex items-center gap-3 min-h-[78px] border-t border-white/[0.06] md:border-t-0 ${
+            isRTL ? 'border-r md:border-r-0' : 'border-l md:border-l-0'
+          }`}
         >
           <span
             className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${
@@ -130,36 +135,35 @@ export function DashboardStrip({
             )}
           </span>
           <div className="min-w-0 leading-snug">
-            <p className="text-xs font-medium text-[#94A3B8]">للمراجعة</p>
+            <p className="text-xs font-medium text-[#94A3B8]">{t.stats.forReview}</p>
             {weakSkillIds.length > 0 ? (
               <p className="text-base sm:text-lg font-bold text-[#FBBF24] tabular-nums mt-0.5">
                 {weakSkillIds.length}{' '}
-                <span className="text-xs font-medium text-[#94A3B8]">مهارة</span>
+                <span className="text-xs font-medium text-[#94A3B8]">{t.stats.skillWord}</span>
               </p>
             ) : (
               <p className="text-sm sm:text-base font-bold text-[#34D399] mt-0.5">
-                كله تمام ✓
+                {t.stats.allGood}
               </p>
             )}
           </div>
         </div>
       </div>
 
-      {/* Prominent Recommended Review Banner (appears only when triggered) */}
       {weakSkillIds.length > 0 && (
         <div
           role="region"
-          aria-label="مهارات محتاجة مراجعة"
+          aria-label={t.stats.reviewBannerAria}
           className="amber-review-pulse rounded-2xl border border-[#F59E0B]/30 bg-[#0F1624]/90 backdrop-blur-md p-4 sm:px-5 sm:py-4"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex flex-col gap-1.5 min-w-0">
               <div className="flex items-center gap-2 text-sm font-bold text-[#FBBF24]">
                 <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>نقط محتاجة مراجعة سريعة</span>
+                <span>{t.stats.reviewBannerTitle}</span>
               </div>
               <div className="flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
-                <span>راجع المهارات دي عشان تثبّت الدرجة في الامتحان:</span>
+                <span>{t.stats.reviewBannerHint}</span>
                 {weakSkillIds.map((skillId) => {
                   const found = getSkillById(skillId);
                   return (
@@ -180,8 +184,8 @@ export function DashboardStrip({
               onClick={onStartWeakQuiz}
               className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold rounded-xl bg-[#F59E0B] text-[#070B14] hover:bg-[#D97706] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>اتدرب عليها</span>
-              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{t.stats.practiceWeakCta}</span>
+              <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
             </button>
           </div>
         </div>

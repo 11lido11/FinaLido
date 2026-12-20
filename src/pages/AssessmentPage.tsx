@@ -7,6 +7,7 @@ import {
   type ShuffledQuestion,
 } from '../engine/assessmentEngine';
 import { QuizRunner } from '../components/QuizRunner';
+import { useLanguage } from '../i18n/LanguageContext';
 import type { StudentProgress } from '../types/progress';
 
 interface AssessmentPageProps {
@@ -42,6 +43,7 @@ export function AssessmentPage({
   onToast,
   onCelebrate,
 }: AssessmentPageProps) {
+  const { lang, isRTL, t } = useLanguage();
   const subjects = getAllSubjects();
   const activeSubjects = useMemo(
     () => subjects.filter((s) => s.questionBank.length > 0),
@@ -101,35 +103,35 @@ export function AssessmentPage({
   };
 
   const sessionLabel = useMemo(() => {
-    if (mode === 'weak') return 'مراجعة النقط الضعيفة';
+    if (mode === 'weak') return t.quiz.weakSkillsQuiz;
     if (mode === 'skill') {
       const sk = selectedSubject?.skills.find((x) => x.id === resolvedSkillId);
-      return sk ? sk.name : 'تدريب مهارة';
+      return sk ? sk.name : lang === 'ar' ? 'تدريب مهارة' : 'Skill Practice';
     }
     if (mode === 'lesson') {
       const l = lessonsForSubject.find((x) => x.lesson.id === resolvedLessonId);
-      return l ? l.lesson.title : 'كويز الدرس';
+      return l ? l.lesson.title : t.quiz.lessonQuiz;
     }
-    return selectedSubject?.title ?? 'كويز المادة';
-  }, [mode, resolvedSkillId, resolvedLessonId, lessonsForSubject, selectedSubject]);
+    return selectedSubject?.title ?? t.quiz.subjectQuiz;
+  }, [mode, resolvedSkillId, resolvedLessonId, lessonsForSubject, selectedSubject, lang, t]);
 
   const modeLabels: Record<string, string> = {
-    subject: 'مادة',
-    lesson: 'درس',
-    skill: 'مهارة',
-    weak: 'مراجعة',
-    remediation: 'تثبيت',
+    subject: lang === 'ar' ? 'مادة' : 'Subject',
+    lesson: lang === 'ar' ? 'درس' : 'Lecture',
+    skill: lang === 'ar' ? 'مهارة' : 'Skill',
+    weak: lang === 'ar' ? 'مراجعة' : 'Review',
+    remediation: lang === 'ar' ? 'تثبيت' : 'Remediation',
   };
 
   return (
-    <div dir="rtl" className="space-y-8 pb-20 pt-4 max-w-4xl mx-auto">
+    <div dir={isRTL ? 'rtl' : 'ltr'} className="space-y-8 pb-20 pt-4 max-w-4xl mx-auto">
       <header className="surface-card rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="space-y-2">
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F8FAFC] tracking-tight">
-            مركز الكويزات الذكي
+            {t.assessment.title}
           </h1>
           <p className="text-sm text-[#94A3B8] max-w-2xl leading-relaxed">
-            الأسئلة والاختيارات بتتلخبط كل مرة. ولو نفس النقطة وقفتك مرتين ورا بعض بيطلعلك شرح مبسّط وكويز سريع يثبّتها في دماغك.
+            {t.assessment.subtitle}
           </p>
         </div>
         {onOpenExamMode && !sessionActive && (
@@ -139,7 +141,7 @@ export function AssessmentPage({
             className="active:scale-[0.97] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/[0.12] bg-[#070B14] text-xs font-semibold text-[#F8FAFC] hover:border-[#06B6D4]/55 transition-all whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Timer className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
-            <span>محاكي الامتحان</span>
+            <span>{t.exam.title}</span>
           </button>
         )}
       </header>
@@ -149,15 +151,21 @@ export function AssessmentPage({
           <div className="surface-card rounded-2xl p-6 sm:p-7 space-y-6">
             <div className="space-y-2.5">
               <label className="block text-sm font-semibold text-[#F8FAFC]">
-                1. اختار نوع الكويز
+                1. {t.assessment.filterMode}
               </label>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
                 {(
                   [
-                    { id: 'subject', label: 'حسب المادة' },
-                    { id: 'lesson', label: 'حسب المحاضرة' },
-                    { id: 'skill', label: 'حسب المهارة' },
-                    { id: 'weak', label: `المهارات الضعيفة (${weakIds.length})` },
+                    { id: 'subject', label: lang === 'ar' ? 'حسب المادة' : 'By Subject' },
+                    { id: 'lesson', label: lang === 'ar' ? 'حسب المحاضرة' : 'By Lecture' },
+                    { id: 'skill', label: lang === 'ar' ? 'حسب المهارة' : 'By Skill' },
+                    {
+                      id: 'weak',
+                      label:
+                        lang === 'ar'
+                          ? `المهارات الضعيفة (${weakIds.length})`
+                          : `Weak Skills (${weakIds.length})`,
+                    },
                   ] as const
                 ).map((item) => (
                   <button
@@ -180,7 +188,7 @@ export function AssessmentPage({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label htmlFor="quiz-subject" className="block text-xs font-medium text-[#94A3B8]">
-                    المادة
+                    {t.assessment.filterSubject}
                   </label>
                   <select
                     id="quiz-subject"
@@ -204,7 +212,7 @@ export function AssessmentPage({
                 {mode === 'lesson' && (
                   <div className="space-y-1.5">
                     <label htmlFor="quiz-lesson" className="block text-xs font-medium text-[#94A3B8]">
-                      المحاضرة
+                      {lang === 'ar' ? 'المحاضرة' : 'Lecture'}
                     </label>
                     <select
                       id="quiz-lesson"
@@ -214,7 +222,9 @@ export function AssessmentPage({
                       className="ltr-isolate w-full px-3.5 py-2.5 rounded-xl border border-white/[0.1] bg-[#070B14] text-sm text-[#F8FAFC] focus:border-[#06B6D4] focus:outline-none text-left"
                     >
                       {lessonsForSubject.length === 0 ? (
-                        <option value="">لسه مفيش دروس</option>
+                        <option value="">
+                          {lang === 'ar' ? 'لسه مفيش دروس' : 'No lectures yet'}
+                        </option>
                       ) : (
                         lessonsForSubject.map(({ lesson }) => (
                           <option key={lesson.id} value={lesson.id}>
@@ -229,7 +239,7 @@ export function AssessmentPage({
                 {mode === 'skill' && (
                   <div className="space-y-1.5">
                     <label htmlFor="quiz-skill" className="block text-xs font-medium text-[#94A3B8]">
-                      المهارة
+                      {t.remediation.skillLabel}
                     </label>
                     <select
                       id="quiz-skill"
@@ -245,7 +255,9 @@ export function AssessmentPage({
                           </option>
                         ))
                       ) : (
-                        <option value="">مفيش مهارات متاحة لسه</option>
+                        <option value="">
+                          {lang === 'ar' ? 'مفيش مهارات متاحة لسه' : 'No skills available yet'}
+                        </option>
                       )}
                     </select>
                   </div>
@@ -256,18 +268,14 @@ export function AssessmentPage({
             {mode === 'weak' && weakIds.length === 0 && (
               <div className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/8 p-4 flex items-center gap-3 text-sm text-[#CBD5E1]">
                 <AlertTriangle className="w-4 h-4 text-[#10B981] shrink-0" aria-hidden="true" />
-                <span>
-                  عاش! مفيش أي مهارات ضعيفة مسجلة دلوقتي. لو غلطت في نفس النقطة مرتين ورا بعض هنجمعها لك هنا تلقائي.
-                </span>
+                <span>{t.assessment.weakQueueEmpty}</span>
               </div>
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/[0.08]">
               <p className="text-xs text-[#94A3B8] tabular-nums">
-                <span className="font-mono ltr-isolate text-[#F8FAFC]">
-                  {previewGenerated.questions.length}
-                </span>{' '}
-                سؤال جاهز · ترتيب واختيارات عشوائية
+                {t.common.questionsCount(previewGenerated.questions.length)} ·{' '}
+                {t.exam.shuffleLabel}
               </p>
               <button
                 type="button"
@@ -276,14 +284,19 @@ export function AssessmentPage({
                 className="btn-primary-tech inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-                <span>ابدأ كويز عشوائي</span>
+                <span>{t.assessment.startQuiz}</span>
               </button>
             </div>
           </div>
 
           {progress.quizHistory.length > 0 && (
-            <section aria-label="آخر الجلسات" className="space-y-3">
-              <h2 className="text-base font-bold text-[#F8FAFC]">آخر الجلسات</h2>
+            <section
+              aria-label={lang === 'ar' ? 'آخر الجلسات' : 'Recent Sessions'}
+              className="space-y-3"
+            >
+              <h2 className="text-base font-bold text-[#F8FAFC]">
+                {lang === 'ar' ? 'آخر الجلسات' : 'Recent Sessions'}
+              </h2>
               <div className="surface-card rounded-2xl divide-y divide-white/[0.08] overflow-hidden">
                 {progress.quizHistory.slice(0, 6).map((session) => (
                   <div
@@ -291,7 +304,12 @@ export function AssessmentPage({
                     className="px-5 py-4 flex flex-wrap items-center justify-between gap-3 text-sm"
                   >
                     <div>
-                      <p dir="ltr" className="ltr-isolate font-medium text-[#F8FAFC] text-right">
+                      <p
+                        dir="ltr"
+                        className={`ltr-isolate font-medium text-[#F8FAFC] ${
+                          isRTL ? 'text-right' : 'text-left'
+                        }`}
+                      >
                         {session.label}
                       </p>
                       <p className="text-xs text-[#94A3B8]">
@@ -322,7 +340,7 @@ export function AssessmentPage({
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-3">
             <span className="text-xs font-medium text-[#94A3B8]">
-              جلسة شغالة ·{' '}
+              {t.assessment.activeQuizHeader} ·{' '}
               <strong dir="ltr" className="ltr-isolate text-[#F8FAFC]">
                 {sessionLabel}
               </strong>
@@ -333,7 +351,7 @@ export function AssessmentPage({
               className="inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>تغيير الإعدادات</span>
+              <span>{t.assessment.exitQuiz}</span>
             </button>
           </div>
           <QuizRunner

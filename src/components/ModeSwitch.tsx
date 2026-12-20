@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { BookOpen, Compass } from 'lucide-react';
 import type { StudyMode } from '../types/progress';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface ModeSwitchProps {
   mode: StudyMode;
@@ -14,6 +15,7 @@ export function ModeSwitch({
   onChange,
   compact = false,
 }: ModeSwitchProps) {
+  const { lang, isRTL, t } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
   const courseRef = useRef<HTMLButtonElement>(null);
   const exploreRef = useRef<HTMLButtonElement>(null);
@@ -37,19 +39,22 @@ export function ModeSwitch({
     };
 
     update();
+    const raf = requestAnimationFrame(update);
     window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
-  }, [mode, compact]);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', update);
+    };
+  }, [mode, compact, lang]);
 
   return (
     <div
       ref={containerRef}
       role="group"
       dir="ltr"
-      aria-label="اختيار وضع المذاكرة"
-      className="relative inline-flex items-center p-1 rounded-full bg-[#0F1624]/90 border border-white/[0.08] shadow-inner backdrop-blur-md"
+      aria-label={t.nav.modeSwitchAria}
+      className="ltr-isolate relative inline-flex items-center p-1 rounded-full bg-[#0F1624]/90 border border-white/[0.08] shadow-inner backdrop-blur-md"
     >
-      {/* Smooth sliding highlight pill */}
       <span
         aria-hidden="true"
         className={`pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-gradient-to-r from-[#2563EB] to-[#06B6D4] shadow-[0_2px_14px_-2px_rgba(6,182,212,0.55)] ${
@@ -66,7 +71,7 @@ export function ModeSwitch({
       <button
         ref={courseRef}
         type="button"
-        dir="rtl"
+        dir={isRTL ? 'rtl' : 'ltr'}
         onClick={() => onChange('course')}
         aria-pressed={mode === 'course'}
         className={`relative z-10 active:scale-[0.97] inline-flex items-center gap-1.5 ${
@@ -78,12 +83,12 @@ export function ModeSwitch({
         }`}
       >
         <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-        <span>المسار</span>
+        <span>{lang === 'ar' ? 'المسار' : 'Course'}</span>
       </button>
       <button
         ref={exploreRef}
         type="button"
-        dir="rtl"
+        dir={isRTL ? 'rtl' : 'ltr'}
         onClick={() => onChange('explore')}
         aria-pressed={mode === 'explore'}
         className={`relative z-10 active:scale-[0.97] inline-flex items-center gap-1.5 ${
@@ -95,7 +100,7 @@ export function ModeSwitch({
         }`}
       >
         <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-        <span>استكشاف</span>
+        <span>{lang === 'ar' ? 'استكشاف' : 'Explore'}</span>
       </button>
     </div>
   );

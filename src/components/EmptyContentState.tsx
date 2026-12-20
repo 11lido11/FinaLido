@@ -1,4 +1,5 @@
 import { BookOpen } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface EmptyContentStateProps {
   title: string;
@@ -15,9 +16,10 @@ export function EmptyContentState({
   onAction,
   compact = false,
 }: EmptyContentStateProps) {
+  const { isRTL } = useLanguage();
   return (
     <div
-      dir="rtl"
+      dir={isRTL ? 'rtl' : 'ltr'}
       className={`rounded-2xl border border-dashed border-white/[0.14] bg-[#0F1624]/60 backdrop-blur-md flex flex-col items-center justify-center text-center ${
         compact ? 'px-5 py-8' : 'px-6 py-14'
       }`}

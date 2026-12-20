@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { BookOpen, CheckCircle2, LifeBuoy, Play, X } from 'lucide-react';
 import type { SkillDefinition } from '../types/curriculum';
 import { useAnimatedMount } from '../hooks/useAnimatedMount';
+import { useLanguage } from '../i18n/LanguageContext';
 import { BlockRenderer } from './BlockRenderer';
 
 interface RemediationModalProps {
@@ -25,6 +26,7 @@ export function RemediationModal({
   onStartMiniQuiz,
   onMarkReviewed,
 }: RemediationModalProps) {
+  const { isRTL, t } = useLanguage();
   const [showExplanation, setShowExplanation] = useState(false);
   const { rendered, closing } = useAnimatedMount(open, 180);
 
@@ -47,7 +49,7 @@ export function RemediationModal({
 
   return (
     <div
-      dir="rtl"
+      dir={isRTL ? 'rtl' : 'ltr'}
       className={`fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070B14]/82 backdrop-blur-md ${
         closing ? 'animate-modal-backdrop-out' : 'animate-modal-backdrop-in'
       }`}
@@ -61,50 +63,53 @@ export function RemediationModal({
           closing ? 'animate-modal-spring-out' : 'animate-modal-spring-in'
         }`}
       >
-        {/* Header */}
         <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-white/[0.08]">
           <div className="space-y-1.5 min-w-0">
             <div className="flex items-center gap-2 text-xs font-medium text-[#F59E0B]">
               <LifeBuoy className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>
-                وقفة سريعة للمراجعة · بعد{' '}
-                <span className="font-mono ltr-isolate">{Math.max(2, consecutiveWrong)}</span> غلطات ورا بعض
+                {t.remediation.title} · {t.remediation.missesBadge(Math.max(2, consecutiveWrong))}
               </span>
             </div>
             <h2 id="remediation-title" className="text-lg font-bold text-[#F8FAFC] leading-snug">
-              خلّينا نبسّط النقطة دي:{' '}
+              {t.remediation.skillLabel}:{' '}
               <span dir="ltr" className="ltr-isolate text-[#22D3EE]">
                 {skill.name}
               </span>
             </h2>
             {skill.nameAr && (
-              <p className="text-sm text-[#94A3B8]">{skill.nameAr}</p>
+              <p className="text-sm text-[#94A3B8]" dir="rtl">
+                {skill.nameAr}
+              </p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="إغلاق نافذة المراجعة"
+            aria-label={t.common.close}
             className="p-1.5 rounded-md text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.06] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Body */}
         <div className="p-6 overflow-y-auto space-y-5">
           <div className="space-y-2">
             <p className="text-sm leading-relaxed text-[#F8FAFC]/90">
-              عادي جداً! المفهوم ده وقفك مرتين ورا بعض، وإننا نلقطه دلوقتي هيوفّرلك درجات في الامتحان. اختار الأنسب ليك:
+              {t.remediation.subtitle}
             </p>
             {subjectTitle && (
-              <p dir="ltr" className="ltr-isolate text-xs font-medium text-[#94A3B8] text-right">
+              <p
+                dir="ltr"
+                className={`ltr-isolate text-xs font-medium text-[#94A3B8] ${
+                  isRTL ? 'text-right' : 'text-left'
+                }`}
+              >
                 {subjectTitle}
               </p>
             )}
           </div>
 
-          {/* Primary one-click actions */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button
               type="button"
@@ -116,7 +121,7 @@ export function RemediationModal({
               }`}
             >
               <BookOpen className="w-4 h-4 shrink-0 text-[#22D3EE]" aria-hidden="true" />
-              <span>عرض شرح مبسّط</span>
+              <span>{t.remediation.openLessonBtn}</span>
             </button>
 
             <button
@@ -125,27 +130,28 @@ export function RemediationModal({
               className="btn-primary-tech inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold cursor-pointer"
             >
               <Play className="w-4 h-4 shrink-0 fill-current" aria-hidden="true" />
-              <span>كويز سريع مركز</span>
+              <span>{t.remediation.practiceBtn}</span>
             </button>
           </div>
 
-          {/* Inline Simplified Explanation */}
           {showExplanation && (
             <div className="rounded-xl border border-white/[0.08] bg-[#070B14] p-5 space-y-4">
               <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/[0.08]">
-                <h3 className="text-sm font-semibold text-[#F8FAFC]">الشرح المبسّط</h3>
+                <h3 className="text-sm font-semibold text-[#F8FAFC]">
+                  {isRTL ? 'الشرح المبسّط' : 'Simplified Breakdown'}
+                </h3>
               </div>
 
               {skill.simplifiedExplanation && skill.simplifiedExplanation.length > 0 ? (
                 <BlockRenderer blocks={skill.simplifiedExplanation} language={language} />
               ) : (
-                <p className="text-sm text-[#94A3B8] leading-relaxed">{skill.description}</p>
+                <p dir="auto" className="text-sm text-[#94A3B8] leading-relaxed">
+                  {skill.description}
+                </p>
               )}
 
               <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
-                <span className="text-xs text-[#94A3B8]">
-                  تمام واضحة دلوقتي؟ شيل التنبيه أو اتأكد بكويز سريع.
-                </span>
+                <span className="text-xs text-[#94A3B8]">{t.remediation.triggeredHint}</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -155,7 +161,7 @@ export function RemediationModal({
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#10B981] text-[#070B14] hover:bg-[#059669] transition-colors cursor-pointer"
                 >
                   <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                  <span>فهمت، شيل التنبيه</span>
+                  <span>{t.remediation.dismissBtn}</span>
                 </button>
               </div>
             </div>
