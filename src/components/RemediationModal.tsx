@@ -63,25 +63,33 @@ export function RemediationModal({
           closing ? 'animate-modal-spring-out' : 'animate-modal-spring-in'
         }`}
       >
-        <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-white/[0.08]">
-          <div className="space-y-1.5 min-w-0">
-            <div className="flex items-center gap-2 text-xs font-medium text-[#F59E0B]">
-              <LifeBuoy className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>
-                {t.remediation.title} · {t.remediation.missesBadge(Math.max(2, consecutiveWrong))}
-              </span>
+        <div className="flex items-start justify-between gap-3 px-5 sm:px-6 py-4 border-b border-white/[0.08]">
+          <div className="flex items-center gap-3 sm:gap-3.5 flex-1 min-w-0">
+            <img
+              src={`${import.meta.env.BASE_URL}mascot/lido-alert.png`}
+              alt="Lido alert"
+              draggable={false}
+              className="w-20 h-20 sm:w-24 sm:h-24 object-contain shrink-0 select-none drop-shadow-[0_6px_16px_rgba(245,158,11,0.28)]"
+            />
+            <div className="space-y-1.5 min-w-0">
+              <div className="flex items-center gap-2 text-xs font-medium text-[#F59E0B]">
+                <LifeBuoy className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>
+                  {t.remediation.title} · {t.remediation.missesBadge(Math.max(2, consecutiveWrong))}
+                </span>
+              </div>
+              <h2 id="remediation-title" className="text-base sm:text-lg font-bold text-[#F8FAFC] leading-snug">
+                {t.remediation.skillLabel}:{' '}
+                <span dir="ltr" className="ltr-isolate text-[#22D3EE]">
+                  {skill.name}
+                </span>
+              </h2>
+              {skill.nameAr && (
+                <p className="text-xs sm:text-sm text-[#94A3B8]" dir="rtl">
+                  {skill.nameAr}
+                </p>
+              )}
             </div>
-            <h2 id="remediation-title" className="text-lg font-bold text-[#F8FAFC] leading-snug">
-              {t.remediation.skillLabel}:{' '}
-              <span dir="ltr" className="ltr-isolate text-[#22D3EE]">
-                {skill.name}
-              </span>
-            </h2>
-            {skill.nameAr && (
-              <p className="text-sm text-[#94A3B8]" dir="rtl">
-                {skill.nameAr}
-              </p>
-            )}
           </div>
           <button
             type="button"

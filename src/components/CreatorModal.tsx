@@ -75,9 +75,10 @@ export function CreatorModal({ open, onClose }: CreatorModalProps) {
 
           <div className="flex justify-center">
             <img
-              src="/logo-full.jpeg"
-              alt="FINALIDO Study Platform"
-              className="w-28 h-28 sm:w-32 sm:h-32 mx-auto rounded-xl object-contain border border-white/10 shadow-[0_12px_36px_-12px_rgba(34,211,238,0.3)]"
+              src={`${import.meta.env.BASE_URL}mascot/lido-peak.png`}
+              alt="Lido mascot"
+              draggable={false}
+              className="w-32 h-32 sm:w-36 sm:h-36 mx-auto object-contain select-none drop-shadow-[0_8px_20px_rgba(34,211,238,0.2)]"
             />
           </div>
 

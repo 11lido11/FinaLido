@@ -1,6 +1,6 @@
 // FINALIDO zero-dependency Service Worker (v6 Bilingual AR/EN UI Switcher & Exam Schedule)
 // Network-first for HTML, JSON, and brand logos; cache-first / SWR for hashed assets.
-const CACHE_NAME = 'finalido-v9';
+const CACHE_NAME = 'finalido-v10';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -9,11 +9,25 @@ const APP_SHELL = [
   '/logo-full.jpeg',
 ];
 
+const MASCOT_ASSETS = [
+  '/mascot/lido-sleep.png',
+  '/mascot/lido-notice.png',
+  '/mascot/lido-wow.png',
+  '/mascot/lido-alert.png',
+  '/mascot/lido-clap.png',
+  '/mascot/lido-peak.png',
+];
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then((cache) =>
+        Promise.allSettled([
+          ...APP_SHELL.map((url) => cache.add(url).catch(() => {})),
+          ...MASCOT_ASSETS.map((url) => cache.add(url).catch(() => {})),
+        ])
+      )
       .catch(() => {})
       .then(() => self.skipWaiting())
   );

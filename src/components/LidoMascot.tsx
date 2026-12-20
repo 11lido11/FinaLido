@@ -1,26 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { BookOpen, Flame, Sparkles, X } from 'lucide-react';
 import { MASCOT_IMAGES, type MascotMode, useMascot } from '../context/MascotContext';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface LidoMascotProps {
   onReviewConcept?: (skillId: string) => void;
+  suppressBubble?: boolean;
 }
-
-const MODE_RING_CLASS: Record<MascotMode, string> = {
-  sleep: 'border-white/[0.12] shadow-[0_8px_24px_-10px_rgba(0,0,0,0.75)]',
-  notice: 'border-[#06B6D4]/55 shadow-[0_0_24px_-6px_rgba(6,182,212,0.55)]',
-  clap: 'border-[#10B981]/60 shadow-[0_0_26px_-6px_rgba(16,185,129,0.55)]',
-  wow: 'border-[#F59E0B]/65 shadow-[0_0_28px_-6px_rgba(245,158,11,0.6)]',
-  alert: 'border-[#F59E0B]/70 shadow-[0_0_28px_-6px_rgba(239,68,68,0.5)]',
-};
 
 const BUBBLE_ACCENT_CLASS: Record<MascotMode, string> = {
   sleep: 'border-white/[0.12] bg-[#0F1624]/95',
   notice: 'border-[#06B6D4]/45 bg-[#0F1624]/96',
   clap: 'border-[#10B981]/45 bg-[#0F1624]/96',
   wow: 'border-[#F59E0B]/50 bg-[#0F1624]/96',
-  alert: 'border-[#EF4444]/50 bg-[#0F1624]/96',
+  alert: 'border-[#F59E0B]/55 bg-[#0F1624]/96',
 };
 
 const MODE_EMOJI_FALLBACK: Record<MascotMode, string> = {
@@ -31,7 +24,7 @@ const MODE_EMOJI_FALLBACK: Record<MascotMode, string> = {
   alert: '🚨',
 };
 
-export function LidoMascot({ onReviewConcept }: LidoMascotProps) {
+export function LidoMascot({ onReviewConcept, suppressBubble = false }: LidoMascotProps) {
   const {
     mode,
     streak,
@@ -44,22 +37,25 @@ export function LidoMascot({ onReviewConcept }: LidoMascotProps) {
   const { lang, isRTL } = useLanguage();
   const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
 
-  const imageSrc = MASCOT_IMAGES[mode];
-  const imageFailed = Boolean(failedSrcs[imageSrc]);
-
-  useEffect(() => {
-    // Keep failedSrcs clean if assets change across hot reloads
-    if (!isSessionActive) return;
-  }, [isSessionActive]);
-
   if (!isSessionActive) return null;
 
+  const imageSrc =
+    mode === 'alert'
+      ? `${import.meta.env.BASE_URL}mascot/lido-alert.png`
+      : MASCOT_IMAGES[mode];
+  const imageFailed = Boolean(failedSrcs[imageSrc]);
+
   const isAlert = mode === 'alert' && Boolean(activeSkillId);
-  const showBubble = Boolean(message) && mode !== 'sleep';
+  const showBubble = !suppressBubble && Boolean(message) && mode !== 'sleep';
   const showStreakBadge = streak >= 2 && mode !== 'alert';
   const reviewBtnLabel = lang === 'ar' ? 'راجع الشرح المبسّط' : 'Review Concept';
   const dismissAria = lang === 'ar' ? 'إغلاق رسالة ليدو' : 'Dismiss Lido message';
   const avatarAlt = lang === 'ar' ? 'ليدو مساعد المذاكرة' : 'Lido study mascot';
+
+  const sizeClass =
+    mode === 'sleep'
+      ? 'w-20 h-20 sm:w-28 sm:h-28 lg:w-32 lg:h-32'
+      : 'w-24 h-24 sm:w-32 sm:h-32 lg:w-36 lg:h-36';
 
   return (
     <div
@@ -67,11 +63,11 @@ export function LidoMascot({ onReviewConcept }: LidoMascotProps) {
       data-testid="lido-mascot"
       data-mascot-mode={mode}
       data-reaction-tick={reactionTick}
-      className={`print-hide fixed bottom-[4.25rem] md:bottom-5 z-30 flex flex-row items-end gap-2.5 sm:gap-3 pointer-events-none ${
+      className={`print-hide fixed bottom-[4.25rem] md:bottom-4 z-30 flex flex-col items-end gap-2 pointer-events-none ${
         isRTL ? 'left-3 sm:left-5' : 'right-3 sm:right-5'
       }`}
     >
-      {/* Speech Bubble keyed by reactionTick so consecutive wow streaks visibly pop/refresh */}
+      {/* Speech Bubble stacked cleanly ABOVE Lido so it never overlaps quiz buttons */}
       {showBubble && (
         <div
           key={`bubble-${reactionTick}`}
@@ -102,9 +98,7 @@ export function LidoMascot({ onReviewConcept }: LidoMascotProps) {
                 ) : (
                   <Flame className="w-2.5 h-2.5" aria-hidden="true" />
                 )}
-                <span>
-                  {lang === 'ar' ? `سلسلة ${streak}` : `${streak} streak`}
-                </span>
+                <span>{lang === 'ar' ? `سلسلة ${streak}` : `${streak} streak`}</span>
               </div>
             )}
 
@@ -126,7 +120,7 @@ export function LidoMascot({ onReviewConcept }: LidoMascotProps) {
         </div>
       )}
 
-      {/* Mascot Avatar */}
+      {/* Borderless transparent PNG mascot avatar sitting directly on the dark canvas */}
       <button
         key={`avatar-${mode}-${reactionTick}`}
         type="button"
@@ -134,16 +128,16 @@ export function LidoMascot({ onReviewConcept }: LidoMascotProps) {
           if (showBubble) dismissBubble();
         }}
         aria-label={showBubble ? dismissAria : avatarAlt}
-        className={`pointer-events-auto relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border-2 bg-[#0F1624]/92 backdrop-blur-md overflow-hidden flex items-center justify-center shrink-0 transition-transform duration-200 hover:scale-105 cursor-pointer ${
-          mode === 'sleep' ? 'opacity-85 hover:opacity-100' : 'animate-mascot-pop opacity-100'
-        } ${MODE_RING_CLASS[mode]}`}
+        className={`pointer-events-auto relative shrink-0 flex items-center justify-center bg-transparent border-0 p-0 shadow-none focus-visible:rounded-xl transition-all duration-300 ease-out hover:scale-105 cursor-pointer ${sizeClass} ${
+          mode === 'sleep' ? 'opacity-90 hover:opacity-100' : 'animate-mascot-pop opacity-100'
+        }`}
       >
         {!imageFailed ? (
           <img
             src={imageSrc}
             alt={avatarAlt}
-            className="w-full h-full object-cover select-none"
             draggable={false}
+            className="w-full h-full object-contain select-none drop-shadow-[0_8px_18px_rgba(34,211,238,0.22)]"
             onError={() =>
               setFailedSrcs((prev) =>
                 prev[imageSrc] ? prev : { ...prev, [imageSrc]: true }
@@ -151,10 +145,7 @@ export function LidoMascot({ onReviewConcept }: LidoMascotProps) {
             }
           />
         ) : (
-          <span
-            aria-hidden="true"
-            className="text-2xl sm:text-3xl leading-none select-none"
-          >
+          <span aria-hidden="true" className="text-4xl sm:text-5xl leading-none select-none">
             {MODE_EMOJI_FALLBACK[mode]}
           </span>
         )}

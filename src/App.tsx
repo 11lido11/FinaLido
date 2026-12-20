@@ -722,6 +722,7 @@ export default function App() {
       <CelebrationBurst burstKey={celebrationKey} />
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
       <LidoMascot
+        suppressBubble={remediation.open}
         onReviewConcept={(skillId) => {
           const found = getSkillById(skillId);
           handleOpenSkillRemediation(found?.subject.id ?? '', skillId);

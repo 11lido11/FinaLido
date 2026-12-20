@@ -20,13 +20,18 @@ export type MascotCommentPool =
   | 'wow'
   | 'alert';
 
+const BASE_URL =
+  typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL
+    ? import.meta.env.BASE_URL
+    : '/';
+
 export const MASCOT_IMAGES: Record<MascotImageKey, string> = {
-  sleep: '/mascot/lido-sleep.png',
-  notice: '/mascot/lido-notice.png',
-  wow: '/mascot/lido-wow.png',
-  alert: '/mascot/lido-alert.png',
-  clap: '/mascot/lido-clap.png',
-  peak: '/mascot/lido-peak.png',
+  sleep: `${BASE_URL}mascot/lido-sleep.png`,
+  notice: `${BASE_URL}mascot/lido-notice.png`,
+  wow: `${BASE_URL}mascot/lido-wow.png`,
+  alert: `${BASE_URL}mascot/lido-alert.png`,
+  clap: `${BASE_URL}mascot/lido-clap.png`,
+  peak: `${BASE_URL}mascot/lido-peak.png`,
 };
 
 export const MASCOT_COMMENTS = {
