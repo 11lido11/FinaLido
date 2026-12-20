@@ -14,6 +14,15 @@ export interface ShuffledQuestion extends Question {
 export type QuestionOrder = 'random' | 'leveled';
 export type DifficultyFilter = 'all' | DifficultyLevel;
 
+/** Section filter value: `ALL_SECTIONS` keeps every question, otherwise an exact `question.section`. */
+export const ALL_SECTIONS = 'all';
+export type SectionFilter = string;
+
+export interface SectionOption {
+  id: string;
+  count: number;
+}
+
 export interface QuizSelectionConfig {
   mode: 'subject' | 'lesson' | 'skill' | 'weak' | 'remediation';
   subjectId?: string;
@@ -22,6 +31,7 @@ export interface QuizSelectionConfig {
   limit?: number;
   order?: QuestionOrder;
   difficultyFilter?: DifficultyFilter;
+  sectionFilter?: SectionFilter;
 }
 
 export interface AnswerOutcome {
@@ -81,6 +91,52 @@ export function filterQuestionsByDifficulty<T extends Question>(
 ): T[] {
   if (filter === 'all') return questions.slice();
   return questions.filter((q) => q.difficulty === filter);
+}
+
+/**
+ * Keeps only questions whose `section` equals the requested one.
+ * `ALL_SECTIONS` (or an empty value) keeps everything, including questions with no section.
+ */
+export function filterQuestionsBySection<T extends Question>(
+  questions: readonly T[],
+  section: SectionFilter = ALL_SECTIONS
+): T[] {
+  if (!section || section === ALL_SECTIONS) return questions.slice();
+  return questions.filter((q) => q.section === section);
+}
+
+/** Unique, non-empty `section` values in first-appearance order. */
+export function listQuestionSections(questions: readonly Question[]): string[] {
+  const seen = new Set<string>();
+  for (const q of questions) {
+    if (q.section) seen.add(q.section);
+  }
+  return Array.from(seen);
+}
+
+/**
+ * Builds the section picker options: the unique sections found in `scope`
+ * (so the list stays stable), each with how many of `pool` questions belong to it.
+ * `pool` is normally `scope` after other filters (e.g. difficulty), so a count can be 0.
+ * `order` optionally fixes the chip order (ids not listed keep first-appearance order, after the listed ones).
+ */
+export function getSectionOptions(
+  scope: readonly Question[],
+  pool: readonly Question[] = scope,
+  order: readonly string[] = []
+): SectionOption[] {
+  // `scope` may already be shuffled, so a canonical `order` (e.g. question-bank order) keeps chips stable.
+  const rank = (id: string) => {
+    const i = order.indexOf(id);
+    return i === -1 ? Number.MAX_SAFE_INTEGER : i;
+  };
+  return listQuestionSections(scope)
+    .map((id, index) => ({ id, index }))
+    .sort((a, b) => rank(a.id) - rank(b.id) || a.index - b.index)
+    .map(({ id }) => ({
+      id,
+      count: pool.reduce((n, q) => (q.section === id ? n + 1 : n), 0),
+    }));
 }
 
 /**
@@ -442,6 +498,10 @@ export function selectQuizQuestions(
 
   if (config.difficultyFilter && config.difficultyFilter !== 'all') {
     pool = pool.filter((entry) => entry.question.difficulty === config.difficultyFilter);
+  }
+
+  if (config.sectionFilter && config.sectionFilter !== ALL_SECTIONS) {
+    pool = pool.filter((entry) => entry.question.section === config.sectionFilter);
   }
 
   const limit = config.limit ?? (config.mode === 'remediation' ? 3 : pool.length);

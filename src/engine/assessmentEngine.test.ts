@@ -11,6 +11,10 @@ import {
   markSkillRemediationReviewed,
   selectQuizQuestions,
   getSkillStatus,
+  ALL_SECTIONS,
+  filterQuestionsBySection,
+  listQuestionSections,
+  getSectionOptions,
 } from './assessmentEngine';
 import {
   createEmptyProgress,
@@ -238,6 +242,88 @@ test('selectQuizQuestions filters strictly by weak skills and remediation skill'
   });
   assert.equal(remRes.questions.length, 1);
   assert.equal(remRes.questions[0].id, 'q3');
+});
+
+test('section helpers list unique sections, count per section, and filter exactly', () => {
+  const mk = (id: string, section?: string, difficulty?: Question['difficulty']): Question => ({
+    id,
+    skillId: 'k',
+    type: 'tf',
+    prompt: id,
+    correctAnswer: 'true',
+    explanation: 'E',
+    section,
+    difficulty,
+  });
+  const qs = [
+    mk('a1', 'Sheet #6 Old', 'easy'),
+    mk('a2', 'Sheet #6 Old', 'hard'),
+    mk('b1', 'Sheet #4', 'easy'),
+    mk('c1', 'Sheet #6 / #8', 'easy'),
+    mk('n1'), // no section: only reachable through "All"
+  ];
+
+  assert.deepEqual(listQuestionSections(qs), ['Sheet #6 Old', 'Sheet #4', 'Sheet #6 / #8']);
+  assert.deepEqual(getSectionOptions(qs), [
+    { id: 'Sheet #6 Old', count: 2 },
+    { id: 'Sheet #4', count: 1 },
+    { id: 'Sheet #6 / #8', count: 1 },
+  ]);
+
+  // Counts follow a narrowed pool but the option list stays stable (a section can reach 0).
+  const hardOnly = qs.filter((q) => q.difficulty === 'hard');
+  assert.deepEqual(getSectionOptions(qs, hardOnly), [
+    { id: 'Sheet #6 Old', count: 1 },
+    { id: 'Sheet #4', count: 0 },
+    { id: 'Sheet #6 / #8', count: 0 },
+  ]);
+
+  // A canonical order overrides the (possibly shuffled) appearance order.
+  assert.deepEqual(
+    getSectionOptions([...qs].reverse(), qs, ['Sheet #6 Old', 'Sheet #4', 'Sheet #6 / #8']).map((o) => o.id),
+    ['Sheet #6 Old', 'Sheet #4', 'Sheet #6 / #8']
+  );
+
+  assert.equal(filterQuestionsBySection(qs).length, 5);
+  assert.equal(filterQuestionsBySection(qs, ALL_SECTIONS).length, 5);
+  assert.deepEqual(
+    filterQuestionsBySection(qs, 'Sheet #4').map((q) => q.id),
+    ['b1']
+  );
+  assert.equal(filterQuestionsBySection(qs, 'Sheet #99').length, 0);
+});
+
+test('selectQuizQuestions applies sectionFilter on top of mode and difficulty filters', () => {
+  const subject: Subject = {
+    id: 's2',
+    title: 'Sectioned',
+    description: 'Sectioned',
+    status: 'active',
+    skills: [],
+    modules: [],
+    questionBank: [
+      { id: 'x1', skillId: 'k1', type: 'tf', prompt: 'P', correctAnswer: 'true', explanation: 'E', section: 'Sheet #4', difficulty: 'easy' },
+      { id: 'x2', skillId: 'k1', type: 'tf', prompt: 'P', correctAnswer: 'true', explanation: 'E', section: 'Sheet #4', difficulty: 'hard' },
+      { id: 'x3', skillId: 'k2', type: 'tf', prompt: 'P', correctAnswer: 'true', explanation: 'E', section: 'Sheet #6 / #8', difficulty: 'easy' },
+      { id: 'x4', skillId: 'k2', type: 'tf', prompt: 'P', correctAnswer: 'true', explanation: 'E' },
+    ],
+  };
+  const progress = createEmptyProgress();
+  const ids = (cfg: Parameters<typeof selectQuizQuestions>[2]) =>
+    selectQuizQuestions([subject], progress, cfg)
+      .questions.map((q) => q.id)
+      .sort();
+
+  assert.deepEqual(ids({ mode: 'subject', subjectId: 's2' }), ['x1', 'x2', 'x3', 'x4']);
+  assert.deepEqual(ids({ mode: 'subject', subjectId: 's2', sectionFilter: ALL_SECTIONS }), ['x1', 'x2', 'x3', 'x4']);
+  assert.deepEqual(ids({ mode: 'subject', subjectId: 's2', sectionFilter: 'Sheet #4' }), ['x1', 'x2']);
+  assert.deepEqual(ids({ mode: 'subject', subjectId: 's2', sectionFilter: 'Sheet #6 / #8' }), ['x3']);
+  assert.deepEqual(
+    ids({ mode: 'subject', subjectId: 's2', sectionFilter: 'Sheet #4', difficultyFilter: 'hard' }),
+    ['x2']
+  );
+  assert.deepEqual(ids({ mode: 'skill', subjectId: 's2', skillId: 'k2', sectionFilter: 'Sheet #4' }), []);
+  assert.deepEqual(ids({ mode: 'subject', subjectId: 's2', sectionFilter: 'Sheet #99' }), []);
 });
 
 test('storage round-trip, export/import validation, and streak calculation', () => {
