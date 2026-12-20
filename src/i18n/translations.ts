@@ -434,7 +434,6 @@ export interface Translations {
     emptyFilterHint: string;
     showAllExamsBtn: string;
     footnote: string;
-    originalCredit: string;
     printTitle: string;
     printSubtitle: string;
     ringDone: string;
@@ -998,7 +997,6 @@ export const translations: Record<UILang, Translations> = {
       emptyFilterHint: 'ارجع لاختيار "كل الامتحانات" عشان تشوف جدول الترم الأول بالكامل.',
       showAllExamsBtn: 'عرض كل الامتحانات',
       footnote: 'ملحوظة: الجدول ده مطابق للمواعيد المعلنة لشعبة SIM. دايماً راجع إعلانات الكلية الرسمية لأي تحديثات.',
-      originalCredit: 'تصميم الجدول الأصلي: Eng / Ahmed Elseedy',
       printTitle: 'FINALIDO — جدول امتحانات الفاينل للفرقة الأولى (SIM)',
       printSubtitle: 'الفرقة الأولى — الترم الأول (SIM) · كلية العلوم، جامعة الإسكندرية · التوقيت بتوقيت القاهرة (UTC+2)',
       ringDone: 'خلص',
@@ -1559,7 +1557,6 @@ export const translations: Record<UILang, Translations> = {
       emptyFilterHint: 'Switch back to All Exams to view the complete Term 1 timetable.',
       showAllExamsBtn: 'Show All Exams',
       footnote: 'Note: This schedule reflects the announced SIM timetable. Always double-check official faculty announcements for any updates.',
-      originalCredit: 'Original schedule design: Eng / Ahmed Elseedy',
       printTitle: 'FINALIDO — First Year Final Exam Schedule (SIM)',
       printSubtitle: 'First Year — First Semester (SIM) · Faculty of Science, Alexandria University · Times in Egypt Standard Time (UTC+2)',
       ringDone: 'Done',

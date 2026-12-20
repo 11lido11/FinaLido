@@ -180,7 +180,7 @@ export function SchedulePage({
           </tbody>
         </table>
         <p className="text-[10px] text-slate-500 mt-4">
-          {t.schedule.footnote} · {t.schedule.originalCredit}
+          {t.schedule.footnote}
         </p>
       </div>
 
@@ -604,11 +604,8 @@ export function SchedulePage({
           </section>
         )}
 
-        <footer className="pt-2 space-y-1.5 text-center sm:text-start">
+        <footer className="pt-2 text-center sm:text-start">
           <p className="text-xs text-[#94A3B8] leading-relaxed">{t.schedule.footnote}</p>
-          <p className="text-[11px] text-[#64748B]" dir="ltr">
-            <span className="ltr-isolate">{t.schedule.originalCredit}</span>
-          </p>
         </footer>
       </div>
     </div>
