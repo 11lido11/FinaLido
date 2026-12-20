@@ -111,6 +111,8 @@ export interface Question {
   id: string;
   skillId: string;
   lessonId?: string;
+  /** Optional source section/sheet label (e.g. "Sheet #4") used to narrow quizzes and exams. */
+  section?: string;
   type: QuestionType;
   prompt: string;
   codeSnippet?: string;
