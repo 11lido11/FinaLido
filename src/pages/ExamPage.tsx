@@ -15,8 +15,10 @@ import {
 } from 'lucide-react';
 import { getAllSubjects, getSkillById } from '../data/registry';
 import {
+  ALL_SECTIONS,
   appendQuizSession,
   filterQuestionsByDifficulty,
+  getSectionOptions,
   gradeQuestionAnswer,
   hasDifficultyMetadata,
   orderQuizQuestions,
@@ -30,6 +32,7 @@ import type { Question } from '../types/curriculum';
 import type { QuizAnswerRecord, StudentProgress } from '../types/progress';
 import { DifficultyBadge } from '../components/DifficultyBadge';
 import { QuizRunner } from '../components/QuizRunner';
+import { SectionPicker } from '../components/SectionPicker';
 import { ReportIssueButton } from '../components/ReportIssueButton';
 import { handleCardSpotlight } from '../utils/spotlight';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -109,6 +112,7 @@ export function ExamPage({
   const [timerChoice, setTimerChoice] = useState<TimerChoice>(15);
   const [questionOrder, setQuestionOrder] = useState<QuestionOrder>('random');
   const [difficultyFilter, setDifficultyFilter] = useState<DifficultyFilter>('all');
+  const [sectionChoice, setSectionChoice] = useState<string>(ALL_SECTIONS);
 
   // Live exam state
   const [deck, setDeck] = useState<ShuffledQuestion[]>([]);
@@ -160,40 +164,67 @@ export function ExamPage({
     [rawPool]
   );
 
+  const effectiveDifficultyFilter: DifficultyFilter =
+    poolHasDifficulty ? difficultyFilter : 'all';
+
+  // Section chips: sections found in the selected subject(s), counted under the active difficulty.
+  const rawQuestions = useMemo(() => rawPool.map((p) => p.question), [rawPool]);
+  const afterDifficultyQuestions = useMemo(
+    () => filterQuestionsByDifficulty(rawQuestions, effectiveDifficultyFilter),
+    [rawQuestions, effectiveDifficultyFilter]
+  );
+  const sectionOptions = useMemo(
+    () => getSectionOptions(rawQuestions, afterDifficultyQuestions),
+    [rawQuestions, afterDifficultyQuestions]
+  );
+  const effectiveSectionChoice =
+    sectionChoice === ALL_SECTIONS || sectionOptions.some((o) => o.id === sectionChoice)
+      ? sectionChoice
+      : ALL_SECTIONS;
+
+  const sectionPool = useMemo(
+    () =>
+      effectiveSectionChoice === ALL_SECTIONS
+        ? rawPool
+        : rawPool.filter((p) => p.question.section === effectiveSectionChoice),
+    [rawPool, effectiveSectionChoice]
+  );
+
   const levelCounts = useMemo(() => {
     const counts = { easy: 0, medium: 0, hard: 0 };
-    for (const item of rawPool) {
+    for (const item of sectionPool) {
       if (item.question.difficulty === 'easy') counts.easy += 1;
       else if (item.question.difficulty === 'medium') counts.medium += 1;
       else if (item.question.difficulty === 'hard') counts.hard += 1;
     }
     return counts;
-  }, [rawPool]);
-
-  const effectiveDifficultyFilter: DifficultyFilter =
-    poolHasDifficulty ? difficultyFilter : 'all';
+  }, [sectionPool]);
 
   const pool = useMemo(() => {
-    if (effectiveDifficultyFilter === 'all') return rawPool;
+    if (effectiveDifficultyFilter === 'all') return sectionPool;
     const allowedIds = new Set(
       filterQuestionsByDifficulty(
-        rawPool.map((p) => p.question),
+        sectionPool.map((p) => p.question),
         effectiveDifficultyFilter
       ).map((q) => q.id)
     );
-    return rawPool.filter((p) => allowedIds.has(p.question.id));
-  }, [rawPool, effectiveDifficultyFilter]);
+    return sectionPool.filter((p) => allowedIds.has(p.question.id));
+  }, [sectionPool, effectiveDifficultyFilter]);
 
   const effectiveCount =
     countChoice === 'all' ? pool.length : Math.min(countChoice, pool.length);
 
   const examLabel = useMemo(() => {
-    if (subjectChoice === 'all') {
-      return lang === 'ar' ? 'محاكاة شاملة للترم الأول' : 'Full Term 1 Mock Exam';
-    }
-    const sub = activeSubjects.find((s) => s.id === subjectChoice);
-    return sub ? sub.title : t.exam.title;
-  }, [subjectChoice, activeSubjects, lang, t]);
+    const base = (() => {
+      if (subjectChoice === 'all') {
+        return lang === 'ar' ? 'محاكاة شاملة للترم الأول' : 'Full Term 1 Mock Exam';
+      }
+      const sub = activeSubjects.find((s) => s.id === subjectChoice);
+      return sub ? sub.title : t.exam.title;
+    })();
+    if (effectiveSectionChoice === ALL_SECTIONS) return base;
+    return `${base} · ${t.section.names[effectiveSectionChoice] ?? effectiveSectionChoice}`;
+  }, [subjectChoice, activeSubjects, effectiveSectionChoice, lang, t]);
 
   const submitExam = useCallback(
     (autoExpired = false) => {
@@ -379,6 +410,7 @@ export function ExamPage({
               onChange={(e) => {
                 setSubjectChoice(e.target.value);
                 setDifficultyFilter('all');
+                setSectionChoice(ALL_SECTIONS);
               }}
               className={`w-full sm:max-w-md px-3.5 py-2.5 rounded-xl border border-white/[0.1] bg-[#070B14] text-sm text-[#F8FAFC] focus:border-[#06B6D4] focus:outline-none ${
                 isRTL ? 'text-right' : 'text-left'
@@ -402,6 +434,19 @@ export function ExamPage({
               ))}
             </select>
           </div>
+
+          {/* Section selector (only when the selected subject's questions carry sections) */}
+          <SectionPicker
+            options={sectionOptions}
+            totalCount={afterDifficultyQuestions.length}
+            value={effectiveSectionChoice}
+            onChange={setSectionChoice}
+          />
+          {effectiveSectionChoice !== ALL_SECTIONS && pool.length === 0 && (
+            <p role="status" className="text-xs text-[#F59E0B]">
+              {t.section.noneInSelection}
+            </p>
+          )}
 
           {/* Count selector */}
           <div className="space-y-2">
@@ -503,7 +548,7 @@ export function ExamPage({
                       {
                         id: 'all' as const,
                         label: t.quiz.difficultyAll,
-                        count: rawPool.length,
+                        count: sectionPool.length,
                         activeClass: 'border-[#06B6D4]/50 bg-[#06B6D4]/15 text-[#67E8F9]',
                       },
                       {

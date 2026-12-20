@@ -2,14 +2,20 @@ import { useMemo, useState } from 'react';
 import { AlertTriangle, Play, RotateCcw, Timer } from 'lucide-react';
 import { getAllSubjects, getOrderedLessons } from '../data/registry';
 import {
+  ALL_SECTIONS,
+  filterQuestionsByDifficulty,
+  filterQuestionsBySection,
+  getSectionOptions,
   getWeakSkillIds,
   hasDifficultyMetadata,
+  listQuestionSections,
   selectQuizQuestions,
   type DifficultyFilter,
   type QuestionOrder,
   type ShuffledQuestion,
 } from '../engine/assessmentEngine';
 import { QuizRunner } from '../components/QuizRunner';
+import { SectionPicker } from '../components/SectionPicker';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { StudentProgress } from '../types/progress';
 
@@ -63,9 +69,28 @@ export function AssessmentPage({
   const [skillId, setSkillId] = useState<string>(initialSkillId ?? '');
   const [questionOrder, setQuestionOrder] = useState<QuestionOrder>('random');
   const [difficultyFilter, setDifficultyFilter] = useState<DifficultyFilter>('all');
-  const [sessionActive, setSessionActive] = useState<boolean>(
-    Boolean(initialMode && (initialMode === 'weak' || initialSkillId || initialLessonId || initialSubjectId))
-  );
+  const [sectionFilter, setSectionFilter] = useState<string>(ALL_SECTIONS);
+  const [sessionActive, setSessionActive] = useState<boolean>(() => {
+    const requestedAutoStart = Boolean(
+      initialMode && (initialMode === 'weak' || initialSkillId || initialLessonId || initialSubjectId)
+    );
+    if (!requestedAutoStart || initialMode === 'weak') return requestedAutoStart;
+    // Deep links (lecture / skill / subject quizzes) still start right away, unless the pool
+    // spans several sections: then the setup screen opens first so a section can be picked.
+    const startSubjectId = initialSubjectId ?? activeSubjects[0]?.id ?? '';
+    const startSubject = subjects.find((s) => s.id === startSubjectId);
+    const scope = selectQuizQuestions(subjects, progress, {
+      mode: initialMode ?? 'subject',
+      subjectId: startSubjectId,
+      lessonId:
+        initialMode === 'lesson'
+          ? initialLessonId || (startSubject ? getOrderedLessons(startSubject)[0]?.lesson.id : undefined)
+          : undefined,
+      skillId:
+        initialMode === 'skill' ? initialSkillId || startSubject?.skills[0]?.id : undefined,
+    });
+    return listQuestionSections(scope.questions).length < 2;
+  });
 
   const weakIds = getWeakSkillIds(progress);
   const weakKey = weakIds.slice().sort().join('|');
@@ -94,18 +119,43 @@ export function AssessmentPage({
     [basePreview.questions]
   );
 
+  const effectiveDifficultyFilter: DifficultyFilter =
+    poolHasDifficulty ? difficultyFilter : 'all';
+
+  // Section chips: unique sections of the current mode/subject/lecture/skill scope,
+  // each with its question count under the active difficulty filter.
+  const afterDifficulty = useMemo(
+    () => filterQuestionsByDifficulty(basePreview.questions, effectiveDifficultyFilter),
+    [basePreview.questions, effectiveDifficultyFilter]
+  );
+  // The previewed pool is shuffled, so keep chips in question-bank order (stable between renders).
+  const canonicalSectionOrder = useMemo(
+    () => listQuestionSections(subjects.flatMap((s) => s.questionBank)),
+    [subjects]
+  );
+  const sectionOptions = useMemo(
+    () => getSectionOptions(basePreview.questions, afterDifficulty, canonicalSectionOrder),
+    [basePreview.questions, afterDifficulty, canonicalSectionOrder]
+  );
+  const effectiveSectionFilter =
+    sectionFilter === ALL_SECTIONS || sectionOptions.some((o) => o.id === sectionFilter)
+      ? sectionFilter
+      : ALL_SECTIONS;
+
+  const sectionScoped = useMemo(
+    () => filterQuestionsBySection(basePreview.questions, effectiveSectionFilter),
+    [basePreview.questions, effectiveSectionFilter]
+  );
+
   const levelCounts = useMemo(() => {
     const counts = { easy: 0, medium: 0, hard: 0 };
-    for (const q of basePreview.questions) {
+    for (const q of sectionScoped) {
       if (q.difficulty === 'easy') counts.easy += 1;
       else if (q.difficulty === 'medium') counts.medium += 1;
       else if (q.difficulty === 'hard') counts.hard += 1;
     }
     return counts;
-  }, [basePreview.questions]);
-
-  const effectiveDifficultyFilter: DifficultyFilter =
-    poolHasDifficulty ? difficultyFilter : 'all';
+  }, [sectionScoped]);
 
   const previewGenerated = useMemo(() => {
     void weakKey;
@@ -116,6 +166,7 @@ export function AssessmentPage({
       skillId: mode === 'skill' ? resolvedSkillId : undefined,
       order: questionOrder,
       difficultyFilter: effectiveDifficultyFilter,
+      sectionFilter: effectiveSectionFilter,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
@@ -127,6 +178,7 @@ export function AssessmentPage({
     weakKey,
     questionOrder,
     effectiveDifficultyFilter,
+    effectiveSectionFilter,
   ]);
 
   const [activeDeck, setActiveDeck] = useState<{
@@ -144,23 +196,37 @@ export function AssessmentPage({
       skillId: mode === 'skill' ? resolvedSkillId : undefined,
       order: questionOrder,
       difficultyFilter: effectiveDifficultyFilter,
+      sectionFilter: effectiveSectionFilter,
     });
     setActiveDeck(fresh);
     setSessionActive(true);
   };
 
   const sessionLabel = useMemo(() => {
-    if (mode === 'weak') return t.quiz.weakSkillsQuiz;
-    if (mode === 'skill') {
-      const sk = selectedSubject?.skills.find((x) => x.id === resolvedSkillId);
-      return sk ? sk.name : lang === 'ar' ? 'تدريب مهارة' : 'Skill Practice';
-    }
-    if (mode === 'lesson') {
-      const l = lessonsForSubject.find((x) => x.lesson.id === resolvedLessonId);
-      return l ? l.lesson.title : t.quiz.lessonQuiz;
-    }
-    return selectedSubject?.title ?? t.quiz.subjectQuiz;
-  }, [mode, resolvedSkillId, resolvedLessonId, lessonsForSubject, selectedSubject, lang, t]);
+    const base = (() => {
+      if (mode === 'weak') return t.quiz.weakSkillsQuiz;
+      if (mode === 'skill') {
+        const sk = selectedSubject?.skills.find((x) => x.id === resolvedSkillId);
+        return sk ? sk.name : lang === 'ar' ? 'تدريب مهارة' : 'Skill Practice';
+      }
+      if (mode === 'lesson') {
+        const l = lessonsForSubject.find((x) => x.lesson.id === resolvedLessonId);
+        return l ? l.lesson.title : t.quiz.lessonQuiz;
+      }
+      return selectedSubject?.title ?? t.quiz.subjectQuiz;
+    })();
+    if (effectiveSectionFilter === ALL_SECTIONS) return base;
+    return `${base} · ${t.section.names[effectiveSectionFilter] ?? effectiveSectionFilter}`;
+  }, [
+    mode,
+    resolvedSkillId,
+    resolvedLessonId,
+    lessonsForSubject,
+    selectedSubject,
+    effectiveSectionFilter,
+    lang,
+    t,
+  ]);
 
   const modeLabels: Record<string, string> = {
     subject: lang === 'ar' ? 'مادة' : 'Subject',
@@ -221,6 +287,7 @@ export function AssessmentPage({
                     onClick={() => {
                       setMode(item.id);
                       setDifficultyFilter('all');
+                      setSectionFilter(ALL_SECTIONS);
                     }}
                     className={`px-4 py-3 rounded-xl border text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                       mode === item.id
@@ -249,6 +316,7 @@ export function AssessmentPage({
                       setLessonId('');
                       setSkillId('');
                       setDifficultyFilter('all');
+                      setSectionFilter(ALL_SECTIONS);
                     }}
                     className="ltr-isolate w-full px-3.5 py-2.5 rounded-xl border border-white/[0.1] bg-[#070B14] text-sm text-[#F8FAFC] focus:border-[#06B6D4] focus:outline-none text-left"
                   >
@@ -316,6 +384,13 @@ export function AssessmentPage({
               </div>
             )}
 
+            <SectionPicker
+              options={sectionOptions}
+              totalCount={afterDifficulty.length}
+              value={effectiveSectionFilter}
+              onChange={setSectionFilter}
+            />
+
             {mode === 'weak' && weakIds.length === 0 && (
               <div className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/8 p-4 flex items-center gap-3 text-sm text-[#CBD5E1]">
                 <AlertTriangle className="w-4 h-4 text-[#10B981] shrink-0" aria-hidden="true" />
@@ -363,7 +438,7 @@ export function AssessmentPage({
                         {
                           id: 'all' as const,
                           label: t.quiz.difficultyAll,
-                          count: basePreview.questions.length,
+                          count: sectionScoped.length,
                           activeClass: 'border-[#06B6D4]/50 bg-[#06B6D4]/15 text-[#67E8F9]',
                         },
                         {
@@ -409,6 +484,12 @@ export function AssessmentPage({
                   </div>
                 </div>
               </div>
+            )}
+
+            {effectiveSectionFilter !== ALL_SECTIONS && previewGenerated.questions.length === 0 && (
+              <p role="status" className="text-xs text-[#F59E0B]">
+                {t.section.noneInSelection}
+              </p>
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/[0.08]">
