@@ -978,22 +978,241 @@
       "order": 3,
       "description": "Covers lecture_7.pdf (titled Lecture 9: Information Theory), Lecture_8.pdf (RLE, DE, Huffman), and Sheet #6 (2025/2026).",
       "lessons": [
-        {
-          "id": "ict-lec-7",
-          "moduleId": "ict-mod-3",
-          "title": "Lecture 7 (Slide: Lecture 9): Information Theory & Entropy",
-          "titleAr": "المحاضرة 7: نظرية المعلومات والانتروبي",
-          "order": 7,
-          "estimatedMinutes": 50,
-          "type": "lecture",
-          "skillIds": ["ict-information-theory"],
-          "tags": ["entropy", "self-information", "redundancy", "fixed-length", "compression-ratio"],
-          "isStarterDemo": false,
-          "blocks": [
-            { "type": "heading", "level": 2, "text": "Core Equations", "textAr": "المعادلات الأساسية" },
-            { "type": "formula", "expression": "I(s) = -log2 P(s) = log2(1 / P(s))", "label": "Self-Information (bits)", "labelAr": "المعلومات الذاتية" },
-            { "type": "formula", "expression": "H = -Σ P(s_i) · log2 P(s_i)  [bits/symbol]", "label": "Shannon Entropy", "labelAr": "انتروبي شانون" },
-            { "type": "formula", "expression": "Redundancy = log2(N) - H   |   CR = (Size_after / Size_before) × 100%", "label": "Redundancy & Compression Ratio", "labelAr": "التكرار ونسبة الضغط" }
+       [
+  {
+    "id": "ict-lec-7",
+    "moduleId": "ict-mod-3",
+    "title": "Lecture 7 (Slide: Lecture 9): Information Theory & Entropy",
+    "titleAr": "المحاضرة 7: نظرية المعلومات والانتروبي",
+    "order": 7,
+    "estimatedMinutes": 50,
+    "type": "lecture",
+    "skillIds": ["ict-information-theory"],
+    "tags": ["entropy", "self-information", "redundancy", "fixed-length", "compression-ratio"],
+    "isStarterDemo": false,
+    "blocks": [
+      {
+        "type": "heading",
+        "level": 2,
+        "dir": "rtl",
+        "text": "1. الفكرة الأساسية: احتمالية الرمز والمعلومات الذاتية (Self-Information)"
+      },
+      {
+        "type": "paragraph",
+        "dir": "rtl",
+        "text": "في نظرية المعلومات، الرمز النادر (احتماله قليل) بيدّي مفاجأة ومعلومات أعلى، والرمز المتكرر بيدّي معلومات أقل. الحد الأدنى للطول الثابت لـ N رمز مختلف هو log2(N)، أما الانتروبي H فهي المتوسط النظري لأقل عدد bits لكل رمز في الضغط بدون فقدان بيانات."
+      },
+      {
+        "type": "formula",
+        "dir": "ltr",
+        "label": "Self-Information (bits) — المعلومات الذاتية",
+        "expression": "I(s) = -log2 P(s) = log2(1 / P(s))"
+      },
+      {
+        "type": "formula",
+        "dir": "ltr",
+        "label": "Shannon Entropy — انتروبي شانون",
+        "expression": "H = -Σ P(s_i) · log2 P(s_i)  [bits/symbol]"
+      },
+      {
+        "type": "formula",
+        "dir": "ltr",
+        "label": "Redundancy & Compression Ratio — التكرار ونسبة الضغط",
+        "expression": "Redundancy = log2(N) - H   |   CR = (Size_after / Size_before) × 100%"
+      },
+      {
+        "type": "callout",
+        "variant": "info",
+        "dir": "rtl",
+        "title": "تنبيه ترقيم المحاضرة",
+        "text": "ملف السلايد اسمه lecture_7.pdf لكن عنوان السلايد داخله Lecture 9، ومنطقياً هي بتيجي قبل Lecture_8.pdf (الضغط وهوفمان)."
+      }
+    ],
+    "formulas": [
+      {
+        "id": "ict-f-fixed",
+        "title": "Min Fixed-Length Bits",
+        "titleAr": "الحد الأدنى للطول الثابت",
+        "expression": "L >= log2(N)  (practical integer: ceil(log2 N))",
+        "variables": "N: عدد الرموز الفريدة",
+        "note": "يُستخدم كخط أساس (X1) قبل المقارنة بالانتروبي.",
+        "skillId": "ict-information-theory"
+      },
+      {
+        "id": "ict-f-entropy",
+        "title": "Shannon Entropy",
+        "titleAr": "انتروبي شانون",
+        "expression": "H = Σ P(s_i) · log2(1 / P(s_i))",
+        "variables": "P(s_i): احتمال ظهور الرمز s_i",
+        "note": "الحد الأدنى لمتوسط bits/symbol في الترميز غير الفاقد.",
+        "skillId": "ict-information-theory"
+      }
+    ],
+    "errata": [
+      {
+        "id": "ict-err-l7-title",
+        "sourceRef": "lecture_7.pdf (Slide 1)",
+        "written": "Filename lecture_7.pdf, Slide title 'Lecture 9'",
+        "correct": "Logically comes before Lecture_8.pdf (Huffman).",
+        "note": "اختلاف ترقيم الملف عن عنوان السلايد."
+      },
+      {
+        "id": "ict-err-l7-pb",
+        "sourceRef": "lecture_7.pdf",
+        "written": "[-log2 P(s_a)] + [-log2 P(s_a)]",
+        "correct": "[-log2 P(s_a)] + [-log2 P(s_b)]",
+        "note": "تكرار P(s_a) بدل P(s_b)."
+      },
+      {
+        "id": "ict-err-l7-ntsc",
+        "sourceRef": "lecture_7.pdf",
+        "written": "NTSC = 30 MB/s",
+        "correct": "30 × 640 × 480 × 3 = 27.648 MB/s (≈ 27.6 MB/s)",
+        "note": "مقرّبة في السلايد إلى 30 MB/s."
+      },
+      {
+        "id": "ict-err-sh8-q1b",
+        "sourceRef": "section#8 - solution .pdf (Q1 b)",
+        "written": "file size = 2.3 * 17 = 25.3 bits",
+        "correct": "3 * 17 = 51 bits",
+        "note": "خطأ في الضرب؛ السطر السابق نفسه يحسب 3 bits/symbol."
+      },
+      {
+        "id": "ict-err-sh8-q3a",
+        "sourceRef": "section#8 - solution .pdf (Q3 a)",
+        "written": "H = 1.9 bits/sym (20.9 bits)",
+        "correct": "H = 1.9363 bits/sym (21.30 bits)",
+        "note": "تقريب مبكر أدى لانحراف النتيجة."
+      }
+    ],
+    "workedExamples": [
+      {
+        "id": "ict-ex-l7-1",
+        "title": "Full Entropy & CR: AABBCDDDCAD",
+        "prompt": "Find fixed-length size, self-information, entropy, redundancy, and CR for AABBCDDDCAD (N=11). — احسب الحجم والانتروبي ونسبة الضغط.",
+        "steps": [
+          {
+            "type": "paragraph",
+            "dir": "rtl",
+            "text": "التكرارات: A=3، B=2، C=2، D=4 (4 رموز فريدة → log2(4) = 2 bits/sym → X1 = 22 bits)."
+          },
+          {
+            "type": "paragraph",
+            "dir": "ltr",
+            "text": "Self-info: I(A)=1.8745, I(B)=I(C)=2.4594, I(D)=1.4594 bits."
+          },
+          {
+            "type": "paragraph",
+            "dir": "ltr",
+            "text": "H = (3×1.8745 + 2×2.4594 + 2×2.4594 + 4×1.4594) / 11 = 1.9363 bits/sym → X2 = 21.30 bits."
+          }
+        ],
+        "finalAnswer": "H = 1.9363 bits/sym | X2 = 21.30 bits | Redundancy = 0.0637 | CR(X2/X1) = 96.81%",
+        "skillId": "ict-information-theory"
+      }
+    ],
+    "questionIds": ["ict-sh8-q1b", "ict-sh8-q1c", "ict-sh8-q2b", "ict-sh8-q3c", "ict-sh8-q4d"]
+  },
+  {
+    "id": "ict-lec-8",
+    "moduleId": "ict-mod-3",
+    "title": "Lecture 8: RLE, Differential Encoding & Huffman",
+    "titleAr": "المحاضرة 8: ضغط RLE والتشفير التفاضلي وهوفمان",
+    "order": 8,
+    "estimatedMinutes": 55,
+    "type": "lecture",
+    "skillIds": ["ict-compression"],
+    "tags": ["RLE", "differential-encoding", "huffman", "prefix-code"],
+    "isStarterDemo": false,
+    "blocks": [
+      {
+        "type": "heading",
+        "level": 2,
+        "dir": "rtl",
+        "text": "1. خوارزميات الضغط غير الفاقد (Lossless Compression)"
+      },
+      {
+        "type": "bullets",
+        "dir": "rtl",
+        "items": [
+          "RLE (بـ flag !): استبدل التكرار المتتالي لـ 4 رموز أو أكتر بصيغة symbol!count (مثلاً DDDDD → D!5).",
+          "Differential Encoding (DE): احتفظ بأول قيمة d_0 = x_0، ثم خزّن الفروق d_i = x_i - x_{i-1}. ولو هتدمج DE مع RLE، طبّق RLE على ناتج الـ DE مش على البيانات الخام.",
+          "Huffman Coding: ادمج أقل عقدتين تكراراً في شجرة ثنائية (0/1) بشكل متكرر؛ بينتج كود بادئة (prefix-free) مثالي يدي أقصر كود للأكثر تكراراً."
+        ]
+      }
+    ],
+    "formulas": [
+      {
+        "id": "ict-f-de",
+        "title": "Differential Encoding",
+        "titleAr": "التشفير التفاضلي",
+        "expression": "d_0 = x_0 ;  d_i = x_i - x_{i-1}",
+        "variables": "x_i: القيمة الأصلية | d_i: الفرق المشفّر",
+        "note": "طبّق RLE على تسلسل DE وليس على التسلسل الأصلي.",
+        "skillId": "ict-compression"
+      }
+    ],
+    "errata": [
+      {
+        "id": "ict-err-l8-ratio",
+        "sourceRef": "Lecture_8.pdf",
+        "written": "3:7 (42.3%)",
+        "correct": "3/7 × 100% = 42.86% (≈ 42.9%)",
+        "note": "حجم 11.14 KB مظبوط لكن النسبة الصح 42.86%."
+      },
+      {
+        "id": "ict-err-l8-de",
+        "sourceRef": "Lecture_8.pdf",
+        "written": "... 10 5",
+        "correct": "... 1; 0!5",
+        "note": "سقوط الفاصلة المنقوطة وعلامة !."
+      },
+      {
+        "id": "ict-err-l8-huff",
+        "sourceRef": "Lecture_8.pdf",
+        "written": "1.33 KB / total 8.30 KB",
+        "correct": "1.34 KB / total 8.32 KB",
+        "note": "فرق تقريب بسيط."
+      },
+      {
+        "id": "ict-err-sh8-q5e",
+        "sourceRef": "section#8 - solution .pdf (Q5 e)",
+        "written": "Row 3 has +9; Row 4 all +245; RLE applied to raw rows 1 & 5",
+        "correct": "Row 3 has -9; Row 4 alternates +245, -245; RLE(DE) row 1 = 0!4, 10, 0, 0, 0, -3, 0!4; row 5 = 255, 0!12",
+        "note": "سقوط إشارات سالبة وتطبيق RLE على المصفوفة الأصلية بدل ناتج DE."
+      },
+      {
+        "id": "ict-err-sh8-q7a",
+        "sourceRef": "section#8 - solution .pdf (Q7 a)",
+        "written": "Table: O=30%, 0=15%",
+        "correct": "O=15% (3/20), 0=30% (6/20)",
+        "note": "تم التبديل بين نسب O و0 داخل الجدول رغم صحة العد أعلى الجدول."
+      }
+    ],
+    "workedExamples": [
+      {
+        "id": "ict-ex-l8-huff6b",
+        "title": "Huffman: Sheet #6 Q6(b) (30 KB ASCII, 7-bit)",
+        "prompt": "Frequencies: B=40%, M=38%, L=13% (blank cell in sheet PDF), S=7%, O=2%. Find new size and CR. — احسب الحجم الجديد ونسبة الضغط.",
+        "steps": [
+          {
+            "type": "paragraph",
+            "dir": "ltr",
+            "text": "Codes: B=0 (1b), M=11 (2b), L=101 (3b), S=1001 (4b), O=1000 (4b)."
+          },
+          {
+            "type": "paragraph",
+            "dir": "ltr",
+            "text": "New sizes (KB): B=1.7143, M=3.2571, L=1.6714, S=1.2000, O=0.3429."
+          }
+        ],
+        "finalAnswer": "Total = 8.1857 KB | CR = 27.29% (Avg length = 1.91 bits/sym)",
+        "skillId": "ict-compression"
+      }
+    ],
+    "questionIds": ["ict-sh8-q5e", "ict-sh8-q6a", "ict-sh8-q6b", "ict-sh8-q6c", "ict-sh8-q7a", "ict-sh8-q7b"]
+  }
+]
           ],
           "formulas": [
             { "id": "ict-f-fixed", "title": "Min Fixed-Length Bits", "titleAr": "الحد الأدنى للطول الثابت", "expression": "L >= log2(N)  (practical integer: ceil(log2 N))", "variables": ["N: number of unique symbols"], "note": "Used as baseline X1 before entropy comparison.", "skillId": "ict-information-theory" },
