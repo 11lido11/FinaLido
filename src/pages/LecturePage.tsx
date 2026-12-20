@@ -113,7 +113,7 @@ export function LecturePage({
     };
   }, [subjectId, lessonId, activeTab]);
 
-  // Measure sliding underline indicator across lecture tabs
+  // Measure sliding underline indicator across lecture tabs (dir="ltr" flex-row-reverse keeps offsetLeft strictly accurate)
   useLayoutEffect(() => {
     const updateIndicator = () => {
       const btn = tabBtnRefs.current[activeTab];
@@ -125,8 +125,12 @@ export function LecturePage({
       });
     };
     updateIndicator();
+    const raf = requestAnimationFrame(updateIndicator);
     window.addEventListener('resize', updateIndicator);
-    return () => window.removeEventListener('resize', updateIndicator);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', updateIndicator);
+    };
   }, [activeTab, subjectId, lessonId]);
 
   useEffect(() => {
@@ -148,9 +152,9 @@ export function LecturePage({
     return (
       <div className="py-12">
         <EmptyContentState
-          title="Lesson not found"
-          description="This lesson is currently unavailable. Return home to browse your courses."
-          actionLabel="Back to Home"
+          title="الدرس غير متاح"
+          description="الدرس ده مش موجود حالياً. ارجع للرئيسية وتصفح باقي المواد."
+          actionLabel="رجوع للرئيسية"
           onAction={() => onNavigate({ name: 'home' })}
         />
       </div>
@@ -168,13 +172,14 @@ export function LecturePage({
   const nextEntry = currentIdx >= 0 && currentIdx + 1 < ordered.length ? ordered[currentIdx + 1] : null;
 
   const tabs: Array<{ id: LessonTab; label: string; count?: number }> = [
-    { id: 'explanation', label: 'Explanation' },
-    { id: 'formulas', label: 'Formulas', count: lesson.formulas?.length ?? 0 },
-    { id: 'errata', label: 'Errata', count: lesson.errata?.length ?? 0 },
-    { id: 'examples', label: 'Examples', count: lesson.workedExamples?.length ?? 0 },
-    { id: 'quiz', label: 'Mini-Quiz', count: lessonQuestions.length },
+    { id: 'explanation', label: 'الشرح' },
+    { id: 'formulas', label: 'القوانين والملخص', count: lesson.formulas?.length ?? 0 },
+    { id: 'errata', label: 'أخطاء السلايدات', count: lesson.errata?.length ?? 0 },
+    { id: 'examples', label: 'أمثلة محلولة', count: lesson.workedExamples?.length ?? 0 },
+    { id: 'quiz', label: 'كويز الدرس', count: lessonQuestions.length },
   ];
 
+  const activeTabLabel = tabs.find((t) => t.id === activeTab)?.label ?? 'الشرح';
   const headings = lesson.blocks.filter((b) => b.type === 'heading');
 
   const toggleExample = (id: string) => {
@@ -191,7 +196,7 @@ export function LecturePage({
   const readingPct = isCompleted ? 100 : tabProgressMap[activeTab];
 
   return (
-    <div className="pb-20 pt-4">
+    <div dir="rtl" className="pb-20 pt-4">
       {/* Sleek glowing top scroll reading progress bar anchored strictly to viewport top */}
       {createPortal(
         <div
@@ -199,7 +204,7 @@ export function LecturePage({
           className="print-hide pointer-events-none fixed top-0 left-0 right-0 h-[3px] z-[60] bg-transparent"
         >
           <div
-            className="reading-progress-bar h-full w-full bg-gradient-to-r from-[#3B82F6] via-[#38BDF8] to-[#10B981]"
+            className="reading-progress-bar h-full w-full bg-gradient-to-r from-[#3B82F6] via-[#06B6D4] to-[#10B981]"
             style={{ transform: `scaleX(${Math.max(0.02, scrollPct / 100)})` }}
           />
         </div>,
@@ -207,7 +212,7 @@ export function LecturePage({
       )}
 
       <div className="flex items-start gap-6">
-        {/* Left collapsible module sidebar */}
+        {/* Collapsible module sidebar */}
         <SubjectSidebar
           subject={subject}
           activeLessonId={lesson.id}
@@ -227,41 +232,42 @@ export function LecturePage({
                 onClick={() => onNavigate({ name: 'subject', subjectId: subject.id })}
                 className="inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
               >
-                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{subject.title}</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <span dir="ltr" className="ltr-isolate">{subject.title}</span>
               </button>
 
               <div className="print-hide flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  title="Print or save clean PDF"
-                  aria-label="Print or save PDF"
-                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-400/20 bg-[#101827]/70 text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#3B82F6]/45 transition-colors cursor-pointer"
+                  title="اطبع / PDF"
+                  aria-label="اطبع أو احفظ PDF"
+                  className="inline-flex items-center gap-1.5 px-2.5 h-8 rounded-lg border border-white/[0.1] bg-[#070B14]/80 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] hover:border-[#06B6D4]/45 transition-colors cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span className="hidden sm:inline">اطبع / PDF</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => {
                     onToggleBookmark(subject.id, lesson.id);
                     onToast(
-                      isBookmarked ? 'Removed bookmark' : 'Lesson bookmarked',
+                      isBookmarked ? 'اتشال من المحفوظات' : 'اتحفظ الدرس في قائمتك',
                       'info'
                     );
                   }}
                   aria-pressed={isBookmarked}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 h-8 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                     isBookmarked
-                      ? 'border-[#3B82F6]/45 bg-[#2563EB]/15 text-[#93C5FD]'
-                      : 'border-slate-400/20 bg-[#101827]/70 text-[#94A3B8] hover:text-[#F8FAFC]'
+                      ? 'border-[#06B6D4]/45 bg-[#06B6D4]/15 text-[#22D3EE]'
+                      : 'border-white/[0.1] bg-[#070B14]/80 text-[#94A3B8] hover:text-[#F8FAFC]'
                   }`}
                 >
                   <Bookmark
                     className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-current' : ''}`}
                     aria-hidden="true"
                   />
-                  <span className="hidden sm:inline">{isBookmarked ? 'Saved' : 'Bookmark'}</span>
+                  <span className="hidden sm:inline">{isBookmarked ? 'محفوظ' : 'حفظ'}</span>
                 </button>
 
                 <button
@@ -270,57 +276,53 @@ export function LecturePage({
                     onToggleComplete(subject.id, lesson.id);
                     if (!isCompleted) {
                       onCelebrate?.();
-                      onToast('Lesson complete! Great momentum.', 'success');
+                      onToast('عاش! اتعلّم الدرس كمكتمل.', 'success');
                     } else {
-                      onToast('Marked lesson as incomplete', 'info');
+                      onToast('رجّعنا الدرس كغير مكتمل', 'info');
                     }
                   }}
                   aria-pressed={isCompleted}
-                  className={`active:scale-[0.97] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                  className={`active:scale-[0.97] inline-flex items-center gap-1.5 px-3.5 h-8 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                     isCompleted
-                      ? 'bg-[#22C55E] text-[#101827] shadow-[0_0_16px_-4px_rgba(34,197,94,0.65)] hover:bg-[#16A34A]'
+                      ? 'bg-[#10B981] text-[#070B14] shadow-[0_0_16px_-4px_rgba(16,185,129,0.65)] hover:bg-[#059669]'
                       : 'btn-primary-tech'
                   }`}
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{isCompleted ? 'Completed' : 'Mark Complete'}</span>
+                  <span>{isCompleted ? 'مكتمل' : 'علّم كمكتمل'}</span>
                 </button>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
-              <span>{mod.title}</span>
+              <span dir="ltr" className="ltr-isolate">{mod.title}</span>
               <span aria-hidden="true">·</span>
-              <span className="capitalize">{lesson.type}</span>
-              <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1 tabular-nums font-mono text-[11px]">
+              <span className="inline-flex items-center gap-1 tabular-nums">
                 <Clock className="w-3 h-3" aria-hidden="true" />
-                {lesson.estimatedMinutes} min
+                <span className="font-mono ltr-isolate">{lesson.estimatedMinutes}</span>
+                <span>دقائق قراءة</span>
               </span>
-              {lesson.isStarterDemo && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#2563EB]/15 border border-[#3B82F6]/30 text-[#93C5FD]">
-                  Starter Demo
-                </span>
-              )}
             </div>
 
             <div className="space-y-1.5">
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F8FAFC] tracking-tight leading-tight">
+              <h1
+                dir="ltr"
+                className="ltr-isolate font-display text-2xl sm:text-3xl font-extrabold text-[#F8FAFC] tracking-tight leading-tight text-right"
+              >
                 {lesson.title}
               </h1>
-              {language === 'bilingual' && lesson.titleAr && (
-                <p dir="rtl" className="text-base text-[#94A3B8] text-left font-arabic">
-                  {lesson.titleAr}
-                </p>
+              {lesson.titleAr && (
+                <p className="text-base text-[#94A3B8]">{lesson.titleAr}</p>
               )}
             </div>
 
-            {/* Sliding animated underline tab bar */}
+            {/* Sliding animated underline tab bar — dir="ltr" + flex-row-reverse keeps offsetLeft rock-solid */}
             <div
               ref={tabListRef}
+              dir="ltr"
               role="tablist"
-              aria-label="Lesson sections"
-              className="print-hide relative flex items-center gap-1 border-b border-slate-400/15 -mx-2 px-2 overflow-x-auto pt-2"
+              aria-label="أقسام الدرس"
+              className="print-hide relative flex flex-row-reverse items-center justify-start gap-1 border-b border-white/[0.1] -mx-2 px-2 overflow-x-auto pt-2"
             >
               {tabs.map((tab) => {
                 const active = activeTab === tab.id;
@@ -330,6 +332,7 @@ export function LecturePage({
                     ref={(el) => {
                       tabBtnRefs.current[tab.id] = el;
                     }}
+                    dir="rtl"
                     type="button"
                     role="tab"
                     aria-selected={active}
@@ -341,12 +344,12 @@ export function LecturePage({
                     <span>{tab.label}</span>
                     {typeof tab.count === 'number' && tab.count > 0 && (
                       <span
-                        className={`tabular-nums text-[10px] font-mono px-1.5 py-0.5 rounded-md transition-colors ${
+                        className={`ltr-isolate tabular-nums text-[10px] font-mono px-1.5 py-0.5 rounded-md transition-colors ${
                           tab.id === 'errata'
                             ? 'bg-[#F59E0B]/15 text-[#F59E0B]'
                             : active
-                            ? 'bg-[#2563EB]/25 text-[#93C5FD]'
-                            : 'bg-slate-800/80 text-[#94A3B8]'
+                            ? 'bg-[#06B6D4]/25 text-[#22D3EE]'
+                            : 'bg-white/[0.06] text-[#94A3B8]'
                         }`}
                       >
                         {tab.count}
@@ -359,7 +362,7 @@ export function LecturePage({
               {/* Single sliding underline highlight */}
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute bottom-0 left-0 h-[2px] rounded-full bg-gradient-to-r from-[#3B82F6] to-[#38BDF8] shadow-[0_0_10px_rgba(59,130,246,0.85)] ${
+                className={`pointer-events-none absolute bottom-0 left-0 h-[2px] rounded-full bg-gradient-to-r from-[#3B82F6] via-[#06B6D4] to-[#10B981] shadow-[0_0_10px_rgba(6,182,212,0.85)] ${
                   indicator.ready
                     ? 'opacity-100 transition-[transform,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]'
                     : 'opacity-0'
@@ -388,8 +391,8 @@ export function LecturePage({
               {!lesson.formulas || lesson.formulas.length === 0 ? (
                 <EmptyContentState
                   compact
-                  title="No formula cards for this lesson"
-                  description="No quick-reference formulas are listed for this lesson yet."
+                  title="مفيش قوانين مضافة للدرس ده"
+                  description="لو الدرس فيه قوانين أو ملخصات سريعة هتظهر هنا على طول."
                 />
               ) : (
                 lesson.formulas.map((f) => (
@@ -398,22 +401,26 @@ export function LecturePage({
                     className="surface-card rounded-2xl p-5 sm:p-6 space-y-3"
                   >
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="text-base font-bold text-[#F8FAFC]">{f.title}</h3>
-                      {language === 'bilingual' && f.titleAr && (
-                        <span dir="rtl" className="text-xs text-[#94A3B8] font-arabic">
-                          {f.titleAr}
-                        </span>
+                      <h3 dir="ltr" className="ltr-isolate text-base font-bold text-[#F8FAFC]">
+                        {f.title}
+                      </h3>
+                      {f.titleAr && (
+                        <span className="text-xs text-[#94A3B8]">{f.titleAr}</span>
                       )}
                     </div>
                     <div
                       dir="ltr"
-                      className="ltr-isolate rounded-xl border border-[#3B82F6]/25 bg-[#0B1120] px-4 py-3.5 font-mono text-sm sm:text-base text-[#F8FAFC] overflow-x-auto"
+                      className="ltr-isolate rounded-xl border border-[#06B6D4]/25 bg-[#070B14] px-4 py-3.5 font-mono text-sm sm:text-base text-[#F8FAFC] overflow-x-auto text-left"
                     >
                       {f.expression}
                     </div>
                     {(f.variables || f.note) && (
                       <div className="text-xs text-[#94A3B8] space-y-1">
-                        {f.variables && <p className="font-mono text-[#CBD5E1]">{f.variables}</p>}
+                        {f.variables && (
+                          <p dir="ltr" className="ltr-isolate font-mono text-[#CBD5E1] text-right">
+                            {f.variables}
+                          </p>
+                        )}
                         {f.note && <p className="leading-relaxed">{f.note}</p>}
                       </div>
                     )}
@@ -428,32 +435,38 @@ export function LecturePage({
               {!lesson.errata || lesson.errata.length === 0 ? (
                 <EmptyContentState
                   compact
-                  title="No errata alerts reported"
-                  description="Any typos spotted in official slides or sheet PDFs will appear here with Written vs Correct comparisons."
+                  title="مفيش أخطاء سلايدات مسجلة هنا"
+                  description="أي غلطة بتظهر في السلايدات أو الشيتات بتتحط هنا بمقارنة واضحة بين المكتوب والصح."
                 />
               ) : (
                 lesson.errata.map((err) => (
                   <div
                     key={err.id}
-                    className="rounded-2xl border border-[#F59E0B]/35 border-l-4 border-l-[#F59E0B] bg-gradient-to-br from-[#F59E0B]/12 via-[#1E293B]/90 to-[#1E293B]/95 p-5 sm:p-6 space-y-4 shadow-lg shadow-black/20"
+                    className="rounded-2xl border border-[#F59E0B]/35 border-r-4 border-r-[#F59E0B] bg-gradient-to-br from-[#F59E0B]/12 via-[#0F1624]/92 to-[#0F1624]/96 p-5 sm:p-6 space-y-4 shadow-lg shadow-black/20"
                   >
                     <div className="flex items-center gap-2 text-sm font-semibold text-[#F59E0B]">
                       <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <span>{err.sourceRef}</span>
+                      <span dir="ltr" className="ltr-isolate">{err.sourceRef}</span>
                     </div>
                     {/* Side-by-side Written vs Correct diff boxes */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 ltr-isolate" dir="ltr">
-                      <div className="rounded-xl border border-[#EF4444]/35 bg-[#0B1120] p-4 space-y-1.5">
-                        <span className="inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-[#EF4444]/15 text-[#F87171]">
-                          − Written
+                      <div className="rounded-xl border border-[#EF4444]/35 bg-[#070B14] p-4 space-y-1.5 text-left">
+                        <span
+                          dir="rtl"
+                          className="inline-block text-[10px] font-semibold px-2 py-0.5 rounded bg-[#EF4444]/15 text-[#F87171]"
+                        >
+                          − المكتوب في السلايد
                         </span>
                         <p className="font-mono text-xs sm:text-sm text-[#FCA5A5] break-words leading-relaxed">
                           {err.written}
                         </p>
                       </div>
-                      <div className="rounded-xl border border-[#22C55E]/35 bg-[#0B1120] p-4 space-y-1.5">
-                        <span className="inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-[#22C55E]/15 text-[#4ADE80]">
-                          + Correct
+                      <div className="rounded-xl border border-[#10B981]/35 bg-[#070B14] p-4 space-y-1.5 text-left">
+                        <span
+                          dir="rtl"
+                          className="inline-block text-[10px] font-semibold px-2 py-0.5 rounded bg-[#10B981]/15 text-[#34D399]"
+                        >
+                          + التصحيح
                         </span>
                         <p className="font-mono text-xs sm:text-sm text-[#86EFAC] break-words leading-relaxed">
                           {err.correct}
@@ -472,8 +485,8 @@ export function LecturePage({
               {!lesson.workedExamples || lesson.workedExamples.length === 0 ? (
                 <EmptyContentState
                   compact
-                  title="No worked examples yet"
-                  description="Worked examples for this lesson will appear here soon."
+                  title="لسه مفيش أمثلة محلولة"
+                  description="الأمثلة المحلولة خطوة بخطوة هتتضاف للدرس ده قريباً."
                 />
               ) : (
                 lesson.workedExamples.map((ex) => {
@@ -481,38 +494,43 @@ export function LecturePage({
                   return (
                     <div key={ex.id} className="surface-card rounded-2xl overflow-hidden">
                       <div className="p-5 sm:p-6 space-y-3">
-                        <h3 className="text-base font-bold text-[#F8FAFC]">{ex.title}</h3>
-                        <p className="text-sm text-[#E2E8F0] leading-relaxed">{ex.prompt}</p>
+                        <h3 dir="ltr" className="ltr-isolate text-base font-bold text-[#F8FAFC] text-right">
+                          {ex.title}
+                        </h3>
+                        <p dir="ltr" className="ltr-isolate text-sm text-[#E2E8F0] leading-relaxed text-left">
+                          {ex.prompt}
+                        </p>
                         <button
                           type="button"
                           onClick={() => toggleExample(ex.id)}
                           aria-expanded={isOpen}
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border border-slate-400/20 bg-[#101827] text-[#F8FAFC] hover:border-[#3B82F6]/50 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border border-white/[0.1] bg-[#070B14] text-[#F8FAFC] hover:border-[#06B6D4]/50 transition-colors cursor-pointer"
                         >
                           <ChevronDown
-                            className={`w-4 h-4 text-[#60A5FA] transition-transform duration-200 ${
+                            className={`w-4 h-4 text-[#22D3EE] transition-transform duration-200 ${
                               isOpen ? 'rotate-180' : ''
                             }`}
                             aria-hidden="true"
                           />
-                          <span>
-                            {isOpen ? 'Hide Step-by-Step Solution' : 'Reveal Step-by-Step Solution'}
-                          </span>
+                          <span>{isOpen ? 'إخفاء الحل بالخطوات' : 'إظهار الحل بالخطوات'}</span>
                         </button>
                       </div>
 
                       {/* Smooth accordion expand */}
                       <div className="accordion-content" data-open={isOpen ? 'true' : 'false'}>
                         <div className="accordion-inner">
-                          <div className="px-5 sm:px-6 pb-6 pt-4 border-t border-slate-400/12 bg-[#0B1120]/60 space-y-4">
+                          <div className="px-5 sm:px-6 pb-6 pt-4 border-t border-white/[0.08] bg-[#070B14]/65 space-y-4">
                             <BlockRenderer
                               blocks={ex.steps}
                               language={language}
                               onCopied={(msg) => onToast(msg, 'success')}
                             />
-                            <div className="pt-3 border-t border-slate-400/15 flex items-center justify-between gap-2 text-sm">
-                              <span className="text-[#94A3B8]">Final Answer</span>
-                              <span className="font-mono font-semibold text-[#4ADE80] px-3 py-1 rounded-lg bg-[#22C55E]/12 border border-[#22C55E]/30">
+                            <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-sm">
+                              <span className="text-[#94A3B8]">الناتج النهائي</span>
+                              <span
+                                dir="ltr"
+                                className="ltr-isolate font-mono font-semibold text-[#34D399] px-3 py-1 rounded-lg bg-[#10B981]/12 border border-[#10B981]/30"
+                              >
                                 {ex.finalAnswer}
                               </span>
                             </div>
@@ -546,7 +564,7 @@ export function LecturePage({
 
           {/* Subtle Report Issue footer */}
           <div className="print-hide flex items-center justify-between gap-3 pt-2 border-t border-white/[0.06]">
-            <span className="text-[11px] text-[#64748B]">Spotted a typo or wrong step?</span>
+            <span className="text-[11px] text-[#64748B]">لقيت غلطة أو خطوة محتاجة تعديل؟</span>
             <ReportIssueButton
               compact
               context={{
@@ -561,7 +579,7 @@ export function LecturePage({
 
           {/* Previous / Next Navigation */}
           <nav
-            aria-label="Lesson navigation"
+            aria-label="التنقل بين الدروس"
             className="print-hide flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2"
           >
             {prevEntry ? (
@@ -574,12 +592,14 @@ export function LecturePage({
                     lessonId: prevEntry.lesson.id,
                   })
                 }
-                className="surface-card-interactive inline-flex items-center gap-3 px-4 py-3 rounded-xl text-left cursor-pointer"
+                className="surface-card-interactive inline-flex items-center gap-3 px-4 py-3 rounded-xl text-right cursor-pointer"
               >
-                <ArrowLeft className="w-4 h-4 text-[#94A3B8] shrink-0" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 text-[#22D3EE] shrink-0" aria-hidden="true" />
                 <div>
-                  <p className="text-[11px] text-[#94A3B8]">Previous Lesson</p>
-                  <p className="text-xs font-semibold text-[#F8FAFC]">{prevEntry.lesson.title}</p>
+                  <p className="text-[11px] text-[#94A3B8]">السابق</p>
+                  <p dir="ltr" className="ltr-isolate text-xs font-semibold text-[#F8FAFC]">
+                    {prevEntry.lesson.title}
+                  </p>
                 </div>
               </button>
             ) : (
@@ -596,50 +616,54 @@ export function LecturePage({
                     lessonId: nextEntry.lesson.id,
                   })
                 }
-                className="surface-card-interactive inline-flex items-center justify-end gap-3 px-4 py-3 rounded-xl text-right cursor-pointer"
+                className="surface-card-interactive inline-flex items-center justify-end gap-3 px-4 py-3 rounded-xl text-left cursor-pointer"
               >
                 <div>
-                  <p className="text-[11px] text-[#94A3B8]">Next Lesson</p>
-                  <p className="text-xs font-semibold text-[#F8FAFC]">{nextEntry.lesson.title}</p>
+                  <p className="text-[11px] text-[#94A3B8]">التالي</p>
+                  <p dir="ltr" className="ltr-isolate text-xs font-semibold text-[#F8FAFC]">
+                    {nextEntry.lesson.title}
+                  </p>
                 </div>
-                <ArrowRight className="w-4 h-4 text-[#94A3B8] shrink-0" aria-hidden="true" />
+                <ArrowLeft className="w-4 h-4 text-[#22D3EE] shrink-0" aria-hidden="true" />
               </button>
             )}
           </nav>
         </div>
 
-        {/* Right sticky outline, mastery rings & Mini-Quiz CTA panel */}
+        {/* Sticky outline, mastery rings & Mini-Quiz CTA panel */}
         <aside className="print-hide hidden xl:flex flex-col gap-4 w-64 shrink-0 sticky top-20">
           {/* Current lecture progress */}
           <div className="surface-card rounded-2xl p-4 flex items-center justify-between gap-3">
             <div className="space-y-0.5">
-              <p className="text-[11px] font-medium text-[#94A3B8]">Lecture Progress</p>
-              <p className="text-lg font-bold text-[#F8FAFC] tabular-nums">{readingPct}%</p>
+              <p className="text-[11px] font-medium text-[#94A3B8]">تقدم الدرس</p>
+              <p className="ltr-isolate font-mono text-lg font-bold text-[#F8FAFC] tabular-nums text-right">
+                {readingPct}%
+              </p>
               <p className="text-[11px] text-[#94A3B8]">
-                {isCompleted ? 'Marked complete' : `Viewing ${activeTab}`}
+                {isCompleted ? 'مكتمل ✓' : `فاتح: ${activeTabLabel}`}
               </p>
             </div>
             <ProgressRing
               value={readingPct}
               size={48}
               strokeWidth={4.5}
-              color={isCompleted ? '#22C55E' : '#3B82F6'}
+              color={isCompleted ? '#10B981' : '#06B6D4'}
             />
           </div>
 
           {/* Quick jump links */}
           <div className="surface-card rounded-2xl p-4 space-y-2.5">
-            <p className="text-xs font-semibold text-[#F8FAFC]">On This Page</p>
-            <nav className="space-y-1" aria-label="Lesson quick links">
+            <p className="text-xs font-semibold text-[#F8FAFC]">في الصفحة دي</p>
+            <nav className="space-y-1" aria-label="أقسام سريعة">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`block w-full text-left text-xs px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                  className={`block w-full text-right text-xs px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
                     activeTab === tab.id
-                      ? 'bg-[#2563EB]/20 text-[#93C5FD] font-medium'
-                      : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-slate-800/50'
+                      ? 'bg-[#06B6D4]/20 text-[#22D3EE] font-medium'
+                      : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.04]'
                   }`}
                 >
                   {tab.label}
@@ -649,7 +673,7 @@ export function LecturePage({
 
             {headings.length > 0 && activeTab === 'explanation' && (
               <>
-                <hr className="border-slate-400/12" />
+                <hr className="border-white/[0.08]" />
                 <ul className="space-y-1.5 text-[11px] text-[#94A3B8]">
                   {headings.map((h, i) => (
                     <li key={i} dir={h.dir} className="truncate">
@@ -664,7 +688,7 @@ export function LecturePage({
           {/* Linked skillId mastery rings */}
           {lesson.skillIds.length > 0 && (
             <div className="surface-card rounded-2xl p-4 space-y-2.5">
-              <p className="text-xs font-semibold text-[#F8FAFC]">Linked Skills</p>
+              <p className="text-xs font-semibold text-[#F8FAFC]">مهارات مرتبطة</p>
               <div className="space-y-2">
                 {lesson.skillIds.map((sid) => {
                   const metric = progress.skillMetrics[sid];
@@ -672,11 +696,11 @@ export function LecturePage({
                   const sk = subject.skills.find((x) => x.id === sid);
                   const color =
                     status === 'mastered'
-                      ? '#22C55E'
+                      ? '#10B981'
                       : status === 'needs_review'
                       ? '#F59E0B'
                       : status === 'in_progress'
-                      ? '#3B82F6'
+                      ? '#06B6D4'
                       : '#475569';
                   return (
                     <button
@@ -690,7 +714,7 @@ export function LecturePage({
                           skillId: sid,
                         })
                       }
-                      className="w-full text-left flex items-center gap-2.5 p-2 rounded-lg bg-[#0B0F19]/80 border border-white/[0.06] hover:border-[#3B82F6]/40 transition-colors cursor-pointer"
+                      className="w-full text-right flex items-center gap-2.5 p-2 rounded-lg bg-[#070B14]/80 border border-white/[0.06] hover:border-[#06B6D4]/40 transition-colors cursor-pointer"
                     >
                       <ProgressRing
                         value={metric?.masteryScore ?? 0}
@@ -699,15 +723,18 @@ export function LecturePage({
                         color={color}
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="text-[11px] font-medium text-[#F8FAFC] truncate">
+                        <p
+                          dir="ltr"
+                          className="ltr-isolate text-[11px] font-medium text-[#F8FAFC] truncate text-right"
+                        >
                           {sk?.name ?? sid}
                         </p>
                         <p className="text-[10px] text-[#94A3B8] truncate">
                           {status === 'mastered'
-                            ? 'Mastered'
+                            ? 'متقنة'
                             : status === 'needs_review'
-                            ? 'Needs review'
-                            : 'Practice topic'}
+                            ? 'محتاجة مراجعة'
+                            : 'اتدرب عليها'}
                         </p>
                       </div>
                     </button>
@@ -719,11 +746,23 @@ export function LecturePage({
 
           {/* Take Mini-Quiz CTA Card */}
           {lessonQuestions.length > 0 && activeTab !== 'quiz' && (
-            <div className="rounded-2xl border border-[#3B82F6]/30 bg-gradient-to-br from-[#3B82F6]/15 via-[#131A29] to-[#131A29] p-4 space-y-3">
+            <div className="rounded-2xl border border-[#06B6D4]/30 bg-gradient-to-br from-[#06B6D4]/14 via-[#0F1624] to-[#0F1624] p-4 space-y-3">
               <div className="space-y-1">
-                <p className="text-xs font-bold text-[#F8FAFC]">Ready to check yourself?</p>
+                <p className="text-xs font-bold text-[#F8FAFC]">جاهز تختبر نفسك؟</p>
                 <p className="text-[11px] text-[#CBD5E1]/85 leading-relaxed">
-                  {lessonQuestions.length} shuffled checkpoint questions linked directly to this lesson.
+                  {lessonQuestions.length === 1 ? (
+                    'سؤال واحد متلخبط مربوط مباشرة بالدرس ده.'
+                  ) : lessonQuestions.length === 2 ? (
+                    'سؤالين متلخبطين مربوطين مباشرة بالدرس ده.'
+                  ) : lessonQuestions.length >= 3 && lessonQuestions.length <= 10 ? (
+                    <>
+                      <span className="font-mono ltr-isolate">{lessonQuestions.length}</span> أسئلة متلخبطة مربوطة مباشرة بالدرس ده.
+                    </>
+                  ) : (
+                    <>
+                      <span className="font-mono ltr-isolate">{lessonQuestions.length}</span> سؤال متلخبط مربوط مباشرة بالدرس ده.
+                    </>
+                  )}
                 </p>
               </div>
               <button
@@ -732,7 +771,7 @@ export function LecturePage({
                 className="btn-primary-tech w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer"
               >
                 <Play className="w-3 h-3 fill-current" aria-hidden="true" />
-                <span>Take Mini-Quiz</span>
+                <span>اختبر نفسك</span>
               </button>
             </div>
           )}

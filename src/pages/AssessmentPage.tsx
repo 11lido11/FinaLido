@@ -71,7 +71,6 @@ export function AssessmentPage({
   const resolvedSkillId = skillId || selectedSubject?.skills[0]?.id || '';
   const resolvedLessonId = lessonId || lessonsForSubject[0]?.lesson.id || '';
 
-  // Preview pool count without reshuffling on every answer/sound toggle
   const previewGenerated = useMemo(() => {
     void weakKey;
     return selectQuizQuestions(subjects, progress, {
@@ -83,7 +82,6 @@ export function AssessmentPage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [subjects, mode, subjectId, resolvedLessonId, resolvedSkillId, weakKey]);
 
-  // Freeze the active quiz deck once started so mid-quiz progress updates NEVER reset it
   const [activeDeck, setActiveDeck] = useState<{
     subjectId: string;
     questions: ShuffledQuestion[];
@@ -103,37 +101,45 @@ export function AssessmentPage({
   };
 
   const sessionLabel = useMemo(() => {
-    if (mode === 'weak') return 'Weak Skills Review';
+    if (mode === 'weak') return 'مراجعة النقط الضعيفة';
     if (mode === 'skill') {
       const sk = selectedSubject?.skills.find((x) => x.id === resolvedSkillId);
-      return sk ? sk.name : 'Topic Practice';
+      return sk ? sk.name : 'تدريب مهارة';
     }
     if (mode === 'lesson') {
       const l = lessonsForSubject.find((x) => x.lesson.id === resolvedLessonId);
-      return l ? l.lesson.title : 'Lesson Quiz';
+      return l ? l.lesson.title : 'كويز الدرس';
     }
-    return selectedSubject?.title ?? 'Subject Quiz';
+    return selectedSubject?.title ?? 'كويز المادة';
   }, [mode, resolvedSkillId, resolvedLessonId, lessonsForSubject, selectedSubject]);
 
+  const modeLabels: Record<string, string> = {
+    subject: 'مادة',
+    lesson: 'درس',
+    skill: 'مهارة',
+    weak: 'مراجعة',
+    remediation: 'تثبيت',
+  };
+
   return (
-    <div className="space-y-8 pb-20 pt-4 max-w-4xl mx-auto">
+    <div dir="rtl" className="space-y-8 pb-20 pt-4 max-w-4xl mx-auto">
       <header className="surface-card rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="space-y-2">
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F8FAFC] tracking-tight">
-            Smart Assessment Center
+            مركز الكويزات الذكي
           </h1>
           <p className="text-sm text-[#94A3B8] max-w-2xl leading-relaxed">
-            Shuffled questions and answer choices every round. Missing the same concept twice in a row triggers a calm review checkpoint with a simplified explanation and a focused mini-quiz.
+            الأسئلة والاختيارات بتتلخبط كل مرة. ولو نفس النقطة وقفتك مرتين ورا بعض بيطلعلك شرح مبسّط وكويز سريع يثبّتها في دماغك.
           </p>
         </div>
         {onOpenExamMode && !sessionActive && (
           <button
             type="button"
             onClick={() => onOpenExamMode(mode === 'weak' ? undefined : subjectId)}
-            className="active:scale-[0.97] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/[0.12] bg-[#0B0F19] text-xs font-semibold text-[#F8FAFC] hover:border-[#3B82F6]/55 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+            className="active:scale-[0.97] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/[0.12] bg-[#070B14] text-xs font-semibold text-[#F8FAFC] hover:border-[#06B6D4]/55 transition-all whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <Timer className="w-4 h-4 text-[#60A5FA]" aria-hidden="true" />
-            <span>Exam Mode</span>
+            <Timer className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
+            <span>محاكي الامتحان</span>
           </button>
         )}
       </header>
@@ -143,15 +149,15 @@ export function AssessmentPage({
           <div className="surface-card rounded-2xl p-6 sm:p-7 space-y-6">
             <div className="space-y-2.5">
               <label className="block text-sm font-semibold text-[#F8FAFC]">
-                1. Choose Quiz Focus
+                1. اختار نوع الكويز
               </label>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
                 {(
                   [
-                    { id: 'subject', label: 'By Subject' },
-                    { id: 'lesson', label: 'By Lecture' },
-                    { id: 'skill', label: 'By Specific Skill' },
-                    { id: 'weak', label: `Weak Skills (${weakIds.length})` },
+                    { id: 'subject', label: 'حسب المادة' },
+                    { id: 'lesson', label: 'حسب المحاضرة' },
+                    { id: 'skill', label: 'حسب المهارة' },
+                    { id: 'weak', label: `المهارات الضعيفة (${weakIds.length})` },
                   ] as const
                 ).map((item) => (
                   <button
@@ -161,7 +167,7 @@ export function AssessmentPage({
                     className={`px-4 py-3 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                       mode === item.id
                         ? 'btn-primary-tech'
-                        : 'border-slate-400/15 bg-[#101827]/75 text-[#94A3B8] hover:text-[#F8FAFC] hover:border-slate-400/30'
+                        : 'border-white/[0.08] bg-[#070B14]/75 text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.18]'
                     }`}
                   >
                     {item.label}
@@ -174,17 +180,18 @@ export function AssessmentPage({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label htmlFor="quiz-subject" className="block text-xs font-medium text-[#94A3B8]">
-                    Subject
+                    المادة
                   </label>
                   <select
                     id="quiz-subject"
+                    dir="ltr"
                     value={subjectId}
                     onChange={(e) => {
                       setSubjectId(e.target.value);
                       setLessonId('');
                       setSkillId('');
                     }}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-400/20 bg-[#101827] text-sm text-[#F8FAFC] focus:border-[#3B82F6] focus:outline-none"
+                    className="ltr-isolate w-full px-3.5 py-2.5 rounded-xl border border-white/[0.1] bg-[#070B14] text-sm text-[#F8FAFC] focus:border-[#06B6D4] focus:outline-none text-left"
                   >
                     {subjects.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -197,16 +204,17 @@ export function AssessmentPage({
                 {mode === 'lesson' && (
                   <div className="space-y-1.5">
                     <label htmlFor="quiz-lesson" className="block text-xs font-medium text-[#94A3B8]">
-                      Lecture / Starter Lesson
+                      المحاضرة
                     </label>
                     <select
                       id="quiz-lesson"
+                      dir="ltr"
                       value={resolvedLessonId}
                       onChange={(e) => setLessonId(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-400/20 bg-[#101827] text-sm text-[#F8FAFC] focus:border-[#3B82F6] focus:outline-none"
+                      className="ltr-isolate w-full px-3.5 py-2.5 rounded-xl border border-white/[0.1] bg-[#070B14] text-sm text-[#F8FAFC] focus:border-[#06B6D4] focus:outline-none text-left"
                     >
                       {lessonsForSubject.length === 0 ? (
-                        <option value="">No lessons added yet</option>
+                        <option value="">لسه مفيش دروس</option>
                       ) : (
                         lessonsForSubject.map(({ lesson }) => (
                           <option key={lesson.id} value={lesson.id}>
@@ -221,13 +229,14 @@ export function AssessmentPage({
                 {mode === 'skill' && (
                   <div className="space-y-1.5">
                     <label htmlFor="quiz-skill" className="block text-xs font-medium text-[#94A3B8]">
-                      Topic / Skill
+                      المهارة
                     </label>
                     <select
                       id="quiz-skill"
+                      dir="ltr"
                       value={resolvedSkillId}
                       onChange={(e) => setSkillId(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-white/[0.08] bg-[#0B0F19] text-sm text-[#F8FAFC] focus:border-[#3B82F6] focus:outline-none"
+                      className="ltr-isolate w-full px-3.5 py-2.5 rounded-xl border border-white/[0.1] bg-[#070B14] text-sm text-[#F8FAFC] focus:border-[#06B6D4] focus:outline-none text-left"
                     >
                       {selectedSubject && selectedSubject.skills.length > 0 ? (
                         selectedSubject.skills.map((sk) => (
@@ -236,7 +245,7 @@ export function AssessmentPage({
                           </option>
                         ))
                       ) : (
-                        <option value="">No topics available yet</option>
+                        <option value="">مفيش مهارات متاحة لسه</option>
                       )}
                     </select>
                   </div>
@@ -245,18 +254,20 @@ export function AssessmentPage({
             )}
 
             {mode === 'weak' && weakIds.length === 0 && (
-              <div className="rounded-xl border border-[#22C55E]/30 bg-[#22C55E]/8 p-4 flex items-center gap-3 text-sm text-[#CBD5E1]">
-                <AlertTriangle className="w-4 h-4 text-[#22C55E] shrink-0" aria-hidden="true" />
+              <div className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/8 p-4 flex items-center gap-3 text-sm text-[#CBD5E1]">
+                <AlertTriangle className="w-4 h-4 text-[#10B981] shrink-0" aria-hidden="true" />
                 <span>
-                  No weak skills are currently flagged. Answer incorrectly twice in a row on the same skill to see the interactive checkpoint in action.
+                  عاش! مفيش أي مهارات ضعيفة مسجلة دلوقتي. لو غلطت في نفس النقطة مرتين ورا بعض هنجمعها لك هنا تلقائي.
                 </span>
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-400/12">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/[0.08]">
               <p className="text-xs text-[#94A3B8] tabular-nums">
-                {previewGenerated.questions.length}{' '}
-                {previewGenerated.questions.length === 1 ? 'question' : 'questions'} ready · Shuffled order &amp; options
+                <span className="font-mono ltr-isolate text-[#F8FAFC]">
+                  {previewGenerated.questions.length}
+                </span>{' '}
+                سؤال جاهز · ترتيب واختيارات عشوائية
               </p>
               <button
                 type="button"
@@ -265,30 +276,35 @@ export function AssessmentPage({
                 className="btn-primary-tech inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-                <span>Start Shuffled Quiz</span>
+                <span>ابدأ كويز عشوائي</span>
               </button>
             </div>
           </div>
 
           {progress.quizHistory.length > 0 && (
-            <section aria-label="Recent quiz history" className="space-y-3">
-              <h2 className="text-base font-bold text-[#F8FAFC]">Recent Sessions</h2>
-              <div className="surface-card rounded-2xl divide-y divide-slate-400/12 overflow-hidden">
+            <section aria-label="آخر الجلسات" className="space-y-3">
+              <h2 className="text-base font-bold text-[#F8FAFC]">آخر الجلسات</h2>
+              <div className="surface-card rounded-2xl divide-y divide-white/[0.08] overflow-hidden">
                 {progress.quizHistory.slice(0, 6).map((session) => (
                   <div
                     key={session.id}
                     className="px-5 py-4 flex flex-wrap items-center justify-between gap-3 text-sm"
                   >
                     <div>
-                      <p className="font-medium text-[#F8FAFC]">{session.label}</p>
-                      <p className="text-xs text-[#94A3B8] capitalize">
-                        {session.mode} · {new Date(session.completedAt).toLocaleDateString()}
+                      <p dir="ltr" className="ltr-isolate font-medium text-[#F8FAFC] text-right">
+                        {session.label}
+                      </p>
+                      <p className="text-xs text-[#94A3B8]">
+                        {modeLabels[session.mode] ?? session.mode} ·{' '}
+                        <span className="ltr-isolate font-mono">
+                          {new Date(session.completedAt).toLocaleDateString()}
+                        </span>
                       </p>
                     </div>
                     <span
-                      className={`font-mono text-xs font-semibold px-2.5 py-1 rounded-full tabular-nums ${
+                      className={`ltr-isolate font-mono text-xs font-semibold px-2.5 py-1 rounded-full tabular-nums ${
                         session.scorePercent >= 80
-                          ? 'bg-[#22C55E]/12 border border-[#22C55E]/30 text-[#4ADE80]'
+                          ? 'bg-[#10B981]/12 border border-[#10B981]/30 text-[#34D399]'
                           : session.scorePercent >= 50
                           ? 'bg-[#F59E0B]/12 border border-[#F59E0B]/30 text-[#F59E0B]'
                           : 'bg-[#EF4444]/12 border border-[#EF4444]/30 text-[#F87171]'
@@ -306,7 +322,10 @@ export function AssessmentPage({
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-3">
             <span className="text-xs font-medium text-[#94A3B8]">
-              Active Session · <strong className="text-[#F8FAFC]">{sessionLabel}</strong>
+              جلسة شغالة ·{' '}
+              <strong dir="ltr" className="ltr-isolate text-[#F8FAFC]">
+                {sessionLabel}
+              </strong>
             </span>
             <button
               type="button"
@@ -314,7 +333,7 @@ export function AssessmentPage({
               className="inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Change Quiz Setup</span>
+              <span>تغيير الإعدادات</span>
             </button>
           </div>
           <QuizRunner

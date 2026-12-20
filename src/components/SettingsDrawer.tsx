@@ -1,5 +1,14 @@
 import { useRef, useState } from 'react';
-import { Download, Languages, RotateCcw, Smartphone, Upload, X } from 'lucide-react';
+import {
+  Download,
+  Languages,
+  RotateCcw,
+  Smartphone,
+  Upload,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react';
 import type { StudentProgress, UILanguage } from '../types/progress';
 import { exportProgressJSON, parseImportedProgress } from '../engine/storage';
 import { usePWAInstall } from '../hooks/usePWAInstall';
@@ -9,6 +18,7 @@ interface SettingsDrawerProps {
   progress: StudentProgress;
   onClose: () => void;
   onLanguageChange: (lang: UILanguage) => void;
+  onToggleSound?: (enabled: boolean) => void;
   onImportProgress: (next: StudentProgress) => void;
   onResetProgress: () => void;
 }
@@ -18,6 +28,7 @@ export function SettingsDrawer({
   progress,
   onClose,
   onLanguageChange,
+  onToggleSound,
   onImportProgress,
   onResetProgress,
 }: SettingsDrawerProps) {
@@ -29,6 +40,7 @@ export function SettingsDrawer({
   } | null>(null);
 
   const pwa = usePWAInstall();
+  const soundEnabled = progress.preferences.soundEnabled !== false;
 
   if (!open) return null;
 
@@ -43,7 +55,7 @@ export function SettingsDrawer({
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
-    setStatusMessage({ type: 'ok', text: 'Backup file saved.' });
+    setStatusMessage({ type: 'ok', text: 'تم حفظ نسخة احتياطية من تقدمك.' });
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -55,7 +67,7 @@ export function SettingsDrawer({
       const result = parseImportedProgress(text);
       if (result.ok) {
         onImportProgress(result.progress);
-        setStatusMessage({ type: 'ok', text: 'Progress restored from backup file.' });
+        setStatusMessage({ type: 'ok', text: 'تم استرجاع تقدمك بنجاح.' });
       } else {
         setStatusMessage({ type: 'error', text: result.error });
       }
@@ -66,59 +78,99 @@ export function SettingsDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#0B0F19]/80 backdrop-blur-sm"
+      dir="rtl"
+      className="fixed inset-0 z-50 flex justify-end bg-[#070B14]/82 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="settings-drawer-title"
     >
       <div className="flex-1" onClick={onClose} aria-hidden="true" />
-      <aside className="w-full max-w-sm bg-[#131A29] border-l border-white/[0.08] h-full flex flex-col">
+      <aside className="w-full max-w-sm bg-[#0F1624] border-r border-white/[0.08] h-full flex flex-col">
         <div className="flex items-center justify-between px-6 py-5 border-b border-white/[0.07]">
           <h2 id="settings-drawer-title" className="text-base font-bold text-[#F8FAFC]">
-            Study Settings &amp; Backup
+            الإعدادات
           </h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close settings"
-            className="p-1.5 rounded-md text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#0B0F19] transition-colors cursor-pointer"
+            aria-label="إغلاق الإعدادات"
+            className="p-1.5 rounded-md text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#070B14] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
         <div className="p-6 space-y-6 overflow-y-auto flex-1">
+          {/* Sound effects toggle */}
+          {onToggleSound && (
+            <>
+              <section className="space-y-2.5">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
+                    {soundEnabled ? (
+                      <Volume2 className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
+                    ) : (
+                      <VolumeX className="w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
+                    )}
+                    <span>المؤثرات الصوتية</span>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={soundEnabled}
+                    onClick={() => onToggleSound(!soundEnabled)}
+                    className={`relative w-11 h-6 rounded-full transition-colors cursor-pointer border ${
+                      soundEnabled
+                        ? 'bg-[#06B6D4] border-[#06B6D4]'
+                        : 'bg-[#070B14] border-white/[0.15]'
+                    }`}
+                  >
+                    <span
+                      className={`absolute top-0.5 w-4.5 h-4.5 rounded-full bg-[#F8FAFC] transition-transform ${
+                        soundEnabled ? 'left-0.5' : 'right-0.5'
+                      }`}
+                    />
+                  </button>
+                </div>
+                <p className="text-xs text-[#94A3B8] leading-relaxed">
+                  تشغيل صوت خفيف عند الإجابة الصح أو الغلط في الكويزات.
+                </p>
+              </section>
+              <hr className="border-white/[0.07]" />
+            </>
+          )}
+
           {/* Language / Direction toggle */}
           <section className="space-y-2.5">
             <div className="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
-              <Languages className="w-4 h-4 text-[#3B82F6]" aria-hidden="true" />
-              <span>Explanation Language</span>
+              <Languages className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
+              <span>لغة الشرح داخل الدروس</span>
             </div>
             <p className="text-xs text-[#94A3B8] leading-relaxed">
-              Code blocks, formulas, and binary work always remain locked left-to-right.
+              الأكواد والمعادلات والأرقام الثنائية دايماً ثابتة من الشمال لليمين.
             </p>
             <div className="grid grid-cols-2 gap-2 pt-1">
               <button
                 type="button"
                 onClick={() => onLanguageChange('bilingual')}
-                className={`px-3 py-2.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                className={`px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                   progress.preferences.language === 'bilingual'
-                    ? 'border-[#3B82F6] bg-[#3B82F6] text-[#F8FAFC]'
-                    : 'border-white/[0.08] bg-[#0B0F19] text-[#94A3B8] hover:text-[#F8FAFC]'
+                    ? 'btn-primary-tech'
+                    : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC]'
                 }`}
               >
-                AR + EN (Bilingual)
+                عربي + إنجليزي
               </button>
               <button
                 type="button"
                 onClick={() => onLanguageChange('en')}
-                className={`px-3 py-2.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                className={`px-3 py-2.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                   progress.preferences.language === 'en'
-                    ? 'border-[#3B82F6] bg-[#3B82F6] text-[#F8FAFC]'
-                    : 'border-white/[0.08] bg-[#0B0F19] text-[#94A3B8] hover:text-[#F8FAFC]'
+                    ? 'btn-primary-tech'
+                    : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC]'
                 }`}
               >
-                English UI Focus
+                إنجليزي بس
               </button>
             </div>
           </section>
@@ -127,27 +179,27 @@ export function SettingsDrawer({
 
           {/* Export / Import */}
           <section className="space-y-3">
-            <h3 className="text-sm font-semibold text-[#F8FAFC]">Progress Backup</h3>
+            <h3 className="text-sm font-semibold text-[#F8FAFC]">نسخة احتياطية من تقدمك</h3>
             <p className="text-xs text-[#94A3B8] leading-relaxed">
-              Your progress is saved privately on this browser. Export a backup copy anytime to move across devices.
+              تقدمك محفوظ على جهازك بس. تقدر تصدّر نسخة وتسترجعها في أي وقت على جهاز تاني.
             </p>
             <div className="grid grid-cols-1 gap-2.5">
               <button
                 type="button"
                 onClick={handleExport}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold border border-white/[0.08] bg-[#0B0F19] text-[#F8FAFC] hover:border-[#3B82F6]/60 transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-white/[0.1] bg-[#070B14] text-[#F8FAFC] hover:border-[#06B6D4]/55 transition-colors cursor-pointer"
               >
-                <Download className="w-4 h-4" aria-hidden="true" />
-                <span>Export Backup</span>
+                <Download className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
+                <span>تصدير نسخة احتياطية</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold border border-white/[0.08] bg-[#0B0F19] text-[#F8FAFC] hover:border-[#3B82F6]/60 transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-white/[0.1] bg-[#070B14] text-[#F8FAFC] hover:border-[#06B6D4]/55 transition-colors cursor-pointer"
               >
-                <Upload className="w-4 h-4" aria-hidden="true" />
-                <span>Import Backup</span>
+                <Upload className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
+                <span>استرجاع نسخة</span>
               </button>
               <input
                 ref={fileInputRef}
@@ -165,30 +217,30 @@ export function SettingsDrawer({
               <section className="space-y-2.5">
                 <div className="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
                   <Smartphone className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
-                  <span>Install App</span>
+                  <span>تثبيت التطبيق</span>
                 </div>
                 {pwa.isInstallable ? (
                   <>
                     <p className="text-xs text-[#94A3B8] leading-relaxed">
-                      Add FINALIDO to your home screen for instant offline access before exams.
+                      ثبّت <span dir="ltr" className="ltr-isolate font-display font-semibold text-[#E2E8F0]">FINALIDO</span> على جهازك عشان يفتح معاك بسرعة حتى من غير نت.
                     </p>
                     <button
                       type="button"
                       onClick={async () => {
                         const accepted = await pwa.install();
                         if (accepted) {
-                          setStatusMessage({ type: 'ok', text: 'FINALIDO installed! Launch it from your home screen.' });
+                          setStatusMessage({ type: 'ok', text: 'تم تثبيت التطبيق بنجاح!' });
                         }
                       }}
-                      className="btn-primary-tech w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold cursor-pointer"
+                      className="btn-primary-tech w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer"
                     >
                       <Download className="w-4 h-4" aria-hidden="true" />
-                      <span>Install App</span>
+                      <span>تثبيت التطبيق</span>
                     </button>
                   </>
                 ) : (
-                  <p className="text-xs text-[#94A3B8] leading-relaxed rounded-lg border border-white/[0.08] bg-[#0B0F19] p-3">
-                    On iPhone/iPad: tap <strong className="text-[#F8FAFC]">Share</strong> in Safari, then choose <strong className="text-[#F8FAFC]">Add to Home Screen</strong>.
+                  <p className="text-xs text-[#94A3B8] leading-relaxed rounded-xl border border-white/[0.08] bg-[#070B14] p-3">
+                    على آيفون/آيباد: دوس على زر <strong className="text-[#F8FAFC]">Share</strong> في <span dir="ltr" className="ltr-isolate">Safari</span> وبعدين اختار <strong className="text-[#F8FAFC]">Add to Home Screen</strong>.
                   </p>
                 )}
               </section>
@@ -199,42 +251,42 @@ export function SettingsDrawer({
 
           {/* Safe Reset Progress */}
           <section className="space-y-3">
-            <h3 className="text-sm font-semibold text-[#F8FAFC]">Reset Progress</h3>
+            <h3 className="text-sm font-semibold text-[#F8FAFC]">تصفير التقدم</h3>
             <p className="text-xs text-[#94A3B8] leading-relaxed">
-              Clears completed lessons, bookmarks, quiz history, and skill mastery metrics from this browser.
+              بيمسح الدروس المكتملة والعلامات المرجعية ونتائج الكويزات من المتصفح ده.
             </p>
             {!confirmReset ? (
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold border border-[#EF4444]/40 bg-[#EF4444]/10 text-[#EF4444] hover:border-[#EF4444] transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-[#EF4444]/40 bg-[#EF4444]/10 text-[#F87171] hover:border-[#EF4444] transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" aria-hidden="true" />
-                <span>Reset All Progress</span>
+                <span>تصفير التقدم</span>
               </button>
             ) : (
-              <div className="rounded-lg border border-[#EF4444]/50 bg-[#EF4444]/10 p-3.5 space-y-3">
-                <p className="text-xs font-medium text-[#F8FAFC]">
-                  Are you sure? This cannot be undone unless you exported a backup.
+              <div className="rounded-xl border border-[#EF4444]/50 bg-[#EF4444]/10 p-3.5 space-y-3">
+                <p className="text-xs font-medium text-[#F8FAFC] leading-relaxed">
+                  متأكد؟ مش هتقدر ترجّع التقدم إلا لو معاك نسخة احتياطية.
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setConfirmReset(false)}
-                    className="px-3 py-2 rounded-md text-xs font-medium border border-white/[0.08] bg-[#0B0F19] text-[#F8FAFC] cursor-pointer"
+                    className="px-3 py-2 rounded-lg text-xs font-semibold border border-white/[0.1] bg-[#070B14] text-[#F8FAFC] cursor-pointer"
                   >
-                    Cancel
+                    إلغاء
                   </button>
                   <button
                     type="button"
                     onClick={() => {
                       onResetProgress();
                       setConfirmReset(false);
-                      setStatusMessage({ type: 'ok', text: 'All local progress has been reset.' });
+                      setStatusMessage({ type: 'ok', text: 'تم تصفير كل التقدم على جهازك.' });
                     }}
-                    className="px-3 py-2 rounded-md text-xs font-semibold bg-[#EF4444] text-[#F8FAFC] hover:bg-[#DC2626] cursor-pointer"
+                    className="px-3 py-2 rounded-lg text-xs font-bold bg-[#EF4444] text-[#F8FAFC] hover:bg-[#DC2626] cursor-pointer"
                   >
-                    Confirm Reset
+                    أيوه، صفّر
                   </button>
                 </div>
               </div>
@@ -244,10 +296,10 @@ export function SettingsDrawer({
           {statusMessage && (
             <div
               role="status"
-              className={`rounded-lg border px-3.5 py-2.5 text-xs ${
+              className={`rounded-xl border px-3.5 py-2.5 text-xs ${
                 statusMessage.type === 'ok'
                   ? 'border-[#10B981]/40 bg-[#10B981]/10 text-[#34D399]'
-                  : 'border-[#EF4444]/40 bg-[#EF4444]/10 text-[#EF4444]'
+                  : 'border-[#EF4444]/40 bg-[#EF4444]/10 text-[#FCA5A5]'
               }`}
             >
               {statusMessage.text}

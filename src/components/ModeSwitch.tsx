@@ -45,13 +45,14 @@ export function ModeSwitch({
     <div
       ref={containerRef}
       role="group"
-      aria-label="Study mode selector"
-      className="relative inline-flex items-center p-1 rounded-full bg-[#131A29] border border-white/[0.08] shadow-inner"
+      dir="ltr"
+      aria-label="اختيار وضع المذاكرة"
+      className="relative inline-flex items-center p-1 rounded-full bg-[#0F1624]/90 border border-white/[0.08] shadow-inner backdrop-blur-md"
     >
       {/* Smooth sliding highlight pill */}
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-[#3B82F6] shadow-[0_2px_12px_-2px_rgba(59,130,246,0.62)] ${
+        className={`pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-gradient-to-r from-[#2563EB] to-[#06B6D4] shadow-[0_2px_14px_-2px_rgba(6,182,212,0.55)] ${
           pill.ready
             ? 'opacity-100 transition-[transform,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]'
             : 'opacity-0'
@@ -65,34 +66,36 @@ export function ModeSwitch({
       <button
         ref={courseRef}
         type="button"
+        dir="rtl"
         onClick={() => onChange('course')}
         aria-pressed={mode === 'course'}
         className={`relative z-10 active:scale-[0.97] inline-flex items-center gap-1.5 ${
-          compact ? 'px-3 py-1.5 text-xs' : 'px-4 py-1.5 text-xs sm:text-sm'
-        } font-medium rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+          compact ? 'px-3.5 py-1.5 text-xs' : 'px-4 py-1.5 text-xs sm:text-sm'
+        } font-semibold rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
           mode === 'course'
             ? 'text-[#F8FAFC]'
             : 'text-[#94A3B8] hover:text-[#F8FAFC]'
         }`}
       >
         <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-        <span>Course</span>
+        <span>المسار</span>
       </button>
       <button
         ref={exploreRef}
         type="button"
+        dir="rtl"
         onClick={() => onChange('explore')}
         aria-pressed={mode === 'explore'}
         className={`relative z-10 active:scale-[0.97] inline-flex items-center gap-1.5 ${
-          compact ? 'px-3 py-1.5 text-xs' : 'px-4 py-1.5 text-xs sm:text-sm'
-        } font-medium rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+          compact ? 'px-3.5 py-1.5 text-xs' : 'px-4 py-1.5 text-xs sm:text-sm'
+        } font-semibold rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
           mode === 'explore'
             ? 'text-[#F8FAFC]'
             : 'text-[#94A3B8] hover:text-[#F8FAFC]'
         }`}
       >
         <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-        <span>Explore</span>
+        <span>استكشاف</span>
       </button>
     </div>
   );

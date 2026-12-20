@@ -49,7 +49,7 @@ interface ExamPageProps {
 
 type ExamPhase = 'setup' | 'live' | 'report' | 'retry';
 type CountChoice = 10 | 20 | 30 | 'all';
-type TimerChoice = 10 | 15 | 30 | 45 | 0; // 0 = untimed
+type TimerChoice = 10 | 15 | 30 | 45 | 0;
 type ReviewFilter = 'all' | 'wrong' | 'flagged';
 
 function formatClock(totalSeconds: number): string {
@@ -60,7 +60,7 @@ function formatClock(totalSeconds: number): string {
 }
 
 function readableAnswer(q: Question, raw: string): string {
-  if (!raw || !raw.trim()) return 'Unanswered';
+  if (!raw || !raw.trim()) return 'بدون إجابة';
   if (q.type === 'mcq' && q.options) {
     const match = q.options.find((o) => o.id.toLowerCase() === raw.trim().toLowerCase());
     return match ? match.text : raw;
@@ -134,9 +134,9 @@ export function ExamPage({
     countChoice === 'all' ? pool.length : Math.min(countChoice, pool.length);
 
   const examLabel = useMemo(() => {
-    if (subjectChoice === 'all') return 'Full Term 1 Mock Exam';
+    if (subjectChoice === 'all') return 'محاكاة شاملة للترم الأول';
     const sub = activeSubjects.find((s) => s.id === subjectChoice);
-    return sub ? `${sub.title} Exam` : 'Timed Exam';
+    return sub ? sub.title : 'محاكي الامتحان';
   }, [subjectChoice, activeSubjects]);
 
   const submitExam = useCallback(
@@ -175,14 +175,14 @@ export function ExamPage({
           subjectId: resolvedSubId,
           skillId: q.skillId,
           isCorrect,
-          userAnswer: ans || '(unanswered)',
+          userAnswer: ans || '(بدون إجابة)',
         });
       }
 
       nextProg = appendQuizSession(nextProg, {
         subjectId: subjectChoice === 'all' ? 'all' : subjectChoice,
         mode: 'subject',
-        label: `${examLabel}${timerChoice > 0 ? ` · ${timerChoice}m` : ' · Untimed'}`,
+        label: `${examLabel}${timerChoice > 0 ? ` · ${timerChoice}m` : ' · بدون تايمر'}`,
         answers: records,
         now,
       });
@@ -198,12 +198,12 @@ export function ExamPage({
       const correctCount = records.filter((r) => r.isCorrect).length;
       const pct = records.length > 0 ? Math.round((correctCount / records.length) * 100) : 0;
       if (autoExpired) {
-        onToast("Time's up! Exam submitted automatically.", 'warning');
+        onToast('الوقت خلص! اتسلّم الامتحان تلقائي.', 'warning');
       } else if (pct >= 75) {
         onCelebrate();
-        onToast(`Exam submitted — ${pct}% score!`, 'success');
+        onToast(`عاش! نتيجتك ${pct}%`, 'success');
       } else {
-        onToast(`Exam submitted — ${pct}% score.`, 'info');
+        onToast(`اتسلّم الامتحان — نتيجتك ${pct}%`, 'info');
       }
 
       window.setTimeout(() => setBarsAnimated(true), 80);
@@ -270,7 +270,7 @@ export function ExamPage({
   // ---------------- SETUP SCREEN ----------------
   if (phase === 'setup') {
     return (
-      <div className="space-y-6 pb-20 pt-4 max-w-4xl mx-auto">
+      <div dir="rtl" className="space-y-6 pb-20 pt-4 max-w-4xl mx-auto">
         <header
           onMouseMove={handleCardSpotlight}
           className="surface-card spotlight-card rounded-2xl p-6 sm:p-8 space-y-4"
@@ -280,20 +280,20 @@ export function ExamPage({
             onClick={() => onNavigate({ name: 'home' })}
             className="active:scale-[0.97] inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Back to Dashboard</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>رجوع للرئيسية</span>
           </button>
 
           <div className="flex items-start gap-3">
-            <span className="w-11 h-11 rounded-xl bg-[#3B82F6]/12 border border-[#3B82F6]/28 flex items-center justify-center shrink-0">
-              <Timer className="w-5 h-5 text-[#60A5FA]" aria-hidden="true" />
+            <span className="w-11 h-11 rounded-xl bg-[#06B6D4]/12 border border-[#06B6D4]/28 flex items-center justify-center shrink-0">
+              <Timer className="w-5 h-5 text-[#22D3EE]" aria-hidden="true" />
             </span>
             <div className="space-y-1">
               <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F8FAFC] tracking-tight">
-                Exam Mode Simulator
+                محاكي الامتحان
               </h1>
               <p className="text-sm text-[#94A3B8] max-w-2xl leading-relaxed">
-                Real exam conditions: no instant feedback, countdown timer, flag questions to revisit, and a full skill breakdown report at the end.
+                جو امتحان حقيقي: من غير إجابات فورية، تايمر شغال، إمكانية تحديد أسئلة للمراجعة، وتقرير كامل بنقط قوتك وضعفك في الآخر.
               </p>
             </div>
           </div>
@@ -303,13 +303,14 @@ export function ExamPage({
           {/* Subject selector */}
           <div className="space-y-2">
             <label htmlFor="exam-subject" className="block text-sm font-semibold text-[#F8FAFC]">
-              1. Subject Scope
+              1. نطاق الامتحان
             </label>
             <select
               id="exam-subject"
+              dir="ltr"
               value={subjectChoice}
               onChange={(e) => setSubjectChoice(e.target.value)}
-              className="w-full sm:max-w-md px-3.5 py-2.5 rounded-xl border border-white/[0.1] bg-[#0B0F19] text-sm text-[#F8FAFC] focus:border-[#3B82F6] focus:outline-none"
+              className="ltr-isolate w-full sm:max-w-md px-3.5 py-2.5 rounded-xl border border-white/[0.1] bg-[#070B14] text-sm text-[#F8FAFC] focus:border-[#06B6D4] focus:outline-none text-left"
             >
               <option value="all">
                 All Active Subjects ({activeSubjects.reduce((s, x) => s + x.questionBank.length, 0)} Qs)
@@ -324,7 +325,7 @@ export function ExamPage({
 
           {/* Count selector */}
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-[#F8FAFC]">2. Question Count</p>
+            <p className="text-sm font-semibold text-[#F8FAFC]">2. عدد الأسئلة</p>
             <div className="flex flex-wrap gap-2">
               {([10, 20, 30, 'all'] as const).map((cnt) => (
                 <button
@@ -334,23 +335,31 @@ export function ExamPage({
                   className={`active:scale-[0.97] px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer tabular-nums ${
                     countChoice === cnt
                       ? 'btn-primary-tech'
-                      : 'border-white/[0.08] bg-[#0B0F19] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.18]'
+                      : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.18]'
                   }`}
                 >
-                  {cnt === 'all' ? `All (${pool.length})` : `${cnt} Qs`}
+                  {cnt === 'all' ? (
+                    <>
+                      الكل (<span className="font-mono ltr-isolate">{pool.length}</span>)
+                    </>
+                  ) : (
+                    <>
+                      <span className="font-mono ltr-isolate">{cnt}</span> سؤال
+                    </>
+                  )}
                 </button>
               ))}
             </div>
             {countChoice !== 'all' && countChoice > pool.length && pool.length > 0 && (
               <p className="text-xs text-[#F59E0B]">
-                This selection currently has {pool.length} questions — exam will use all {pool.length}.
+                الاختيار ده فيه حالياً <span className="font-mono ltr-isolate">{pool.length}</span> سؤال — الامتحان هيشملهم كلهم.
               </p>
             )}
           </div>
 
           {/* Timer selector */}
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-[#F8FAFC]">3. Timer Limit</p>
+            <p className="text-sm font-semibold text-[#F8FAFC]">3. مدة الامتحان</p>
             <div className="flex flex-wrap gap-2">
               {([10, 15, 30, 45, 0] as const).map((mins) => (
                 <button
@@ -360,19 +369,31 @@ export function ExamPage({
                   className={`active:scale-[0.97] px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer tabular-nums ${
                     timerChoice === mins
                       ? 'btn-primary-tech'
-                      : 'border-white/[0.08] bg-[#0B0F19] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.18]'
+                      : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.18]'
                   }`}
                 >
-                  {mins === 0 ? 'Untimed' : `${mins} min`}
+                  {mins === 0 ? (
+                    'بدون تايمر'
+                  ) : (
+                    <>
+                      <span className="font-mono ltr-isolate">{mins}</span> دقيقة
+                    </>
+                  )}
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-white/[0.07]">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-white/[0.08]">
             <p className="text-xs text-[#94A3B8] tabular-nums">
-              {effectiveCount} shuffled {effectiveCount === 1 ? 'question' : 'questions'} ·{' '}
-              {timerChoice > 0 ? `${timerChoice}-minute countdown` : 'No time limit'}
+              <span className="font-mono ltr-isolate text-[#F8FAFC]">{effectiveCount}</span> سؤال عشوائي ·{' '}
+              {timerChoice > 0 ? (
+                <>
+                  مدة <span className="font-mono ltr-isolate">{timerChoice}</span> دقيقة
+                </>
+              ) : (
+                'بدون وقت محدد'
+              )}
             </p>
             <button
               type="button"
@@ -381,7 +402,7 @@ export function ExamPage({
               className="btn-primary-tech btn-shimmer active:scale-[0.97] inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
               <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-              <span>Start Exam</span>
+              <span>ابدأ الامتحان</span>
             </button>
           </div>
         </div>
@@ -394,25 +415,25 @@ export function ExamPage({
     const missedIds = new Set(finalRecords.filter((r) => !r.isCorrect).map((r) => r.questionId));
     const missedQuestions = deck.filter((q) => missedIds.has(q.id));
     return (
-      <div className="space-y-5 pb-20 pt-4 max-w-4xl mx-auto">
+      <div dir="rtl" className="space-y-5 pb-20 pt-4 max-w-4xl mx-auto">
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => setPhase('report')}
             className="active:scale-[0.97] inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Back to Exam Report</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>رجوع لتقرير الامتحان</span>
           </button>
           <span className="text-xs font-medium text-[#F59E0B]">
-            Retrying {missedQuestions.length} missed question{missedQuestions.length === 1 ? '' : 's'}
+            إعادة <span className="font-mono ltr-isolate">{missedQuestions.length}</span> سؤال غلط
           </span>
         </div>
         <QuizRunner
           questions={missedQuestions}
           subjectId={deckSubjectMap[missedQuestions[0]?.id ?? ''] ?? ''}
           mode="weak"
-          label={`Missed from ${examLabel}`}
+          label={`الأسئلة الغلط · ${examLabel}`}
           progress={progress}
           onUpdateProgress={onUpdateProgress}
           onRecordVaultAnswer={onRecordVaultAnswer}
@@ -438,20 +459,20 @@ export function ExamPage({
 
     const renderPaletteGrid = () => (
       <div className="space-y-4">
-        <div className="grid grid-cols-5 gap-2">
+        <div dir="ltr" className="grid grid-cols-5 gap-2">
           {deck.map((q, idx) => {
             const isAns = (userAnswers[q.id] ?? '').trim().length > 0;
             const isFlg = Boolean(flagged[q.id]);
             const isCur = idx === currentIdx;
 
-            let cls = 'border-white/[0.1] bg-[#0B0F19] text-[#94A3B8] hover:border-[#3B82F6]/50';
+            let cls = 'border-white/[0.1] bg-[#070B14] text-[#94A3B8] hover:border-[#06B6D4]/50';
             if (isFlg) {
               cls = 'border-[#F59E0B] bg-[#F59E0B]/18 text-[#FBBF24]';
             } else if (isAns) {
               cls = 'border-[#10B981]/50 bg-[#10B981]/18 text-[#34D399]';
             }
             if (isCur) {
-              cls += ' ring-2 ring-[#3B82F6] ring-offset-1 ring-offset-[#131A29]';
+              cls += ' ring-2 ring-[#06B6D4] ring-offset-1 ring-offset-[#0F1624]';
             }
 
             return (
@@ -462,7 +483,7 @@ export function ExamPage({
                   setCurrentIdx(idx);
                   setMobilePaletteOpen(false);
                 }}
-                aria-label={`Question ${idx + 1}${isFlg ? ' (flagged)' : isAns ? ' (answered)' : ' (unanswered)'}`}
+                aria-label={`سؤال ${idx + 1}`}
                 className={`h-9 rounded-lg border text-xs font-mono font-semibold tabular-nums transition-all cursor-pointer ${cls}`}
               >
                 {idx + 1}
@@ -474,30 +495,33 @@ export function ExamPage({
         <div className="flex flex-wrap gap-3 text-[11px] text-[#94A3B8] pt-2 border-t border-white/[0.06]">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-sm bg-[#10B981]/40 border border-[#10B981]/70" />
-            Answered ({answeredCount})
+            مجاوب ({answeredCount})
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-sm bg-[#F59E0B]/40 border border-[#F59E0B]" />
-            Flagged ({flaggedCount})
+            محدد ({flaggedCount})
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-sm bg-[#0B0F19] border border-white/[0.2]" />
-            Unanswered ({unansweredCount})
+            <span className="w-2.5 h-2.5 rounded-sm bg-[#070B14] border border-white/[0.2]" />
+            لسه ({unansweredCount})
           </span>
         </div>
       </div>
     );
 
     return (
-      <div className="space-y-5 pb-20 pt-4 max-w-6xl mx-auto">
+      <div dir="rtl" className="space-y-5 pb-20 pt-4 max-w-6xl mx-auto">
         {/* Top Live Exam Strip */}
         <div className="surface-card rounded-2xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="text-xs sm:text-sm font-bold text-[#F8FAFC] truncate">
+            <span dir="ltr" className="ltr-isolate text-xs sm:text-sm font-bold text-[#F8FAFC] truncate">
               {examLabel}
             </span>
-            <span className="text-xs font-mono text-[#94A3B8] tabular-nums hidden sm:inline">
-              {answeredCount}/{deck.length} answered
+            <span className="text-xs text-[#94A3B8] tabular-nums hidden sm:inline">
+              <span className="font-mono ltr-isolate">
+                {answeredCount}/{deck.length}
+              </span>{' '}
+              مجاوب
             </span>
           </div>
 
@@ -505,10 +529,11 @@ export function ExamPage({
             {timerChoice > 0 && (
               <div
                 aria-live="off"
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-mono text-xs sm:text-sm font-bold tabular-nums ${
+                title="الوقت المتبقي"
+                className={`ltr-isolate inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-mono text-xs sm:text-sm font-bold tabular-nums ${
                   isLowTime
                     ? 'amber-review-pulse border-[#F59E0B] bg-[#F59E0B]/15 text-[#FBBF24]'
-                    : 'border-white/[0.1] bg-[#0B0F19] text-[#F8FAFC]'
+                    : 'border-white/[0.1] bg-[#070B14] text-[#22D3EE]'
                 }`}
               >
                 <Clock className="w-3.5 h-3.5" aria-hidden="true" />
@@ -519,18 +544,18 @@ export function ExamPage({
             <button
               type="button"
               onClick={() => setMobilePaletteOpen(true)}
-              className="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.1] bg-[#0B0F19] text-xs font-medium text-[#CBD5E1] cursor-pointer"
+              className="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.1] bg-[#070B14] text-xs font-medium text-[#CBD5E1] cursor-pointer"
             >
               <Grid className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Map</span>
+              <span>الخريطة</span>
             </button>
 
             <button
               type="button"
               onClick={() => setConfirmSubmitOpen(true)}
-              className="active:scale-[0.97] px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#10B981] text-[#0B0F19] hover:bg-[#059669] transition-colors cursor-pointer"
+              className="active:scale-[0.97] px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#10B981] text-[#070B14] hover:bg-[#059669] transition-colors cursor-pointer"
             >
-              Submit Exam
+              تسليم الامتحان
             </button>
           </div>
         </div>
@@ -539,8 +564,9 @@ export function ExamPage({
           {/* Active Question Card */}
           <div className="lg:col-span-8 surface-card rounded-2xl p-5 sm:p-8 space-y-6">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-xs font-mono font-semibold text-[#60A5FA] tabular-nums">
-                Question {currentIdx + 1} of {deck.length}
+              <span className="text-xs font-semibold text-[#22D3EE] tabular-nums">
+                سؤال <span className="font-mono ltr-isolate">{currentIdx + 1}</span> من{' '}
+                <span className="font-mono ltr-isolate">{deck.length}</span>
               </span>
               <button
                 type="button"
@@ -554,22 +580,25 @@ export function ExamPage({
                 className={`active:scale-[0.97] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-all cursor-pointer ${
                   isCurrentFlagged
                     ? 'border-[#F59E0B] bg-[#F59E0B]/15 text-[#FBBF24]'
-                    : 'border-white/[0.08] bg-[#0B0F19] text-[#94A3B8] hover:text-[#F8FAFC]'
+                    : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC]'
                 }`}
               >
                 <Flag className={`w-3.5 h-3.5 ${isCurrentFlagged ? 'fill-current' : ''}`} aria-hidden="true" />
-                <span>{isCurrentFlagged ? 'Flagged' : 'Flag'}</span>
+                <span>{isCurrentFlagged ? 'محدد للمراجعة' : 'تحديد للمراجعة'}</span>
               </button>
             </div>
 
             <div className="space-y-3">
-              <p className="text-base sm:text-lg font-semibold text-[#F8FAFC] leading-relaxed">
+              <p
+                dir="ltr"
+                className="ltr-isolate text-base sm:text-lg font-semibold text-[#F8FAFC] leading-relaxed text-left"
+              >
                 {currentQ.prompt}
               </p>
               {currentQ.codeSnippet && (
                 <pre
                   dir="ltr"
-                  className="ltr-isolate rounded-xl border border-white/[0.08] bg-[#0B0F19] p-4 overflow-x-auto text-[13px] font-mono text-[#F8FAFC]"
+                  className="ltr-isolate rounded-xl border border-white/[0.08] bg-[#070B14] p-4 overflow-x-auto text-[13px] font-mono text-[#F8FAFC] text-left"
                 >
                   <code>{currentQ.codeSnippet}</code>
                 </pre>
@@ -577,7 +606,12 @@ export function ExamPage({
             </div>
 
             {currentQ.type === 'mcq' && (
-              <div className="grid grid-cols-1 gap-2.5" role="radiogroup" aria-label="Exam options">
+              <div
+                dir="ltr"
+                className="ltr-isolate grid grid-cols-1 gap-2.5"
+                role="radiogroup"
+                aria-label="اختيارات السؤال"
+              >
                 {displayOptions.map((opt, idx) => {
                   const letter = String.fromCharCode(65 + idx);
                   const selected = currentVal === opt.id;
@@ -592,22 +626,20 @@ export function ExamPage({
                       }
                       className={`w-full text-left px-4 py-3 rounded-xl border text-sm font-medium transition-all flex items-center gap-3 cursor-pointer ${
                         selected
-                          ? 'border-[#3B82F6] bg-[#3B82F6]/16 text-[#F8FAFC]'
-                          : 'border-white/[0.08] bg-[#0B0F19]/90 text-[#F8FAFC] hover:border-[#3B82F6]/45'
+                          ? 'border-[#06B6D4] bg-[#06B6D4]/16 text-[#F8FAFC]'
+                          : 'border-white/[0.08] bg-[#070B14]/90 text-[#F8FAFC] hover:border-[#06B6D4]/45'
                       }`}
                     >
                       <span
                         className={`w-6 h-6 rounded-md border text-[11px] font-mono font-bold flex items-center justify-center shrink-0 ${
                           selected
-                            ? 'bg-[#3B82F6] border-[#3B82F6] text-[#F8FAFC]'
+                            ? 'bg-[#06B6D4] border-[#06B6D4] text-[#070B14]'
                             : 'bg-white/[0.05] border-white/[0.08] text-[#94A3B8]'
                         }`}
                       >
                         {letter}
                       </span>
-                      <span dir="ltr" className="ltr-isolate font-mono break-words">
-                        {opt.text}
-                      </span>
+                      <span className="font-mono break-words">{opt.text}</span>
                     </button>
                   );
                 })}
@@ -615,7 +647,12 @@ export function ExamPage({
             )}
 
             {currentQ.type === 'tf' && (
-              <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label="True or false">
+              <div
+                dir="ltr"
+                className="ltr-isolate grid grid-cols-2 gap-3"
+                role="radiogroup"
+                aria-label="صح أو غلط"
+              >
                 {(['true', 'false'] as const).map((val) => {
                   const selected = currentVal === val;
                   return (
@@ -629,11 +666,11 @@ export function ExamPage({
                       }
                       className={`px-4 py-3.5 rounded-xl border text-sm font-semibold capitalize transition-all cursor-pointer ${
                         selected
-                          ? 'border-[#3B82F6] bg-[#3B82F6]/16 text-[#F8FAFC]'
-                          : 'border-white/[0.08] bg-[#0B0F19]/90 text-[#F8FAFC] hover:border-[#3B82F6]/45'
+                          ? 'border-[#06B6D4] bg-[#06B6D4]/16 text-[#F8FAFC]'
+                          : 'border-white/[0.08] bg-[#070B14]/90 text-[#F8FAFC] hover:border-[#06B6D4]/45'
                       }`}
                     >
-                      {val}
+                      {val === 'true' ? 'True' : 'False'}
                     </button>
                   );
                 })}
@@ -646,7 +683,7 @@ export function ExamPage({
                   htmlFor={`exam-short-${currentQ.id}`}
                   className="block text-xs text-[#94A3B8]"
                 >
-                  Enter your answer (no feedback is shown until you submit)
+                  اكتب إجابتك (التصحيح بيظهر بعد التسليم)
                 </label>
                 <input
                   id={`exam-short-${currentQ.id}`}
@@ -657,20 +694,20 @@ export function ExamPage({
                     setUserAnswers((prev) => ({ ...prev, [currentQ.id]: e.target.value }))
                   }
                   placeholder="Type your answer..."
-                  className="ltr-isolate w-full px-4 py-3 rounded-xl border border-white/[0.1] bg-[#0B0F19] text-sm font-mono text-[#F8FAFC] focus:border-[#3B82F6] focus:outline-none"
+                  className="ltr-isolate w-full px-4 py-3 rounded-xl border border-white/[0.1] bg-[#070B14] text-sm font-mono text-[#F8FAFC] focus:border-[#06B6D4] focus:outline-none text-left"
                 />
               </div>
             )}
 
-            <div className="flex items-center justify-between gap-3 pt-4 border-t border-white/[0.07]">
+            <div className="flex items-center justify-between gap-3 pt-4 border-t border-white/[0.08]">
               <button
                 type="button"
                 disabled={currentIdx === 0}
                 onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-                className="active:scale-[0.97] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-white/[0.08] bg-[#0B0F19] text-xs font-semibold text-[#F8FAFC] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                className="active:scale-[0.97] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-white/[0.08] bg-[#070B14] text-xs font-semibold text-[#F8FAFC] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
               >
-                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Previous</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>السابق</span>
               </button>
 
               {currentIdx + 1 < deck.length ? (
@@ -679,16 +716,16 @@ export function ExamPage({
                   onClick={() => setCurrentIdx((i) => Math.min(deck.length - 1, i + 1))}
                   className="btn-primary-tech active:scale-[0.97] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
                 >
-                  <span>Next</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>التالي</span>
+                  <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={() => setConfirmSubmitOpen(true)}
-                  className="active:scale-[0.97] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#10B981] text-[#0B0F19] hover:bg-[#059669] cursor-pointer"
+                  className="active:scale-[0.97] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#10B981] text-[#070B14] hover:bg-[#059669] cursor-pointer"
                 >
-                  <span>Review &amp; Submit</span>
+                  <span>مراجعة وتسليم</span>
                 </button>
               )}
             </div>
@@ -696,7 +733,7 @@ export function ExamPage({
 
           {/* Desktop Question Palette */}
           <aside className="hidden lg:block lg:col-span-4 surface-card rounded-2xl p-5 space-y-3 sticky top-20">
-            <h2 className="text-sm font-bold text-[#F8FAFC]">Question Palette</h2>
+            <h2 className="text-sm font-bold text-[#F8FAFC]">خريطة الأسئلة</h2>
             {renderPaletteGrid()}
           </aside>
         </div>
@@ -704,19 +741,19 @@ export function ExamPage({
         {/* Mobile Question Palette Drawer */}
         {mobilePaletteOpen && (
           <div
-            className="fixed inset-0 z-50 flex items-end bg-[#0B0F19]/80 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-50 flex items-end bg-[#070B14]/82 backdrop-blur-sm lg:hidden"
             role="dialog"
             aria-modal="true"
-            aria-label="Question palette"
+            aria-label="خريطة الأسئلة"
           >
             <div className="flex-1" onClick={() => setMobilePaletteOpen(false)} aria-hidden="true" />
-            <div className="animate-sheet-enter w-full bg-[#131A29] border-t border-white/[0.1] rounded-t-2xl p-5 space-y-4">
+            <div className="animate-sheet-enter w-full bg-[#0F1624] border-t border-white/[0.1] rounded-t-2xl p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-bold text-[#F8FAFC]">Question Palette</h2>
+                <h2 className="text-sm font-bold text-[#F8FAFC]">خريطة الأسئلة</h2>
                 <button
                   type="button"
                   onClick={() => setMobilePaletteOpen(false)}
-                  aria-label="Close question map"
+                  aria-label="إغلاق خريطة الأسئلة"
                   className="p-1.5 rounded-lg text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
                 >
                   <X className="w-5 h-5" aria-hidden="true" />
@@ -730,31 +767,31 @@ export function ExamPage({
         {/* Submit Confirmation Modal */}
         {confirmSubmitOpen && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B0F19]/80 backdrop-blur-sm animate-modal-backdrop-in"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070B14]/82 backdrop-blur-sm animate-modal-backdrop-in"
             role="dialog"
             aria-modal="true"
             aria-labelledby="submit-exam-title"
           >
             <div className="animate-modal-spring-in surface-card rounded-2xl p-6 max-w-sm w-full space-y-4">
               <h2 id="submit-exam-title" className="text-lg font-bold text-[#F8FAFC]">
-                Submit Exam?
+                تأكيد تسليم الامتحان
               </h2>
               <div className="space-y-2 text-sm text-[#94A3B8]">
                 <p>
-                  You answered{' '}
-                  <strong className="text-[#F8FAFC] tabular-nums">
+                  إنت جاوبت على{' '}
+                  <strong className="ltr-isolate font-mono text-[#F8FAFC] tabular-nums">
                     {answeredCount} / {deck.length}
                   </strong>{' '}
-                  questions.
+                  سؤال.
                 </p>
                 {unansweredCount > 0 && (
                   <p className="text-xs font-medium text-[#FBBF24] bg-[#F59E0B]/12 border border-[#F59E0B]/30 rounded-lg px-3 py-2">
-                    {unansweredCount} unanswered {unansweredCount === 1 ? 'question' : 'questions'} will be graded as wrong and added to your Mistake Vault.
+                    في <span className="font-mono ltr-isolate">{unansweredCount}</span> سؤال بدون إجابة وهيتحسبوا غلط ويتحفظوا في كراسة الغلطات.
                   </p>
                 )}
                 {flaggedCount > 0 && (
                   <p className="text-xs text-[#CBD5E1]">
-                    {flaggedCount} flagged {flaggedCount === 1 ? 'question' : 'questions'} marked for review.
+                    عندك <span className="font-mono ltr-isolate">{flaggedCount}</span> سؤال محددين للمراجعة.
                   </p>
                 )}
               </div>
@@ -762,16 +799,16 @@ export function ExamPage({
                 <button
                   type="button"
                   onClick={() => setConfirmSubmitOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-white/[0.1] bg-[#0B0F19] text-xs font-semibold text-[#F8FAFC] cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-white/[0.1] bg-[#070B14] text-xs font-semibold text-[#F8FAFC] cursor-pointer"
                 >
-                  Keep Working
+                  كمّل حل
                 </button>
                 <button
                   type="button"
                   onClick={() => submitExam(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#10B981] text-[#0B0F19] hover:bg-[#059669] cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#10B981] text-[#070B14] hover:bg-[#059669] cursor-pointer"
                 >
-                  Submit Now
+                  سلّم دلوقتي
                 </button>
               </div>
             </div>
@@ -803,30 +840,40 @@ export function ExamPage({
     });
 
   return (
-    <div className="space-y-6 pb-20 pt-4 max-w-4xl mx-auto">
+    <div dir="rtl" className="space-y-6 pb-20 pt-4 max-w-4xl mx-auto">
       <header className="surface-card rounded-2xl p-6 sm:p-8 space-y-5 animate-quiz-explanation">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#60A5FA]">
-              Exam Report · {examLabel}
+            <p className="text-xs font-semibold text-[#22D3EE]">
+              تقرير الامتحان · <span dir="ltr" className="ltr-isolate">{examLabel}</span>
             </p>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-[#F8FAFC] tabular-nums">
-              {correctTotal} / {finalRecords.length}{' '}
+              <span className="ltr-isolate font-mono">
+                {correctTotal} / {finalRecords.length}
+              </span>{' '}
               <span
-                className={
+                className={`ltr-isolate font-mono ${
                   scorePct >= 75
                     ? 'text-[#10B981]'
                     : scorePct >= 50
                     ? 'text-[#F59E0B]'
                     : 'text-[#EF4444]'
-                }
+                }`}
               >
                 ({scorePct}%)
               </span>
             </h1>
             <p className="text-xs text-[#94A3B8] tabular-nums">
-              Time taken: {formatClock(elapsedSeconds)}
-              {timerChoice > 0 ? ` / ${timerChoice}:00 limit` : ' (untimed)'}
+              الوقت المستغرق:{' '}
+              <span className="font-mono ltr-isolate">{formatClock(elapsedSeconds)}</span>
+              {timerChoice > 0 ? (
+                <>
+                  {' '}
+                  / <span className="font-mono ltr-isolate">{timerChoice}:00</span>
+                </>
+              ) : (
+                ' (بدون تايمر)'
+              )}
             </p>
           </div>
 
@@ -838,25 +885,27 @@ export function ExamPage({
                 className="btn-primary-tech active:scale-[0.97] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Retry Missed ({missedCount})</span>
+                <span>
+                  أعد الأسئلة الغلط (<span className="font-mono ltr-isolate">{missedCount}</span>)
+                </span>
               </button>
             )}
             <button
               type="button"
               onClick={() => setPhase('setup')}
-              className="active:scale-[0.97] px-4 py-2 rounded-xl border border-white/[0.1] bg-[#0B0F19] text-xs font-semibold text-[#F8FAFC] hover:border-[#3B82F6]/50 cursor-pointer"
+              className="active:scale-[0.97] px-4 py-2 rounded-xl border border-white/[0.1] bg-[#070B14] text-xs font-semibold text-[#F8FAFC] hover:border-[#06B6D4]/50 cursor-pointer"
             >
-              New Exam
+              امتحان جديد
             </button>
           </div>
         </div>
 
         {/* Weak Skills Alert */}
         {weakRows.length > 0 && (
-          <div className="rounded-xl border border-[#F59E0B]/35 border-l-4 border-l-[#F59E0B] bg-[#F59E0B]/10 p-4 space-y-2">
+          <div className="rounded-xl border border-[#F59E0B]/35 border-r-4 border-r-[#F59E0B] bg-[#F59E0B]/10 p-4 space-y-2">
             <div className="flex items-center gap-2 text-sm font-semibold text-[#FBBF24]">
               <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Weak Skills Flagged</span>
+              <span>أضعف المهارات</span>
             </div>
             <div className="flex flex-wrap gap-2">
               {weakRows.map((w) => {
@@ -865,10 +914,11 @@ export function ExamPage({
                   <button
                     key={w.skillId}
                     type="button"
+                    dir="ltr"
                     onClick={() =>
                       onOpenSkillRemediation(info?.subject.id ?? '', w.skillId)
                     }
-                    className="px-2.5 py-1 rounded-md text-xs font-medium bg-[#0B0F19] border border-[#F59E0B]/35 text-[#F8FAFC] hover:border-[#F59E0B] cursor-pointer"
+                    className="ltr-isolate px-2.5 py-1 rounded-md text-xs font-medium bg-[#070B14] border border-[#F59E0B]/35 text-[#F8FAFC] hover:border-[#F59E0B] cursor-pointer"
                   >
                     {info?.skill.name ?? w.skillId} ({w.accuracy}%)
                   </button>
@@ -880,7 +930,7 @@ export function ExamPage({
 
         {/* Animated Skill Breakdown Bars */}
         <div className="space-y-3 pt-2">
-          <h2 className="text-sm font-bold text-[#F8FAFC]">Skill Breakdown</h2>
+          <h2 className="text-sm font-bold text-[#F8FAFC]">تحليل المهارات</h2>
           <div className="space-y-3">
             {breakdown.map((row) => {
               const info = getSkillById(row.skillId);
@@ -893,14 +943,14 @@ export function ExamPage({
               return (
                 <div key={row.skillId} className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-[#F8FAFC]">
+                    <span dir="ltr" className="ltr-isolate font-medium text-[#F8FAFC]">
                       {info?.skill.name ?? row.skillId}
                     </span>
-                    <span className="font-mono text-[#94A3B8] tabular-nums">
+                    <span className="ltr-isolate font-mono text-[#94A3B8] tabular-nums">
                       {row.correct}/{row.total} ({row.accuracy}%)
                     </span>
                   </div>
-                  <div className="h-2 rounded-full bg-[#0B0F19] overflow-hidden">
+                  <div className="h-2 rounded-full bg-[#070B14] overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all duration-700 ease-out ${color}`}
                       style={{ width: barsAnimated ? `${row.accuracy}%` : '0%' }}
@@ -916,13 +966,13 @@ export function ExamPage({
       {/* Filterable Question Review */}
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-bold text-[#F8FAFC]">Question Review</h2>
-          <div className="inline-flex p-1 rounded-full bg-[#0B0F19] border border-white/[0.08]">
+          <h2 className="text-lg font-bold text-[#F8FAFC]">مراجعة الأسئلة</h2>
+          <div className="inline-flex p-1 rounded-full bg-[#070B14] border border-white/[0.08]">
             {(
               [
-                { id: 'all', label: `All (${deck.length})` },
-                { id: 'wrong', label: `Wrong (${missedCount})` },
-                { id: 'flagged', label: `Flagged (${finalFlaggedIds.size})` },
+                { id: 'all', label: `الكل (${deck.length})` },
+                { id: 'wrong', label: `الغلط (${missedCount})` },
+                { id: 'flagged', label: `المحددة (${finalFlaggedIds.size})` },
               ] as const
             ).map((f) => (
               <button
@@ -931,7 +981,7 @@ export function ExamPage({
                 onClick={() => setReviewFilter(f.id)}
                 className={`px-3 py-1 rounded-full text-xs font-medium transition-all cursor-pointer ${
                   reviewFilter === f.id
-                    ? 'bg-[#3B82F6] text-[#F8FAFC]'
+                    ? 'bg-gradient-to-r from-[#3B82F6] to-[#06B6D4] text-[#F8FAFC]'
                     : 'text-[#94A3B8] hover:text-[#F8FAFC]'
                 }`}
               >
@@ -944,7 +994,7 @@ export function ExamPage({
         <div className="space-y-3">
           {reviewItems.length === 0 ? (
             <div className="surface-card rounded-2xl p-6 text-center text-sm text-[#94A3B8]">
-              No questions match this filter.
+              مفيش أسئلة مطابقة للتصفية دي.
             </div>
           ) : (
             reviewItems.map(({ question, index, record, isFlagged }) => {
@@ -952,8 +1002,8 @@ export function ExamPage({
               return (
                 <article
                   key={question.id}
-                  className={`surface-card rounded-2xl p-5 space-y-3 border-l-4 ${
-                    record?.isCorrect ? 'border-l-[#10B981]' : 'border-l-[#EF4444]'
+                  className={`surface-card rounded-2xl p-5 space-y-3 border-r-4 ${
+                    record?.isCorrect ? 'border-r-[#10B981]' : 'border-r-[#EF4444]'
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -963,27 +1013,32 @@ export function ExamPage({
                       ) : (
                         <XCircle className="w-4 h-4 text-[#EF4444]" aria-hidden="true" />
                       )}
-                      <span className="font-mono font-semibold text-[#F8FAFC]">
+                      <span className="ltr-isolate font-mono font-semibold text-[#F8FAFC]">
                         Q{index + 1}
                       </span>
-                      <span className="text-[#94A3B8]">{info?.skill.name ?? question.skillId}</span>
+                      <span dir="ltr" className="ltr-isolate text-[#94A3B8]">
+                        {info?.skill.name ?? question.skillId}
+                      </span>
                       {isFlagged && (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F59E0B]/15 text-[#FBBF24] text-[10px] font-semibold">
                           <Flag className="w-3 h-3 fill-current" aria-hidden="true" />
-                          Flagged
+                          محدد
                         </span>
                       )}
                     </div>
                   </div>
 
-                  <p className="text-sm font-semibold text-[#F8FAFC] leading-relaxed">
+                  <p
+                    dir="ltr"
+                    className="ltr-isolate text-sm font-semibold text-[#F8FAFC] leading-relaxed text-left"
+                  >
                     {question.prompt}
                   </p>
 
                   {question.codeSnippet && (
                     <pre
                       dir="ltr"
-                      className="ltr-isolate rounded-xl border border-white/[0.08] bg-[#0B0F19] p-3 text-xs font-mono text-[#E2E8F0] overflow-x-auto"
+                      className="ltr-isolate rounded-xl border border-white/[0.08] bg-[#070B14] p-3 text-xs font-mono text-[#E2E8F0] overflow-x-auto text-left"
                     >
                       <code>{question.codeSnippet}</code>
                     </pre>
@@ -997,24 +1052,23 @@ export function ExamPage({
                           : 'border-[#EF4444]/30 bg-[#EF4444]/8 text-[#FCA5A5]'
                       }`}
                     >
-                      <span className="block text-[10px] uppercase tracking-wider opacity-75">
-                        Your Answer
-                      </span>
-                      <span dir="ltr" className="ltr-isolate font-mono break-words">
+                      <span className="block text-[10px] opacity-85 mb-0.5">إجابتك</span>
+                      <span dir="ltr" className="ltr-isolate font-mono break-words block text-left">
                         {readableAnswer(question, record?.userAnswer ?? '')}
                       </span>
                     </div>
                     <div className="rounded-lg border border-[#10B981]/30 bg-[#10B981]/8 p-2.5 text-[#86EFAC]">
-                      <span className="block text-[10px] uppercase tracking-wider opacity-75">
-                        Correct Answer
-                      </span>
-                      <span dir="ltr" className="ltr-isolate font-mono break-words">
+                      <span className="block text-[10px] opacity-85 mb-0.5">الإجابة الصح</span>
+                      <span dir="ltr" className="ltr-isolate font-mono break-words block text-left">
                         {readableAnswer(question, question.correctAnswer)}
                       </span>
                     </div>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
+                  <p
+                    dir="ltr"
+                    className="ltr-isolate text-xs sm:text-sm text-[#CBD5E1] leading-relaxed text-left"
+                  >
                     {question.explanation}
                   </p>
 

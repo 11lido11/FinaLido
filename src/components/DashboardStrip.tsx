@@ -1,4 +1,4 @@
-import { AlertTriangle, Archive, ArrowRight, CheckCircle2, Target, Timer, TrendingUp } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, CheckCircle2, Target, TrendingUp } from 'lucide-react';
 import type { StudentProgress } from '../types/progress';
 import { getSkillStatus, getWeakSkillIds } from '../engine/assessmentEngine';
 import { getSkillById, getTotalLessonsCount, getTotalSkillsCount } from '../data/registry';
@@ -8,20 +8,14 @@ import { ProgressRing } from './ProgressRing';
 
 interface DashboardStripProps {
   progress: StudentProgress;
-  vaultCount?: number;
   onOpenSkillRemediation: (subjectId: string, skillId: string) => void;
   onStartWeakQuiz: () => void;
-  onOpenMistakeVault?: () => void;
-  onOpenExamMode?: () => void;
 }
 
 export function DashboardStrip({
   progress,
-  vaultCount = 0,
   onOpenSkillRemediation,
   onStartWeakQuiz,
-  onOpenMistakeVault,
-  onOpenExamMode,
 }: DashboardStripProps) {
   const totalLessons = getTotalLessonsCount();
   const completedCount = progress.completedLessonIds.length;
@@ -44,27 +38,29 @@ export function DashboardStrip({
   const weakSkillIds = getWeakSkillIds(progress);
 
   return (
-    <section aria-label="Study progress overview" className="space-y-4">
-      {/* Compact single horizontal stats strip (~72–80px height) */}
-      <div className="surface-card rounded-2xl grid grid-cols-2 md:grid-cols-4 md:divide-x divide-white/[0.06] overflow-hidden">
-        {/* Overall Progress */}
+    <section dir="rtl" aria-label="ملخص تقدمك في المذاكرة" className="space-y-5">
+      {/* 4 Compact Animated Glass Tiles */}
+      <div className="surface-card rounded-2xl grid grid-cols-2 md:grid-cols-4 md:divide-x md:divide-x-reverse divide-white/[0.06] overflow-hidden">
+        {/* Progress */}
         <div
           onMouseMove={handleCardSpotlight}
-          className="spotlight-card px-4 lg:px-5 py-4 flex items-center gap-3 min-h-[74px]"
+          className="spotlight-card px-4 sm:px-5 py-4 flex items-center gap-3 min-h-[78px]"
         >
           <ProgressRing
             value={completionPct}
-            size={40}
+            size={42}
             strokeWidth={4}
             color="#10B981"
             trackColor="rgba(255,255,255,0.08)"
-            label={`${completionPct}% overall completion`}
+            label={`نسبة الإنجاز ${completionPct}%`}
           />
-          <div className="min-w-0 leading-tight">
-            <p className="text-[11px] font-medium text-[#94A3B8]">Progress</p>
-            <div className="flex items-baseline gap-1.5 mt-0.5">
-              <span className="text-lg font-bold text-[#F8FAFC] tabular-nums">{animatedCompletion}%</span>
-              <span className="text-[11px] text-[#94A3B8] tabular-nums truncate">
+          <div className="min-w-0 leading-snug">
+            <p className="text-xs font-medium text-[#94A3B8]">نسبة الإنجاز</p>
+            <div className="flex items-baseline gap-1.5 mt-0.5 ltr-isolate justify-end">
+              <span className="text-lg font-bold font-mono text-[#F8FAFC] tabular-nums">
+                {animatedCompletion}%
+              </span>
+              <span className="text-[11px] font-mono text-[#94A3B8] tabular-nums">
                 {completedCount}/{totalLessons}
               </span>
             </div>
@@ -74,36 +70,40 @@ export function DashboardStrip({
         {/* Skills Mastered */}
         <div
           onMouseMove={handleCardSpotlight}
-          className="spotlight-card px-4 lg:px-5 py-4 flex items-center gap-3 min-h-[74px] border-l border-white/[0.06] md:border-l-0"
+          className="spotlight-card px-4 sm:px-5 py-4 flex items-center gap-3 min-h-[78px] border-r border-white/[0.06] md:border-r-0"
         >
-          <span className="w-9 h-9 rounded-xl bg-[#3B82F6]/12 border border-[#3B82F6]/20 flex items-center justify-center shrink-0">
-            <Target className="w-4 h-4 text-[#3B82F6]" aria-hidden="true" />
+          <span className="w-10 h-10 rounded-xl bg-[#06B6D4]/12 border border-[#06B6D4]/25 flex items-center justify-center shrink-0">
+            <Target className="w-4.5 h-4.5 text-[#22D3EE]" aria-hidden="true" />
           </span>
-          <div className="min-w-0 leading-tight">
-            <p className="text-[11px] font-medium text-[#94A3B8]">Skills Mastered</p>
-            <p className="text-lg font-bold text-[#F8FAFC] tabular-nums mt-0.5">
-              {animatedMastered}
-              <span className="text-xs font-medium text-[#94A3B8]"> / {totalSkills}</span>
-            </p>
+          <div className="min-w-0 leading-snug">
+            <p className="text-xs font-medium text-[#94A3B8] truncate">المهارات اللي أتقنتها</p>
+            <div
+              dir="ltr"
+              className="ltr-isolate inline-flex flex-row items-baseline gap-1 font-mono tabular-nums mt-0.5"
+            >
+              <span className="text-lg font-bold text-[#F8FAFC]">{animatedMastered}</span>
+              <span className="text-xs font-medium text-[#94A3B8]">/</span>
+              <span className="text-xs font-medium text-[#94A3B8]">{totalSkills}</span>
+            </div>
           </div>
         </div>
 
         {/* Quiz Accuracy */}
         <div
           onMouseMove={handleCardSpotlight}
-          className="spotlight-card px-4 lg:px-5 py-4 flex items-center gap-3 min-h-[74px] border-t border-white/[0.06] md:border-t-0"
+          className="spotlight-card px-4 sm:px-5 py-4 flex items-center gap-3 min-h-[78px] border-t border-white/[0.06] md:border-t-0"
         >
-          <span className="w-9 h-9 rounded-xl bg-[#10B981]/12 border border-[#10B981]/20 flex items-center justify-center shrink-0">
-            <TrendingUp className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
+          <span className="w-10 h-10 rounded-xl bg-[#10B981]/12 border border-[#10B981]/25 flex items-center justify-center shrink-0">
+            <TrendingUp className="w-4.5 h-4.5 text-[#34D399]" aria-hidden="true" />
           </span>
-          <div className="min-w-0 leading-tight">
-            <p className="text-[11px] font-medium text-[#94A3B8]">Quiz Accuracy</p>
-            <div className="flex items-baseline gap-1.5 mt-0.5">
-              <span className="text-lg font-bold text-[#F8FAFC] tabular-nums">
+          <div className="min-w-0 leading-snug">
+            <p className="text-xs font-medium text-[#94A3B8]">دقة الكويزات</p>
+            <div className="flex items-baseline gap-1.5 mt-0.5 ltr-isolate justify-end">
+              <span className="text-lg font-bold font-mono text-[#F8FAFC] tabular-nums">
                 {accuracyPct !== null ? `${animatedAccuracy}%` : '—'}
               </span>
               {totalAttempts > 0 && (
-                <span className="text-[11px] text-[#94A3B8] tabular-nums">
+                <span className="text-[11px] font-mono text-[#94A3B8] tabular-nums">
                   {totalCorrect}/{totalAttempts}
                 </span>
               )}
@@ -114,87 +114,52 @@ export function DashboardStrip({
         {/* Review Queue */}
         <div
           onMouseMove={handleCardSpotlight}
-          className="spotlight-card px-4 lg:px-5 py-4 flex items-center gap-3 min-h-[74px] border-t border-l border-white/[0.06] md:border-t-0 md:border-l-0"
+          className="spotlight-card px-4 sm:px-5 py-4 flex items-center gap-3 min-h-[78px] border-t border-r border-white/[0.06] md:border-t-0 md:border-r-0"
         >
           <span
-            className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${
+            className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${
               weakSkillIds.length > 0
                 ? 'bg-[#F59E0B]/12 border-[#F59E0B]/28'
-                : 'bg-[#10B981]/12 border-[#10B981]/20'
+                : 'bg-[#10B981]/12 border-[#10B981]/25'
             }`}
           >
             {weakSkillIds.length > 0 ? (
-              <AlertTriangle className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
+              <AlertTriangle className="w-4.5 h-4.5 text-[#FBBF24]" aria-hidden="true" />
             ) : (
-              <CheckCircle2 className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
+              <CheckCircle2 className="w-4.5 h-4.5 text-[#34D399]" aria-hidden="true" />
             )}
           </span>
-          <div className="min-w-0 leading-tight">
-            <p className="text-[11px] font-medium text-[#94A3B8]">Review Queue</p>
-            <p
-              className={`text-lg font-bold tabular-nums mt-0.5 ${
-                weakSkillIds.length > 0 ? 'text-[#F59E0B]' : 'text-[#F8FAFC]'
-              }`}
-            >
-              {weakSkillIds.length}
-              <span className="text-xs font-normal text-[#94A3B8] ml-1.5">
-                {weakSkillIds.length > 0 ? 'to review' : 'all clear'}
-              </span>
-            </p>
+          <div className="min-w-0 leading-snug">
+            <p className="text-xs font-medium text-[#94A3B8]">للمراجعة</p>
+            {weakSkillIds.length > 0 ? (
+              <p className="text-base sm:text-lg font-bold text-[#FBBF24] tabular-nums mt-0.5">
+                {weakSkillIds.length}{' '}
+                <span className="text-xs font-medium text-[#94A3B8]">مهارة</span>
+              </p>
+            ) : (
+              <p className="text-sm sm:text-base font-bold text-[#34D399] mt-0.5">
+                كله تمام ✓
+              </p>
+            )}
           </div>
         </div>
       </div>
-
-      {/* Compact quick study tools strip: Mistake Vault + Timed Exam Mode */}
-      {(onOpenMistakeVault || onOpenExamMode) && (
-        <div className="flex flex-wrap items-center gap-2.5">
-          {onOpenMistakeVault && (
-            <button
-              type="button"
-              onClick={onOpenMistakeVault}
-              className={`active:scale-[0.97] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
-                vaultCount > 0
-                  ? 'border-[#F59E0B]/35 bg-[#F59E0B]/10 text-[#FBBF24] hover:border-[#F59E0B]'
-                  : 'border-white/[0.08] bg-[#131A29] text-[#CBD5E1] hover:border-[#3B82F6]/45 hover:text-[#F8FAFC]'
-              }`}
-            >
-              <Archive className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Mistake Vault</span>
-              {vaultCount > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full bg-[#F59E0B] text-[#0B0F19] font-mono text-[10px] font-bold tabular-nums leading-none">
-                  {vaultCount}
-                </span>
-              )}
-            </button>
-          )}
-          {onOpenExamMode && (
-            <button
-              type="button"
-              onClick={onOpenExamMode}
-              className="active:scale-[0.97] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-white/[0.08] bg-[#131A29] text-xs font-semibold text-[#CBD5E1] hover:border-[#3B82F6]/45 hover:text-[#F8FAFC] transition-all cursor-pointer"
-            >
-              <Timer className="w-3.5 h-3.5 text-[#60A5FA] shrink-0" aria-hidden="true" />
-              <span>Exam Mode</span>
-            </button>
-          )}
-        </div>
-      )}
 
       {/* Prominent Recommended Review Banner (appears only when triggered) */}
       {weakSkillIds.length > 0 && (
         <div
           role="region"
-          aria-label="Recommended review skills"
-          className="amber-review-pulse rounded-2xl border border-[#F59E0B]/28 border-l-4 border-l-[#F59E0B] bg-[#131A29] p-4 sm:px-5 sm:py-4"
+          aria-label="مهارات محتاجة مراجعة"
+          className="amber-review-pulse rounded-2xl border border-[#F59E0B]/30 bg-[#0F1624]/90 backdrop-blur-md p-4 sm:px-5 sm:py-4"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex flex-col gap-1 min-w-0">
-              <div className="flex items-center gap-2 text-sm font-semibold text-[#F59E0B]">
+            <div className="flex flex-col gap-1.5 min-w-0">
+              <div className="flex items-center gap-2 text-sm font-bold text-[#FBBF24]">
                 <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Recommended Review</span>
+                <span>نقط محتاجة مراجعة سريعة</span>
               </div>
               <div className="flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
-                <span>Review these concepts to boost your confidence:</span>
+                <span>راجع المهارات دي عشان تثبّت الدرجة في الامتحان:</span>
                 {weakSkillIds.map((skillId) => {
                   const found = getSkillById(skillId);
                   return (
@@ -202,7 +167,7 @@ export function DashboardStrip({
                       key={skillId}
                       type="button"
                       onClick={() => onOpenSkillRemediation(found?.subject.id ?? '', skillId)}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md font-medium bg-[#0B0F19] border border-[#F59E0B]/30 text-[#F8FAFC] hover:border-[#F59E0B] transition-colors cursor-pointer"
+                      className="ltr-isolate inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-medium bg-[#070B14] border border-[#F59E0B]/30 text-[#F8FAFC] hover:border-[#F59E0B] transition-colors cursor-pointer"
                     >
                       <span>{found?.skill.name ?? skillId}</span>
                     </button>
@@ -213,10 +178,10 @@ export function DashboardStrip({
             <button
               type="button"
               onClick={onStartWeakQuiz}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl bg-[#F59E0B] text-[#0B0F19] hover:bg-[#D97706] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold rounded-xl bg-[#F59E0B] text-[#070B14] hover:bg-[#D97706] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>Practice Now</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>اتدرب عليها</span>
+              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
         </div>

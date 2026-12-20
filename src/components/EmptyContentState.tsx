@@ -1,4 +1,4 @@
-import { FileJson2 } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 
 interface EmptyContentStateProps {
   title: string;
@@ -17,17 +17,15 @@ export function EmptyContentState({
 }: EmptyContentStateProps) {
   return (
     <div
-      className={`rounded-2xl border border-dashed border-slate-400/25 bg-[#101827]/50 backdrop-blur-sm flex flex-col items-center justify-center text-center ${
-        compact ? 'px-5 py-7' : 'px-6 py-14'
+      dir="rtl"
+      className={`rounded-2xl border border-dashed border-white/[0.14] bg-[#0F1624]/60 backdrop-blur-md flex flex-col items-center justify-center text-center ${
+        compact ? 'px-5 py-8' : 'px-6 py-14'
       }`}
     >
-      <div className="w-11 h-11 rounded-xl bg-[#1E293B] border border-slate-400/15 flex items-center justify-center mb-3.5 shadow-inner">
-        <FileJson2
-          className={`${compact ? 'w-5 h-5' : 'w-5 h-5'} text-[#94A3B8]`}
-          aria-hidden="true"
-        />
+      <div className="w-12 h-12 rounded-2xl bg-[#06B6D4]/10 border border-[#06B6D4]/25 flex items-center justify-center mb-3.5 shadow-inner">
+        <BookOpen className="w-5 h-5 text-[#22D3EE]" aria-hidden="true" />
       </div>
-      <h3 className={`${compact ? 'text-sm' : 'text-base'} font-semibold text-[#F8FAFC]`}>
+      <h3 className={`${compact ? 'text-sm' : 'text-base'} font-bold text-[#F8FAFC]`}>
         {title}
       </h3>
       <p className="text-sm text-[#94A3B8] mt-1.5 max-w-md leading-relaxed">
@@ -37,7 +35,7 @@ export function EmptyContentState({
         <button
           type="button"
           onClick={onAction}
-          className="mt-5 px-4 py-2 text-xs font-semibold rounded-lg border border-slate-400/20 bg-[#1E293B] text-[#F8FAFC] hover:border-[#3B82F6]/50 hover:bg-[#243247] transition-colors cursor-pointer"
+          className="mt-5 px-4 py-2 text-xs font-semibold rounded-xl border border-white/[0.12] bg-[#070B14] text-[#F8FAFC] hover:border-[#06B6D4]/55 hover:bg-[#141D2F] transition-colors cursor-pointer"
         >
           {actionLabel}
         </button>

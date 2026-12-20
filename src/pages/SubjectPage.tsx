@@ -27,16 +27,15 @@ interface SubjectPageProps {
 
 export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProps) {
   const subject = getSubjectById(subjectId);
-  const language = progress.preferences.language;
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   if (!subject) {
     return (
       <div className="py-12 space-y-6">
         <EmptyContentState
-          title="Subject not found"
-          description="We couldn't find that course. Return home to browse your active subjects."
-          actionLabel="Back to Home"
+          title="المادة غير موجودة"
+          description="ملقيناش المادة دي. ارجع للرئيسية وتصفح المواد المتاحة."
+          actionLabel="رجوع للرئيسية"
           onAction={() => onNavigate({ name: 'home' })}
         />
       </div>
@@ -55,9 +54,9 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
   ).length;
 
   return (
-    <div className="pb-20 pt-4">
+    <div dir="rtl" className="pb-20 pt-4">
       <div className="flex items-start gap-6">
-        {/* Left collapsible module sidebar (3-column IDE layout) */}
+        {/* Collapsible module sidebar */}
         <SubjectSidebar
           subject={subject}
           progress={progress}
@@ -74,13 +73,16 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
               onClick={() => onNavigate({ name: 'home' })}
               className="inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
             >
-              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Back to Dashboard</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>رجوع للرئيسية</span>
             </button>
 
             <div className="flex flex-wrap items-center gap-2 text-xs">
               {subject.code && (
-                <span className="ltr-isolate font-mono font-semibold px-2 py-0.5 rounded-md bg-[#0B0F19] border border-white/[0.08] text-[#CBD5E1]">
+                <span
+                  dir="ltr"
+                  className="ltr-isolate font-mono font-semibold px-2 py-0.5 rounded-md bg-[#070B14] border border-white/[0.08] text-[#CBD5E1]"
+                >
                   {subject.code}
                 </span>
               )}
@@ -91,25 +93,30 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
                     : 'bg-white/[0.04] border-white/[0.08] text-[#94A3B8]'
                 }`}
               >
-                {subject.status === 'active' ? 'Active' : 'Coming Soon'}
+                {subject.status === 'active' ? 'متاح الآن' : 'قريباً'}
               </span>
               <span className="text-[#94A3B8] tabular-nums">
-                {subject.modules.length} {subject.modules.length === 1 ? 'module' : 'modules'} ·{' '}
-                {allLessons.length} {allLessons.length === 1 ? 'lesson' : 'lessons'}
+                <span className="font-mono ltr-isolate">{subject.modules.length}</span>{' '}
+                {subject.modules.length === 1 ? 'جزء' : 'أجزاء'} ·{' '}
+                <span className="font-mono ltr-isolate">{allLessons.length}</span> محاضرة
               </span>
             </div>
 
             <div className="space-y-1.5">
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F8FAFC] tracking-tight">
+              <h1
+                dir="ltr"
+                className="ltr-isolate font-display text-2xl sm:text-3xl font-extrabold text-[#F8FAFC] tracking-tight text-right"
+              >
                 {subject.title}
               </h1>
-              {language === 'bilingual' && subject.titleAr && (
-                <p dir="rtl" className="text-base text-[#94A3B8] text-left font-arabic">
-                  {subject.titleAr}
-                </p>
+              {subject.titleAr && (
+                <p className="text-base text-[#94A3B8]">{subject.titleAr}</p>
               )}
               <p className="text-sm text-[#94A3B8] leading-relaxed max-w-2xl">
-                {subject.description.replace(/\s*prepared as a modular JSON shell\.?/i, ' — lessons coming soon.')}
+                {subject.description.replace(
+                  /\s*prepared as a modular JSON shell\.?/i,
+                  ' — المحاضرات بتتجهز وهتنزل قريباً.'
+                )}
               </p>
             </div>
 
@@ -125,16 +132,20 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
                       className="btn-primary-tech active:scale-[0.97] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-                      <span>Start Subject Quiz ({subject.questionBank.length} Qs)</span>
+                      <span>
+                        ابدأ كويز المادة (
+                        <span className="font-mono ltr-isolate">{subject.questionBank.length}</span>{' '}
+                        سؤال)
+                      </span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => onNavigate({ name: 'exam', subjectId: subject.id })}
-                      className="active:scale-[0.97] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-white/[0.12] bg-[#0B0F19] text-[#F8FAFC] hover:border-[#3B82F6]/50 transition-all cursor-pointer whitespace-nowrap"
+                      className="active:scale-[0.97] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-white/[0.12] bg-[#070B14] text-[#F8FAFC] hover:border-[#06B6D4]/50 transition-all cursor-pointer whitespace-nowrap"
                     >
-                      <Timer className="w-3.5 h-3.5 text-[#60A5FA]" aria-hidden="true" />
-                      <span>Exam Mode</span>
+                      <Timer className="w-3.5 h-3.5 text-[#22D3EE]" aria-hidden="true" />
+                      <span>محاكي الامتحان</span>
                     </button>
                   </>
                 )}
@@ -146,7 +157,9 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
                     className="active:scale-[0.97] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-[#10B981]/35 bg-[#10B981]/12 text-[#34D399] hover:border-[#10B981] transition-all cursor-pointer whitespace-nowrap"
                   >
                     <Cpu className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Computing Tech Lab</span>
+                    <span>
+                      مختبر <span dir="ltr" className="ltr-isolate">Computing Tech</span>
+                    </span>
                   </button>
                 )}
               </div>
@@ -154,14 +167,14 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
           </div>
 
           {/* Modules & Lessons */}
-          <section aria-label="Course modules" className="space-y-5">
-            <h2 className="text-lg font-bold text-[#F8FAFC]">Parts &amp; Modules</h2>
+          <section aria-label="أجزاء ومحاضرات المادة" className="space-y-5">
+            <h2 className="text-lg font-bold text-[#F8FAFC]">الأجزاء والمحاضرات</h2>
 
             {subject.modules.length === 0 ? (
               <EmptyContentState
-                title={`${subject.title} is coming soon`}
-                description="Lessons, worked sheets, and practice quizzes for this course are being prepared."
-                actionLabel="Explore Active Subjects"
+                title={`${subject.title} — قريباً`}
+                description="المحاضرات، حلول الشيتات، والكويزات للمادة دي بتتجهز وهتنزل هنا قريباً."
+                actionLabel="تصفح المواد المتاحة"
                 onAction={() => onNavigate({ name: 'home' })}
               />
             ) : (
@@ -185,24 +198,27 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
                       >
                         <div className="px-6 py-4 border-b border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <div className="space-y-0.5">
-                            <h3 className="text-base font-bold text-[#F8FAFC]">{mod.title}</h3>
-                            {language === 'bilingual' && mod.titleAr && (
-                              <p dir="rtl" className="text-xs text-[#94A3B8] text-left font-arabic">
-                                {mod.titleAr}
-                              </p>
+                            <h3
+                              dir="ltr"
+                              className="ltr-isolate text-base font-bold text-[#F8FAFC] text-right"
+                            >
+                              {mod.title}
+                            </h3>
+                            {mod.titleAr && (
+                              <p className="text-xs text-[#94A3B8]">{mod.titleAr}</p>
                             )}
                             {mod.description && (
                               <p className="text-xs text-[#94A3B8] pt-0.5">{mod.description}</p>
                             )}
                           </div>
                           <div className="flex items-center gap-3 shrink-0">
-                            <div className="w-20 h-1.5 rounded-full bg-[#0B0F19] overflow-hidden hidden sm:block">
+                            <div className="w-20 h-1.5 rounded-full bg-[#070B14] overflow-hidden hidden sm:block">
                               <div
-                                className="h-full rounded-full bg-[#10B981] progress-glow-green progress-fill-animated"
+                                className="h-full rounded-full bg-gradient-to-r from-[#06B6D4] to-[#10B981] progress-glow-emerald progress-fill-animated"
                                 style={{ width: `${modPct}%` }}
                               />
                             </div>
-                            <span className="text-xs font-mono text-[#94A3B8] tabular-nums">
+                            <span className="ltr-isolate text-xs font-mono text-[#94A3B8] tabular-nums">
                               {modCompleted}/{mod.lessons.length}
                             </span>
                           </div>
@@ -212,8 +228,8 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
                           {mod.lessons.length === 0 ? (
                             <EmptyContentState
                               compact
-                              title="Lessons coming soon"
-                              description="New lectures and worked examples for this module will appear here."
+                              title="المحاضرات قريباً"
+                              description="الشروحات والأمثلة المحلولة للجزء ده هتتضاف قريباً."
                             />
                           ) : (
                             <div className="space-y-2">
@@ -234,56 +250,63 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
                                           lessonId: lesson.id,
                                         })
                                       }
-                                      className="group active:scale-[0.985] w-full text-left px-4 py-3.5 rounded-xl border border-white/[0.06] bg-[#0B0F19]/75 hover:border-[#3B82F6]/45 hover:bg-[#1A2336] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer"
+                                      className="group active:scale-[0.985] w-full text-right px-4 py-3.5 rounded-xl border border-white/[0.06] bg-[#070B14]/75 hover:border-[#06B6D4]/45 hover:bg-[#141D2F] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer"
                                     >
                                       <div className="flex items-start gap-3 min-w-0">
                                         {isDone ? (
                                           <CheckCircle2
                                             className="w-5 h-5 text-[#10B981] shrink-0 mt-0.5"
-                                            aria-label="Completed"
+                                            aria-label="مكتمل"
                                           />
                                         ) : (
                                           <FileText
-                                            className="w-5 h-5 text-[#3B82F6] shrink-0 mt-0.5"
+                                            className="w-5 h-5 text-[#22D3EE] shrink-0 mt-0.5"
                                             aria-hidden="true"
                                           />
                                         )}
                                         <div className="min-w-0 space-y-1">
-                                          <p className="text-sm font-semibold text-[#F8FAFC]">
+                                          <p
+                                            dir="ltr"
+                                            className="ltr-isolate text-sm font-semibold text-[#F8FAFC] text-right"
+                                          >
                                             {lesson.title}
                                           </p>
-                                          {language === 'bilingual' && lesson.titleAr && (
-                                            <p
-                                              dir="rtl"
-                                              className="text-xs text-[#94A3B8] text-left font-arabic"
-                                            >
+                                          {lesson.titleAr && (
+                                            <p className="text-xs text-[#94A3B8]">
                                               {lesson.titleAr}
                                             </p>
                                           )}
                                           <div className="flex flex-wrap items-center gap-2 text-xs text-[#94A3B8]">
-                                            <span className="capitalize">{lesson.type}</span>
-                                            <span aria-hidden="true">·</span>
-                                            <span className="inline-flex items-center gap-1 tabular-nums font-mono text-[11px]">
+                                            <span className="inline-flex items-center gap-1 tabular-nums">
                                               <Clock className="w-3 h-3" aria-hidden="true" />
-                                              {lesson.estimatedMinutes}m
+                                              <span className="font-mono ltr-isolate">
+                                                {lesson.estimatedMinutes}
+                                              </span>
+                                              <span>دقائق قراءة</span>
                                             </span>
                                             {lesson.errata && lesson.errata.length > 0 && (
                                               <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#F59E0B]/15 border border-[#F59E0B]/30 text-[#F59E0B]">
-                                                {lesson.errata.length} errata
+                                                <span className="font-mono ltr-isolate">
+                                                  {lesson.errata.length}
+                                                </span>{' '}
+                                                تصحيح سلايد
                                               </span>
                                             )}
                                             {isSaved && (
-                                              <span className="inline-flex items-center gap-1 text-[#60A5FA] text-[11px]">
+                                              <span className="inline-flex items-center gap-1 text-[#22D3EE] text-[11px]">
                                                 <Bookmark className="w-3 h-3 fill-current" aria-hidden="true" />
-                                                Saved
+                                                محفوظ
                                               </span>
                                             )}
                                           </div>
                                         </div>
                                       </div>
-                                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#60A5FA] shrink-0">
-                                        <span>{isDone ? 'Review' : 'Open'}</span>
-                                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-[3px]" aria-hidden="true" />
+                                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#22D3EE] shrink-0">
+                                        <span>{isDone ? 'مراجعة' : 'افتح الدرس'}</span>
+                                        <ArrowLeft
+                                          className="w-3.5 h-3.5 transition-transform duration-150 group-hover:-translate-x-[3px]"
+                                          aria-hidden="true"
+                                        />
                                       </span>
                                     </button>
                                   );
@@ -299,21 +322,26 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
           </section>
         </div>
 
-        {/* Right sticky summary & skill mastery panel */}
+        {/* Sticky summary & skill mastery panel */}
         <aside className="hidden xl:flex flex-col gap-4 w-72 shrink-0 sticky top-20">
           <div className="surface-card rounded-2xl p-5 flex items-center justify-between gap-3">
             <div className="space-y-1">
-              <p className="text-xs font-medium text-[#94A3B8]">Course Progress</p>
-              <p className="text-xl font-bold text-[#F8FAFC] tabular-nums">{pct}%</p>
+              <p className="text-xs font-medium text-[#94A3B8]">تقدم المادة</p>
+              <p className="ltr-isolate font-mono text-xl font-bold text-[#F8FAFC] tabular-nums text-right">
+                {pct}%
+              </p>
               <p className="text-[11px] text-[#94A3B8] tabular-nums">
-                {completedLessons}/{allLessons.length} completed
+                <span className="font-mono ltr-isolate">
+                  {completedLessons}/{allLessons.length}
+                </span>{' '}
+                مكتمل
               </p>
             </div>
             <ProgressRing
               value={pct}
               size={58}
               strokeWidth={5}
-              color="#22C55E"
+              color="#10B981"
               showValue
             />
           </div>
@@ -322,20 +350,24 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
             <div className="surface-card rounded-2xl p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-xs font-semibold text-[#F8FAFC]">
-                  Skill Mastery ({masteredCount}/{subject.skills.length})
+                  خريطة المهارات (
+                  <span className="font-mono ltr-isolate">
+                    {masteredCount}/{subject.skills.length}
+                  </span>
+                  )
                 </h2>
               </div>
-              <div className="space-y-2 max-h-[55vh] overflow-y-auto pr-1">
+              <div className="space-y-2 max-h-[55vh] overflow-y-auto pl-1">
                 {subject.skills.map((skill) => {
                   const metric = progress.skillMetrics[skill.id];
                   const status = getSkillStatus(metric);
                   const ringColor =
                     status === 'mastered'
-                      ? '#22C55E'
+                      ? '#10B981'
                       : status === 'needs_review'
                       ? '#F59E0B'
                       : status === 'in_progress'
-                      ? '#3B82F6'
+                      ? '#06B6D4'
                       : '#475569';
 
                   return (
@@ -350,12 +382,12 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
                           skillId: skill.id,
                         })
                       }
-                      className={`w-full text-left rounded-xl border p-2.5 flex items-center gap-3 transition-colors cursor-pointer ${
+                      className={`w-full text-right rounded-xl border p-2.5 flex items-center gap-3 transition-colors cursor-pointer ${
                         status === 'mastered'
                           ? 'border-[#10B981]/35 bg-[#10B981]/8'
                           : status === 'needs_review'
                           ? 'border-[#F59E0B]/40 bg-[#F59E0B]/10'
-                          : 'border-white/[0.06] bg-[#0B0F19]/70 hover:border-[#3B82F6]/40'
+                          : 'border-white/[0.06] bg-[#070B14]/70 hover:border-[#06B6D4]/40'
                       }`}
                     >
                       <ProgressRing
@@ -365,17 +397,20 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
                         color={ringColor}
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs font-semibold text-[#F8FAFC] truncate">
+                        <p
+                          dir="ltr"
+                          className="ltr-isolate text-xs font-semibold text-[#F8FAFC] truncate text-right"
+                        >
                           {skill.name}
                         </p>
                         <p className="text-[10px] text-[#94A3B8] truncate">
                           {status === 'mastered'
-                            ? 'Mastered'
+                            ? 'متقنة'
                             : status === 'needs_review'
-                            ? 'Needs review'
+                            ? 'محتاجة مراجعة'
                             : status === 'in_progress'
-                            ? 'In progress'
-                            : 'Not started'}
+                            ? 'قيد التقدم'
+                            : 'لسه ما اتدربتش'}
                         </p>
                       </div>
                       {status === 'needs_review' && (
@@ -390,11 +425,15 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
         </aside>
       </div>
 
-      {/* Mobile / Tablet Skill Mastery Grid (shown below xl where right panel hides) */}
+      {/* Mobile / Tablet Skill Mastery Grid */}
       {subject.skills.length > 0 && (
-        <section aria-label="Skill mastery tracker" className="xl:hidden mt-8 space-y-3">
+        <section aria-label="خريطة المهارات" className="xl:hidden mt-8 space-y-3">
           <h2 className="text-base font-bold text-[#F8FAFC]">
-            Skill Mastery Map ({masteredCount}/{subject.skills.length})
+            خريطة المهارات (
+            <span className="font-mono ltr-isolate">
+              {masteredCount}/{subject.skills.length}
+            </span>
+            )
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {subject.skills.map((skill) => {
@@ -402,11 +441,11 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
               const status = getSkillStatus(metric);
               const ringColor =
                 status === 'mastered'
-                  ? '#22C55E'
+                  ? '#10B981'
                   : status === 'needs_review'
                   ? '#F59E0B'
                   : status === 'in_progress'
-                  ? '#3B82F6'
+                  ? '#06B6D4'
                   : '#475569';
               return (
                 <button
@@ -420,12 +459,12 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
                       skillId: skill.id,
                     })
                   }
-                  className={`text-left rounded-xl border p-3.5 flex items-center gap-3 transition-colors cursor-pointer ${
+                  className={`text-right rounded-xl border p-3.5 flex items-center gap-3 transition-colors cursor-pointer ${
                     status === 'mastered'
-                      ? 'border-[#22C55E]/40 bg-[#22C55E]/10'
+                      ? 'border-[#10B981]/40 bg-[#10B981]/10'
                       : status === 'needs_review'
                       ? 'border-[#F59E0B]/40 bg-[#F59E0B]/10'
-                      : 'surface-card hover:border-[#3B82F6]/45'
+                      : 'surface-card hover:border-[#06B6D4]/45'
                   }`}
                 >
                   <ProgressRing
@@ -436,15 +475,20 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
                     showValue
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-[#F8FAFC] truncate">{skill.name}</p>
+                    <p
+                      dir="ltr"
+                      className="ltr-isolate text-sm font-semibold text-[#F8FAFC] truncate text-right"
+                    >
+                      {skill.name}
+                    </p>
                     <p className="text-[11px] text-[#94A3B8] truncate">
                       {status === 'mastered'
-                        ? 'Mastered'
+                        ? 'متقنة'
                         : status === 'needs_review'
-                        ? 'Needs review'
+                        ? 'محتاجة مراجعة'
                         : status === 'in_progress'
-                        ? 'In progress'
-                        : 'Practice topic'}
+                        ? 'قيد التقدم'
+                        : 'اتدرب عليها'}
                     </p>
                   </div>
                 </button>
