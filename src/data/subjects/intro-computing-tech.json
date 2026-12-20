@@ -463,6 +463,39 @@
           ],
           "workedExamples": [],
           "questionIds": []
+        },
+        {
+          "id": "ict-sec-1-2-5-7",
+          "moduleId": "ict-mod-1",
+          "title": "Sections #1, #2, #5 & #7: Hardware & I/O Review",
+          "titleAr": "السكاشن 1 و2 و5 و7: مراجعة الهاردوير والإدخال والإخراج",
+          "order": 9,
+          "estimatedMinutes": 30,
+          "type": "section",
+          "skillIds": ["ict-fundamentals", "ict-system-unit", "ict-storage", "ict-io-devices"],
+          "tags": ["sections", "sheets", "review", "errata"],
+          "isStarterDemo": false,
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "أهم ملاحظات وتصحيحات ملفات الحل (Sheets #1, #2, #5 & #7)"
+            },
+            {
+              "type": "bullets",
+              "dir": "rtl",
+              "items": [
+                "Sheet #1 (Q3 #5): الصح circuit boards called blades مش circular boards.",
+                "Sheet #2: Q1 #21 يشير إلى DIMM RAM memory module، وQ3 #10 يشير إلى USB hub.",
+                "Sheet #7 (Q1 #8): الـ Monitors تنتج soft copy والـ Printers تنتج hard copy."
+              ]
+            }
+          ],
+          "formulas": [],
+          "errata": [],
+          "workedExamples": [],
+          "questionIds": []
         }
       ]
     },
@@ -734,6 +767,45 @@
             }
           ],
           "questionIds": ["ict-sh4-q4i", "ict-sh4-q4j", "ict-sh4-q5h", "ict-sh4-q5l"]
+        },
+        {
+          "id": "ict-sec-4-6",
+          "moduleId": "ict-mod-2",
+          "title": "Sections #4 & #6: Number Systems & 2's Complement",
+          "titleAr": "السكاشن 4 و6: الأنظمة العددية ومتمم الاثنين",
+          "order": 10,
+          "estimatedMinutes": 40,
+          "type": "section",
+          "skillIds": ["ict-number-systems", "ict-binary-arithmetic"],
+          "tags": ["sections", "sheet-4", "sheet-6", "2s-complement"],
+          "isStarterDemo": false,
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "تدريبات السكاشن على التحويلات والحساب الثنائي"
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "يجمع هذا السكشن أسئلة وحلول الأنظمة العددية والجمع والطرح بمتمم الاثنين المتاحة في بنك الأسئلة (Sheets #4 & #6)."
+            }
+          ],
+          "formulas": [],
+          "errata": [],
+          "workedExamples": [],
+          "questionIds": [
+            "ict-sh6o-01",
+            "ict-sh6o-02",
+            "ict-sh6o-03",
+            "ict-sh6o-04",
+            "ict-sh6o-05",
+            "ict-sh4-q4i",
+            "ict-sh4-q4j",
+            "ict-sh4-q5h",
+            "ict-sh4-q5l"
+          ]
         }
       ]
     },
@@ -976,6 +1048,47 @@
             }
           ],
           "questionIds": ["ict-sh8-q5e", "ict-sh8-q6a", "ict-sh8-q6b", "ict-sh8-q6c", "ict-sh8-q7a", "ict-sh8-q7b"]
+        },
+        {
+          "id": "ict-sec-8",
+          "moduleId": "ict-mod-3",
+          "title": "Section #8: Entropy, RLE, DE & Huffman",
+          "titleAr": "السكشن 8: الانتروبي والضغط وهوفمان",
+          "order": 11,
+          "estimatedMinutes": 45,
+          "type": "section",
+          "skillIds": ["ict-information-theory", "ict-compression"],
+          "tags": ["sections", "sheet-6", "entropy", "huffman", "rle"],
+          "isStarterDemo": false,
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "تدريبات السكشن على نظرية المعلومات وضغط البيانات"
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "يجمع هذا السكشن أسئلة وحلول الانتروبي ونسب الضغط وRLE وDE وHuffman المتاحة في بنك الأسئلة (Sheet #6)."
+            }
+          ],
+          "formulas": [],
+          "errata": [],
+          "workedExamples": [],
+          "questionIds": [
+            "ict-sh8-q1b",
+            "ict-sh8-q1c",
+            "ict-sh8-q2b",
+            "ict-sh8-q3c",
+            "ict-sh8-q4d",
+            "ict-sh8-q5e",
+            "ict-sh8-q6a",
+            "ict-sh8-q6b",
+            "ict-sh8-q6c",
+            "ict-sh8-q7a",
+            "ict-sh8-q7b"
+          ]
         }
       ]
     }
