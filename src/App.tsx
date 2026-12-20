@@ -43,6 +43,7 @@ import { MobileBottomSheet } from './components/MobileBottomSheet';
 import { RemediationModal } from './components/RemediationModal';
 import { SettingsDrawer } from './components/SettingsDrawer';
 import { ToastContainer, type ToastItem } from './components/Toast';
+import { LidoMascot } from './components/LidoMascot';
 import { HomePage } from './pages/HomePage';
 import { SubjectPage } from './pages/SubjectPage';
 import { LecturePage } from './pages/LecturePage';
@@ -720,6 +721,12 @@ export default function App() {
 
       <CelebrationBurst burstKey={celebrationKey} />
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
+      <LidoMascot
+        onReviewConcept={(skillId) => {
+          const found = getSkillById(skillId);
+          handleOpenSkillRemediation(found?.subject.id ?? '', skillId);
+        }}
+      />
     </div>
   );
 }

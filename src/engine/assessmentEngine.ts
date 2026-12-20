@@ -1,4 +1,4 @@
-import type { Question, QuestionOption, Subject } from '../types/curriculum';
+import type { DifficultyLevel, Question, QuestionOption, Subject } from '../types/curriculum';
 import type {
   QuizAnswerRecord,
   QuizSessionRecord,
@@ -11,12 +11,17 @@ export interface ShuffledQuestion extends Question {
   shuffledOptions?: QuestionOption[];
 }
 
+export type QuestionOrder = 'random' | 'leveled';
+export type DifficultyFilter = 'all' | DifficultyLevel;
+
 export interface QuizSelectionConfig {
   mode: 'subject' | 'lesson' | 'skill' | 'weak' | 'remediation';
   subjectId?: string;
   lessonId?: string;
   skillId?: string;
   limit?: number;
+  order?: QuestionOrder;
+  difficultyFilter?: DifficultyFilter;
 }
 
 export interface AnswerOutcome {
@@ -62,6 +67,46 @@ export function shuffleQuizQuestions(
     }
     return { ...q };
   });
+}
+
+export function hasDifficultyMetadata(questions: readonly Question[]): boolean {
+  return questions.some(
+    (q) => q.difficulty === 'easy' || q.difficulty === 'medium' || q.difficulty === 'hard'
+  );
+}
+
+export function filterQuestionsByDifficulty<T extends Question>(
+  questions: readonly T[],
+  filter: DifficultyFilter = 'all'
+): T[] {
+  if (filter === 'all') return questions.slice();
+  return questions.filter((q) => q.difficulty === filter);
+}
+
+/**
+ * Orders questions either randomly or leveled (easy -> medium -> hard -> unspecified),
+ * shuffling both question order inside each level and each MCQ's options.
+ */
+export function orderQuizQuestions(
+  questions: readonly Question[],
+  order: QuestionOrder = 'random',
+  rng: () => number = Math.random
+): ShuffledQuestion[] {
+  if (order === 'random') {
+    return shuffleQuizQuestions(questions, rng);
+  }
+  const easy = questions.filter((q) => q.difficulty === 'easy');
+  const medium = questions.filter((q) => q.difficulty === 'medium');
+  const hard = questions.filter((q) => q.difficulty === 'hard');
+  const rest = questions.filter(
+    (q) => q.difficulty !== 'easy' && q.difficulty !== 'medium' && q.difficulty !== 'hard'
+  );
+  return [
+    ...shuffleQuizQuestions(easy, rng),
+    ...shuffleQuizQuestions(medium, rng),
+    ...shuffleQuizQuestions(hard, rng),
+    ...shuffleQuizQuestions(rest, rng),
+  ];
 }
 
 export function normalizeShortAnswer(value: string): string {
@@ -395,9 +440,14 @@ export function selectQuizQuestions(
     pool = pool.filter((entry) => weakSet.has(entry.question.skillId));
   }
 
+  if (config.difficultyFilter && config.difficultyFilter !== 'all') {
+    pool = pool.filter((entry) => entry.question.difficulty === config.difficultyFilter);
+  }
+
   const limit = config.limit ?? (config.mode === 'remediation' ? 3 : pool.length);
-  const shuffled = shuffleQuizQuestions(
+  const shuffled = orderQuizQuestions(
     pool.map((p) => p.question),
+    config.order ?? 'random',
     rng
   ).slice(0, Math.max(0, limit));
 

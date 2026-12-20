@@ -14,13 +14,16 @@ import {
   appendQuizSession,
   evaluateAndRecordAnswer,
   normalizeBooleanAnswer,
-  shuffleQuizQuestions,
+  orderQuizQuestions,
   summarizeSessionBySkill,
+  type QuestionOrder,
   type ShuffledQuestion,
 } from '../engine/assessmentEngine';
 import { playCorrectTone, playWrongTone } from '../engine/soundEffects';
 import { getSkillById } from '../data/registry';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useMascot } from '../context/MascotContext';
+import { DifficultyBadge } from './DifficultyBadge';
 import { ReportIssueButton } from './ReportIssueButton';
 
 interface QuizRunnerProps {
@@ -42,6 +45,7 @@ interface QuizRunnerProps {
   onToast?: (message: string, variant?: 'success' | 'info' | 'warning') => void;
   onCelebrate?: () => void;
   compact?: boolean;
+  order?: QuestionOrder;
 }
 
 const SPARKS = [
@@ -133,8 +137,10 @@ export function QuizRunner({
   onToast,
   onCelebrate,
   compact = false,
+  order = 'random',
 }: QuizRunnerProps) {
   const { lang, isRTL, t } = useLanguage();
+  const { acquireSession, reportAnswer, resetMascot } = useMascot();
   const [shuffleSeed, setShuffleSeed] = useState(0);
 
   // Stable order-independent question-set signature so parent re-renders never wipe an active quiz
@@ -146,9 +152,9 @@ export function QuizRunner({
   const deck: ShuffledQuestion[] = useMemo(() => {
     void shuffleSeed;
     void questionSetKey;
-    return shuffleQuizQuestions(questions);
+    return orderQuizQuestions(questions, order);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [questionSetKey, shuffleSeed]);
+  }, [questionSetKey, shuffleSeed, order]);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState('');
@@ -203,16 +209,25 @@ export function QuizRunner({
     setBurstKey(null);
   }, []);
 
+  useEffect(() => {
+    const release = acquireSession();
+    return () => {
+      release();
+      resetMascot();
+    };
+  }, [acquireSession, resetMascot]);
+
   // Reset full session cleanly whenever the incoming question set changes
   useEffect(() => {
     clearTimers();
+    resetMascot();
     answersRef.current = [];
     setCurrentIndex(0);
     setAnswers([]);
     setFinished(false);
     setSessionStreak(0);
     resetQuestionInputs();
-  }, [questionSetKey, clearTimers, resetQuestionInputs]);
+  }, [questionSetKey, clearTimers, resetMascot, resetQuestionInputs]);
 
   const currentQ = deck[currentIndex];
   const isAnswered = submittedAnswer !== null;
@@ -243,6 +258,7 @@ export function QuizRunner({
 
   const restartQuiz = useCallback(() => {
     clearTimers();
+    resetMascot();
     answersRef.current = [];
     setShuffleSeed((s) => s + 1);
     setCurrentIndex(0);
@@ -250,7 +266,7 @@ export function QuizRunner({
     setFinished(false);
     setSessionStreak(0);
     resetQuestionInputs();
-  }, [clearTimers, resetQuestionInputs]);
+  }, [clearTimers, resetMascot, resetQuestionInputs]);
 
   const skillInfo = currentQ ? getSkillById(currentQ.skillId) : undefined;
   const currentAnswerValue = currentQ
@@ -298,6 +314,7 @@ export function QuizRunner({
       isCorrect: outcome.isCorrect,
       userAnswer: currentAnswerValue,
     });
+    reportAnswer(outcome.isCorrect, currentQ.skillId);
 
     if (outcome.isCorrect) {
       const nextStreak = sessionStreak + 1;
@@ -344,6 +361,7 @@ export function QuizRunner({
     subjectId,
     onUpdateProgress,
     onRecordVaultAnswer,
+    reportAnswer,
     sessionStreak,
     soundEnabled,
     onTriggerRemediation,
@@ -575,10 +593,12 @@ export function QuizRunner({
       {/* Top progress metadata + streak pill + sound toggle */}
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#94A3B8]">
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="tabular-nums font-semibold text-[#F8FAFC]">
               {t.quiz.questionOf(currentIndex + 1, deck.length)}
             </span>
+
+            <DifficultyBadge difficulty={currentQ.difficulty} />
 
             {sessionStreak >= 3 && (
               <span

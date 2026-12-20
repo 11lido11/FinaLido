@@ -3,7 +3,10 @@ import { AlertTriangle, Play, RotateCcw, Timer } from 'lucide-react';
 import { getAllSubjects, getOrderedLessons } from '../data/registry';
 import {
   getWeakSkillIds,
+  hasDifficultyMetadata,
   selectQuizQuestions,
+  type DifficultyFilter,
+  type QuestionOrder,
   type ShuffledQuestion,
 } from '../engine/assessmentEngine';
 import { QuizRunner } from '../components/QuizRunner';
@@ -58,6 +61,8 @@ export function AssessmentPage({
   );
   const [lessonId, setLessonId] = useState<string>(initialLessonId ?? '');
   const [skillId, setSkillId] = useState<string>(initialSkillId ?? '');
+  const [questionOrder, setQuestionOrder] = useState<QuestionOrder>('random');
+  const [difficultyFilter, setDifficultyFilter] = useState<DifficultyFilter>('all');
   const [sessionActive, setSessionActive] = useState<boolean>(
     Boolean(initialMode && (initialMode === 'weak' || initialSkillId || initialLessonId || initialSubjectId))
   );
@@ -73,7 +78,7 @@ export function AssessmentPage({
   const resolvedSkillId = skillId || selectedSubject?.skills[0]?.id || '';
   const resolvedLessonId = lessonId || lessonsForSubject[0]?.lesson.id || '';
 
-  const previewGenerated = useMemo(() => {
+  const basePreview = useMemo(() => {
     void weakKey;
     return selectQuizQuestions(subjects, progress, {
       mode,
@@ -83,6 +88,46 @@ export function AssessmentPage({
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [subjects, mode, subjectId, resolvedLessonId, resolvedSkillId, weakKey]);
+
+  const poolHasDifficulty = useMemo(
+    () => hasDifficultyMetadata(basePreview.questions),
+    [basePreview.questions]
+  );
+
+  const levelCounts = useMemo(() => {
+    const counts = { easy: 0, medium: 0, hard: 0 };
+    for (const q of basePreview.questions) {
+      if (q.difficulty === 'easy') counts.easy += 1;
+      else if (q.difficulty === 'medium') counts.medium += 1;
+      else if (q.difficulty === 'hard') counts.hard += 1;
+    }
+    return counts;
+  }, [basePreview.questions]);
+
+  const effectiveDifficultyFilter: DifficultyFilter =
+    poolHasDifficulty ? difficultyFilter : 'all';
+
+  const previewGenerated = useMemo(() => {
+    void weakKey;
+    return selectQuizQuestions(subjects, progress, {
+      mode,
+      subjectId: mode === 'weak' ? undefined : subjectId,
+      lessonId: mode === 'lesson' ? resolvedLessonId : undefined,
+      skillId: mode === 'skill' ? resolvedSkillId : undefined,
+      order: questionOrder,
+      difficultyFilter: effectiveDifficultyFilter,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    subjects,
+    mode,
+    subjectId,
+    resolvedLessonId,
+    resolvedSkillId,
+    weakKey,
+    questionOrder,
+    effectiveDifficultyFilter,
+  ]);
 
   const [activeDeck, setActiveDeck] = useState<{
     subjectId: string;
@@ -97,6 +142,8 @@ export function AssessmentPage({
       subjectId: mode === 'weak' ? undefined : subjectId,
       lessonId: mode === 'lesson' ? resolvedLessonId : undefined,
       skillId: mode === 'skill' ? resolvedSkillId : undefined,
+      order: questionOrder,
+      difficultyFilter: effectiveDifficultyFilter,
     });
     setActiveDeck(fresh);
     setSessionActive(true);
@@ -171,7 +218,10 @@ export function AssessmentPage({
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => setMode(item.id)}
+                    onClick={() => {
+                      setMode(item.id);
+                      setDifficultyFilter('all');
+                    }}
                     className={`px-4 py-3 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                       mode === item.id
                         ? 'btn-primary-tech'
@@ -198,6 +248,7 @@ export function AssessmentPage({
                       setSubjectId(e.target.value);
                       setLessonId('');
                       setSkillId('');
+                      setDifficultyFilter('all');
                     }}
                     className="ltr-isolate w-full px-3.5 py-2.5 rounded-xl border border-white/[0.1] bg-[#070B14] text-sm text-[#F8FAFC] focus:border-[#06B6D4] focus:outline-none text-left"
                   >
@@ -272,10 +323,100 @@ export function AssessmentPage({
               </div>
             )}
 
+            {poolHasDifficulty && (
+              <div className="space-y-4 pt-2 border-t border-white/[0.06]">
+                <div className="space-y-2">
+                  <span className="block text-xs font-medium text-[#94A3B8]">
+                    {t.quiz.orderLabel}
+                  </span>
+                  <div className="inline-flex flex-wrap gap-2">
+                    {(
+                      [
+                        { id: 'random', label: t.quiz.orderRandom },
+                        { id: 'leveled', label: t.quiz.orderLeveled },
+                      ] as const
+                    ).map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        aria-pressed={questionOrder === opt.id}
+                        onClick={() => setQuestionOrder(opt.id)}
+                        className={`active:scale-[0.97] px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                          questionOrder === opt.id
+                            ? 'btn-primary-tech'
+                            : 'border-white/[0.08] bg-[#070B14]/75 text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.18]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <span className="block text-xs font-medium text-[#94A3B8]">
+                    {t.quiz.levelFilterLabel}
+                  </span>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {(
+                      [
+                        {
+                          id: 'all' as const,
+                          label: t.quiz.difficultyAll,
+                          count: basePreview.questions.length,
+                          activeClass: 'border-[#06B6D4]/50 bg-[#06B6D4]/15 text-[#67E8F9]',
+                        },
+                        {
+                          id: 'easy' as const,
+                          label: `🌱 ${t.quiz.difficultyEasy}`,
+                          count: levelCounts.easy,
+                          activeClass: 'bg-emerald-500/20 border-emerald-500/45 text-emerald-200',
+                        },
+                        {
+                          id: 'medium' as const,
+                          label: `⚡ ${t.quiz.difficultyMedium}`,
+                          count: levelCounts.medium,
+                          activeClass: 'bg-amber-500/20 border-amber-500/45 text-amber-200',
+                        },
+                        {
+                          id: 'hard' as const,
+                          label: `🔥 ${t.quiz.difficultyHard}`,
+                          count: levelCounts.hard,
+                          activeClass: 'bg-rose-500/20 border-rose-500/45 text-rose-200',
+                        },
+                      ]
+                    ).map((chip) => {
+                      const active = effectiveDifficultyFilter === chip.id;
+                      const empty = chip.id !== 'all' && chip.count === 0;
+                      return (
+                        <button
+                          key={chip.id}
+                          type="button"
+                          disabled={empty}
+                          aria-pressed={active}
+                          onClick={() => setDifficultyFilter(chip.id)}
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition-all tabular-nums ${
+                            active
+                              ? chip.activeClass
+                              : 'border-white/[0.08] bg-[#070B14]/75 text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.2]'
+                          } ${empty ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer active:scale-[0.97]'}`}
+                        >
+                          <span>{chip.label}</span>
+                          <span className="font-mono opacity-80">{chip.count}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            )}
+
             <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/[0.08]">
               <p className="text-xs text-[#94A3B8] tabular-nums">
                 {t.common.questionsCount(previewGenerated.questions.length)} ·{' '}
-                {t.exam.shuffleLabel}
+                {poolHasDifficulty && questionOrder === 'leveled'
+                  ? t.quiz.orderLeveled
+                  : t.exam.shuffleLabel}
               </p>
               <button
                 type="button"
@@ -359,6 +500,7 @@ export function AssessmentPage({
             subjectId={(activeDeck ?? previewGenerated).subjectId || subjectId}
             mode={mode}
             label={sessionLabel}
+            order={questionOrder}
             progress={progress}
             onUpdateProgress={onUpdateProgress}
             onRecordVaultAnswer={onRecordVaultAnswer}

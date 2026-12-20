@@ -16,18 +16,24 @@ import {
 import { getAllSubjects, getSkillById } from '../data/registry';
 import {
   appendQuizSession,
+  filterQuestionsByDifficulty,
   gradeQuestionAnswer,
+  hasDifficultyMetadata,
+  orderQuizQuestions,
   recordSkillAnswer,
-  shuffleQuizQuestions,
   summarizeSessionBySkill,
+  type DifficultyFilter,
+  type QuestionOrder,
   type ShuffledQuestion,
 } from '../engine/assessmentEngine';
 import type { Question } from '../types/curriculum';
 import type { QuizAnswerRecord, StudentProgress } from '../types/progress';
+import { DifficultyBadge } from '../components/DifficultyBadge';
 import { QuizRunner } from '../components/QuizRunner';
 import { ReportIssueButton } from '../components/ReportIssueButton';
 import { handleCardSpotlight } from '../utils/spotlight';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useMascot } from '../context/MascotContext';
 import type { RouteView } from '../engine/router';
 
 interface ExamPageProps {
@@ -86,6 +92,7 @@ export function ExamPage({
   onCelebrate,
 }: ExamPageProps) {
   const { lang, isRTL, t } = useLanguage();
+  const { acquireSession, resetMascot } = useMascot();
   const subjects = getAllSubjects();
   const activeSubjects = useMemo(
     () => subjects.filter((s) => s.questionBank.length > 0),
@@ -100,6 +107,8 @@ export function ExamPage({
   );
   const [countChoice, setCountChoice] = useState<CountChoice>(10);
   const [timerChoice, setTimerChoice] = useState<TimerChoice>(15);
+  const [questionOrder, setQuestionOrder] = useState<QuestionOrder>('random');
+  const [difficultyFilter, setDifficultyFilter] = useState<DifficultyFilter>('all');
 
   // Live exam state
   const [deck, setDeck] = useState<ShuffledQuestion[]>([]);
@@ -124,13 +133,56 @@ export function ExamPage({
     latestProgressRef.current = progress;
   }, [progress]);
 
-  const pool = useMemo(() => {
+  // Keep mascot peacefully sleeping during live exam and reset cleanly on entry/exit
+  useEffect(() => {
+    if (phase !== 'live') {
+      resetMascot();
+      return;
+    }
+    resetMascot();
+    const release = acquireSession();
+    return () => {
+      release();
+      resetMascot();
+    };
+  }, [phase, acquireSession, resetMascot]);
+
+  const rawPool = useMemo(() => {
     const selected =
       subjectChoice === 'all'
         ? activeSubjects
         : activeSubjects.filter((s) => s.id === subjectChoice);
     return selected.flatMap((s) => s.questionBank.map((q) => ({ subjectId: s.id, question: q })));
   }, [activeSubjects, subjectChoice]);
+
+  const poolHasDifficulty = useMemo(
+    () => hasDifficultyMetadata(rawPool.map((p) => p.question)),
+    [rawPool]
+  );
+
+  const levelCounts = useMemo(() => {
+    const counts = { easy: 0, medium: 0, hard: 0 };
+    for (const item of rawPool) {
+      if (item.question.difficulty === 'easy') counts.easy += 1;
+      else if (item.question.difficulty === 'medium') counts.medium += 1;
+      else if (item.question.difficulty === 'hard') counts.hard += 1;
+    }
+    return counts;
+  }, [rawPool]);
+
+  const effectiveDifficultyFilter: DifficultyFilter =
+    poolHasDifficulty ? difficultyFilter : 'all';
+
+  const pool = useMemo(() => {
+    if (effectiveDifficultyFilter === 'all') return rawPool;
+    const allowedIds = new Set(
+      filterQuestionsByDifficulty(
+        rawPool.map((p) => p.question),
+        effectiveDifficultyFilter
+      ).map((q) => q.id)
+    );
+    return rawPool.filter((p) => allowedIds.has(p.question.id));
+  }, [rawPool, effectiveDifficultyFilter]);
 
   const effectiveCount =
     countChoice === 'all' ? pool.length : Math.min(countChoice, pool.length);
@@ -261,7 +313,10 @@ export function ExamPage({
     if (pool.length === 0) return;
     const subMap: Record<string, string> = {};
     for (const item of pool) subMap[item.question.id] = item.subjectId;
-    const shuffled = shuffleQuizQuestions(pool.map((p) => p.question)).slice(0, effectiveCount);
+    const shuffled = orderQuizQuestions(
+      pool.map((p) => p.question),
+      questionOrder
+    ).slice(0, effectiveCount);
 
     committedRef.current = false;
     setDeck(shuffled);
@@ -275,6 +330,7 @@ export function ExamPage({
     setExamStartedAt(Date.now());
     setRemainingSeconds(timerChoice > 0 ? timerChoice * 60 : 0);
     setElapsedSeconds(0);
+    resetMascot();
     setPhase('live');
   };
 
@@ -320,7 +376,10 @@ export function ExamPage({
               id="exam-subject"
               dir={isRTL ? 'rtl' : 'ltr'}
               value={subjectChoice}
-              onChange={(e) => setSubjectChoice(e.target.value)}
+              onChange={(e) => {
+                setSubjectChoice(e.target.value);
+                setDifficultyFilter('all');
+              }}
               className={`w-full sm:max-w-md px-3.5 py-2.5 rounded-xl border border-white/[0.1] bg-[#070B14] text-sm text-[#F8FAFC] focus:border-[#06B6D4] focus:outline-none ${
                 isRTL ? 'text-right' : 'text-left'
               }`}
@@ -405,6 +464,92 @@ export function ExamPage({
               ))}
             </div>
           </div>
+
+          {poolHasDifficulty && (
+            <div className="space-y-4 pt-2 border-t border-white/[0.06]">
+              <div className="space-y-2">
+                <p className="text-sm font-semibold text-[#F8FAFC]">4. {t.quiz.orderLabel}</p>
+                <div className="flex flex-wrap gap-2">
+                  {(
+                    [
+                      { id: 'random', label: t.quiz.orderRandom },
+                      { id: 'leveled', label: t.quiz.orderLeveled },
+                    ] as const
+                  ).map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      aria-pressed={questionOrder === opt.id}
+                      onClick={() => setQuestionOrder(opt.id)}
+                      className={`active:scale-[0.97] px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                        questionOrder === opt.id
+                          ? 'btn-primary-tech'
+                          : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.18]'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <span className="block text-xs font-medium text-[#94A3B8]">
+                  {t.quiz.levelFilterLabel}
+                </span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {(
+                    [
+                      {
+                        id: 'all' as const,
+                        label: t.quiz.difficultyAll,
+                        count: rawPool.length,
+                        activeClass: 'border-[#06B6D4]/50 bg-[#06B6D4]/15 text-[#67E8F9]',
+                      },
+                      {
+                        id: 'easy' as const,
+                        label: `🌱 ${t.quiz.difficultyEasy}`,
+                        count: levelCounts.easy,
+                        activeClass: 'bg-emerald-500/20 border-emerald-500/45 text-emerald-200',
+                      },
+                      {
+                        id: 'medium' as const,
+                        label: `⚡ ${t.quiz.difficultyMedium}`,
+                        count: levelCounts.medium,
+                        activeClass: 'bg-amber-500/20 border-amber-500/45 text-amber-200',
+                      },
+                      {
+                        id: 'hard' as const,
+                        label: `🔥 ${t.quiz.difficultyHard}`,
+                        count: levelCounts.hard,
+                        activeClass: 'bg-rose-500/20 border-rose-500/45 text-rose-200',
+                      },
+                    ]
+                  ).map((chip) => {
+                    const active = effectiveDifficultyFilter === chip.id;
+                    const empty = chip.id !== 'all' && chip.count === 0;
+                    return (
+                      <button
+                        key={chip.id}
+                        type="button"
+                        disabled={empty}
+                        aria-pressed={active}
+                        onClick={() => setDifficultyFilter(chip.id)}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition-all tabular-nums ${
+                          active
+                            ? chip.activeClass
+                            : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC] hover:border-white/[0.2]'
+                        } ${empty ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer active:scale-[0.97]'}`}
+                      >
+                        <span>{chip.label}</span>
+                        <span className="font-mono opacity-80">{chip.count}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-white/[0.08]">
             <p className="text-xs text-[#94A3B8] tabular-nums">
@@ -587,10 +732,13 @@ export function ExamPage({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* Active Question Card */}
           <div className="lg:col-span-8 surface-card rounded-2xl p-5 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-xs font-semibold text-[#22D3EE] tabular-nums">
-                {t.quiz.questionOf(currentIdx + 1, deck.length)}
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold text-[#22D3EE] tabular-nums">
+                  {t.quiz.questionOf(currentIdx + 1, deck.length)}
+                </span>
+                <DifficultyBadge difficulty={currentQ.difficulty} />
+              </div>
               <button
                 type="button"
                 onClick={() =>
@@ -1040,7 +1188,7 @@ export function ExamPage({
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       {record?.isCorrect ? (
                         <CheckCircle2 className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
                       ) : (
@@ -1049,6 +1197,7 @@ export function ExamPage({
                       <span className="ltr-isolate font-mono font-semibold text-[#F8FAFC]">
                         Q{index + 1}
                       </span>
+                      <DifficultyBadge difficulty={question.difficulty} />
                       <span dir="ltr" className="ltr-isolate text-[#94A3B8]">
                         {info?.skill.name ?? question.skillId}
                       </span>

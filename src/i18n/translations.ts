@@ -217,6 +217,11 @@ export interface Translations {
     difficultyEasy: string;
     difficultyMedium: string;
     difficultyHard: string;
+    difficultyAll: string;
+    levelFilterLabel: string;
+    orderLabel: string;
+    orderRandom: string;
+    orderLeveled: string;
     remediationTriggered: string;
     answerRequiredHint: string;
   };
@@ -772,6 +777,11 @@ export const translations: Record<UILang, Translations> = {
       difficultyEasy: 'سهل',
       difficultyMedium: 'متوسط',
       difficultyHard: 'صعب',
+      difficultyAll: 'الكل',
+      levelFilterLabel: 'المستوى',
+      orderLabel: 'ترتيب الأسئلة',
+      orderRandom: 'عشوائي',
+      orderLeveled: 'متدرّج (سهل ← صعب)',
       remediationTriggered: 'أخطأت مرتين في المهارة دي — جهّزنالك مراجعة سريعة!',
       answerRequiredHint: 'اختار أو اكتب إجابة الأول قبل التحقق.',
     },
@@ -1332,6 +1342,11 @@ export const translations: Record<UILang, Translations> = {
       difficultyEasy: 'Easy',
       difficultyMedium: 'Medium',
       difficultyHard: 'Hard',
+      difficultyAll: 'All',
+      levelFilterLabel: 'Difficulty',
+      orderLabel: 'Question Order',
+      orderRandom: 'Random',
+      orderLeveled: 'Leveled (Easy → Hard)',
       remediationTriggered: 'Missed twice in this skill — quick review unlocked!',
       answerRequiredHint: 'Select or enter an answer first.',
     },

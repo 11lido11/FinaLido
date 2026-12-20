@@ -13,6 +13,7 @@ import { getAllSubjects, getQuestionById } from '../data/registry';
 import type { MistakeVaultMap } from '../engine/mistakeVault';
 import type { Question } from '../types/curriculum';
 import type { StudentProgress } from '../types/progress';
+import { DifficultyBadge } from '../components/DifficultyBadge';
 import { QuizRunner } from '../components/QuizRunner';
 import { ReportIssueButton } from '../components/ReportIssueButton';
 import { handleCardSpotlight } from '../utils/spotlight';
@@ -370,6 +371,7 @@ export function MistakeVaultPage({
                       >
                         {skillName}
                       </span>
+                      <DifficultyBadge difficulty={question.difficulty} />
                     </div>
                     <div className="flex items-center gap-2 text-[11px] tabular-nums">
                       <span className="text-[#F87171]">{t.mistakes.wrongTimes(entry.wrongCount)}</span>

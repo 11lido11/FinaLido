@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import {
   fisherYatesShuffle,
   shuffleQuizQuestions,
+  hasDifficultyMetadata,
+  filterQuestionsByDifficulty,
+  orderQuizQuestions,
   gradeQuestionAnswer,
   recordSkillAnswer,
   markSkillRemediationReviewed,
@@ -261,3 +264,33 @@ test('storage round-trip, export/import validation, and streak calculation', () 
   const streak = calculateStreak(loaded.studyDates, new Date(2026, 11, 19));
   assert.equal(streak, 3);
 });
+
+test('difficulty helpers detect metadata, filter levels, and order easy -> medium -> hard -> unspecified', () => {
+  const plain: Question[] = [
+    { id: 'u1', skillId: 'k1', type: 'tf', prompt: 'U1', correctAnswer: 'true', explanation: 'E' },
+  ];
+  assert.equal(hasDifficultyMetadata(plain), false);
+
+  const mixed: Question[] = [
+    { id: 'h1', skillId: 'k1', type: 'tf', prompt: 'H1', correctAnswer: 'true', explanation: 'E', difficulty: 'hard' },
+    { id: 'u1', skillId: 'k1', type: 'tf', prompt: 'U1', correctAnswer: 'true', explanation: 'E' },
+    { id: 'm1', skillId: 'k1', type: 'tf', prompt: 'M1', correctAnswer: 'true', explanation: 'E', difficulty: 'medium' },
+    { id: 'e1', skillId: 'k1', type: 'tf', prompt: 'E1', correctAnswer: 'true', explanation: 'E', difficulty: 'easy' },
+    { id: 'e2', skillId: 'k1', type: 'tf', prompt: 'E2', correctAnswer: 'true', explanation: 'E', difficulty: 'easy' },
+    { id: 'h2', skillId: 'k1', type: 'tf', prompt: 'H2', correctAnswer: 'true', explanation: 'E', difficulty: 'hard' },
+  ];
+  assert.equal(hasDifficultyMetadata(mixed), true);
+  assert.equal(filterQuestionsByDifficulty(mixed, 'all').length, 6);
+  assert.equal(filterQuestionsByDifficulty(mixed, 'easy').length, 2);
+  assert.equal(filterQuestionsByDifficulty(mixed, 'medium').length, 1);
+  assert.equal(filterQuestionsByDifficulty(mixed, 'hard').length, 2);
+
+  const ordered = orderQuizQuestions(mixed, 'leveled', createDeterministicRng(7));
+  assert.deepEqual(
+    ordered.map((q) => q.difficulty ?? 'none'),
+    ['easy', 'easy', 'medium', 'hard', 'hard', 'none']
+  );
+  // Original array order untouched
+  assert.equal(mixed[0].id, 'h1');
+});
+
