@@ -120,7 +120,11 @@ export function BlockRenderer({
                 key={key}
                 dir={effectiveDir}
                 className={`text-[15px] leading-[1.85] text-[#E2E8F0] ${
-                  effectiveDir === 'rtl' ? 'text-right font-arabic' : effectiveDir === 'ltr' ? 'text-left' : 'text-start'
+                  effectiveDir === 'rtl'
+                    ? 'text-right font-arabic'
+                    : effectiveDir === 'ltr'
+                    ? 'text-left'
+                    : 'text-start'
                 }`}
               >
                 {block.text ? <MathText text={block.text} /> : null}
@@ -165,7 +169,10 @@ export function BlockRenderer({
                 className="ltr-isolate rounded-xl border border-[#3B82F6]/25 bg-gradient-to-br from-[#0B1120] to-[#162032] px-5 py-4 space-y-1.5 shadow-inner"
               >
                 {block.label && (
-                  <p dir="auto" className="text-[11px] font-medium uppercase tracking-wider text-[#60A5FA]">
+                  <p
+                    dir="auto"
+                    className="text-[11px] font-medium uppercase tracking-wider text-[#60A5FA]"
+                  >
                     <MathText text={block.label} />
                   </p>
                 )}
@@ -229,7 +236,7 @@ export function BlockRenderer({
                 </div>
               </div>
             );
-          
+          }
 
           case 'callout': {
             const styles = {
@@ -254,7 +261,6 @@ export function BlockRenderer({
                 titleColor: 'text-[#EF4444]',
               },
             }[block.variant];
-          }
 
             return (
               <div
@@ -309,6 +315,7 @@ export function BlockRenderer({
                 </div>
               </div>
             );
+
           default:
             return null;
         }
