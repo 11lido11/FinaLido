@@ -1,0 +1,3329 @@
+{
+  "id": "computer-programming-1",
+  "title": "Computer Programming 1 — Java",
+  "titleAr": "البرمجة 1 — لغة Java",
+  "code": "SIM-PROG-1",
+  "description": "Core Java fundamentals from JVM compilation and operators to control flow, loops, and multi-dimensional arrays.",
+  "descriptionAr": "أساسيات لغة Java من بداية الـ JVM وأنواع البيانات حتى الشروط والحلقات والمصفوفات ثنائية البُعد.",
+  "status": "active",
+  "accentColor": "#2563EB",
+  "skills": [
+    {
+      "id": "java_basics_jvm",
+      "name": "Java Basics & JVM",
+      "nameAr": "أساسيات Java وبيئة JVM",
+      "description": "Source code compilation (.java -> .class bytecode) and JVM execution flow.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "الـ compiler (javac) بيحوّل الكود بتاعك من .java لملف bytecode امتداده .class. بعد كده الـ JVM بتشغّل الـ bytecode على أي نظام تشغيل (Write Once, Run Anywhere)."
+        },
+        {
+          "type": "formula",
+          "dir": "ltr",
+          "label": "Compilation & Run Pipeline",
+          "expression": "Main.java  --javac-->  Main.class (Bytecode)  --JVM (java)-->  Output"
+        }
+      ]
+    },
+    {
+      "id": "types_operators_precedence",
+      "name": "Types, Operators & Precedence",
+      "nameAr": "أنواع البيانات وأولويات العمليات",
+      "description": "Primitive types, integer division, modulo, and operator precedence rules.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "لما تقسم عدد صحيح int على int تاني، النتيجة بتكون int وبنشيل الكسر (Truncation مش Rounding). يعني 7 / 2 بتساوي 3 مش 3.5. ولو عايز الباقي استخدم %."
+        },
+        {
+          "type": "code",
+          "dir": "ltr",
+          "language": "java",
+          "title": "Integer Division vs Floating Division",
+          "code": "System.out.println(7 / 2);     // 3\nSystem.out.println(7 % 2);     // 1\nSystem.out.println(7.0 / 2);   // 3.5"
+        }
+      ]
+    },
+    {
+      "id": "casting_incdec_ascii",
+      "name": "Casting, ++/-- & ASCII",
+      "nameAr": "التحويل القسري والزيادة والنقصان و ASCII",
+      "description": "Explicit vs implicit casting, pre/post increment, and char-to-ASCII numeric values.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "الفرق الأساسي بين ++x و x++: في ++x (pre-increment) الزيادة بتحصل الأول وبعدين نستخدم القيمة الجديدة. أما x++ (post-increment) بنستخدم القيمة القديمة الأول وبعدين نزوّد."
+        },
+        {
+          "type": "bullets",
+          "dir": "ltr",
+          "items": [
+            "'A' = 65, 'Z' = 90",
+            "'a' = 97, 'z' = 122",
+            "'0' = 48, '9' = 57",
+            "(int) 3.9 evaluates to 3 (truncates decimal part)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scanner_math",
+      "name": "Scanner & Math Class",
+      "nameAr": "الإدخال بـ Scanner ودوال Math",
+      "description": "Reading console input safely with Scanner and using Math.pow, Math.sqrt, and rounding.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "بعد استدعاء nextInt() أو nextDouble() بيتبقى حرف سطر جديد (\\n) في الـ buffer، فلو ناديت nextLine() بعدها مباشرة هتقرا سطر فاضي. الحل إنك تعمل input.nextLine() زيادة عشان تمسح السطر الفاضي."
+        }
+      ]
+    },
+    {
+      "id": "relational_logical",
+      "name": "Relational & Logical Ops",
+      "nameAr": "العمليات المنطقية والمقارنات",
+      "description": "Boolean expressions with ==, !=, &&, ||, ! and short-circuit evaluation.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "في && (AND) لو الطرف الشمال false، الجافا مش بتحسب الطرف اليمين أصلاً (Short-circuit). وفي || (OR) لو الطرف الشمال true، برضه بتتجاهل اليمين."
+        }
+      ]
+    },
+    {
+      "id": "conditionals_switch",
+      "name": "Conditionals & Switch",
+      "nameAr": "الجمل الشرطية و Switch",
+      "description": "if / else-if ladders, nested conditions, ternary operator, and switch fall-through.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "في جملة switch متنساش break؛ لو نسيتها التنفيذ بيكمل على الـ cases اللي تحتها لحد ما يقابل break أو يخلص الـ switch (ودي اسمها fall-through)."
+        }
+      ]
+    },
+    {
+      "id": "loops_control",
+      "name": "Loops & Control Flow",
+      "nameAr": "الحلقات التكرارية والتحكم فيها",
+      "description": "for, while, do-while loops, break/continue, and loop tracing.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "كلمة break بتخرجك برا الحلقة كلها، بينما continue بتوقف الدورة الحالية بس وتنقل للدورة اللي بعدها."
+        }
+      ]
+    },
+    {
+      "id": "arrays_1d",
+      "name": "1D Arrays",
+      "nameAr": "المصفوفات أحادية البُعد",
+      "description": "Declaration, 0-based indexing, .length property, and array traversal.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "الـ index في المصفوفات دايماً يبدأ من 0 وينتهي عند length - 1. لو حاولت توصل للعنصر رقم arr.length هيطلعلك ArrayIndexOutOfBoundsException."
+        }
+      ]
+    },
+    {
+      "id": "arrays_2d",
+      "name": "2D Arrays",
+      "nameAr": "المصفوفات ثنائية البُعد",
+      "description": "Row/column indexing, matrix.length vs matrix[r].length, and nested loop traversal.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "في المصفوفة الثنائية arr[row][col]: التعبير arr.length بيدّيك عدد الصفوف (rows)، والتعبير arr[i].length بيدّيك عدد الأعمدة في الصف رقم i."
+        }
+      ]
+    },
+    {
+      "id": "computer_basics",
+      "name": "Computer Basics & Translation",
+      "nameAr": "أساسيات الكمبيوتر والترجمة",
+      "description": "CPU, memory, storage, machine/assembly/high-level languages, compiler vs interpreter.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "الكمبيوتر بينفّذ تعليمات البرنامج: الـ CPU بيجيب التعليمات من الـ memory وينفذها. الـ main memory volatile يعني بتتمسح لما الكهربا تقطع، أما الـ storage (زي disk وUSB) بيحفظ البيانات بشكل دائم."
+        },
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "الكود بلغة high-level (source code) لازم يتترجم لـ machine code. الـ compiler بيترجم الملف كله قبل التشغيل، والـ interpreter بيترجم ويشغّل سطر سطر."
+        }
+      ]
+    },
+    {
+      "id": "java_program_structure",
+      "name": "Java Program Structure & Output",
+      "nameAr": "هيكل برنامج Java والطباعة",
+      "description": "class, main method, statements, println vs print, identifiers, comments, javac/java workflow.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "أي برنامج Java قابل للتشغيل = class فيه method اسمها main فيها الـ statements. كل statement بينتهي بـ ; ومحتوى الـ class والـ method بين { }. وJava حساسة لحالة الحروف (case sensitive)."
+        },
+        {
+          "type": "code",
+          "dir": "ltr",
+          "language": "java",
+          "title": "Basic structure",
+          "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello\");\n    }\n}"
+        }
+      ]
+    },
+    {
+      "id": "java_errors_strings",
+      "name": "Errors, Strings & Escape Sequences",
+      "nameAr": "الأخطاء والـ Strings والـ Escape Sequences",
+      "description": "Syntax/runtime/logic errors, string literals, \\n \\t \\\" \\\\ escape sequences.",
+      "simplifiedExplanation": [
+        {
+          "type": "paragraph",
+          "dir": "rtl",
+          "text": "Syntax error بيكتشفها الـ compiler قبل التشغيل، Runtime error بتوقّف البرنامج أثناء التشغيل (زي 1/0)، وLogic error البرنامج بيشتغل لكن بيدّي نتيجة غلط."
+        },
+        {
+          "type": "bullets",
+          "dir": "ltr",
+          "items": [
+            "\\n = سطر جديد",
+            "\\t = tab",
+            "\\\" = علامة تنصيص",
+            "\\\\ = backslash واحدة"
+          ]
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "java-starter-module",
+      "title": "Starter Module — Core Expressions",
+      "titleAr": "الوحدة التمهيدية — التعبيرات الأساسية",
+      "order": 1,
+      "description": "Compact starter demo verifying bilingual blocks, code highlighting, formulas, and the smart trigger engine. Ready to be replaced with full lecture JSON files.",
+      "lessons": [
+        {
+          "id": "java-starter-demo",
+          "moduleId": "java-starter-module",
+          "title": "Demo: Types, Division & Pre/Post Increment",
+          "titleAr": "درس تجريبي: القسمة الصحيحة والزيادة القبلية والبعدية",
+          "order": 1,
+          "estimatedMinutes": 5,
+          "type": "lecture",
+          "isStarterDemo": true,
+          "skillIds": [
+            "types_operators_precedence",
+            "casting_incdec_ascii",
+            "java_basics_jvm"
+          ],
+          "tags": [
+            "starter",
+            "operators",
+            "casting",
+            "jvm"
+          ],
+          "blocks": [
+            {
+              "type": "callout",
+              "variant": "info",
+              "dir": "ltr",
+              "title": "Starter Demo Content",
+              "text": "This concise lesson verifies FINALIDO's block renderer, RTL/LTR mixing, and 2-wrong remediation trigger. Replace this JSON file anytime to publish the complete SIM Java syllabus."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "1. القسمة الصحيحة مقابل العشرية (Integer Division)"
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "في لغة Java، نوع ناتج القسمة يعتمد على نوع الـ operands. لو الاتنين int، الجافا بتتجاهل الجزء العشري فوراً (Truncation) مش بتقرّب الناتج."
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "DivisionDemo.java",
+              "code": "int a = 9;\nint b = 4;\nSystem.out.println(a / b);           // 2\nSystem.out.println((double) a / b);  // 2.25\nSystem.out.println(a % b);           // 1"
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "2. الفرق بين ++x و x++ ورموز ASCII"
+            },
+            {
+              "type": "comparison",
+              "title": "Pre-Increment vs Post-Increment",
+              "dir": "ltr",
+              "columns": [
+                {
+                  "title": "++x (Pre-increment)",
+                  "items": [
+                    "Increments x first",
+                    "Evaluates to the NEW value",
+                    "int x = 5; int y = ++x; -> x=6, y=6"
+                  ]
+                },
+                {
+                  "title": "x++ (Post-increment)",
+                  "items": [
+                    "Evaluates to the OLD value first",
+                    "Increments x afterward",
+                    "int x = 5; int y = x++; -> x=6, y=5"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "dir": "ltr",
+              "caption": "Essential ASCII Ranges Used in Java Exams",
+              "headers": [
+                "Character",
+                "ASCII Decimal",
+                "Note"
+              ],
+              "rows": [
+                [
+                  "'0' .. '9'",
+                  "48 .. 57",
+                  "Subtract '0' to convert digit char to int"
+                ],
+                [
+                  "'A' .. 'Z'",
+                  "65 .. 90",
+                  "Uppercase letters"
+                ],
+                [
+                  "'a' .. 'z'",
+                  "97 .. 122",
+                  "Lowercase = Uppercase + 32"
+                ]
+              ]
+            }
+          ],
+          "formulas": [
+            {
+              "id": "java-f1",
+              "title": "Digit Character to Integer",
+              "titleAr": "تحويل حرف رقمي إلى عدد صحيح",
+              "expression": "int digit = ch - '0';",
+              "variables": "ch in ['0'..'9']",
+              "note": "Example: '7' - '0' = 55 - 48 = 7.",
+              "skillId": "casting_incdec_ascii"
+            },
+            {
+              "id": "java-f2",
+              "title": "Uppercase to Lowercase",
+              "titleAr": "تحويل حرف كبير إلى صغير",
+              "expression": "char lower = (char) (upper + 32);",
+              "variables": "upper in ['A'..'Z']",
+              "note": "Explicit (char) cast is required because upper + 32 promotes to int.",
+              "skillId": "casting_incdec_ascii"
+            }
+          ],
+          "errata": [
+            {
+              "id": "java-e1",
+              "sourceRef": "Starter Demo Note — Precedence Trap",
+              "written": "System.out.println(\"Sum: \" + 5 + 3); -> Sum: 8",
+              "correct": "System.out.println(\"Sum: \" + 5 + 3); -> Sum: 53",
+              "note": "Evaluation goes left-to-right; once a String is involved, + becomes concatenation. Wrap (5 + 3) in parentheses to get Sum: 8."
+            }
+          ],
+          "workedExamples": [
+            {
+              "id": "java-ex1",
+              "title": "Trace Pre/Post Increment Expression",
+              "prompt": "Given `int x = 3;`, what is the value of `int r = x++ + ++x;` and the final value of `x`?",
+              "skillId": "casting_incdec_ascii",
+              "steps": [
+                {
+                  "type": "paragraph",
+                  "dir": "rtl",
+                  "text": "نمشي من الشمال لليمين خطوة بخطوة:"
+                },
+                {
+                  "type": "bullets",
+                  "dir": "ltr",
+                  "ordered": true,
+                  "items": [
+                    "First operand x++ returns 3, then x becomes 4.",
+                    "Second operand ++x increments x from 4 to 5, then returns 5.",
+                    "Add the two evaluated values: r = 3 + 5 = 8."
+                  ]
+                }
+              ],
+              "finalAnswer": "r = 8, x = 5"
+            }
+          ],
+          "questionIds": [
+            "jq1",
+            "jq2",
+            "jq3",
+            "jq4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java-lectures-module",
+      "title": "Lectures — Core Java (Lectures 1, 2, 4, 5, 8-9)",
+      "titleAr": "المحاضرات — أساسيات Java (محاضرات 1 و2 و4 و5 و8-9)",
+      "order": 2,
+      "description": "Lecture-by-lecture study summaries. Lectures 3, 6-7 and 10 will be added in a later step.",
+      "lessons": [
+        {
+          "id": "cp-lec1-intro",
+          "moduleId": "java-lectures-module",
+          "title": "Lecture 1 — Computers, Programs & Java",
+          "titleAr": "المحاضرة 1 — الكمبيوتر والبرامج ولغة Java",
+          "order": 1,
+          "estimatedMinutes": 12,
+          "type": "lecture",
+          "skillIds": [
+            "computer_basics",
+            "java_basics_jvm"
+          ],
+          "tags": [
+            "lecture-1",
+            "cpu",
+            "memory",
+            "compiler",
+            "jvm"
+          ],
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "1. مكونات الكمبيوتر (Computer Components)"
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "الكمبيوتر بيعالج البيانات وبينفّذ التعليمات اللي في البرامج. مكوناته الأساسية:"
+            },
+            {
+              "type": "table",
+              "dir": "ltr",
+              "caption": "Main components",
+              "headers": [
+                "Component",
+                "Role"
+              ],
+              "rows": [
+                [
+                  "CPU",
+                  "The brain: fetches instructions from memory and executes them (speed measured in MHz in the lecture)"
+                ],
+                [
+                  "Memory",
+                  "Stores data and program instructions; ordered sequence of bytes, each byte = 8 bits"
+                ],
+                [
+                  "Storage",
+                  "Disk, CD, tape, USB: keeps programs/data permanently"
+                ],
+                [
+                  "Monitor",
+                  "Output device; quality depends on resolution and dot pitch"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "warning",
+              "dir": "rtl",
+              "title": "Volatile memory",
+              "text": "الـ main memory volatile: كل اللي فيها بيضيع لما الكهربا تقطع. البرنامج وبياناته لازم يكونوا في الـ memory عشان يتنفذوا، وأي قيمة جديدة بتمسح القيمة القديمة."
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "كل الأرقام والحروف والـ strings بتتخزن كـ bits (0 و1) لأن الأجهزة الرقمية ليها حالتين ثابتتين. الـ encoding والـ decoding بيحصلوا أوتوماتيك."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "2. لغات البرمجة والترجمة"
+            },
+            {
+              "type": "bullets",
+              "dir": "rtl",
+              "items": [
+                "Machine language: تعليمات binary بيفهمها الكمبيوتر مباشرة",
+                "Assembly language: أسهل شوية، وبيترجمها الـ assembler لـ machine code",
+                "High-level language: قريبة من الإنجليزي وأسهل في التعلم (زي Java)"
+              ]
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "الكود المكتوب بلغة high-level اسمه source code ومينفعش الكمبيوتر ينفذه مباشرة، فلازم يتترجم لـ machine code بواسطة interpreter أو compiler."
+            },
+            {
+              "type": "comparison",
+              "dir": "ltr",
+              "title": "Interpreter vs Compiler",
+              "columns": [
+                {
+                  "title": "Interpreter",
+                  "items": [
+                    "Translates one statement at a time",
+                    "Executes it immediately"
+                  ]
+                },
+                {
+                  "title": "Compiler",
+                  "items": [
+                    "Translates the ENTIRE source code first",
+                    "Produces a machine-code file, then it runs"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "الـ Operating System (زي Windows وmacOS وLinux) بيدير نشاط الكمبيوتر، وبرامج التطبيقات بتعتمد عليه عشان تشتغل."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "3. ليه Java؟"
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "Java لغة general-purpose وInternet programming language، بتتعمل بيها تطبيقات desktop وweb-server وموبايل. من خصائصها: object-oriented (encapsulation, inheritance, polymorphism)، architecture-neutral، portable، robust، secure، multithreaded."
+            },
+            {
+              "type": "formula",
+              "dir": "ltr",
+              "label": "Write Once, Run Anywhere",
+              "expression": "source code --javac--> bytecode (.class) --JVM--> runs on any machine with a JVM",
+              "explanation": "الـ bytecode مستقل عن الجهاز، وأي جهاز عليه JVM يقدر يشغّله."
+            },
+            {
+              "type": "table",
+              "dir": "ltr",
+              "caption": "Java editions mentioned in the lecture",
+              "headers": [
+                "Edition",
+                "Used for"
+              ],
+              "rows": [
+                [
+                  "J2SE",
+                  "Standalone applications / applets (used in this course)"
+                ],
+                [
+                  "J2EE",
+                  "Server-side applications"
+                ],
+                [
+                  "J2ME",
+                  "Mobile devices"
+                ]
+              ]
+            }
+          ],
+          "questionIds": [
+            "cp1-l1-q01",
+            "cp1-l1-q02",
+            "cp1-l1-q03",
+            "cp1-l1-q04",
+            "cp1-l1-q05",
+            "cp1-l1-q06",
+            "cp1-l1-q07",
+            "cp1-l1-q08",
+            "jq6"
+          ]
+        },
+        {
+          "id": "cp-lec2-java-basics",
+          "moduleId": "java-lectures-module",
+          "title": "Lecture 2 — Java Program Basics, Output & Errors",
+          "titleAr": "المحاضرة 2 — أساسيات برنامج Java والطباعة والأخطاء",
+          "order": 2,
+          "estimatedMinutes": 18,
+          "type": "lecture",
+          "skillIds": [
+            "java_program_structure",
+            "java_errors_strings",
+            "java_basics_jvm"
+          ],
+          "tags": [
+            "lecture-2",
+            "main",
+            "println",
+            "escape",
+            "comments",
+            "errors"
+          ],
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "1. هيكل برنامج Java"
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "أي برنامج Java بيتكون من class فيه method اسمها main (نقطة البداية)، وفيها الـ statements. الـ package مجموعة classes. وJava case sensitive."
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "Main.java",
+              "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello World\");\n    }\n}"
+            },
+            {
+              "type": "bullets",
+              "dir": "rtl",
+              "items": [
+                "class: البرنامج نفسه",
+                "method: مجموعة statements ليها اسم",
+                "statement: أمر بيتنفذ وبينتهي بـ ;",
+                "Console: نافذة النص اللي بتظهر فيها المخرجات"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "2. الطباعة: println و print"
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "println بتطبع النص وبتنزل سطر جديد، أما print فبتطبع من غير سطر جديد. وprintln() فاضية بتطبع سطر فاضي."
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "print vs println",
+              "code": "System.out.println(\"Hello, World\");\nSystem.out.println(\"I am a student\");\n// Hello, World\n// I am a student\n\nSystem.out.print(\"Hello, World\");\nSystem.out.print(\"I am a student\");\n// Hello, WorldI am a student"
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "3. Compile & Run"
+            },
+            {
+              "type": "formula",
+              "dir": "ltr",
+              "label": "Workflow",
+              "expression": "javac Hello.java  ->  Hello.class (bytecode)  ->  java Hello",
+              "explanation": "الأول بتكتب الـ source code، بعدين javac بيترجمه لـ bytecode، وبعدين java بيشغّله."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "4. Identifiers وقواعد الكتابة"
+            },
+            {
+              "type": "bullets",
+              "dir": "rtl",
+              "items": [
+                "لازم يبدأ بحرف أو _ أو $",
+                "ممنوع المسافات والرموز الخاصة",
+                "ممنوع الكلمات المحجوزة (reserved) زي void, class, int",
+                "ممنوع يبدأ برقم",
+                "Legal: _myName, TheCure, ANSWER_IS_42, $bling$",
+                "Illegal: me+u, 49ers, side-swipe, Ph.D's"
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "5. أنواع الأخطاء (Programming Errors)"
+            },
+            {
+              "type": "table",
+              "dir": "ltr",
+              "caption": "Error types",
+              "headers": [
+                "Error",
+                "When / Who detects it",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "Syntax",
+                  "Detected by the compiler before running",
+                  "Missing closing quote or missing void"
+                ],
+                [
+                  "Runtime",
+                  "Program aborts while running",
+                  "System.out.println(1 / 0);"
+                ],
+                [
+                  "Logic",
+                  "Runs but gives wrong result",
+                  "(9 / 5) * 35 + 32 gives 67 not 95"
+                ]
+              ]
+            },
+            {
+              "type": "callout",
+              "variant": "warning",
+              "dir": "rtl",
+              "title": "Logic error trap",
+              "text": "(9 / 5) في Java = 1 (قسمة int)، فالناتج (9/5)*35+32 = 67 مش 95. الحل: 9.0 / 5."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "6. Strings و Escape Sequences"
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "الـ string سلسلة حروف بين علامتي تنصيص، ومينفعش تتقسم على أكتر من سطر ولا تحتوي \" عادية. للحاجات الخاصة بنستخدم escape sequences:"
+            },
+            {
+              "type": "table",
+              "dir": "ltr",
+              "caption": "Escape sequences",
+              "headers": [
+                "Sequence",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  "\\t",
+                  "tab"
+                ],
+                [
+                  "\\n",
+                  "new line"
+                ],
+                [
+                  "\\\"",
+                  "quotation mark"
+                ],
+                [
+                  "\\\\",
+                  "backslash"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "Escape example",
+              "code": "System.out.println(\"\\\\hello\\nhow\\tare \\\"you\\\"?\\\\\\\\\");\n// \\hello\n// how    are \"you\"?\\\\"
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "7. Comments"
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "الـ comments بتوضح الكود ومبتتنفذش. // لسطر واحد، و /* ... */ ممكن تمتد على كذا سطر. بنحطها في أول الملف وقبل الـ methods وعند الكود المعقد."
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "Comments",
+              "code": "// one-line comment\n/* multi-line\n   comment */"
+            }
+          ],
+          "questionIds": [
+            "cp1-l2-q01",
+            "cp1-l2-q02",
+            "cp1-l2-q03",
+            "cp1-l2-q04",
+            "cp1-l2-q05",
+            "cp1-l2-q06",
+            "cp1-l2-q07",
+            "cp1-l2-q08",
+            "cp1-l2-q09",
+            "cp1-l2-q10",
+            "cp1-l2-q11",
+            "cp1-l2-q12",
+            "cp1-l2-q13",
+            "cp1-l2-q14"
+          ]
+        },
+        {
+          "id": "cp-lec4-casting-incdec-char",
+          "moduleId": "java-lectures-module",
+          "title": "Lecture 4 — Increment, Assignment Shortcuts, Casting & char",
+          "titleAr": "المحاضرة 4 — الزيادة والنقصان والتحويل القسري و char",
+          "order": 4,
+          "estimatedMinutes": 20,
+          "type": "lecture",
+          "skillIds": [
+            "casting_incdec_ascii",
+            "types_operators_precedence"
+          ],
+          "tags": [
+            "lecture-4",
+            "increment",
+            "casting",
+            "char",
+            "ascii"
+          ],
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "1. Increment & Decrement (++ / --)"
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "++ و -- بيزودوا أو بيقللوا قيمة المتغير بواحد. x++ تساوي x = x + 1."
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "Pre vs Post",
+              "code": "int a = 10, b = 20;\nSystem.out.println(a++);  // 10 (use old value, then a becomes 11)\nSystem.out.println(++b);  // 21 (increment first, then use)\nSystem.out.println(a--);  // 11 (a becomes 10)\nSystem.out.println(--b);  // 20"
+            },
+            {
+              "type": "comparison",
+              "dir": "ltr",
+              "title": "Pre vs Post",
+              "columns": [
+                {
+                  "title": "++x (pre)",
+                  "items": [
+                    "Increments first",
+                    "Expression value = NEW value"
+                  ]
+                },
+                {
+                  "title": "x++ (post)",
+                  "items": [
+                    "Expression value = OLD value",
+                    "Increments after"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "2. Modify-and-assign"
+            },
+            {
+              "type": "table",
+              "dir": "ltr",
+              "caption": "Shortcuts",
+              "headers": [
+                "Shorthand",
+                "Equivalent"
+              ],
+              "rows": [
+                [
+                  "x += 3",
+                  "x = x + 3"
+                ],
+                [
+                  "x -= 3",
+                  "x = x - 3"
+                ],
+                [
+                  "x *= 2",
+                  "x = x * 2"
+                ],
+                [
+                  "x /= 2",
+                  "x = x / 2"
+                ],
+                [
+                  "x %= 18",
+                  "x = x % 18"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "Example",
+              "code": "int a = 10, b = 20;\na += 2;   // 12\nb %= 18;  // 2"
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "3. Type Casting"
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "الـ type cast تحويل من نوع لنوع بالصيغة (type) expression. بنستخدمه عشان نخلي القسمة دقيقة (int → double) أو نقص الكسر (double → int)."
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "Casting examples",
+              "code": "System.out.println((int) 4.8);              // 4\nSystem.out.println((double) 5);             // 5.0\nSystem.out.println((double) (7 / 4));       // 1.0\nSystem.out.println((double) 7 / (float) 4); // 1.75\nSystem.out.println(5 / 2);                  // 2\nSystem.out.println(5.0 / 2);                // 2.5\nSystem.out.println(5f / 2);                 // 2.5"
+            },
+            {
+              "type": "callout",
+              "variant": "warning",
+              "dir": "rtl",
+              "title": "Cast placement",
+              "text": "(double)(7/4) = 1.0 لأن القسمة int حصلت الأول. أما (double)7/4 فبتحوّل 7 الأول فالناتج 1.75."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "4. نوع char وقيم ASCII"
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "كل char ليه قيمة عددية (ASCII). لما بتخلط char مع int النتيجة بتبقى int، ولتحويلها لحرف لازم (char)."
+            },
+            {
+              "type": "table",
+              "dir": "ltr",
+              "caption": "Key ASCII values",
+              "headers": [
+                "Character",
+                "ASCII"
+              ],
+              "rows": [
+                [
+                  "'A'..'Z'",
+                  "65..90"
+                ],
+                [
+                  "'a'..'z'",
+                  "97..122"
+                ],
+                [
+                  "'0'..'9'",
+                  "48..57"
+                ],
+                [
+                  "' ' (space)",
+                  "32"
+                ],
+                [
+                  "'*'",
+                  "42"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "char arithmetic",
+              "code": "char letter1 = 'a';\nchar letter2 = (char) (letter1 + 4);\nSystem.out.println(letter2);       // e\nint x = 'a' + 3;\nSystem.out.println(x);             // 100\nSystem.out.println('A' + 'A');    // 130"
+            },
+            {
+              "type": "callout",
+              "variant": "danger",
+              "dir": "rtl",
+              "title": "char assignment",
+              "text": "char x = 67; مقبولة لأن 67 ثابت (constant) بيتحول لـ char. لكن int y = 67; char x = y; بتديك compile error لأن y متغير int ومحتاج (char) cast."
+            }
+          ],
+          "formulas": [
+            {
+              "id": "cp-f-cast-char",
+              "title": "Shift a character",
+              "titleAr": "إزاحة حرف",
+              "expression": "char c = (char) ('a' + 2);  // 'c'",
+              "variables": "'a' + n promotes to int",
+              "note": "The explicit (char) cast converts the int result back to char.",
+              "skillId": "casting_incdec_ascii"
+            }
+          ],
+          "questionIds": [
+            "cp1-l4-q01",
+            "cp1-l4-q02",
+            "cp1-l4-q03",
+            "cp1-l4-q04",
+            "cp1-l4-q05",
+            "cp1-l4-q06",
+            "cp1-l4-q07",
+            "cp1-l4-q08",
+            "cp1-l4-q09",
+            "cp1-l4-q10",
+            "cp1-l4-q11",
+            "cp1-l4-q12",
+            "cp1-l4-q13",
+            "cp1-l4-q14",
+            "cp1-l4-q15",
+            "jq5"
+          ]
+        },
+        {
+          "id": "cp-lec5-scanner-math",
+          "moduleId": "java-lectures-module",
+          "title": "Lecture 5 — Scanner Input & the Math Class",
+          "titleAr": "المحاضرة 5 — الإدخال بـ Scanner وكلاس Math",
+          "order": 5,
+          "estimatedMinutes": 16,
+          "type": "lecture",
+          "skillIds": [
+            "scanner_math",
+            "casting_incdec_ascii"
+          ],
+          "tags": [
+            "lecture-5",
+            "scanner",
+            "math",
+            "input"
+          ],
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "1. الإدخال من المستخدم (Scanner)"
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "عشان نقرأ من الكيبورد بنستورد الـ class من الـ package java.util وبنعمل object بـ System.in (اللي معناه إدخال الكيبورد). كل method بتستنى المستخدم يدوس Enter وبترجّع القيمة."
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "Create Scanner",
+              "code": "import java.util.Scanner;\n\nScanner input = new Scanner(System.in);"
+            },
+            {
+              "type": "table",
+              "dir": "ltr",
+              "caption": "Scanner methods",
+              "headers": [
+                "Method",
+                "Reads"
+              ],
+              "rows": [
+                [
+                  "nextInt()",
+                  "an int"
+                ],
+                [
+                  "nextDouble()",
+                  "a double"
+                ],
+                [
+                  "nextFloat()",
+                  "a float"
+                ],
+                [
+                  "next()",
+                  "a one-word String"
+                ],
+                [
+                  "next().charAt(0)",
+                  "one char"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "Sum of two numbers",
+              "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        System.out.println(\"Enter your First Number\");\n        int number1 = input.nextInt();\n        System.out.println(\"Enter your Second Number\");\n        int number2 = input.nextInt();\n        int sum = number1 + number2;\n        System.out.println(\"The Sum is \" + sum);\n    }\n}"
+            },
+            {
+              "type": "callout",
+              "variant": "tip",
+              "dir": "rtl",
+              "title": "Typical use",
+              "text": "لو المستخدم دخل 30 و20 البرنامج بيطبع The Sum is 50. استخدم nextDouble() لو الأرقام ممكن تبقى عشرية (زي طول وعرض المستطيل)."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "2. كلاس Math"
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "دوال Math بتحسب وبترجّع قيمة (return value) ومبتطبعش بنفسها، فلازم تطبع النتيجة أو تخزنها في متغير."
+            },
+            {
+              "type": "table",
+              "dir": "ltr",
+              "caption": "Common Math methods",
+              "headers": [
+                "Method",
+                "Description"
+              ],
+              "rows": [
+                [
+                  "Math.abs(v)",
+                  "absolute value"
+                ],
+                [
+                  "Math.ceil(v)",
+                  "rounds up"
+                ],
+                [
+                  "Math.floor(v)",
+                  "rounds down"
+                ],
+                [
+                  "Math.round(v)",
+                  "nearest whole number"
+                ],
+                [
+                  "Math.max(a, b) / Math.min(a, b)",
+                  "larger / smaller"
+                ],
+                [
+                  "Math.pow(base, exp)",
+                  "base to the exp power (returns double)"
+                ],
+                [
+                  "Math.sqrt(v)",
+                  "square root (returns double)"
+                ],
+                [
+                  "Math.random()",
+                  "random double in [0, 1)"
+                ],
+                [
+                  "Math.PI / Math.E",
+                  "3.14159... / 2.71828..."
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "Math examples",
+              "code": "System.out.println(Math.abs(-1.23));                          // 1.23\nSystem.out.println(Math.pow(3, 2));                          // 9.0\nSystem.out.println(Math.pow(10, -2));                        // 0.01\nSystem.out.println(Math.sqrt(121.0) - Math.sqrt(256.0));     // -5.0\nSystem.out.println(Math.round(Math.PI) + Math.round(Math.E));// 6\nSystem.out.println(Math.ceil(6.022) + Math.floor(15.9994));  // 22.0\nSystem.out.println(Math.abs(Math.min(-3, -5)));              // 5"
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "3. مثال: وتر المثلث القائم"
+            },
+            {
+              "type": "formula",
+              "dir": "ltr",
+              "label": "Hypotenuse",
+              "expression": "hypotenuse = Math.sqrt(Math.pow(side1, 2) + Math.pow(side2, 2));",
+              "explanation": "لو side1 = 3 و side2 = 4 الناتج 5.0"
+            }
+          ],
+          "formulas": [
+            {
+              "id": "cp-f-hyp",
+              "title": "Hypotenuse of a right triangle",
+              "titleAr": "وتر المثلث القائم",
+              "expression": "Math.sqrt(Math.pow(a, 2) + Math.pow(b, 2))",
+              "variables": "a, b = the two perpendicular sides (double)",
+              "note": "Math.pow and Math.sqrt return double, so the result prints like 5.0.",
+              "skillId": "scanner_math"
+            }
+          ],
+          "errata": [
+            {
+              "id": "cp-e-rect",
+              "sourceRef": "Lecture 5, slide 6 (rectangle area)",
+              "written": "Second prompt prints \"Enter the rectangle length\" again before reading width",
+              "correct": "The second prompt should say \"Enter the rectangle width\"",
+              "note": "It is a typo in the prompt text only; the calculation length * width is correct."
+            }
+          ],
+          "questionIds": [
+            "cp1-l5-q01",
+            "cp1-l5-q02",
+            "cp1-l5-q03",
+            "cp1-l5-q04",
+            "cp1-l5-q05",
+            "cp1-l5-q06",
+            "cp1-l5-q07",
+            "cp1-l5-q08",
+            "cp1-l5-q09",
+            "cp1-l5-q10",
+            "cp1-l5-q11",
+            "cp1-l5-q12",
+            "cp1-l5-q13"
+          ]
+        },
+        {
+          "id": "cp-lec8-9-loops",
+          "moduleId": "java-lectures-module",
+          "title": "Lectures 8 & 9 — Loops, break & continue",
+          "titleAr": "المحاضرتان 8 و9 — الحلقات التكرارية و break و continue",
+          "order": 8,
+          "estimatedMinutes": 25,
+          "type": "lecture",
+          "skillIds": [
+            "loops_control"
+          ],
+          "tags": [
+            "lecture-8",
+            "lecture-9",
+            "for",
+            "while",
+            "do-while",
+            "break",
+            "continue",
+            "nested-loops"
+          ],
+          "blocks": [
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "1. حلقة for"
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "حلقة for بتكرر مجموعة statements عدد معروف من المرات. الترتيب: initialization (مرة واحدة)، بعدين test، لو true ينفذ الـ body، وبعدها update، وهكذا لحد ما الـ test يبقى false."
+            },
+            {
+              "type": "formula",
+              "dir": "ltr",
+              "label": "for syntax",
+              "expression": "for (initialization; test; update) {\n    statements;\n}"
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "Repeat 4 times",
+              "code": "for (int i = 1; i <= 4; i++) {\n    System.out.println(\"I am so smart\");\n}"
+            },
+            {
+              "type": "paragraph",
+              "dir": "rtl",
+              "text": "الـ update ممكن تكون أكبر من 1 (i += 2) أو سالبة (i -= 5)."
+            },
+            {
+              "type": "callout",
+              "variant": "warning",
+              "dir": "rtl",
+              "title": "Infinite loops",
+              "text": "تجنب حلقة زي for (counter = 0; counter <= 10; counter--) لأن الـ test مش هيبقى false بالعد الطبيعي. تقنياً الـ int هيعمل overflow بعد حوالي 2 مليار دورة فتنتهي، لكن عملياً اعتبرها infinite."
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "2. أنماط شائعة"
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "Cumulative sum 1..1000",
+              "code": "int sum = 0;\nfor (int i = 1; i <= 1000; i++) {\n    sum = sum + i;   // sum += i\n}\nSystem.out.println(\"The sum is \" + sum);  // 500500"
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "Cumulative product 2^20",
+              "code": "int product = 1;\nfor (int i = 1; i <= 20; i++) {\n    product = product * 2;\n}\nSystem.out.println(\"2 ^ 20 = \" + product);  // 1048576"
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "Even/Odd sums from user input",
+              "code": "int sum_even = 0, sum_odd = 0;\nfor (int i = 1; i <= 5; i++) {\n    int number = input.nextInt();\n    if (number % 2 == 0)\n        sum_even += number;\n    else\n        sum_odd += number;\n}"
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "Nested loops (triangle)",
+              "code": "for (int i = 1; i <= 5; i++) {\n    for (int j = 1; j <= i; j++) {\n        System.out.print(\"*\");\n    }\n    System.out.println();\n}\n// *\n// **\n// ***\n// ****\n// *****"
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "3. حلقة while و do-while"
+            },
+            {
+              "type": "comparison",
+              "dir": "ltr",
+              "title": "while vs do-while",
+              "columns": [
+                {
+                  "title": "while (test) { ... }",
+                  "items": [
+                    "Test is checked BEFORE each iteration",
+                    "Body may run 0 times"
+                  ]
+                },
+                {
+                  "title": "do { ... } while (test);",
+                  "items": [
+                    "Test is checked AFTER each iteration",
+                    "Body runs at least once"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "Countdown",
+              "code": "int count = 4;\nwhile (count > 0) {\n    System.out.println(count);\n    count--;\n}\nSystem.out.print(\"Done \");\n// 4 3 2 1 then Done"
+            },
+            {
+              "type": "heading",
+              "level": 2,
+              "dir": "rtl",
+              "text": "4. break و continue"
+            },
+            {
+              "type": "bullets",
+              "dir": "rtl",
+              "items": [
+                "break: بتنهي الحلقة كلها فوراً",
+                "continue: بتتخطى باقي الـ body في الدورة الحالية وتروح للدورة اللي بعدها"
+              ]
+            },
+            {
+              "type": "code",
+              "dir": "ltr",
+              "language": "java",
+              "title": "break vs continue",
+              "code": "for (x = 1; x <= 10; x++) {\n    if (x == 5) break;        // prints 1 2 3 4, then x == 5 after the loop\n    System.out.println(x);\n}\n\nfor (x = 1; x <= 10; x++) {\n    if (x == 5) { y = x; continue; }   // skips printing 5 only\n    System.out.println(x);\n}"
+            }
+          ],
+          "workedExamples": [
+            {
+              "id": "cp-ex-loop-sum",
+              "title": "Trace a cumulative sum",
+              "prompt": "What does `int s = 0; for (int i = 1; i <= 4; i++) s += i;` leave in s?",
+              "skillId": "loops_control",
+              "steps": [
+                {
+                  "type": "paragraph",
+                  "dir": "rtl",
+                  "text": "بنتتبع كل دورة:"
+                },
+                {
+                  "type": "bullets",
+                  "dir": "ltr",
+                  "ordered": true,
+                  "items": [
+                    "i = 1: s = 0 + 1 = 1",
+                    "i = 2: s = 1 + 2 = 3",
+                    "i = 3: s = 3 + 3 = 6",
+                    "i = 4: s = 6 + 4 = 10",
+                    "i = 5: test is false, so the loop stops"
+                  ]
+                }
+              ],
+              "finalAnswer": "s = 10"
+            }
+          ],
+          "errata": [
+            {
+              "id": "cp-e-step2",
+              "sourceRef": "Lecture 8, slide 6 (increment greater than 1)",
+              "written": "for (i=1; i<=20; i+=2) counts 1 3 5 ... 19 21",
+              "correct": "The last value printed is 19; 21 fails the test i <= 20",
+              "note": "The list on the slide wrongly includes 21."
+            },
+            {
+              "id": "cp-e-step5",
+              "sourceRef": "Lecture 8, slide 6 (negative increment)",
+              "written": "for (i=30; i>=5; i-=5) counts 30 25 20 15 10 5 0",
+              "correct": "The last value printed is 5; 0 fails the test i >= 5",
+              "note": "The list on the slide wrongly includes 0."
+            }
+          ],
+          "questionIds": [
+            "cp1-l8-q01",
+            "cp1-l8-q02",
+            "cp1-l8-q03",
+            "cp1-l8-q04",
+            "cp1-l8-q05",
+            "cp1-l8-q06",
+            "cp1-l8-q07",
+            "cp1-l8-q08",
+            "cp1-l8-q09",
+            "cp1-l8-q10",
+            "cp1-l8-q11",
+            "cp1-l8-q12",
+            "cp1-l8-q13",
+            "cp1-l8-q14"
+          ]
+        }
+      ]
+    }
+  ],
+  "questionBank": [
+    {
+      "id": "jq1",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "java-starter-demo",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What does `(int) 7.9` evaluate to in Java?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7"
+        },
+        {
+          "id": "b",
+          "text": "8"
+        },
+        {
+          "id": "c",
+          "text": "7.0"
+        },
+        {
+          "id": "d",
+          "text": "Compilation error"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Explicit narrowing casting to int truncates the fractional part; it does not round.",
+      "section": "Lecture #4"
+    },
+    {
+      "id": "jq2",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "java-starter-demo",
+      "type": "mcq",
+      "difficulty": "medium",
+      "prompt": "What is printed by the following snippet?",
+      "codeSnippet": "int x = 5;\nSystem.out.println(x++ + \" \" + ++x);",
+      "options": [
+        {
+          "id": "a",
+          "text": "5 7"
+        },
+        {
+          "id": "b",
+          "text": "6 7"
+        },
+        {
+          "id": "c",
+          "text": "5 6"
+        },
+        {
+          "id": "d",
+          "text": "6 6"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "x++ prints 5 then sets x to 6. Then ++x increments x from 6 to 7 and prints 7.",
+      "section": "Lecture #4"
+    },
+    {
+      "id": "jq3",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "java-starter-demo",
+      "type": "short",
+      "difficulty": "easy",
+      "prompt": "What is the ASCII decimal value of uppercase letter 'A'?",
+      "correctAnswer": "65",
+      "explanation": "'A' has ASCII code 65 ('B' is 66, ..., 'Z' is 90; 'a' starts at 97).",
+      "section": "Lecture #4"
+    },
+    {
+      "id": "jq4",
+      "skillId": "types_operators_precedence",
+      "lessonId": "java-starter-demo",
+      "type": "mcq",
+      "difficulty": "easy",
+      "prompt": "What is the output of `System.out.println(9 / 4);`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "2.25"
+        },
+        {
+          "id": "c",
+          "text": "2.0"
+        },
+        {
+          "id": "d",
+          "text": "1"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Both operands are integers, so Java performs integer division and truncates .25.",
+      "section": "Lecture #4"
+    },
+    {
+      "id": "jq5",
+      "skillId": "types_operators_precedence",
+      "type": "short",
+      "difficulty": "easy",
+      "prompt": "What is the value of `17 % 5`?",
+      "correctAnswer": "2",
+      "explanation": "17 divided by 5 equals 3 with a remainder of 2.",
+      "section": "Lecture #4",
+      "lessonId": "cp-lec4-casting-incdec-char"
+    },
+    {
+      "id": "jq6",
+      "skillId": "java_basics_jvm",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "The `javac` compiler directly translates a `.java` file into platform-specific machine code rather than bytecode.",
+      "correctAnswer": "false",
+      "explanation": "`javac` compiles `.java` into platform-independent `.class` bytecode, which the JVM executes.",
+      "section": "Lecture #1",
+      "lessonId": "cp-lec1-intro"
+    },
+    {
+      "id": "cp1-l1-q01",
+      "skillId": "computer_basics",
+      "lessonId": "cp-lec1-intro",
+      "type": "mcq",
+      "difficulty": "easy",
+      "section": "Lecture #1",
+      "source": "lecture-derived",
+      "prompt": "Which translator converts the entire source code into a machine-code file before execution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Interpreter"
+        },
+        {
+          "id": "b",
+          "text": "Compiler"
+        },
+        {
+          "id": "c",
+          "text": "Assembler only"
+        },
+        {
+          "id": "d",
+          "text": "Operating system"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "A compiler translates the whole program first; an interpreter translates and executes one statement at a time."
+    },
+    {
+      "id": "cp1-l1-q02",
+      "skillId": "computer_basics",
+      "lessonId": "cp-lec1-intro",
+      "type": "tf",
+      "difficulty": "easy",
+      "section": "Lecture #1",
+      "source": "lecture-derived",
+      "prompt": "Main memory is volatile: its contents are lost when the power is turned off.",
+      "correctAnswer": "true",
+      "explanation": "Main memory is volatile. Storage devices (disk, USB) keep data permanently."
+    },
+    {
+      "id": "cp1-l1-q03",
+      "skillId": "computer_basics",
+      "lessonId": "cp-lec1-intro",
+      "type": "mcq",
+      "difficulty": "easy",
+      "section": "Lecture #1",
+      "source": "lecture-derived",
+      "prompt": "How many bits are in one byte?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "16"
+        },
+        {
+          "id": "c",
+          "text": "8"
+        },
+        {
+          "id": "d",
+          "text": "32"
+        }
+      ],
+      "correctAnswer": "c",
+      "explanation": "A memory unit is an ordered sequence of bytes and each byte contains 8 bits."
+    },
+    {
+      "id": "cp1-l1-q04",
+      "skillId": "computer_basics",
+      "lessonId": "cp-lec1-intro",
+      "type": "mcq",
+      "difficulty": "easy",
+      "section": "Lecture #1",
+      "source": "lecture-derived",
+      "prompt": "Which component is described as the \"brain\" that fetches and executes instructions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Memory"
+        },
+        {
+          "id": "b",
+          "text": "Monitor"
+        },
+        {
+          "id": "c",
+          "text": "Storage device"
+        },
+        {
+          "id": "d",
+          "text": "CPU"
+        }
+      ],
+      "correctAnswer": "d",
+      "explanation": "The CPU retrieves instructions from memory and executes them."
+    },
+    {
+      "id": "cp1-l1-q05",
+      "skillId": "computer_basics",
+      "lessonId": "cp-lec1-intro",
+      "type": "mcq",
+      "difficulty": "easy",
+      "section": "Lecture #1",
+      "source": "lecture-derived",
+      "prompt": "Which program translates assembly language into machine code?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Assembler"
+        },
+        {
+          "id": "b",
+          "text": "Compiler for Java"
+        },
+        {
+          "id": "c",
+          "text": "Operating system"
+        },
+        {
+          "id": "d",
+          "text": "Monitor"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Assembly language is translated into machine code by an assembler."
+    },
+    {
+      "id": "cp1-l1-q06",
+      "skillId": "computer_basics",
+      "lessonId": "cp-lec1-intro",
+      "type": "tf",
+      "difficulty": "medium",
+      "section": "Lecture #1",
+      "source": "lecture-derived",
+      "prompt": "An interpreter translates the whole program into a machine-code file before running any statement.",
+      "correctAnswer": "false",
+      "explanation": "That describes a compiler. An interpreter translates and runs one statement at a time."
+    },
+    {
+      "id": "cp1-l1-q07",
+      "skillId": "java_basics_jvm",
+      "lessonId": "cp-lec1-intro",
+      "type": "mcq",
+      "difficulty": "easy",
+      "section": "Lecture #1",
+      "source": "lecture-derived",
+      "prompt": "Which idea explains the phrase \"Write once, run anywhere\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Java source runs directly on the CPU"
+        },
+        {
+          "id": "b",
+          "text": "Bytecode runs on any machine that has a JVM"
+        },
+        {
+          "id": "c",
+          "text": "Every OS has its own Java compiler output"
+        },
+        {
+          "id": "d",
+          "text": "Java needs no translation"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "javac produces machine-independent bytecode, which any JVM can execute."
+    },
+    {
+      "id": "cp1-l1-q08",
+      "skillId": "java_basics_jvm",
+      "lessonId": "cp-lec1-intro",
+      "type": "mcq",
+      "difficulty": "easy",
+      "section": "Lecture #1",
+      "source": "lecture-derived",
+      "prompt": "Which Java edition is used for mobile devices?",
+      "options": [
+        {
+          "id": "a",
+          "text": "J2SE"
+        },
+        {
+          "id": "b",
+          "text": "J2EE"
+        },
+        {
+          "id": "c",
+          "text": "J2ME"
+        },
+        {
+          "id": "d",
+          "text": "JDK 1.0.2"
+        }
+      ],
+      "correctAnswer": "c",
+      "explanation": "J2SE = standalone, J2EE = server-side, J2ME = mobile devices."
+    },
+    {
+      "id": "cp1-l2-q01",
+      "skillId": "java_program_structure",
+      "lessonId": "cp-lec2-java-basics",
+      "type": "mcq",
+      "difficulty": "easy",
+      "section": "Lecture #2",
+      "source": "lecture-derived",
+      "prompt": "Which of these is a legal Java identifier?",
+      "options": [
+        {
+          "id": "a",
+          "text": "49ers"
+        },
+        {
+          "id": "b",
+          "text": "me+u"
+        },
+        {
+          "id": "c",
+          "text": "side-swipe"
+        },
+        {
+          "id": "d",
+          "text": "_myName"
+        }
+      ],
+      "correctAnswer": "d",
+      "explanation": "Identifiers may start with a letter, _ or $ and cannot start with a digit or contain special characters like + or -."
+    },
+    {
+      "id": "cp1-l2-q02",
+      "skillId": "java_program_structure",
+      "lessonId": "cp-lec2-java-basics",
+      "type": "tf",
+      "difficulty": "easy",
+      "section": "Lecture #2",
+      "source": "lecture-derived",
+      "prompt": "Java is a case-sensitive language, so Main and main are different names.",
+      "correctAnswer": "true",
+      "explanation": "Java distinguishes upper-case and lower-case letters."
+    },
+    {
+      "id": "cp1-l2-q03",
+      "skillId": "java_program_structure",
+      "lessonId": "cp-lec2-java-basics",
+      "type": "mcq",
+      "difficulty": "easy",
+      "section": "Lecture #2",
+      "source": "lecture-derived",
+      "prompt": "Which method is the entry point of a runnable Java program?",
+      "options": [
+        {
+          "id": "a",
+          "text": "main"
+        },
+        {
+          "id": "b",
+          "text": "println"
+        },
+        {
+          "id": "c",
+          "text": "class"
+        },
+        {
+          "id": "d",
+          "text": "Scanner"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Execution starts from the main method."
+    },
+    {
+      "id": "cp1-l2-q04",
+      "skillId": "java_program_structure",
+      "lessonId": "cp-lec2-java-basics",
+      "type": "tf",
+      "difficulty": "easy",
+      "section": "Lecture #2",
+      "source": "lecture-derived",
+      "prompt": "Every basic Java statement ends with a semicolon.",
+      "correctAnswer": "true",
+      "explanation": "Statements end with ; and the contents of a class or method are placed between { and }."
+    },
+    {
+      "id": "cp1-l2-q05",
+      "skillId": "java_program_structure",
+      "lessonId": "cp-lec2-java-basics",
+      "type": "mcq",
+      "difficulty": "easy",
+      "section": "Lecture #2",
+      "source": "lecture-derived",
+      "prompt": "Which comment style can span multiple lines?",
+      "options": [
+        {
+          "id": "a",
+          "text": "// ..."
+        },
+        {
+          "id": "b",
+          "text": "/* ... */"
+        },
+        {
+          "id": "c",
+          "text": "# ..."
+        },
+        {
+          "id": "d",
+          "text": "-- ..."
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "// is a one-line comment; /* ... */ may span several lines."
+    },
+    {
+      "id": "cp1-l2-q06",
+      "skillId": "java_program_structure",
+      "lessonId": "cp-lec2-java-basics",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #2",
+      "source": "lecture-derived",
+      "prompt": "What does this code print?",
+      "codeSnippet": "System.out.print(\"A\");\nSystem.out.print(\"B\");\nSystem.out.println(\"C\");",
+      "options": [
+        {
+          "id": "a",
+          "text": "A B C"
+        },
+        {
+          "id": "b",
+          "text": "ABC then a blank line"
+        },
+        {
+          "id": "c",
+          "text": "ABC"
+        },
+        {
+          "id": "d",
+          "text": "Compilation error"
+        }
+      ],
+      "correctAnswer": "c",
+      "explanation": "print does not add a new line, so A and B are followed directly by C (println then ends the line)."
+    },
+    {
+      "id": "cp1-l2-q07",
+      "skillId": "java_errors_strings",
+      "lessonId": "cp-lec2-java-basics",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #2",
+      "source": "lecture-derived",
+      "prompt": "What kind of error does System.out.println(1 / 0); cause?",
+      "codeSnippet": "System.out.println(1 / 0);",
+      "options": [
+        {
+          "id": "a",
+          "text": "Syntax error"
+        },
+        {
+          "id": "b",
+          "text": "Logic error"
+        },
+        {
+          "id": "c",
+          "text": "No error; prints 0"
+        },
+        {
+          "id": "d",
+          "text": "Runtime error (ArithmeticException)"
+        }
+      ],
+      "correctAnswer": "d",
+      "explanation": "It compiles fine, but integer division by zero aborts the program while running."
+    },
+    {
+      "id": "cp1-l2-q08",
+      "skillId": "java_errors_strings",
+      "lessonId": "cp-lec2-java-basics",
+      "type": "mcq",
+      "difficulty": "easy",
+      "section": "Lecture #2",
+      "source": "lecture-derived",
+      "prompt": "A missing closing quote in System.out.println(\"Welcome to Java); is which kind of error?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Syntax error"
+        },
+        {
+          "id": "b",
+          "text": "Runtime error"
+        },
+        {
+          "id": "c",
+          "text": "Logic error"
+        },
+        {
+          "id": "d",
+          "text": "Not an error"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The compiler detects it before the program runs."
+    },
+    {
+      "id": "cp1-l2-q09",
+      "skillId": "java_errors_strings",
+      "lessonId": "cp-lec2-java-basics",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #2",
+      "source": "lecture-derived",
+      "prompt": "What does this program print? (It is meant to convert 35°C to Fahrenheit.)",
+      "codeSnippet": "System.out.println((9 / 5) * 35 + 32);",
+      "options": [
+        {
+          "id": "a",
+          "text": "95"
+        },
+        {
+          "id": "b",
+          "text": "67"
+        },
+        {
+          "id": "c",
+          "text": "95.0"
+        },
+        {
+          "id": "d",
+          "text": "67.0"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "9 / 5 is integer division = 1, so 1 * 35 + 32 = 67. This is a logic error."
+    },
+    {
+      "id": "cp1-l2-q10",
+      "skillId": "java_errors_strings",
+      "lessonId": "cp-lec2-java-basics",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #2",
+      "source": "lecture-derived",
+      "prompt": "What does System.out.println(\"\\\\\"); print?",
+      "codeSnippet": "System.out.println(\"\\\\\");",
+      "options": [
+        {
+          "id": "a",
+          "text": "\\\\"
+        },
+        {
+          "id": "b",
+          "text": "Nothing"
+        },
+        {
+          "id": "c",
+          "text": "\\"
+        },
+        {
+          "id": "d",
+          "text": "Compilation error"
+        }
+      ],
+      "correctAnswer": "c",
+      "explanation": "\\\\ is the escape sequence for ONE backslash character."
+    },
+    {
+      "id": "cp1-l2-q11",
+      "skillId": "java_errors_strings",
+      "lessonId": "cp-lec2-java-basics",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #2",
+      "source": "lecture-derived",
+      "prompt": "What does System.out.println(\"\\\"\\\"\\\"\"); print?",
+      "codeSnippet": "System.out.println(\"\\\"\\\"\\\"\");",
+      "options": [
+        {
+          "id": "a",
+          "text": "\\\"\\\"\\\""
+        },
+        {
+          "id": "b",
+          "text": "\"\""
+        },
+        {
+          "id": "c",
+          "text": "Compilation error"
+        },
+        {
+          "id": "d",
+          "text": "\"\"\""
+        }
+      ],
+      "correctAnswer": "d",
+      "explanation": "Each \\\" prints one quotation mark."
+    },
+    {
+      "id": "cp1-l2-q12",
+      "skillId": "java_errors_strings",
+      "lessonId": "cp-lec2-java-basics",
+      "type": "tf",
+      "difficulty": "medium",
+      "section": "Lecture #2",
+      "source": "lecture-derived",
+      "prompt": "A Java string literal may span multiple lines in the source code and may contain a plain \" character.",
+      "correctAnswer": "false",
+      "explanation": "Neither is allowed: use \\n for new lines and \\\" for quotes inside a string."
+    },
+    {
+      "id": "cp1-l2-q13",
+      "skillId": "java_errors_strings",
+      "lessonId": "cp-lec2-java-basics",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #2",
+      "source": "lecture-derived",
+      "prompt": "Which escape sequence inserts a tab character?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\\t"
+        },
+        {
+          "id": "b",
+          "text": "\\n"
+        },
+        {
+          "id": "c",
+          "text": "\\\\"
+        },
+        {
+          "id": "d",
+          "text": "\\\""
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "\\t = tab, \\n = new line, \\\" = quotation mark, \\\\ = backslash."
+    },
+    {
+      "id": "cp1-l2-q14",
+      "skillId": "java_program_structure",
+      "lessonId": "cp-lec2-java-basics",
+      "type": "mcq",
+      "difficulty": "easy",
+      "section": "Lecture #2",
+      "source": "lecture-derived",
+      "prompt": "What does System.out.println(); (with no argument) do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prints null"
+        },
+        {
+          "id": "b",
+          "text": "Prints a blank line"
+        },
+        {
+          "id": "c",
+          "text": "Causes a syntax error"
+        },
+        {
+          "id": "d",
+          "text": "Prints nothing and stays on the same line"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "println() with no text just ends the current line, producing a blank line."
+    },
+    {
+      "id": "cp1-l4-q01",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "cp-lec4-casting-incdec-char",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #4",
+      "source": "lecture-derived",
+      "prompt": "What does this code print?",
+      "codeSnippet": "int a = 10, b = 20;\nSystem.out.println(a++ + \" \" + ++b);",
+      "options": [
+        {
+          "id": "a",
+          "text": "11 21"
+        },
+        {
+          "id": "b",
+          "text": "10 20"
+        },
+        {
+          "id": "c",
+          "text": "10 21"
+        },
+        {
+          "id": "d",
+          "text": "11 20"
+        }
+      ],
+      "correctAnswer": "c",
+      "explanation": "a++ yields the old value 10; ++b increments first, yielding 21."
+    },
+    {
+      "id": "cp1-l4-q02",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "cp-lec4-casting-incdec-char",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #4",
+      "source": "lecture-derived",
+      "prompt": "What does this code print?",
+      "codeSnippet": "int a = 10;\nSystem.out.println(a-- + \" \" + --a);",
+      "options": [
+        {
+          "id": "a",
+          "text": "10 9"
+        },
+        {
+          "id": "b",
+          "text": "9 8"
+        },
+        {
+          "id": "c",
+          "text": "9 9"
+        },
+        {
+          "id": "d",
+          "text": "10 8"
+        }
+      ],
+      "correctAnswer": "d",
+      "explanation": "a-- yields 10 then a becomes 9; --a then decrements to 8 and yields 8."
+    },
+    {
+      "id": "cp1-l4-q03",
+      "skillId": "types_operators_precedence",
+      "lessonId": "cp-lec4-casting-incdec-char",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #4",
+      "source": "lecture-derived",
+      "prompt": "What is the final value of x?",
+      "codeSnippet": "int x = 5;\nx += 3;\nx *= 2;\nx %= 7;\nSystem.out.println(x);",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "16"
+        },
+        {
+          "id": "c",
+          "text": "7"
+        },
+        {
+          "id": "d",
+          "text": "8"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "x = 5 → +=3 → 8 → *=2 → 16 → %=7 → 2."
+    },
+    {
+      "id": "cp1-l4-q04",
+      "skillId": "types_operators_precedence",
+      "lessonId": "cp-lec4-casting-incdec-char",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #4",
+      "source": "lecture-derived",
+      "prompt": "What does this code print?",
+      "codeSnippet": "System.out.println(5 / 2 + \" \" + 5.0 / 2);",
+      "options": [
+        {
+          "id": "a",
+          "text": "2.5 2.5"
+        },
+        {
+          "id": "b",
+          "text": "2 2.5"
+        },
+        {
+          "id": "c",
+          "text": "2 2"
+        },
+        {
+          "id": "d",
+          "text": "2.0 2.5"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "5/2 is integer division (2); 5.0/2 is floating division (2.5)."
+    },
+    {
+      "id": "cp1-l4-q05",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "cp-lec4-casting-incdec-char",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #4",
+      "source": "lecture-derived",
+      "prompt": "What does System.out.println((double) (7 / 4)); print?",
+      "codeSnippet": "System.out.println((double) (7 / 4));",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.75"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "1.0"
+        },
+        {
+          "id": "d",
+          "text": "2.0"
+        }
+      ],
+      "correctAnswer": "c",
+      "explanation": "7/4 is evaluated first as int division = 1, then cast to double = 1.0."
+    },
+    {
+      "id": "cp1-l4-q06",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "cp-lec4-casting-incdec-char",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #4",
+      "source": "lecture-derived",
+      "prompt": "What does System.out.println((double) 7 / 4); print?",
+      "codeSnippet": "System.out.println((double) 7 / 4);",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.0"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "2"
+        },
+        {
+          "id": "d",
+          "text": "1.75"
+        }
+      ],
+      "correctAnswer": "d",
+      "explanation": "The cast applies to 7 first, so the division is double division."
+    },
+    {
+      "id": "cp1-l4-q07",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "cp-lec4-casting-incdec-char",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #4",
+      "source": "lecture-derived",
+      "prompt": "What does this code print?",
+      "codeSnippet": "int i = 9, j = 2;\nSystem.out.println((float) i / j);",
+      "options": [
+        {
+          "id": "a",
+          "text": "4.5"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "4.0"
+        },
+        {
+          "id": "d",
+          "text": "5"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "(float) i converts i to float, so the division is floating-point: 9 / 2 = 4.5."
+    },
+    {
+      "id": "cp1-l4-q08",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "cp-lec4-casting-incdec-char",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #4",
+      "source": "lecture-derived",
+      "prompt": "What does this code print?",
+      "codeSnippet": "char letter1 = 'a';\nchar letter2 = (char) (letter1 + 4);\nSystem.out.println(letter2);",
+      "options": [
+        {
+          "id": "a",
+          "text": "101"
+        },
+        {
+          "id": "b",
+          "text": "e"
+        },
+        {
+          "id": "c",
+          "text": "d"
+        },
+        {
+          "id": "d",
+          "text": "f"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "'a' + 4 = 101, and the (char) cast turns 101 back into 'e'."
+    },
+    {
+      "id": "cp1-l4-q09",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "cp-lec4-casting-incdec-char",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #4",
+      "source": "lecture-derived",
+      "prompt": "What does System.out.println('a' + 3); print?",
+      "codeSnippet": "System.out.println('a' + 3);",
+      "options": [
+        {
+          "id": "a",
+          "text": "d"
+        },
+        {
+          "id": "b",
+          "text": "a3"
+        },
+        {
+          "id": "c",
+          "text": "100"
+        },
+        {
+          "id": "d",
+          "text": "97"
+        }
+      ],
+      "correctAnswer": "c",
+      "explanation": "char + int promotes to int: 97 + 3 = 100 (no char cast, so it prints a number)."
+    },
+    {
+      "id": "cp1-l4-q10",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "cp-lec4-casting-incdec-char",
+      "type": "mcq",
+      "difficulty": "hard",
+      "section": "Lecture #4",
+      "source": "lecture-derived",
+      "prompt": "What does System.out.println('A' + 'A'); print?",
+      "codeSnippet": "System.out.println('A' + 'A');",
+      "options": [
+        {
+          "id": "a",
+          "text": "AA"
+        },
+        {
+          "id": "b",
+          "text": "65"
+        },
+        {
+          "id": "c",
+          "text": "A65"
+        },
+        {
+          "id": "d",
+          "text": "130"
+        }
+      ],
+      "correctAnswer": "d",
+      "explanation": "Two chars added with + become int arithmetic: 65 + 65 = 130."
+    },
+    {
+      "id": "cp1-l4-q11",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "cp-lec4-casting-incdec-char",
+      "type": "mcq",
+      "difficulty": "hard",
+      "section": "Lecture #4",
+      "source": "lecture-derived",
+      "prompt": "What does System.out.println('A' + 1 + \"B\"); print?",
+      "codeSnippet": "System.out.println('A' + 1 + \"B\");",
+      "options": [
+        {
+          "id": "a",
+          "text": "66B"
+        },
+        {
+          "id": "b",
+          "text": "A1B"
+        },
+        {
+          "id": "c",
+          "text": "AB1"
+        },
+        {
+          "id": "d",
+          "text": "Compilation error"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Evaluated left to right: 'A' + 1 = 66 (int), then 66 + \"B\" is string concatenation = \"66B\"."
+    },
+    {
+      "id": "cp1-l4-q12",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "cp-lec4-casting-incdec-char",
+      "type": "mcq",
+      "difficulty": "hard",
+      "section": "Lecture #4",
+      "source": "lecture-derived",
+      "prompt": "What happens with: int y = 67; char x = y;",
+      "codeSnippet": "int y = 67;\nchar x = y;",
+      "options": [
+        {
+          "id": "a",
+          "text": "x becomes 'C'"
+        },
+        {
+          "id": "b",
+          "text": "Compilation error: needs a (char) cast"
+        },
+        {
+          "id": "c",
+          "text": "x becomes 67 as a number"
+        },
+        {
+          "id": "d",
+          "text": "Runtime error"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "Assigning a non-constant int to char is not implicit. (char x = 67; works because 67 is a constant that fits.)"
+    },
+    {
+      "id": "cp1-l4-q13",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "cp-lec4-casting-incdec-char",
+      "type": "mcq",
+      "difficulty": "easy",
+      "section": "Lecture #4",
+      "source": "lecture-derived",
+      "prompt": "What is the value of (int) 4.8?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "4.8"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "4.0"
+        }
+      ],
+      "correctAnswer": "c",
+      "explanation": "Casting a double to int truncates the fraction; it does not round."
+    },
+    {
+      "id": "cp1-l4-q14",
+      "skillId": "types_operators_precedence",
+      "lessonId": "cp-lec4-casting-incdec-char",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #4",
+      "source": "lecture-derived",
+      "prompt": "What is the final state of this swap trace?",
+      "codeSnippet": "int a = 1234, b = 99;\nint t = a;\na = b;\nb = t;\nSystem.out.println(\"a = \" + a + \", b = \" + b);",
+      "options": [
+        {
+          "id": "a",
+          "text": "a = 1234, b = 99"
+        },
+        {
+          "id": "b",
+          "text": "a = 99, b = 99"
+        },
+        {
+          "id": "c",
+          "text": "a = 1234, b = 1234"
+        },
+        {
+          "id": "d",
+          "text": "a = 99, b = 1234"
+        }
+      ],
+      "correctAnswer": "d",
+      "explanation": "t keeps the old a (1234), then a = b (99), then b = t (1234)."
+    },
+    {
+      "id": "cp1-l4-q15",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "cp-lec4-casting-incdec-char",
+      "type": "tf",
+      "difficulty": "easy",
+      "section": "Lecture #4",
+      "source": "lecture-derived",
+      "prompt": "The ASCII value of 'A' is 65 and of 'a' is 97.",
+      "correctAnswer": "true",
+      "explanation": "Uppercase letters start at 65; lowercase start at 97 (difference 32)."
+    },
+    {
+      "id": "cp1-l5-q01",
+      "skillId": "scanner_math",
+      "lessonId": "cp-lec5-scanner-math",
+      "type": "mcq",
+      "difficulty": "easy",
+      "section": "Lecture #5",
+      "source": "lecture-derived",
+      "prompt": "Which Scanner method reads a one-word String?",
+      "options": [
+        {
+          "id": "a",
+          "text": "next()"
+        },
+        {
+          "id": "b",
+          "text": "nextInt()"
+        },
+        {
+          "id": "c",
+          "text": "nextLine()"
+        },
+        {
+          "id": "d",
+          "text": "nextDouble()"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "next() reads one word. nextInt reads an int, nextDouble a double."
+    },
+    {
+      "id": "cp1-l5-q02",
+      "skillId": "scanner_math",
+      "lessonId": "cp-lec5-scanner-math",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #5",
+      "source": "lecture-derived",
+      "prompt": "How do you read a single char with Scanner?",
+      "options": [
+        {
+          "id": "a",
+          "text": "input.nextChar()"
+        },
+        {
+          "id": "b",
+          "text": "input.next().charAt(0)"
+        },
+        {
+          "id": "c",
+          "text": "input.nextInt()"
+        },
+        {
+          "id": "d",
+          "text": "input.char()"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "Scanner has no nextChar(); read a word with next() and take its first character with charAt(0)."
+    },
+    {
+      "id": "cp1-l5-q03",
+      "skillId": "scanner_math",
+      "lessonId": "cp-lec5-scanner-math",
+      "type": "mcq",
+      "difficulty": "easy",
+      "section": "Lecture #5",
+      "source": "lecture-derived",
+      "prompt": "Which import is required to use Scanner?",
+      "options": [
+        {
+          "id": "a",
+          "text": "import java.io.Scanner;"
+        },
+        {
+          "id": "b",
+          "text": "import java.scanner.Util;"
+        },
+        {
+          "id": "c",
+          "text": "import java.util.Scanner;"
+        },
+        {
+          "id": "d",
+          "text": "No import is needed"
+        }
+      ],
+      "correctAnswer": "c",
+      "explanation": "Scanner is a class in the java.util package."
+    },
+    {
+      "id": "cp1-l5-q04",
+      "skillId": "scanner_math",
+      "lessonId": "cp-lec5-scanner-math",
+      "type": "tf",
+      "difficulty": "easy",
+      "section": "Lecture #5",
+      "source": "lecture-derived",
+      "prompt": "Math methods such as Math.sqrt print their result to the console.",
+      "correctAnswer": "false",
+      "explanation": "They only return a value; you must print or store it."
+    },
+    {
+      "id": "cp1-l5-q05",
+      "skillId": "scanner_math",
+      "lessonId": "cp-lec5-scanner-math",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #5",
+      "source": "lecture-derived",
+      "prompt": "What does this code print?",
+      "codeSnippet": "System.out.println(Math.abs(-1.23));",
+      "options": [
+        {
+          "id": "a",
+          "text": "-1.23"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "0.23"
+        },
+        {
+          "id": "d",
+          "text": "1.23"
+        }
+      ],
+      "correctAnswer": "d",
+      "explanation": "Math.abs removes the sign of a double."
+    },
+    {
+      "id": "cp1-l5-q06",
+      "skillId": "scanner_math",
+      "lessonId": "cp-lec5-scanner-math",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #5",
+      "source": "lecture-derived",
+      "prompt": "What does System.out.println(Math.pow(3, 2)); print?",
+      "codeSnippet": "System.out.println(Math.pow(3, 2));",
+      "options": [
+        {
+          "id": "a",
+          "text": "9.0"
+        },
+        {
+          "id": "b",
+          "text": "9"
+        },
+        {
+          "id": "c",
+          "text": "6"
+        },
+        {
+          "id": "d",
+          "text": "9.00"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Math.pow returns a double, so the output shows .0."
+    },
+    {
+      "id": "cp1-l5-q07",
+      "skillId": "scanner_math",
+      "lessonId": "cp-lec5-scanner-math",
+      "type": "mcq",
+      "difficulty": "hard",
+      "section": "Lecture #5",
+      "source": "lecture-derived",
+      "prompt": "What does System.out.println(Math.pow(10, -2)); print?",
+      "codeSnippet": "System.out.println(Math.pow(10, -2));",
+      "options": [
+        {
+          "id": "a",
+          "text": "-100.0"
+        },
+        {
+          "id": "b",
+          "text": "0.01"
+        },
+        {
+          "id": "c",
+          "text": "100.0"
+        },
+        {
+          "id": "d",
+          "text": "0.1"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "10 to the power -2 = 1/100 = 0.01."
+    },
+    {
+      "id": "cp1-l5-q08",
+      "skillId": "scanner_math",
+      "lessonId": "cp-lec5-scanner-math",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #5",
+      "source": "lecture-derived",
+      "prompt": "What does this code print?",
+      "codeSnippet": "System.out.println(Math.sqrt(121.0) - Math.sqrt(256.0));",
+      "options": [
+        {
+          "id": "a",
+          "text": "5.0"
+        },
+        {
+          "id": "b",
+          "text": "-5"
+        },
+        {
+          "id": "c",
+          "text": "-5.0"
+        },
+        {
+          "id": "d",
+          "text": "27.0"
+        }
+      ],
+      "correctAnswer": "c",
+      "explanation": "11.0 - 16.0 = -5.0 (sqrt returns double)."
+    },
+    {
+      "id": "cp1-l5-q09",
+      "skillId": "scanner_math",
+      "lessonId": "cp-lec5-scanner-math",
+      "type": "mcq",
+      "difficulty": "hard",
+      "section": "Lecture #5",
+      "source": "lecture-derived",
+      "prompt": "What does this code print?",
+      "codeSnippet": "System.out.println(Math.round(Math.PI) + Math.round(Math.E));",
+      "options": [
+        {
+          "id": "a",
+          "text": "6.0"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "7"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "correctAnswer": "d",
+      "explanation": "Math.round(3.14159) = 3 and Math.round(2.718) = 3; round(double) returns a long, so the sum prints 6 without .0."
+    },
+    {
+      "id": "cp1-l5-q10",
+      "skillId": "scanner_math",
+      "lessonId": "cp-lec5-scanner-math",
+      "type": "mcq",
+      "difficulty": "hard",
+      "section": "Lecture #5",
+      "source": "lecture-derived",
+      "prompt": "What does this code print?",
+      "codeSnippet": "System.out.println(Math.ceil(6.022) + Math.floor(15.9994));",
+      "options": [
+        {
+          "id": "a",
+          "text": "22.0"
+        },
+        {
+          "id": "b",
+          "text": "22"
+        },
+        {
+          "id": "c",
+          "text": "21.0"
+        },
+        {
+          "id": "d",
+          "text": "23.0"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Math.ceil(6.022) = 7.0 and Math.floor(15.9994) = 15.0; both return double."
+    },
+    {
+      "id": "cp1-l5-q11",
+      "skillId": "scanner_math",
+      "lessonId": "cp-lec5-scanner-math",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #5",
+      "source": "lecture-derived",
+      "prompt": "What does this code print?",
+      "codeSnippet": "System.out.println(Math.abs(Math.min(-3, -5)));",
+      "options": [
+        {
+          "id": "a",
+          "text": "-5"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "-3"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "min(-3, -5) = -5 and abs(-5) = 5."
+    },
+    {
+      "id": "cp1-l5-q12",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "cp-lec5-scanner-math",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #5",
+      "source": "lecture-derived",
+      "prompt": "What does this code print?",
+      "codeSnippet": "double result = (double) 19 / 5;\nSystem.out.println(result);",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "3.8"
+        },
+        {
+          "id": "d",
+          "text": "3.0"
+        }
+      ],
+      "correctAnswer": "c",
+      "explanation": "(double) 19 casts 19 first, so 19.0 / 5 = 3.8."
+    },
+    {
+      "id": "cp1-l5-q13",
+      "skillId": "casting_incdec_ascii",
+      "lessonId": "cp-lec5-scanner-math",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #5",
+      "source": "lecture-derived",
+      "prompt": "What does this code print?",
+      "codeSnippet": "int x = (int) Math.pow(10, 3);\nSystem.out.println(x);",
+      "options": [
+        {
+          "id": "a",
+          "text": "1000.0"
+        },
+        {
+          "id": "b",
+          "text": "10"
+        },
+        {
+          "id": "c",
+          "text": "Compilation error"
+        },
+        {
+          "id": "d",
+          "text": "1000"
+        }
+      ],
+      "correctAnswer": "d",
+      "explanation": "Math.pow returns double, so (int) is needed to store it in int and truncates 1000.0 to 1000."
+    },
+    {
+      "id": "cp1-l8-q01",
+      "skillId": "loops_control",
+      "lessonId": "cp-lec8-9-loops",
+      "type": "mcq",
+      "difficulty": "easy",
+      "section": "Lecture #8-9",
+      "source": "lecture-derived",
+      "prompt": "How many times does the body of this loop execute?",
+      "codeSnippet": "int count = 0;\nfor (int i = 0; i < 10; i += 3) {\n    count++;\n}\nSystem.out.println(count);",
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        },
+        {
+          "id": "d",
+          "text": "10"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "i takes the values 0, 3, 6, 9; then 12 fails the test."
+    },
+    {
+      "id": "cp1-l8-q02",
+      "skillId": "loops_control",
+      "lessonId": "cp-lec8-9-loops",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #8-9",
+      "source": "lecture-derived",
+      "prompt": "What is the last value of i printed by for (int i = 1; i <= 20; i += 2)?",
+      "codeSnippet": "int last = 0;\nfor (int i = 1; i <= 20; i += 2) {\n    last = i;\n}\nSystem.out.println(last);",
+      "options": [
+        {
+          "id": "a",
+          "text": "20"
+        },
+        {
+          "id": "b",
+          "text": "19"
+        },
+        {
+          "id": "c",
+          "text": "21"
+        },
+        {
+          "id": "d",
+          "text": "18"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "i takes 1, 3, 5, ..., 19; the next value 21 fails i <= 20."
+    },
+    {
+      "id": "cp1-l8-q03",
+      "skillId": "loops_control",
+      "lessonId": "cp-lec8-9-loops",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #8-9",
+      "source": "lecture-derived",
+      "prompt": "What is the last value of i printed by for (int i = 30; i >= 5; i -= 5)?",
+      "codeSnippet": "int last = 0;\nfor (int i = 30; i >= 5; i -= 5) {\n    last = i;\n}\nSystem.out.println(last);",
+      "options": [
+        {
+          "id": "a",
+          "text": "0"
+        },
+        {
+          "id": "b",
+          "text": "10"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        },
+        {
+          "id": "d",
+          "text": "30"
+        }
+      ],
+      "correctAnswer": "c",
+      "explanation": "i takes 30, 25, ..., 5; the next value 0 fails i >= 5."
+    },
+    {
+      "id": "cp1-l8-q04",
+      "skillId": "loops_control",
+      "lessonId": "cp-lec8-9-loops",
+      "type": "mcq",
+      "difficulty": "easy",
+      "section": "Lecture #8-9",
+      "source": "lecture-derived",
+      "prompt": "What is the sum printed by this loop?",
+      "codeSnippet": "int sum = 0;\nfor (int i = 1; i <= 1000; i++) {\n    sum = sum + i;\n}\nSystem.out.println(sum);",
+      "options": [
+        {
+          "id": "a",
+          "text": "500000"
+        },
+        {
+          "id": "b",
+          "text": "1000"
+        },
+        {
+          "id": "c",
+          "text": "5050"
+        },
+        {
+          "id": "d",
+          "text": "500500"
+        }
+      ],
+      "correctAnswer": "d",
+      "explanation": "The sum of 1..1000 is 1000 * 1001 / 2 = 500500."
+    },
+    {
+      "id": "cp1-l8-q05",
+      "skillId": "loops_control",
+      "lessonId": "cp-lec8-9-loops",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #8-9",
+      "source": "lecture-derived",
+      "prompt": "What is printed?",
+      "codeSnippet": "int product = 1;\nfor (int i = 1; i <= 20; i++) {\n    product = product * 2;\n}\nSystem.out.println(product);",
+      "options": [
+        {
+          "id": "a",
+          "text": "1048576"
+        },
+        {
+          "id": "b",
+          "text": "2097152"
+        },
+        {
+          "id": "c",
+          "text": "40"
+        },
+        {
+          "id": "d",
+          "text": "20"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "Multiplying by 2 twenty times gives 2^20 = 1048576."
+    },
+    {
+      "id": "cp1-l8-q06",
+      "skillId": "loops_control",
+      "lessonId": "cp-lec8-9-loops",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #8-9",
+      "source": "lecture-derived",
+      "prompt": "How many * characters are printed in total by these nested loops?",
+      "codeSnippet": "int stars = 0;\nfor (int i = 1; i <= 5; i++) {\n    for (int j = 1; j <= i; j++) {\n        stars++;\n    }\n}\nSystem.out.println(stars);",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "15"
+        },
+        {
+          "id": "c",
+          "text": "25"
+        },
+        {
+          "id": "d",
+          "text": "10"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "The inner loop prints i stars per row: 1 + 2 + 3 + 4 + 5 = 15."
+    },
+    {
+      "id": "cp1-l8-q07",
+      "skillId": "loops_control",
+      "lessonId": "cp-lec8-9-loops",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #8-9",
+      "source": "lecture-derived",
+      "prompt": "What does this while loop print?",
+      "codeSnippet": "int count = 4;\nwhile (count > 0) {\n    System.out.print(count + \" \");\n    count--;\n}\nSystem.out.print(\"Done\");",
+      "options": [
+        {
+          "id": "a",
+          "text": "4 3 2 1 0 Done"
+        },
+        {
+          "id": "b",
+          "text": "3 2 1 Done"
+        },
+        {
+          "id": "c",
+          "text": "4 3 2 1 Done"
+        },
+        {
+          "id": "d",
+          "text": "1 2 3 4 Done"
+        }
+      ],
+      "correctAnswer": "c",
+      "explanation": "The loop runs while count > 0, printing 4, 3, 2, 1, then prints Done."
+    },
+    {
+      "id": "cp1-l8-q08",
+      "skillId": "loops_control",
+      "lessonId": "cp-lec8-9-loops",
+      "type": "mcq",
+      "difficulty": "hard",
+      "section": "Lecture #8-9",
+      "source": "lecture-derived",
+      "prompt": "What does this code print?",
+      "codeSnippet": "int c = 0;\ndo {\n    System.out.print(c + \" \");\n    c--;\n} while (c > 0);\nSystem.out.print(\"Done\");",
+      "options": [
+        {
+          "id": "a",
+          "text": "Done"
+        },
+        {
+          "id": "b",
+          "text": "Nothing"
+        },
+        {
+          "id": "c",
+          "text": "Infinite loop"
+        },
+        {
+          "id": "d",
+          "text": "0 Done"
+        }
+      ],
+      "correctAnswer": "d",
+      "explanation": "A do-while runs its body once before testing: it prints 0, then c becomes -1 and c > 0 is false."
+    },
+    {
+      "id": "cp1-l8-q09",
+      "skillId": "loops_control",
+      "lessonId": "cp-lec8-9-loops",
+      "type": "mcq",
+      "difficulty": "hard",
+      "section": "Lecture #8-9",
+      "source": "lecture-derived",
+      "prompt": "What does this code print?",
+      "codeSnippet": "int c = 0;\nwhile (c > 0) {\n    System.out.print(c + \" \");\n    c--;\n}\nSystem.out.print(\"Done\");",
+      "options": [
+        {
+          "id": "a",
+          "text": "Done"
+        },
+        {
+          "id": "b",
+          "text": "0 Done"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        },
+        {
+          "id": "d",
+          "text": "Infinite loop"
+        }
+      ],
+      "correctAnswer": "a",
+      "explanation": "The while test c > 0 is false at the start, so the body never runs."
+    },
+    {
+      "id": "cp1-l8-q10",
+      "skillId": "loops_control",
+      "lessonId": "cp-lec8-9-loops",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #8-9",
+      "source": "lecture-derived",
+      "prompt": "What does this code print?",
+      "codeSnippet": "for (int x = 1; x <= 10; x++) {\n    if (x == 5)\n        break;\n    System.out.print(x + \" \");\n}",
+      "options": [
+        {
+          "id": "a",
+          "text": "1 2 3 4 5"
+        },
+        {
+          "id": "b",
+          "text": "1 2 3 4"
+        },
+        {
+          "id": "c",
+          "text": "1 2 3 4 6"
+        },
+        {
+          "id": "d",
+          "text": "5"
+        }
+      ],
+      "correctAnswer": "b",
+      "explanation": "break exits the loop as soon as x == 5, before 5 is printed."
+    },
+    {
+      "id": "cp1-l8-q11",
+      "skillId": "loops_control",
+      "lessonId": "cp-lec8-9-loops",
+      "type": "mcq",
+      "difficulty": "medium",
+      "section": "Lecture #8-9",
+      "source": "lecture-derived",
+      "prompt": "What value does x have after this loop?",
+      "codeSnippet": "int x;\nfor (x = 1; x <= 10; x++) {\n    if (x == 5)\n        break;\n}\nSystem.out.println(x);",
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "10"
+        },
+        {
+          "id": "c",
+          "text": "5"
+        },
+        {
+          "id": "d",
+          "text": "11"
+        }
+      ],
+      "correctAnswer": "c",
+      "explanation": "x is declared outside the loop; break leaves the loop when x == 5, so x stays 5."
+    },
+    {
+      "id": "cp1-l8-q12",
+      "skillId": "loops_control",
+      "lessonId": "cp-lec8-9-loops",
+      "type": "mcq",
+      "difficulty": "hard",
+      "section": "Lecture #8-9",
+      "source": "lecture-derived",
+      "prompt": "What is printed?",
+      "codeSnippet": "int sum = 0;\nfor (int x = 1; x <= 10; x++) {\n    if (x == 5)\n        continue;\n    sum += x;\n}\nSystem.out.println(sum);",
+      "options": [
+        {
+          "id": "a",
+          "text": "55"
+        },
+        {
+          "id": "b",
+          "text": "45"
+        },
+        {
+          "id": "c",
+          "text": "40"
+        },
+        {
+          "id": "d",
+          "text": "50"
+        }
+      ],
+      "correctAnswer": "d",
+      "explanation": "continue skips only the iteration where x == 5: 1 + 2 + ... + 10 - 5 = 50."
+    },
+    {
+      "id": "cp1-l8-q13",
+      "skillId": "loops_control",
+      "lessonId": "cp-lec8-9-loops",
+      "type": "tf",
+      "difficulty": "easy",
+      "section": "Lecture #8-9",
+      "source": "lecture-derived",
+      "prompt": "A do-while loop always executes its body at least once.",
+      "correctAnswer": "true",
+      "explanation": "The test is evaluated at the end of each repetition, after the body has run."
+    },
+    {
+      "id": "cp1-l8-q14",
+      "skillId": "loops_control",
+      "lessonId": "cp-lec8-9-loops",
+      "type": "tf",
+      "difficulty": "medium",
+      "section": "Lecture #8-9",
+      "source": "lecture-derived",
+      "prompt": "The continue statement terminates the whole loop immediately.",
+      "correctAnswer": "false",
+      "explanation": "That is break. continue only skips the rest of the current iteration and moves to the next one."
+    }
+  ]
+}
