@@ -16,7 +16,7 @@ import {
 } from '../data/registry';
 import { getSkillStatus } from '../engine/assessmentEngine';
 import { ProgressRing } from '../components/ProgressRing';
-import { MathFormula, MathText } from '../components/MathText';
+import { hasMathDelimiters, isLikelyLatex, MathFormula, MathText } from '../components/MathText';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { StudentProgress } from '../types/progress';
 import type { RouteView } from '../engine/router';
@@ -249,7 +249,11 @@ export function ExplorePage({
                     </h3>
                     <div
                       dir="ltr"
-                      className="ltr-isolate rounded-xl border border-[#06B6D4]/25 bg-[#070B14] px-4 py-3 font-mono text-xs sm:text-sm text-[#F8FAFC] overflow-x-auto text-left"
+                      className={`ltr-isolate rounded-xl border border-[#06B6D4]/25 bg-[#070B14] px-4 py-3 ${
+                        isLikelyLatex(formula.expression) || hasMathDelimiters(formula.expression)
+                          ? ''
+                          : 'font-mono '
+                      }text-xs sm:text-sm text-[#F8FAFC] overflow-x-auto text-left`}
                     >
                       <MathFormula expression={formula.expression} />
                     </div>
@@ -326,7 +330,13 @@ export function ExplorePage({
                       >
                         {isRTL ? '− المكتوب في السلايد' : '− Written in Slide'}
                       </span>
-                      <p className="font-mono text-xs text-[#FCA5A5] mt-2 break-words">
+                      <p
+                        className={`${
+                          hasMathDelimiters(errata.written)
+                            ? 'overflow-x-auto'
+                            : 'font-mono break-words'
+                        } text-xs text-[#FCA5A5] mt-2 leading-relaxed`}
+                      >
                         <MathText text={errata.written} />
                       </p>
                     </div>
@@ -337,7 +347,13 @@ export function ExplorePage({
                       >
                         {isRTL ? '+ التصحيح' : '+ Correction'}
                       </span>
-                      <p className="font-mono text-xs text-[#86EFAC] mt-2 break-words">
+                      <p
+                        className={`${
+                          hasMathDelimiters(errata.correct)
+                            ? 'overflow-x-auto'
+                            : 'font-mono break-words'
+                        } text-xs text-[#86EFAC] mt-2 leading-relaxed`}
+                      >
                         <MathText text={errata.correct} />
                       </p>
                     </div>

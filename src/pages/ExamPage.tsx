@@ -31,7 +31,7 @@ import {
 import type { Question } from '../types/curriculum';
 import type { QuizAnswerRecord, StudentProgress } from '../types/progress';
 import { DifficultyBadge } from '../components/DifficultyBadge';
-import { MathText } from '../components/MathText';
+import { hasMathDelimiters, MathText } from '../components/MathText';
 import { QuizRunner } from '../components/QuizRunner';
 import { SectionPicker } from '../components/SectionPicker';
 import { ReportIssueButton } from '../components/ReportIssueButton';
@@ -858,7 +858,13 @@ export function ExamPage({
                       >
                         {letter}
                       </span>
-                      <span className="font-mono break-words">
+                      <span
+                        className={
+                          hasMathDelimiters(opt.text)
+                            ? 'min-w-0 overflow-x-auto leading-relaxed'
+                            : 'font-mono break-words'
+                        }
+                      >
                         <MathText text={opt.text} />
                       </span>
                     </button>
@@ -1291,15 +1297,35 @@ export function ExamPage({
                       }`}
                     >
                       <span className="block text-[10px] opacity-85 mb-0.5">{t.quiz.yourAnswer}</span>
-                      <span dir="ltr" className="ltr-isolate font-mono break-words block text-left">
-                        <MathText text={readableAnswer(question, record?.userAnswer ?? '', t.exam.noAnswer)} />
-                      </span>
+                      {(() => {
+                        const ansText = readableAnswer(question, record?.userAnswer ?? '', t.exam.noAnswer);
+                        return (
+                          <span
+                            dir="ltr"
+                            className={`ltr-isolate ${
+                              hasMathDelimiters(ansText) ? 'overflow-x-auto' : 'font-mono break-words'
+                            } block text-left leading-relaxed`}
+                          >
+                            <MathText text={ansText} />
+                          </span>
+                        );
+                      })()}
                     </div>
                     <div className="rounded-lg border border-[#10B981]/30 bg-[#10B981]/8 p-2.5 text-[#86EFAC]">
                       <span className="block text-[10px] opacity-85 mb-0.5">{t.quiz.correctAnswer}</span>
-                      <span dir="ltr" className="ltr-isolate font-mono break-words block text-left">
-                        <MathText text={readableAnswer(question, question.correctAnswer, t.exam.noAnswer)} />
-                      </span>
+                      {(() => {
+                        const ansText = readableAnswer(question, question.correctAnswer, t.exam.noAnswer);
+                        return (
+                          <span
+                            dir="ltr"
+                            className={`ltr-isolate ${
+                              hasMathDelimiters(ansText) ? 'overflow-x-auto' : 'font-mono break-words'
+                            } block text-left leading-relaxed`}
+                          >
+                            <MathText text={ansText} />
+                          </span>
+                        );
+                      })()}
                     </div>
                   </div>
 

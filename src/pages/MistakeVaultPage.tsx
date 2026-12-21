@@ -14,7 +14,7 @@ import type { MistakeVaultMap } from '../engine/mistakeVault';
 import type { Question } from '../types/curriculum';
 import type { StudentProgress } from '../types/progress';
 import { DifficultyBadge } from '../components/DifficultyBadge';
-import { MathText } from '../components/MathText';
+import { hasMathDelimiters, MathText } from '../components/MathText';
 import { QuizRunner } from '../components/QuizRunner';
 import { ReportIssueButton } from '../components/ReportIssueButton';
 import { handleCardSpotlight } from '../utils/spotlight';
@@ -444,17 +444,41 @@ export function MistakeVaultPage({
                           <span className="text-[10px] font-semibold text-[#F87171]">
                             {t.mistakes.lastWrongLabel}
                           </span>
-                          <p dir="ltr" className="ltr-isolate font-mono text-[#FCA5A5] break-words text-left">
-                            <MathText text={formatReadableAnswer(question, entry.lastWrongAnswer)} />
-                          </p>
+                          {(() => {
+                            const formattedWrong = formatReadableAnswer(question, entry.lastWrongAnswer);
+                            return (
+                              <p
+                                dir="ltr"
+                                className={`ltr-isolate ${
+                                  hasMathDelimiters(formattedWrong)
+                                    ? 'overflow-x-auto'
+                                    : 'font-mono break-words'
+                                } text-[#FCA5A5] text-left leading-relaxed`}
+                              >
+                                <MathText text={formattedWrong} />
+                              </p>
+                            );
+                          })()}
                         </div>
                         <div className="rounded-lg border border-[#10B981]/30 bg-[#10B981]/8 p-3 space-y-1">
                           <span className="text-[10px] font-semibold text-[#34D399]">
                             {t.quiz.correctAnswer}
                           </span>
-                          <p dir="ltr" className="ltr-isolate font-mono text-[#86EFAC] break-words text-left">
-                            <MathText text={formatReadableAnswer(question, question.correctAnswer)} />
-                          </p>
+                          {(() => {
+                            const formattedCorrect = formatReadableAnswer(question, question.correctAnswer);
+                            return (
+                              <p
+                                dir="ltr"
+                                className={`ltr-isolate ${
+                                  hasMathDelimiters(formattedCorrect)
+                                    ? 'overflow-x-auto'
+                                    : 'font-mono break-words'
+                                } text-[#86EFAC] text-left leading-relaxed`}
+                              >
+                                <MathText text={formattedCorrect} />
+                              </p>
+                            );
+                          })()}
                         </div>
                       </div>
                       <p dir="auto" className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">

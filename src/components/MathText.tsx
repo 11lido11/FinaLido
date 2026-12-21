@@ -23,6 +23,15 @@ export function isLikelyLatex(expression: string): boolean {
 }
 
 /**
+ * Returns true only when text contains at least one parsed `$...$` or `$$...$$` math segment.
+ * Escaped literal currency like `\$0.02 and \$0.01` returns false.
+ */
+export function hasMathDelimiters(text: string): boolean {
+  if (!text || !text.includes('$')) return false;
+  return splitMathSegments(text).some((seg) => seg.kind !== 'text');
+}
+
+/**
  * Splits text into plain text, inline math ($...$), and display math ($$...$$) segments.
  * Supports escaped \$ literals and gracefully leaves unclosed delimiters as plain text.
  */
@@ -161,7 +170,7 @@ function KatexNode({ tex, displayMode }: { tex: string; displayMode: boolean }) 
   return (
     <span
       dir="ltr"
-      className="ltr-isolate inline-block align-middle mx-0.5"
+      className="ltr-isolate katex-inline-wrap"
       // Output is generated locally by KaTeX with trust: false (no raw user HTML).
       dangerouslySetInnerHTML={{ __html: html }}
     />
@@ -181,7 +190,7 @@ export function MathText({ text }: MathTextProps) {
 
   if (segments.length === 0) return null;
   if (segments.length === 1 && segments[0].kind === 'text') {
-    return <>{text}</>;
+    return <>{segments[0].value}</>;
   }
 
   return (

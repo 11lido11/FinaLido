@@ -76,23 +76,69 @@
     outline: 2px solid #06B6D4;
     outline-offset: 2px;
   }
+}
 
-  .katex-display-wrap {
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    max-width: 100%;
-    padding-block: 0.15rem;
-  }
+/* Protect KaTeX math typography from Tailwind font-mono, Arabic fonts, uppercase, tracking, and RTL alignment */
+.katex {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-transform: none;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-align: left;
+  font-size: 1.06em;
+  color: inherit;
+  font-family: KaTeX_Main, 'Times New Roman', serif;
+  white-space: nowrap;
+}
 
-  .katex-display-wrap .katex-display {
-    margin: 0.25rem 0;
-  }
+.katex-inline-wrap {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  vertical-align: baseline;
+  margin-inline: 0.14em;
+  line-height: normal;
+}
 
-  .katex {
-    font-size: 1.04em;
-    color: inherit;
-  }
+.katex-display-wrap {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  padding-block: 0.45rem;
+  padding-inline: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+
+.katex-display-wrap::-webkit-scrollbar {
+  height: 5px;
+}
+
+.katex-display-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.katex-display-wrap::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
+}
+
+.katex-display-wrap .katex-display {
+  margin: 0.25rem 0;
+  text-align: center;
+}
+
+/* Smooth vertical breathing room inside text, lists, and table cells containing KaTeX */
+p:has(.katex),
+li:has(.katex),
+td:has(.katex),
+th:has(.katex) {
+  line-height: 2;
 }
 
 /* Very subtle architectural dot texture matching logo canvas */

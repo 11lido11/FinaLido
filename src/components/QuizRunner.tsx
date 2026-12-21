@@ -24,7 +24,7 @@ import { getSkillById } from '../data/registry';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useMascot } from '../context/MascotContext';
 import { DifficultyBadge } from './DifficultyBadge';
-import { MathText } from './MathText';
+import { hasMathDelimiters, MathText } from './MathText';
 import { ReportIssueButton } from './ReportIssueButton';
 
 interface QuizRunnerProps {
@@ -730,7 +730,13 @@ export function QuizRunner({
                   >
                     {displayLetter}
                   </span>
-                  <span className="font-mono break-words">
+                  <span
+                    className={
+                      hasMathDelimiters(opt.text)
+                        ? 'min-w-0 overflow-x-auto leading-relaxed'
+                        : 'font-mono break-words'
+                    }
+                  >
                     <MathText text={opt.text} />
                   </span>
                 </div>
@@ -879,7 +885,12 @@ export function QuizRunner({
             {currentQ.type === 'short' && !lastOutcomeCorrect && (
               <span className="text-xs px-2 py-0.5 rounded-md bg-[#070B14] border border-[#10B981]/35 text-[#34D399]">
                 {t.quiz.correctAnswer}:{' '}
-                <span dir="ltr" className="ltr-isolate font-mono">
+                <span
+                  dir="ltr"
+                  className={`ltr-isolate ${
+                    hasMathDelimiters(currentQ.correctAnswer) ? '' : 'font-mono'
+                  }`}
+                >
                   <MathText text={currentQ.correctAnswer} />
                 </span>
               </span>
