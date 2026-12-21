@@ -90,6 +90,7 @@ export const EXAM_SCHEDULE: ExamEntry[] = [
     timeDisplayAr: '11:30 AM – 1:30 PM',
     startIso: '2026-12-24T11:30:00+02:00',
     endIso: '2026-12-24T13:30:00+02:00',
+    linkedSubjectId: 'self-management',
   },
   {
     id: 'english-sim',
