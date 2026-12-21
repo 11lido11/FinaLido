@@ -1,13 +1,656 @@
 {
-  "id": "math-1",
-  "title": "Math 1",
-  "titleAr": "رياضيات 1 — التفاضل والتكامل",
-  "code": "04170101",
-  "description": "Calculus, limits, continuity, derivatives, differentiation rules, and integration fundamentals.",
-  "descriptionAr": "التفاضل والتكامل، النهايات، الاتصال، المشتقات، قواعد الاشتقاق، وأساسيات التكامل.",
-  "status": "coming_soon",
-  "accentColor": "#10B981",
-  "skills": [],
-  "modules": [],
-  "questionBank": []
+"id":"mathematics-1",
+"title":"Mathematics (I) — Calculus",
+"titleAr":"الرياضيات (1) — التفاضل والتكامل",
+"code":"04170101",
+"description":"Complete SIM Mathematics (I) course from basic differentiation rules through trigonometric, inverse trig, logarithmic, exponential, hyperbolic, parametric, partial derivatives, L'Hopital, Maclaurin, maxima/minima, optimization, and calculus of integration (pages 4–89).",
+"descriptionAr":"مقرر الرياضيات (1) كامل من أساسيات الاشتقاق وحتى الدوال المثلثية والعكسية واللوغاريتمية والأسية والزائدية والبارامتري والجزئي ولوبيتال وماكلورين والنهايات العظمى والصغرى والأمثلة والتكامل (ص 4–89).",
+"status":"active",
+"accentColor":"#7C3AED",
+"skills":[
+{"id":"m1-basic-diff","name":"Basic Differentiation & 2nd Derivatives","nameAr":"قواعد الاشتقاق الأساسية والمشتقة الثانية","description":"Limit definition, power/chain, product, quotient rules, and second derivatives.","simplifiedExplanation":[{"type":"paragraph","dir":"rtl","text":"حوّل أي جذر لأس كسري وأي x في المقام لأس سالب قبل ما تشتق، وافتكر دايماً تضرب في مشتقة ما داخل القوس."},{"type":"formula","dir":"ltr","label":"Core Rules","expression":"(u^n)' = n·u^(n-1)·u'  |  (fg)' = f·g' + g·f'  |  (f/g)' = (g·f' - f·g')/g²","explanation":"في القسمة ابدأ بـ g·f' الأول عشان الطرح مش تبديلي."}]},
+{"id":"m1-trig-diff","name":"Trigonometric Derivatives","nameAr":"مشتقات الدوال المثلثية","description":"Derivatives of sin, cos, tan, cot, sec, csc with chain rule.","simplifiedExplanation":[{"type":"paragraph","dir":"rtl","text":"أي دالة مثلثية تبدأ بحرف C (cos, cot, csc) مشتقتها بإشارة سالبة، وأوعى تنسى تضرب في مشتقة الزاوية."},{"type":"formula","dir":"ltr","label":"Trig Rules","expression":"sin→cos | cos→-sin | tan→sec² | cot→-csc² | sec→sec·tan | csc→-csc·cot","explanation":"cos³x = (cos x)³ تختلف تماماً عن cos(x³)."}]},
+{"id":"m1-invtrig-diff","name":"Inverse Trigonometric Derivatives","nameAr":"مشتقات الدوال المثلثية العكسية","description":"Derivatives of sin⁻¹, cos⁻¹, tan⁻¹, cot⁻¹, sec⁻¹, csc⁻¹.","simplifiedExplanation":[{"type":"paragraph","dir":"rtl","text":"كل دالة عكسية تبدأ بـ co هي سالب نظيرتها، و sin⁻¹x مش مقلوب sin x!"},{"type":"formula","dir":"ltr","label":"Inverse Trig","expression":"(sin⁻¹u)' = u'/√(1-u²) | (tan⁻¹u)' = u'/(1+u²) | (sec⁻¹u)' = u'/(|u|√(u²-1))","explanation":"cos⁻¹, cot⁻¹, csc⁻¹ نفس القوانين بإشارة سالب."}]},
+{"id":"m1-log-diff","name":"Logarithmic & Implicit Differentiation","nameAr":"المشتقات اللوغاريتمية والضمنية","description":"ln/log_a rules, logarithmic differentiation for f(x)^g(x), and implicit differentiation.","simplifiedExplanation":[{"type":"paragraph","dir":"rtl","text":"فك الضرب لجمع والقسمة لطرح والأسس برّه الـ ln الأول. ولو الأس فيه متغير خد ln للطرفين."},{"type":"formula","dir":"ltr","label":"Log Rules","expression":"(ln u)' = u'/u | (log_a u)' = u'/(u·ln a) | (f^g)' = f^g(g·f'/f + g'·ln f)","explanation":"في الاشتقاق الضمني اضرب كل مشتقة y في dy/dx."}]},
+{"id":"m1-exp-diff","name":"Exponential Derivatives","nameAr":"مشتقات الدوال الأسية","description":"Derivatives of e^u, a^u, and inverse cancellations.","simplifiedExplanation":[{"type":"paragraph","dir":"rtl","text":"مشتقة e^(حاجة) هي نفسها × مشتقة الأس، ومشتقة a^(حاجة) بتزيد × ln a."},{"type":"formula","dir":"ltr","label":"Exp Rules","expression":"(e^u)' = e^u · u'  |  (a^u)' = a^u · u' · ln a","explanation":"ln(e^u) = u و e^(ln u) = u بتختصر المسائل قبل الاشتقاق."}]},
+{"id":"m1-hyp-diff","name":"Hyperbolic & Inverse Hyperbolic","nameAr":"الدوال الزائدية وعكسها","description":"Definitions, identities, calculator usage, and derivatives of hyperbolic functions.","simplifiedExplanation":[{"type":"paragraph","dir":"rtl","text":"المشتقات الموجبة: sinh, cosh, tanh. السالبة: coth, sech, csch. والمتطابقة الأم: cosh²x - sinh²x = 1."},{"type":"formula","dir":"ltr","label":"Inverse Hyperbolic","expression":"(sinh⁻¹u)' = u'/√(u²+1) | (cosh⁻¹u)' = u'/√(u²-1) | (tanh⁻¹u)' = u'/(1-u²)","explanation":"لاحظ إن إشارة cosh' موجبة عكس cos'."}]},
+{"id":"m1-param-diff","name":"Parametric Differentiation","nameAr":"الاشتقاق البارامتري","description":"First and second derivatives of curves given by x(t), y(t).","simplifiedExplanation":[{"type":"paragraph","dir":"rtl","text":"المشتقة الأولى قسمة عادية dy/dt على dx/dt، لكن التانية لازم تضربها في dt/dx = 1/(dx/dt)!"},{"type":"formula","dir":"ltr","label":"Parametric 1st & 2nd","expression":"dy/dx = (dy/dt)/(dx/dt)  |  d²y/dx² = [d/dt(dy/dx)] · (dt/dx)","explanation":"ده أشهر فخ في الامتحان: نسيان الضرب في dt/dx."}]},
+{"id":"m1-partial-diff","name":"Partial Differentiation","nameAr":"التفاضل الجزئي","description":"First and second-order partial derivatives including mixed partials.","simplifiedExplanation":[{"type":"paragraph","dir":"rtl","text":"لما تجيب f_x اعتبر y ثابت، ولما تجيب f_y اعتبر x ثابت."},{"type":"formula","dir":"ltr","label":"2nd Partials","expression":"f_xx = ∂/∂x(f_x) | f_yy = ∂/∂y(f_y) | f_xy = ∂/∂y(f_x) | f_yx = ∂/∂x(f_y)","explanation":"للدوال الناعمة f_xy = f_yx."}]},
+{"id":"m1-lhopital","name":"L'Hopital's Rule","nameAr":"قاعدة لوبيتال للنهايات","description":"Evaluating 0/0, ∞/∞ and reducible indeterminate forms.","simplifiedExplanation":[{"type":"paragraph","dir":"rtl","text":"تُطبق فقط على 0/0 أو ∞/∞؛ اشتق البسط لوحده والمقام لوحده (مش Quotient Rule!)."},{"type":"formula","dir":"ltr","label":"L'Hopital","expression":"lim(x→c) f(x)/g(x) = lim(x→c) f'(x)/g'(x)  [0/0 or ∞/∞]","explanation":"حوّل 0·∞ لكسر (زي x ln x = ln x / (1/x)) وحوّل ∞-∞ بتوحيد المقام."}]},
+{"id":"m1-maclaurin","name":"Maclaurin's Expansion","nameAr":"مفكوك ماكلورين","description":"Power series expansions around x=0 and standard series substitutions.","simplifiedExplanation":[{"type":"paragraph","dir":"rtl","text":"احفظ مفكوك e^x, sin x, cos x, sinh x, cosh x, ln(1+x), 1/(1±x) عشان تعوض فيهم مباشرة."},{"type":"formula","dir":"ltr","label":"Maclaurin Series","expression":"f(x) = f(0) + f'(0)x/1! + f''(0)x²/2! + f'''(0)x³/3! + ···","explanation":"استبدل x بتعبير جديد (زي x² أو 2x أو 4x/3) بدل ما تشتق 7 مرات."}]},
+{"id":"m1-maxmin","name":"Maxima, Minima & Curve Sketching","nameAr":"العظمى والصغرى ورسم المنحنيات","description":"Critical/inflection points, 2nd derivative test, symmetry, intercepts, and monotonicity.","simplifiedExplanation":[{"type":"paragraph","dir":"rtl","text":"ساوي f'=0 للنقاط الحرجة و f''=0 لنقاط الانقلاب المحتملة، واختبر إشارة f''(c)."},{"type":"formula","dir":"ltr","label":"2nd Derivative Test","expression":"f''(c) < 0 ⇒ Local Max  |  f''(c) > 0 ⇒ Local Min  |  f''(c) = 0 ⇒ Inconclusive","explanation":"تأكد دايماً من تغير إشارة f'' عشان تثبت إنها نقطة انقلاب."}]},
+{"id":"m1-opt","name":"Introduction to Optimization","nameAr":"مقدمة في مسائل الأمثلة","description":"Modeling and solving real-world max/min problems in CS and geometry.","simplifiedExplanation":[{"type":"paragraph","dir":"rtl","text":"اكتب دالة الهدف في متغير واحد باستخدام القيد، اشتق، ساوي بصفر، وتأكد من المجال واختبار المشتقة التانية."},{"type":"formula","dir":"ltr","label":"Workflow","expression":"Constraint → Objective f(x) + Domain → f'(x)=0 → Check f''(x) & endpoints","explanation":"أهم مثالين في الكتاب: batch size x=100 و cylindrical can r=(250/π)^(1/3)."}]},
+{"id":"m1-int-basic","name":"Basic Integration & Substitution","nameAr":"أساسيات التكامل والتعويض","description":"Antiderivatives, power rule, ln/sqrt forms, differential equations, and verification.","simplifiedExplanation":[{"type":"paragraph","dir":"rtl","text":"التكامل عكس التفاضل: لو شفت مشتقة الدالة مضروبة فيها، القاعدة واحدة! وأوعى تنسى ثابت التكامل +c."},{"type":"formula","dir":"ltr","label":"3 Golden Forms","expression":"∫u^n·u'dx = u^(n+1)/(n+1)+c (n≠-1) | ∫u'/√u dx = 2√u+c | ∫u'/u dx = ln|u|+c","explanation":"دور دايماً على u' ولو ناقص ثابت اضرب جوه واقسم برّه."}]},
+{"id":"m1-int-families","name":"Exp, Trig & Quadratic Integration","nameAr":"تكامل الأسية والمثلثية والتربيعية","description":"Exponential, trig, inverse-trig, logarithmic quadratic, and completing-the-square integrals.","simplifiedExplanation":[{"type":"paragraph","dir":"rtl","text":"لما تلاقي جذر أو كسر من الدرجة التانية، كمل المربع! ولو البسط فيه x، افصل مشتقة المقام عن الثابت."},{"type":"formula","dir":"ltr","label":"5 Quadratic Forms","expression":"∫u'/(a²+u²)=(1/a)tan⁻¹(u/a) | ∫u'/(a²-u²)=(1/2a)ln|(a+u)/(a-u)| | ∫u'/√(a²-u²)=sin⁻¹(u/a) | ∫u'/√(u²±a²)=ln|u+√(u²±a²)|","explanation":"اربط كل صيغة بنوع المقام (فيه جذر ولا لأ، ومجموع ولا فرق)."}]}
+],
+"modules":[
+{
+"id":"m1-mod-1",
+"title":"Chapter 1A: Differentiation Rules & Function Families",
+"titleAr":"الفصل 1 (أ): قواعد الاشتقاق وعائلات الدوال",
+"order":1,
+"description":"Basic algebraic rules through trig, inverse trig, logarithmic, exponential, and hyperbolic derivatives (pages 4–40).",
+"lessons":[
+{
+"id":"m1-lec-1",
+"moduleId":"m1-mod-1",
+"title":"Sec 1: Basic Differentiation & 2nd Derivatives",
+"titleAr":"الدرس 1: أساسيات الاشتقاق والقوى والضرب والقسمة والمشتقة الثانية",
+"order":1,
+"estimatedMinutes":55,
+"type":"lecture",
+"isStarterDemo":false,
+"skillIds":["m1-basic-diff"],
+"tags":["power-rule","chain-rule","product-rule","quotient-rule","second-derivative"],
+"formulas":[
+{"id":"m1-f-l1-def","title":"Limit Definition","titleAr":"تعريف المشتقة بالنهاية","expression":"f'(x) = lim(h→0) [f(x+h) - f(x)] / h","variables":"f(x): الدالة","note":"ميل المماس عند النقطة (x, f(x)).","skillId":"m1-basic-diff"},
+{"id":"m1-f-l1-pow","title":"Power & General Power Rule","titleAr":"قاعدة القوى والسلسلة","expression":"(x^n)' = n·x^(n-1)  |  (u^n)' = n·u^(n-1)·u'","variables":"n∈ℝ","note":"حوّل الجذور والكسور لأسس قبل الاشتقاق.","skillId":"m1-basic-diff"},
+{"id":"m1-f-l1-pq","title":"Product & Quotient Rules","titleAr":"قواعد الضرب والقسمة","expression":"(fg)' = f·g' + g·f'  |  (f/g)' = (g·f' - f·g')/g²","variables":"g≠0","note":"الاشتقاق لا يتوزع على الضرب أو القسمة.","skillId":"m1-basic-diff"}
+],
+"errata":[
+{"id":"m1-err-l1-1","sourceRef":"SIM 2026.pdf p.7","written":"d²y/d²x","correct":"d²y/dx²","note":"صيغة غير قياسية في ص 7 وتم تصحيحها في ص 8."},
+{"id":"m1-err-l1-2","sourceRef":"SIM 2026.pdf p.9 P7","written":"1/(x²+√x-1) أو -1/4","correct":"-(2x+1/(2√x))/(x²+√x-c)²","note":"مشتقة الثابت صفر في الحالتين."}
+],
+"blocks":[
+{"type":"paragraph","dir":"rtl","text":"حجر الأساس للكورس كله: المشتقة f'(x) هي ميل المماس للمنحنى، وكل الرموز f'(x) = y' = df/dx = dy/dx = Df(x) = D_x f(x) تعني نفس الشيء. المؤثر d/dx خطي: بيتوزع على الجمع والطرح، والثابت المضروب بيطلع برّه، ومشتقة الثابت لوحده صفر."},
+{"type":"heading","level":2,"dir":"rtl","text":"1. التعريف وقاعدة القوى وتحويل الجذور"},
+{"type":"formula","dir":"ltr","label":"Definition 1.1 & Power Rules","expression":"f'(x)=lim(h→0)[f(x+h)-f(x)]/h  |  (x^n)'=n·x^(n-1)  |  (u^n)'=n·u^(n-1)·u'","explanation":"لما الأساس قوس، اضرب دايماً في مشتقة ما بداخل القوس u'."},
+{"type":"table","dir":"ltr","caption":"التحويل الذهبي قبل الاشتقاق","headers":["الشكل الأصلي","صورة x^n","المشتقة"],"rows":[["1/x^k","x^(-k)","-k/x^(k+1)"],["√x","x^(1/2)","1/(2√x)"],["1/(x√x)","x^(-3/2)","-3/(2x^(5/2))"],["ⁿ√(x^m)","x^(m/n)","(m/n)x^(m/n - 1)"]]},
+{"type":"heading","level":2,"dir":"rtl","text":"2. الضرب والقسمة والمشتقة الثانية"},
+{"type":"comparison","dir":"ltr","title":"Product vs Quotient","columns":[{"title":"Product: f·g","items":["dy/dx = f·g' + g·f'","الجمع تبديلي","لو فك القوس أسهل، فك الأول"]},{"title":"Quotient: f/g","items":["dy/dx = (g·f' - f·g')/g²","ابدأ بـ g·f' وإلا الإشارة هتتقلب","لو البسط ثابت ارفع المقام بأس سالب"]}]},
+{"type":"callout","variant":"warning","dir":"rtl","title":"فخاخ الامتحان (Sec 1)","text":"1) عند طرح 1 من أس سالب: -3 - 1 = -4 مش -2.  2) في مسائل at x = a اشتق الأول كدالة وبعدين عوض.  3) بسّط dy/dx قبل حساب d²y/dx² عشان توفر نص صفحة شغل."}
+],
+"workedExamples":[
+{"id":"m1-ex-l1-1","title":"Ex 1.1: Multi-term Power Rule","prompt":"Find dy/dx for y = 3x⁷ + x² + 1/x³ + √x + 1/(x√x) - ⁵√(x⁷) + 100.","steps":[{"type":"paragraph","dir":"ltr","text":"y = 3x⁷ + x² + x⁻³ + x^(1/2) + x^(-3/2) - x^(7/5) + 100"},{"type":"paragraph","dir":"rtl","text":"اشتق كل حد بقاعدة القوى ومشتقة 100 = 0."}],"finalAnswer":"21x⁶ + 2x - 3/x⁴ + 1/(2√x) - 3/(2x^(5/2)) - (7/5)x^(2/5)","skillId":"m1-basic-diff"},
+{"id":"m1-ex-l1-2","title":"Ex p.8: 2nd Derivative of Quotient","prompt":"Find d²y/dx² for y = (x² - 1)/(x² + 1).","steps":[{"type":"paragraph","dir":"ltr","text":"dy/dx = [(x²+1)(2x) - (x²-1)(2x)]/(x²+1)² = 4x/(x²+1)²"},{"type":"paragraph","dir":"ltr","text":"d²y/dx² = [4(x²+1)² - 4x·2(x²+1)(2x)]/(x²+1)⁴ = [4(x²+1) - 16x²]/(x²+1)³"}],"finalAnswer":"4(1 - 3x²) / (x² + 1)³","skillId":"m1-basic-diff"},
+{"id":"m1-ex-l1-3","title":"Ex p.7: 2nd Derivative of Composite Power","prompt":"Find d²y/dx² for y = (2 - x³)⁸.","steps":[{"type":"paragraph","dir":"ltr","text":"dy/dx = -24x²(2 - x³)⁷"},{"type":"paragraph","dir":"rtl","text":"طبق قاعدة الضرب على -24x² و (2-x³)⁷ وخذ 24x(2-x³)⁶ عامل مشترك."}],"finalAnswer":"24x(2 - x³)⁶(23x³ - 4)","skillId":"m1-basic-diff"}
+],
+"questionIds":["m1-s1-p01","m1-s1-p02","m1-s1-p03","m1-s1-p04","m1-s1-p05","m1-s1-p06","m1-s1-p07","m1-s1-p08","m1-s1-p09","m1-s1-p10","m1-s1-p11","m1-s1-p12","m1-s1-p13","m1-s1-p14"]
+},
+{
+"id":"m1-lec-2",
+"moduleId":"m1-mod-1",
+"title":"Sec 2: Derivatives of Trigonometric Functions",
+"titleAr":"الدرس 2: مشتقات الدوال المثلثية",
+"order":2,
+"estimatedMinutes":45,
+"type":"lecture",
+"isStarterDemo":false,
+"skillIds":["m1-trig-diff"],
+"tags":["trig","sin","cos","tan","cot","sec","csc"],
+"formulas":[
+{"id":"m1-f-l2-trig","title":"6 Trig Derivatives","titleAr":"مشتقات الدوال المثلثية الستة","expression":"(sin u)'=u'cos u | (cos u)'=-u'sin u | (tan u)'=u'sec²u | (cot u)'=-u'csc²u | (sec u)'=u'sec u tan u | (csc u)'=-u'csc u cot u","variables":"u = g(x)","note":"الدوال البادئة بـ co مشتقتها سالبة.","skillId":"m1-trig-diff"},
+{"id":"m1-f-l2-id","title":"Key Trig Identities","titleAr":"المتطابقات الأساسية","expression":"sin²x+cos²x=1 | 1+tan²x=sec²x | 1+cot²x=csc²x | sin 2x=2sin x cos x | cos 2x=cos²x-sin²x","variables":"x∈ℝ","note":"بتستخدم بكثرة لتبسيط النواتج.","skillId":"m1-trig-diff"}
+],
+"errata":[
+{"id":"m1-err-l2-1","sourceRef":"SIM 2026.pdf p.10","written":"sin x / x = sin","correct":"معنى خاطئ تماماً","note":"الكتاب يحذر صراحةً من اختصار x مع زاوية sin x."}
+],
+"blocks":[
+{"type":"paragraph","dir":"rtl","text":"الفرق الجوهري بين القوة على الدالة والقوة على الزاوية: cos³x معناها (cos x)³ (نبدأ بقاعدة القوى ثم نشتق cos ثم الزاوية)، بينما cos(x³) القوة على الزاوية فقط! وكمان sin(x)/x عمرها ما تساوي sin."},
+{"type":"table","dir":"ltr","caption":"جدول مشتقات الدوال المثلثية (مع قاعدة السلسلة)","headers":["الدالة","المشتقة","ملاحظة الإشارة"],"rows":[["sin(u)","cos(u) · u'","موجب"],["cos(u)","-sin(u) · u'","سالب (co)"],["tan(u)","sec²(u) · u'","موجب"],["cot(u)","-csc²(u) · u'","سالب (co)"],["sec(u)","sec(u)tan(u) · u'","موجب"],["csc(u)","-csc(u)cot(u) · u'","سالب (co)"]]},
+{"type":"callout","variant":"tip","dir":"rtl","title":"قاعدة البصلة في الاشتقاق المركب","text":"لـ cos³(u): 1) نزّل الأس (3 cos²u)  2) اشتق الدالة (-sin u)  3) اشتق الزاوية (u')."}
+],
+"workedExamples":[
+{"id":"m1-ex-l2-1","title":"Ex 3 p.11: Quotient Identity Simplification","prompt":"Find dy/dx for y = sin x / (1 + cos x).","steps":[{"type":"paragraph","dir":"ltr","text":"y' = [(1+cos x)cos x - sin x(-sin x)]/(1+cos x)² = (cos x + 1)/(1+cos x)²"}],"finalAnswer":"1 / (1 + cos x)","skillId":"m1-trig-diff"},
+{"id":"m1-ex-l2-2","title":"Ex 15 p.15: 2nd Derivative of x tan(x³)","prompt":"Find d²y/dx² for y = x tan(x³).","steps":[{"type":"paragraph","dir":"ltr","text":"y' = 3x³ sec²(x³) + tan(x³)"},{"type":"paragraph","dir":"ltr","text":"y'' = 3x³·[2 sec(x³)·sec(x³)tan(x³)·3x²] + 9x²sec²(x³) + 3x²sec²(x³)"}],"finalAnswer":"3x² sec²(x³) (6x³ tan(x³) + 4)","skillId":"m1-trig-diff"}
+],
+"questionIds":["m1-s2-p01","m1-s2-p02","m1-s2-p03","m1-s2-p04","m1-s2-p05","m1-s2-p06","m1-s2-p07","m1-s2-p08","m1-s2-p09","m1-s2-p10","m1-s2-p11"]
+},
+{
+"id":"m1-lec-3",
+"moduleId":"m1-mod-1",
+"title":"Sec 3: Derivatives of Inverse Trigonometric Functions",
+"titleAr":"الدرس 3: مشتقات الدوال المثلثية العكسية",
+"order":3,
+"estimatedMinutes":35,
+"type":"lecture",
+"isStarterDemo":false,
+"skillIds":["m1-invtrig-diff"],
+"tags":["inverse-trig","arcsin","arctan","arcsec"],
+"formulas":[
+{"id":"m1-f-l3-inv","title":"6 Inverse Trig Derivatives","titleAr":"مشتقات المثلثية العكسية الستة","expression":"(sin⁻¹u)'=u'/√(1-u²) | (tan⁻¹u)'=u'/(1+u²) | (sec⁻¹u)'=u'/(|u|√(u²-1))","variables":"cos⁻¹, cot⁻¹, csc⁻¹ = سالب النظائر","note":"sin⁻¹x ≠ 1/sin x.","skillId":"m1-invtrig-diff"}
+],
+"errata":[],
+"blocks":[
+{"type":"paragraph","dir":"rtl","text":"احذر: sin⁻¹x هي الدالة العكسية (sin y = x ⇔ y = sin⁻¹x) وليست مقلوب sin x (المقلوب هو csc x). لكن لو الأس كسر أو عدد غير -1 زي tan^(-1/2)x فمعناه 1/√tan x."},
+{"type":"table","dir":"ltr","caption":"مشتقات الدوال المثلثية العكسية","headers":["الدالة","المشتقة","الدالة المقابلة (× -1)"],"rows":[["sin⁻¹(u)","u' / √(1 - u²)","cos⁻¹(u)"],["tan⁻¹(u)","u' / (1 + u²)","cot⁻¹(u)"],["sec⁻¹(u)","u' / (|u|√(u² - 1))","csc⁻¹(u)"]]},
+{"type":"callout","variant":"info","dir":"rtl","title":"تريك الإثبات (Ex 5 & Ex 6)","text":"لو y = tan(cos⁻¹x) عوض عن sec²(cos⁻¹x) بـ 1 + tan²(cos⁻¹x) = 1 + y². وفي tan⁻¹((x-1)/(x+1)) وحّد المقامات في المقام هتلاقيها بتصفى لـ 1/(x²+1)."}
+],
+"workedExamples":[
+{"id":"m1-ex-l3-1","title":"Ex 5 p.17: Show dy/dx = -(y²+1)/√(1-x²)","prompt":"If y = tan(cos⁻¹x), show dy/dx = -(1+y²)/√(1-x²).","steps":[{"type":"paragraph","dir":"ltr","text":"y' = sec²(cos⁻¹x)·(-1/√(1-x²)) = -[1+tan²(cos⁻¹x)]/√(1-x²)"}],"finalAnswer":"-(1 + y²) / √(1 - x²)","skillId":"m1-invtrig-diff"},
+{"id":"m1-ex-l3-2","title":"Ex 6 p.18: Derivative Identity","prompt":"Prove d/dx tan⁻¹[(x-1)/(x+1)] = d/dx tan⁻¹x.","steps":[{"type":"paragraph","dir":"ltr","text":"y' = [2/(x+1)²] / [((x+1)²+(x-1)²)/(x+1)²] = 2/(2x²+2)"}],"finalAnswer":"1 / (x² + 1)","skillId":"m1-invtrig-diff"}
+],
+"questionIds":["m1-s3-p01","m1-s3-p02","m1-s3-p03","m1-s3-p04","m1-s3-p05","m1-s3-p06","m1-s3-p07","m1-s3-p08","m1-s3-p09"]
+},
+{
+"id":"m1-lec-4",
+"moduleId":"m1-mod-1",
+"title":"Sec 4: Logarithmic, Log Differentiation & Implicit Diff",
+"titleAr":"الدرس 4: الدوال اللوغاريتمية والتفاضل اللوغاريتمي والضمني",
+"order":4,
+"estimatedMinutes":65,
+"type":"lecture",
+"isStarterDemo":false,
+"skillIds":["m1-log-diff"],
+"tags":["ln","log","logarithmic-differentiation","implicit"],
+"formulas":[
+{"id":"m1-f-l4-ln","title":"Logarithm Derivatives","titleAr":"مشتقات اللوغاريتمات","expression":"(ln u)' = u'/u  |  (log_a u)' = u' / (u·ln a)","variables":"a>0, a≠1","note":"فك خواص الـ ln الأول: الضرب جمع، القسمة طرح، الأس معامل.","skillId":"m1-log-diff"},
+{"id":"m1-f-l4-fg","title":"Variable Base & Exponent","titleAr":"التفاضل اللوغاريتمي","expression":"y = f(x)^g(x) ⇒ y' = f^g · [g·f'/f + g'·ln f]","variables":"f(x)>0","note":"عندما يكون الأس ثابتاً نستخدم Power Rule؛ عندما يكون الأساس ثابتاً (a^g) نستخدم a^g·g'·ln a.","skillId":"m1-log-diff"}
+],
+"errata":[
+{"id":"m1-err-l4-1","sourceRef":"SIM 2026.pdf p.20","written":"dy/dx ln x = (2x+cos x)/((x²+sin x)ln 10)","correct":"dy/dx = (2x+cos x)/((x²+sin x)ln 10)","note":"تكرار مطبعي لـ ln x في الطرف الأيسر في المثالين 1 و 2 ص 20، وكمان كُتبت log_a بدل log_e."},
+{"id":"m1-err-l4-2","sourceRef":"SIM 2026.pdf p.26 Ex.3","written":"dy/dx = (1/√(1-x²)+y sec²xy)/(x sec²xy)","correct":"dy/dx = -(1/√(1-x²)+y sec²xy)/(x sec²xy)","note":"نسيان الإشارة السالبة عند نقل الحدود للطرف التاني."},
+{"id":"m1-err-l4-3","sourceRef":"SIM 2026.pdf p.27 Misc.1","written":"y^x=x^y ⇒ dy/dx=(x/y-ln x)/(y/x-ln y)","correct":"dy/dx=(y/x-ln y)/(x/y-ln x)=(y²-xy ln y)/(x²-xy ln x)","note":"قلب البسط والمقام سهواً في آخر خطوة."},
+{"id":"m1-err-l4-4","sourceRef":"SIM 2026.pdf p.29 Ex.3","written":"2 sin x / (3 - cos x)","correct":"2 sin x / (2 - cos x)","note":"المقام الأصلي في الدالة 2 - cos x وليس 3 - cos x."}
+],
+"blocks":[
+{"type":"paragraph","dir":"rtl","text":"اللوغاريتمات سلاح سري لتبسيط أي كسر عملاق أو جذور متداخلة أو دالة من الشكل f(x)^g(x). خواصها: ln(ab)=ln a+ln b، و ln(a/b)=ln a-ln b، و ln(a^b)=b ln a. وتحذير: ln(x+y) لا تساوي ln x + ln y!"},
+{"type":"heading","level":2,"dir":"rtl","text":"1. التفاضل اللوغاريتمي (Logarithmic Differentiation)"},
+{"type":"bullets","dir":"rtl","ordered":true,"items":["خد ln للطرفين: ln y = g(x) ln f(x).","اشتق الطرفين بالنسبة لـ x (مشتقة ln y هي y'/y).","اضرب الطرفين في y وعوّض عن y بشكلها الأصلي."]},
+{"type":"heading","level":2,"dir":"rtl","text":"2. التفاضل الضمني (Implicit Differentiation)"},
+{"type":"paragraph","dir":"rtl","text":"لما تكون y مش لوحدها في طرف (زي x³ + y² = x - y)، اشتق كل حد بالنسبة لـ x مع ضرب كل مشتقة y في dy/dx، وبعدين جمّع كل حدود dy/dx في طرف وخدها عامل مشترك."},
+{"type":"callout","variant":"danger","dir":"rtl","title":"الفرق بين (ln u)⁵ و ln(u⁵)","text":"ln(u⁵) = 5 ln u (الأس ينزل برّه). أما (ln u)⁵ فلا ينزل الأس — اشتقها بقاعدة القوى: 5(ln u)⁴·(u'/u)."}
+],
+"workedExamples":[
+{"id":"m1-ex-l4-1","title":"Ex 6 p.22: d/dx ln√((1+sin x)/(1-sin x))","prompt":"Prove d/dx ln√((1+sin x)/(1-sin x)) = sec x.","steps":[{"type":"paragraph","dir":"ltr","text":"y = (1/2)[ln(1+sin x) - ln(1-sin x)]"},{"type":"paragraph","dir":"ltr","text":"y' = (cos x/2)[1/(1+sin x) + 1/(1-sin x)] = (cos x/2)[2/cos²x]"}],"finalAnswer":"sec x","skillId":"m1-log-diff"},
+{"id":"m1-ex-l4-2","title":"Ex p.24: y = (sin x)^x","prompt":"Find dy/dx for y = (sin x)^x.","steps":[{"type":"paragraph","dir":"ltr","text":"ln y = x ln(sin x) ⇒ y'/y = x·cot x + ln(sin x)"}],"finalAnswer":"(sin x)^x (x cot x + ln(sin x))","skillId":"m1-log-diff"},
+{"id":"m1-ex-l4-3","title":"Ex 2 p.26: Implicit 10x⁴-18xy²+10y³=1","prompt":"Find y' for 10x⁴ - 18xy² + 10y³ = 1.","steps":[{"type":"paragraph","dir":"ltr","text":"40x³ - 18(2xy·y' + y²) + 30y²·y' = 0"},{"type":"paragraph","dir":"ltr","text":"y'(30y² - 36xy) = 18y² - 40x³"}],"finalAnswer":"(9y² - 20x³) / (15y² - 18xy)","skillId":"m1-log-diff"}
+],
+"questionIds":["m1-s4a-p01","m1-s4a-p02","m1-s4a-p03","m1-s4a-p04","m1-s4a-p05","m1-s4a-p06","m1-s4a-p07","m1-s4a-p08","m1-s4a-p09","m1-s4a-p10","m1-s4b-p01","m1-s4b-p02","m1-s4b-p03","m1-s4b-p04","m1-s4b-p05","m1-s4b-p06","m1-s4b-p07","m1-s4b-p08","m1-s4b-p09","m1-s4b-p10","m1-s4b-p11","m1-s4b-p12","m1-s4b-p13","m1-s4b-p14","m1-s4b-p15","m1-s4b-p16","m1-s4b-p17","m1-s4b-p18"]
+},
+{
+"id":"m1-lec-5",
+"moduleId":"m1-mod-1",
+"title":"Sec 5: Derivatives of Exponential Functions",
+"titleAr":"الدرس 5: مشتقات الدوال الأسية",
+"order":5,
+"estimatedMinutes":30,
+"type":"lecture",
+"isStarterDemo":false,
+"skillIds":["m1-exp-diff"],
+"tags":["exponential","e^x","inverse-cancellation"],
+"formulas":[
+{"id":"m1-f-l5-exp","title":"Exponential Derivatives","titleAr":"مشتقات e^u و a^u","expression":"(e^u)' = e^u · u'  |  (a^u)' = a^u · u' · ln a","variables":"e ≈ 2.718, ln e = 1","note":"e^x·e^y=e^(x+y), e^x/e^y=e^(x-y), (e^x)^y=e^(xy).","skillId":"m1-exp-diff"}
+],
+"errata":[
+{"id":"m1-err-l5-1","sourceRef":"SIM 2026.pdf p.31 & p.33","written":"in new of / 3be^(32x)","correct":"in view of / 3be^(3x)","note":"خطآن مطبعيان فقط، والحل النهائي سليم."}
+],
+"blocks":[
+{"type":"paragraph","dir":"rtl","text":"لأن ln e = 1، مشتقة e^u أبسط مشتقة في الكورس: الدالة نفسها × مشتقة الأس. قبل ما تشتق دايماً شوف هل فيه اختصار عكسي زي ln(e^u) = u أو e^(ln u) = u أو tan⁻¹(tan u) = u."},
+{"type":"callout","variant":"tip","dir":"rtl","title":"حيلة الاختصار (Ex 7 p.31)","text":"لو y = tan⁻¹(ln e^(tan √x))، اختصر ln مع e، وبعدين tan⁻¹ مع tan فتبقى y = √x، يعني y² = x واشتقها فتطلع y·y' = 1/2 في سطرين!"}
+],
+"workedExamples":[
+{"id":"m1-ex-l5-1","title":"Ex 7 p.31: Show y·dy/dx = 1/2","prompt":"If y = tan⁻¹(ln e^(tan √x)), show y·dy/dx = 1/2.","steps":[{"type":"paragraph","dir":"ltr","text":"y = tan⁻¹(tan √x) = √x ⇒ y' = 1/(2√x) = 1/(2y)"}],"finalAnswer":"y · dy/dx = 1/2","skillId":"m1-exp-diff"},
+{"id":"m1-ex-l5-2","title":"Ex 3 p.32: Differential Equation Check","prompt":"If y = ae^(-2x) + be^(3x), prove y'' - y' - 6y = 0.","steps":[{"type":"paragraph","dir":"ltr","text":"y' = -2ae^(-2x)+3be^(3x), y'' = 4ae^(-2x)+9be^(3x)"},{"type":"paragraph","dir":"ltr","text":"(4+2-6)ae^(-2x) + (9-3-6)be^(3x) = 0"}],"finalAnswer":"0 (Proved)","skillId":"m1-exp-diff"}
+],
+"questionIds":["m1-s5-p01","m1-s5-p02","m1-s5-p03","m1-s5-p04","m1-s5-p05","m1-s5-p06","m1-s5-p07"]
+},
+{
+"id":"m1-lec-6",
+"moduleId":"m1-mod-1",
+"title":"Sec 6: Hyperbolic & Inverse Hyperbolic Functions",
+"titleAr":"الدرس 6: الدوال الزائدية وعكسها",
+"order":6,
+"estimatedMinutes":50,
+"type":"lecture",
+"isStarterDemo":false,
+"skillIds":["m1-hyp-diff"],
+"tags":["hyperbolic","sinh","cosh","tanh","inv-hyperbolic"],
+"formulas":[
+{"id":"m1-f-l6-def","title":"Hyperbolic Definitions","titleAr":"تعريف الدوال الزائدية","expression":"sinh x=(e^x-e^(-x))/2 | cosh x=(e^x+e^(-x))/2 | cosh²x-sinh²x=1 | 1-tanh²x=sech²x","variables":"عكسها على الآلة: hyp / shift hyp","note":"cosh 2x = cosh²x+sinh²x و sinh 2x = 2sinh x cosh x.","skillId":"m1-hyp-diff"},
+{"id":"m1-f-l6-drv","title":"Hyperbolic & Inverse Derivatives","titleAr":"مشتقات الزائدية وعكسها","expression":"(sinh u)'=u'cosh u | (cosh u)'=u'sinh u | (tanh u)'=u'sech²u | (coth u)'=-u'csch²u | (sech u)'=-u'sech·tanh | (csch u)'=-u'csch·coth","variables":"(sinh⁻¹u)'=u'/√(u²+1) | (cosh⁻¹u)'=u'/√(u²-1) | (tanh⁻¹u)'=u'/(1-u²)","note":"احفظ الإشارات: أول 3 موجب والتلاتة التانيين سالب.","skillId":"m1-hyp-diff"}
+],
+"errata":[
+{"id":"m1-err-l6-1","sourceRef":"SIM 2026.pdf p.38–39 Ex.3","written":"d/dx tanh⁻¹x = d/dx ln√((x+1)/(x-1))","correct":"المشتقتان متساويتان جبرياً 1/(1-x²)، لكن مجال tanh⁻¹x هو |x|<1 ومجال ln√((x+1)/(x-1)) هو |x|>1","note":"لـ |x|<1 الصيغة الحقيقية هي ln√((1+x)/(1-x))."}
+],
+"blocks":[
+{"type":"paragraph","dir":"rtl","text":"الدوال الزائدية معرّفة بـ e^x و e^(-x): مثلاً sinh x = (e^x - e^(-x))/2 و cosh x = (e^x + e^(-x))/2. على الآلة الحاسبة: hyp sin 25، وللعكسية shift hyp sin 25."},
+{"type":"comparison","dir":"ltr","title":"Trig vs Hyperbolic Sign Traps","columns":[{"title":"مشتقات موجبة","items":["(sinh u)' = cosh u · u'","(cosh u)' = +sinh u · u' (انتبه!)","(tanh u)' = sech²u · u'"]},{"title":"مشتقات سالبة","items":["(coth u)' = -csch²u · u'","(sech u)' = -sech u tanh u · u'","(csch u)' = -csch u coth u · u'"]}]},
+{"type":"callout","variant":"warning","dir":"rtl","title":"متلخبطش بين الجذور في العكسية","text":"sin⁻¹: √(1-u²) | sinh⁻¹: √(u²+1) | cosh⁻¹: √(u²-1) | tan⁻¹: 1+u² | tanh⁻¹: 1-u²."}
+],
+"workedExamples":[
+{"id":"m1-ex-l6-1","title":"Ex 7 p.37: Prove d/dx (e^(2x)-e^(-2x))/(e^(2x)+e^(-2x)) = 8/(e^(2x)+e^(-2x))²","prompt":"Show dy/dx = 8/(e^(2x)+e^(-2x))².","steps":[{"type":"paragraph","dir":"ltr","text":"y = tanh(2x) ⇒ y' = 2 sech²(2x) = 2·[2/(e^(2x)+e^(-2x))]²"}],"finalAnswer":"8 / (e^(2x) + e^(-2x))²","skillId":"m1-hyp-diff"}
+],
+"questionIds":["m1-s6-p01","m1-s6-p02","m1-s6-p03","m1-s6-p04","m1-s6-p05","m1-s6-p06","m1-s6-p07","m1-s6-p08","m1-s6-p09","m1-s6-p10","m1-s6-p11","m1-s6-p12","m1-s6-p13","m1-s6-p14","m1-s6-p15","m1-s6-p16","m1-s6-p17"]
+}
+]
+},
+{
+"id":"m1-mod-2",
+"title":"Chapter 1B: Parametric, Partial & Applications of Calculus",
+"titleAr":"الفصل 1 (ب): البارامتري والجزئي وتطبيقات التفاضل",
+"order":2,
+"description":"Parametric derivatives, partial derivatives, L'Hopital's rule, Maclaurin expansion, curve sketching, and optimization (pages 41–73).",
+"lessons":[
+{
+"id":"m1-lec-7",
+"moduleId":"m1-mod-2",
+"title":"Sec 7: Derivatives of Parametric Functions",
+"titleAr":"الدرس 7: مشتقات الدوال البارامترية",
+"order":7,
+"estimatedMinutes":35,
+"type":"lecture",
+"isStarterDemo":false,
+"skillIds":["m1-param-diff"],
+"tags":["parametric","second-derivative","chain-rule"],
+"formulas":[
+{"id":"m1-f-l7-p","title":"Parametric 1st & 2nd Derivatives","titleAr":"المشتقة الأولى والثانية البارامترية","expression":"dy/dx = (dy/dt)/(dx/dt)  |  d²y/dx² = [d/dt(dy/dx)] / (dx/dt)","variables":"t: البارامتر (dx/dt ≠ 0)","note":"أوعى تقسم d²y/dt² على d²x/dt² — دي غلط فادح!","skillId":"m1-param-diff"}
+],
+"errata":[
+{"id":"m1-err-l7-1","sourceRef":"SIM 2026.pdf p.44 Ex.5","written":"3 d²y/dx² + 1 = 0","correct":"y³ d²y/dx² + 1 = 0","note":"سقوط حرف y من الأس في السطر الأخير."},
+{"id":"m1-err-l7-2","sourceRef":"SIM 2026.pdf p.45 P1(c)","written":"y = t ln t, y = ln t / t","correct":"x = t ln t, y = ln t / t","note":"خطأ طباعي في اسم المتغير الأول."}
+],
+"blocks":[
+{"type":"paragraph","dir":"rtl","text":"لما x و y الاتنين دوال في متغير تالت (البارامتر t)، المشتقة الأولى dy/dx = (dy/dt)/(dx/dt). وللمشتقة الثانية: اشتق ناتج dy/dx بالنسبة لـ t، وبعدين اضرب في dt/dx = 1/(dx/dt)."},
+{"type":"callout","variant":"danger","dir":"rtl","title":"أشهر غلطة في البارامتري","text":"d²y/dx² لا تساوي (d²y/dt²) / (d²x/dt²)! لازم تشتق dy/dx بالنسبة لـ t وتقسم على dx/dt فقط."}
+],
+"workedExamples":[
+{"id":"m1-ex-l7-1","title":"Ex 4 p.42–43: x=t+cos t, y=sin t","prompt":"Prove d²y/dx² = 1/(1-sin t)².","steps":[{"type":"paragraph","dir":"ltr","text":"dy/dx = cos t / (1-sin t)"},{"type":"paragraph","dir":"ltr","text":"d²y/dx² = [((1-sin t)(-sin t)+cos²t)/(1-sin t)²] · [1/(1-sin t)] = (1-sin t)/(1-sin t)³"}],"finalAnswer":"1 / (1 - sin t)²","skillId":"m1-param-diff"},
+{"id":"m1-ex-l7-2","title":"Ex 6 p.44–45: Shortcut Trick","prompt":"x=(t+1)/(t-1), y=((t-1)/(t+1))⁵; prove y'' = 30x⁻⁷.","steps":[{"type":"paragraph","dir":"rtl","text":"لاحظ العلاقة المباشرة: y = 1/x⁵ = x⁻⁵!"},{"type":"paragraph","dir":"ltr","text":"dy/dx = -5x⁻⁶ ⇒ d²y/dx² = 30x⁻⁷"}],"finalAnswer":"30x⁻⁷","skillId":"m1-param-diff"}
+],
+"questionIds":["m1-s7-p01","m1-s7-p02","m1-s7-p03","m1-s7-p04","m1-s7-p05","m1-s7-p06","m1-s7-p07","m1-s7-p08"]
+},
+{
+"id":"m1-lec-8",
+"moduleId":"m1-mod-2",
+"title":"Sec 8: Partial Differentiation",
+"titleAr":"الدرس 8: التفاضل الجزئي",
+"order":8,
+"estimatedMinutes":40,
+"type":"lecture",
+"isStarterDemo":false,
+"skillIds":["m1-partial-diff"],
+"tags":["partial-derivatives","mixed-partials","laplace"],
+"formulas":[
+{"id":"m1-f-l8-p","title":"Partial Derivatives","titleAr":"المشتقات الجزئية الأولى والثانية","expression":"f_x=∂f/∂x (y ثابت) | f_y=∂f/∂y (x ثابت) | f_xx, f_yy, f_xy=f_yx","variables":"f(x,y) أو f(x,y,z)","note":"في 3 متغيرات يوجد 3 مشتقات أولى و 9 تانية (6 مستقلة).","skillId":"m1-partial-diff"}
+],
+"errata":[
+{"id":"m1-err-l8-1","sourceRef":"SIM 2026.pdf p.47 Ex.8.2","written":"حسب f_xx و f_yy فقط","correct":"f_xy = f_yx = 6y + 2","note":"السؤال طلب الأربع مشتقات التانية ونسي المشتقتين المختلطتين."}
+],
+"blocks":[
+{"type":"paragraph","dir":"rtl","text":"في الدوال متعددة المتغيرات z = f(x, y): لحساب ∂f/∂x عامِل y كرقم ثابت (ولو x في الأس و y في الأساس تبقى دالة أسية a^x مشتقتها a^x ln a!). ولحساب ∂f/∂y عامِل x كرقم ثابت (ولو y في الأساس و x ثابت تبقى Power Rule!)."},
+{"type":"callout","variant":"info","dir":"rtl","title":"مثال معادلة لابلاس (p.48)","text":"للدالة z = tan⁻¹(y/x): z_x = -y/(x²+y²)، z_y = x/(x²+y²)، وبالتالي z_xx = 2xy/(x²+y²)² و z_yy = -2xy/(x²+y²)² ⇒ z_xx + z_yy = 0."}
+],
+"workedExamples":[
+{"id":"m1-ex-l8-1","title":"Ex 8.1(2) p.46: z = (sin 2y)^x","prompt":"Find z_x and z_y for z = (sin 2y)^x.","steps":[{"type":"paragraph","dir":"ltr","text":"Fix x (Power Rule): z_y = 2x (sin 2y)^(x-1) cos 2y"},{"type":"paragraph","dir":"ltr","text":"Fix y (Exponential): z_x = (sin 2y)^x ln(sin 2y)"}],"finalAnswer":"z_x=(sin 2y)^x ln(sin 2y), z_y=2x(sin 2y)^(x-1)cos 2y","skillId":"m1-partial-diff"}
+],
+"questionIds":["m1-s8-p01","m1-s8-p02","m1-s8-p03","m1-s8-p04","m1-s8-p05","m1-s8-p06","m1-s8-p07","m1-s8-p08","m1-s8-p09","m1-s8-p10","m1-s8-p11","m1-s8-p12","m1-s8-p13","m1-s8-p14","m1-s8-p15"]
+},
+{
+"id":"m1-lec-9",
+"moduleId":"m1-mod-2",
+"title":"Sec 9.1: L'Hopital's Rule",
+"titleAr":"الدرس 9.1: قاعدة لوبيتال للنهايات",
+"order":9,
+"estimatedMinutes":35,
+"type":"lecture",
+"isStarterDemo":false,
+"skillIds":["m1-lhopital"],
+"tags":["limits","lhopital","indeterminate-forms"],
+"formulas":[
+{"id":"m1-f-l9-lh","title":"L'Hopital's Rule","titleAr":"قاعدة لوبيتال","expression":"lim(x→c) f(x)/g(x) = lim(x→c) f'(x)/g'(x)","variables":"بشرط التعويض المباشر = 0/0 أو ±∞/±∞","note":"توقف فوراً أول ما التعويض يعطي قيمة محددة!","skillId":"m1-lhopital"}
+],
+"errata":[
+{"id":"m1-err-l9-1","sourceRef":"SIM 2026.pdf p.50","written":"تطبيق مباشر على 0^0 و 0·∞ و ∞^0","correct":"تحتاج إعادة كتابة إلى 0/0 أو ∞/∞ قبل تطبيق لوبيتال","note":"الأشكال الأسية تحتاج ln أولاً."}
+],
+"blocks":[
+{"type":"paragraph","dir":"rtl","text":"لو عوضت بقيمة النهاية وطلع 0/0 أو ∞/∞، اشتق البسط لوحده واشتق المقام لوحده (إياك تستخدم Quotient Rule!). لو طلع تاني 0/0 كرر القاعدة لحد ما القيمة تظهر."},
+{"type":"table","dir":"ltr","caption":"تحويل الأشكال غير المعينة قبل لوبيتال","headers":["الشكل","طريقة التحويل","مثال"],"rows":[["0 · ∞","f·g = f/(1/g) أو g/(1/f)","x ln x = ln x / (1/x)"],["∞ - ∞","وحّد المقامات","csc x - cot x = (1-cos x)/sin x"],["0^0, ∞^0, 1^∞","خد ln y واشتغل على النهاية ثم e^L","x^x = e^(x ln x)"]]}
+],
+"workedExamples":[
+{"id":"m1-ex-l9-1","title":"Ex 9.2 p.51: Triple Application","prompt":"Evaluate lim(x→0) (2sin x - sin 2x)/(x - sin x).","steps":[{"type":"paragraph","dir":"ltr","text":"1st: (2cos x - 2cos 2x)/(1-cos x)  [0/0]"},{"type":"paragraph","dir":"ltr","text":"2nd: (-2sin x + 4sin 2x)/sin x  [0/0]"},{"type":"paragraph","dir":"ltr","text":"3rd: (-2cos x + 8cos 2x)/cos x → (-2+8)/1"}],"finalAnswer":"6","skillId":"m1-lhopital"}
+],
+"questionIds":["m1-s91-p01","m1-s91-p02","m1-s91-p03","m1-s91-p04","m1-s91-p05","m1-s91-p06","m1-s91-p07","m1-s91-p08","m1-s91-p09"]
+},
+{
+"id":"m1-lec-10",
+"moduleId":"m1-mod-2",
+"title":"Sec 9.2: Maclaurin's Expansion",
+"titleAr":"الدرس 9.2: مفكوك ماكلورين",
+"order":10,
+"estimatedMinutes":40,
+"type":"lecture",
+"isStarterDemo":false,
+"skillIds":["m1-maclaurin"],
+"tags":["maclaurin","taylor","series"],
+"formulas":[
+{"id":"m1-f-l10-mac","title":"Maclaurin Formula","titleAr":"صيغة مفكوك ماكلورين","expression":"f(x) = Σ f^(n)(0)·x^n / n! = f(0) + f'(0)x + f''(0)x²/2! + f'''(0)x³/3! + ···","variables":"0! = 1, n! = 1·2···n","note":"تُستخدم لتقريب الدوال غير الخطية بكثيرات حدود.","skillId":"m1-maclaurin"}
+],
+"errata":[
+{"id":"m1-err-l10-1","sourceRef":"SIM 2026.pdf p.57 Ex.9.5","written":"f^(7)(0) = 6(120) = -6!","correct":"+6! = +720","note":"خطأ إشارة في المشتقة السابعة لكن الناتج المذكور للحدود الأولى سليم."}
+],
+"blocks":[
+{"type":"paragraph","dir":"rtl","text":"احفظ الجدول ده زي اسمك — أي سؤال في ماكلورين بيتحل في ثواني بالاستبدال بدل الاشتقاق المتكرر:"},
+{"type":"table","dir":"ltr","caption":"المفكوكات القياسية السبعة (Memorize!)","headers":["الدالة","المفكوك حول x = 0","شرط/ملاحظة"],"rows":[["e^x","1 + x + x²/2! + x³/3! + x⁴/4! + ···","كل x"],["e^(-x)","1 - x + x²/2! - x³/3! + x⁴/4! - ···","بدّل x بـ -x"],["sin x","x - x³/3! + x⁵/5! - x⁷/7! + ···","أسس فردية ومتناوبة"],["cos x","1 - x²/2! + x⁴/4! - x⁶/6! + ···","أسس زوجية ومتناوبة"],["sinh x","x + x³/3! + x⁵/5! + x⁷/7! + ···","فردية موجبة"],["cosh x","1 + x²/2! + x⁴/4! + x⁶/6! + ···","زوجية موجبة"],["ln(1+x)","x - x²/2 + x³/3 - x⁴/4 + ···","مفيش مضروب! |x|<1"],["1/(1+x)","1 - x + x² - x³ + x⁴ - ···","|x|<1"],["1/(1-x)","1 + x + x² + x³ + x⁴ + ···","|x|<1"]]}
+],
+"workedExamples":[
+{"id":"m1-ex-l10-1","title":"Ex 9.3 p.55: Approximate √e","prompt":"Use Maclaurin series of e^x to approximate √e.","steps":[{"type":"paragraph","dir":"ltr","text":"x = 0.5: 1 + 0.5 + 0.25/2 + 0.125/6 = 1 + 0.5 + 0.125 + 0.02083"}],"finalAnswer":"≈ 1.6458","skillId":"m1-maclaurin"},
+{"id":"m1-ex-l10-2","title":"Ex 9.6 p.57–58: (1/2)ln((1+x)/(1-x))","prompt":"Find Maclaurin series for (1/2)ln((1+x)/(1-x)).","steps":[{"type":"paragraph","dir":"ltr","text":"(1/2)[ln(1+x)-ln(1-x)] = (1/2)(2x + 2x³/3 + 2x⁵/5 + ···)"}],"finalAnswer":"x + x³/3 + x⁵/5 + x⁷/7 + ···","skillId":"m1-maclaurin"}
+],
+"questionIds":["m1-s92-p01","m1-s92-p02","m1-s92-p03","m1-s92-p04","m1-s92-p05","m1-s92-p06","m1-s92-p07"]
+},
+{
+"id":"m1-lec-11",
+"moduleId":"m1-mod-2",
+"title":"Sec 9.3: Maxima, Minima & Curve Sketching",
+"titleAr":"الدرس 9.3: النهايات العظمى والصغرى ورسم المنحنيات",
+"order":11,
+"estimatedMinutes":45,
+"type":"lecture",
+"isStarterDemo":false,
+"skillIds":["m1-maxmin"],
+"tags":["maxima","minima","inflection","curve-sketching"],
+"formulas":[
+{"id":"m1-f-l11-mm","title":"Critical & Inflection Steps","titleAr":"خطوات العظمى والصغرى والانقلاب","expression":"f'(c)=0 (Critical)  |  f''(c)<0 ⇒ Max  |  f''(c)>0 ⇒ Min  |  f''(x)=0 (Inflection candidate)","variables":"Even: f(-x)=f(x) | Odd: f(-x)=-f(x)","note":"للإثبات الدقيق لنقطة الانقلاب تأكد من تغير إشارة f''.","skillId":"m1-maxmin"}
+],
+"errata":[
+{"id":"m1-err-l11-1","sourceRef":"SIM 2026.pdf p.60","written":"If f''(c)=0 then inflection point / تعريف الصغرى مكتوب maximum","correct":"f''(c)=0 اختبار غير حاسم (مثال: x⁴ عند 0 صغرى!). وتعريف الصغرى f(x)≥f(c).","note":"احفظ القاعدة الرياضية الدقيقة للامتحان."},
+{"id":"m1-err-l11-2","sourceRef":"SIM 2026.pdf p.61 & p.66 Ex.9.9/9.12","written":"ymax = ±8/(9√3)","correct":"ymax = ±2/(3√3)","note":"(1/√3)(1 - 1/3) = 2/(3√3) وليس 1 - 1/9."},
+{"id":"m1-err-l11-3","sourceRef":"SIM 2026.pdf p.68 Ex.9.14","written":"inflection (-1, 27)","correct":"(-1, 26)","note":"(-1)³ + 3(-1)² - 24(-1) = -1+3+24 = 26."},
+{"id":"m1-err-l11-4","sourceRef":"SIM 2026.pdf p.68 Ex.9.15","written":"f'(x)=3x²-12x-9 و inflection (2, 15)","correct":"f'(x)=3x²-12x+9 و inflection (2, 3)","note":"f(2) = 8-24+18+1 = 3."}
+],
+"blocks":[
+{"type":"paragraph","dir":"rtl","text":"خطوات رسم أي منحنى (8 خطوات قياسية من الكتاب): 1) التماثل (زوجية حول y / فردية حول الأصل / لا هذا ولا ذاك) 2) التقاطع مع y (x=0) 3) التقاطع مع x (y=0) 4) النقاط الحرجة (f'=0) 5) نقاط الانقلاب (f''=0 مع تغير إشارتها) 6) تحديد العظمى والصغرى بإشارة f'' 7) فترات التزايد (f'>0) والتناقص (f'<0) 8) تحديد النقاط ورسم المنحنى."},
+{"type":"callout","variant":"warning","dir":"rtl","title":"تصحيح أرقام أمثلة الكتاب!","text":"ركز في قسم Errata: الكتاب فيه غلطات حسابية في قيم y في أمثلة 9.9 و 9.12 و 9.14 و 9.15 — القيم الصحيحة متحققة وموجودة في الأسئلة."}
+],
+"workedExamples":[
+{"id":"m1-ex-l11-1","title":"Ex 9.10 p.63: Sketch f(x) = x²(x+3)","prompt":"Analyze f(x) = x³ + 3x².","steps":[{"type":"paragraph","dir":"ltr","text":"f'(x)=3x(x+2)=0 → x=-2,0 | f''(x)=6x+6=0 → x=-1"},{"type":"paragraph","dir":"ltr","text":"f''(-2)=-6<0 (Max: (-2,4)) | f''(0)=6>0 (Min: (0,0)) | Inflection: (-1,2)"}],"finalAnswer":"Max(-2,4), Min(0,0), Inflection(-1,2), Inc(-∞,-2)∪(0,∞), Dec(-2,0)","skillId":"m1-maxmin"},
+{"id":"m1-ex-l11-2","title":"Ex 9.13 p.66: Sketch f(x) = x³ - 3x²","prompt":"Analyze f(x) = x³ - 3x².","steps":[{"type":"paragraph","dir":"ltr","text":"f'(x)=3x(x-2)=0 → x=0,2 | f''(x)=6x-6=0 → x=1"},{"type":"paragraph","dir":"ltr","text":"Intercepts: (0,0),(3,0) | Max(0,0), Min(2,-4), Inflection(1,-2)"}],"finalAnswer":"Max(0,0), Min(2,-4), Inflection(1,-2)","skillId":"m1-maxmin"}
+],
+"questionIds":["m1-s93-p01","m1-s93-p02","m1-s93-p03","m1-s93-p04"]
+},
+{
+"id":"m1-lec-12",
+"moduleId":"m1-mod-2",
+"title":"Sec 10: Introduction to Optimization",
+"titleAr":"الدرس 10: مقدمة في مسائل الأمثلة",
+"order":12,
+"estimatedMinutes":40,
+"type":"lecture",
+"isStarterDemo":false,
+"skillIds":["m1-opt"],
+"tags":["optimization","batch-size","cylinder","extrema"],
+"formulas":[
+{"id":"m1-f-l12-opt","title":"Optimization Modeling","titleAr":"خطوات النمذجة","expression":"T(x)=(N/x)(10+0.001x²)=10⁷/x+10³x  |  C(r)=0.04πr²+20/r","variables":"T'(x)=0 ⇒ x=100 | C'(r)=0 ⇒ r=(250/π)^(1/3)","note":"لازم تتحقق من المجال (مثل x>0 أو 0≤x≤1/2) ومن إشارة المشتقة الثانية.","skillId":"m1-opt"}
+],
+"errata":[
+{"id":"m1-err-l12-1","sourceRef":"SIM 2026.pdf p.73 P5","written":"y = x/(1+x²): inflection at x = ±√3 only","correct":"inflection points at x = 0, ±√3","note":"y'' = 2x(x²-3)/(1+x²)³ بتصفر وتغير إشارتها عند x = 0 أيضاً!"}
+],
+"blocks":[
+{"type":"paragraph","dir":"rtl","text":"الأمثلة تطبيق مباشر على العظمى والصغرى في علوم الحاسب والهندسة: 1) اكتب دالة الهدف (مساحة/تكلفة/زمن) 2) استخدم القيد لتوحيد المتغيرات في متغير واحد 3) حدد المجال المسموح 4) اشتق وساوي بصفر 5) تحقق من إشارة المشتقة الثانية أو الأطراف."},
+{"type":"callout","variant":"tip","dir":"rtl","title":"إزاي نبني دالة زمن الباتش T(x) (Ex 10.1)","text":"عدد الباتشات = N/x = 10⁶/x، وزمن الباتش الواحد = overhead + sort = 10 + 0.001x². اضرب الاتنين: T(x) = 10⁷/x + 10³x ⇒ T'(x) = -10⁷/x² + 10³ = 0 ⇒ x = 100. ولأن T''(x) = 2·10⁷/x³ > 0 فهي Minimum."}
+],
+"workedExamples":[
+{"id":"m1-ex-l12-1","title":"Intro p.70: Max Rectangle Area (Perimeter=1)","prompt":"Find rectangle sides with 2(x+y)=1 maximizing A=xy.","steps":[{"type":"paragraph","dir":"ltr","text":"x+y=1/2 ⇒ A(x)=x(1/2-x), 0≤x≤1/2"},{"type":"paragraph","dir":"ltr","text":"A'(x)=1/2-2x=0 ⇒ x=1/4, A''(x)=-2<0 (Max)"}],"finalAnswer":"x = y = 1/4 (Square)","skillId":"m1-opt"},
+{"id":"m1-ex-l12-2","title":"Ex 10.1 p.71: Optimal Batch Size","prompt":"N=10⁶, overhead=10ms, processing=0.001x²ms. Minimize T(x).","steps":[{"type":"paragraph","dir":"ltr","text":"T(x)=(10⁶/x)(10+0.001x²)=10⁷/x+10³x"},{"type":"paragraph","dir":"ltr","text":"T'(x)=-10⁷/x²+10³=0 ⇒ x²=10⁴ ⇒ x=100, T''(100)=20>0"}],"finalAnswer":"x = 100 records/batch","skillId":"m1-opt"},
+{"id":"m1-ex-l12-3","title":"Ex 10.2 p.72: Cylindrical Can Min Cost","prompt":"V=1000 cm³, top/bottom=$0.02/cm², side=$0.01/cm². Minimize cost.","steps":[{"type":"paragraph","dir":"ltr","text":"h=1000/(πr²) ⇒ C(r)=0.04πr²+20/r"},{"type":"paragraph","dir":"ltr","text":"C'(r)=0.08πr-20/r²=0 ⇒ r³=250/π ⇒ r≈4.30 cm, h≈17.22 cm"}],"finalAnswer":"r ≈ 4.30 cm, h ≈ 17.22 cm","skillId":"m1-opt"}
+],
+"questionIds":["m1-s10-p01","m1-s10-p03","m1-s10-p04","m1-s10-p05","m1-s10-p06","m1-s10-p07","m1-s10-p08"]
+}
+]
+},
+{
+"id":"m1-mod-3",
+"title":"Chapter 2: Calculus of Integration",
+"titleAr":"الفصل 2: حساب التكامل",
+"order":3,
+"description":"Antiderivatives, power/ln/sqrt substitution, differential equations, exponential, trigonometric, inverse-trig, logarithmic quadratic, and completing-the-square integrals (pages 74–89).",
+"lessons":[
+{
+"id":"m1-lec-13",
+"moduleId":"m1-mod-3",
+"title":"Sec 11A: Basic Integration, Substitution & Verification",
+"titleAr":"الدرس 11 (أ): أساسيات التكامل والتعويض والمعادلات التفاضلية",
+"order":13,
+"estimatedMinutes":55,
+"type":"lecture",
+"isStarterDemo":false,
+"skillIds":["m1-int-basic"],
+"tags":["integration","antiderivative","u-substitution","verify"],
+"formulas":[
+{"id":"m1-f-l13-core","title":"Fundamental Integration Formulas","titleAr":"القوانين التلاتة الأساسية للتكامل","expression":"∫u^n·u'dx=u^(n+1)/(n+1)+c (n≠-1) | ∫u'/√u dx=2√u+c | ∫u'/u dx=ln|u|+c","variables":"u = f(x)","note":"لما u = x: ∫x^n dx = x^(n+1)/(n+1)+c، ∫dx/√x = 2√x+c، ∫dx/x = ln|x|+c.","skillId":"m1-int-basic"}
+],
+"errata":[
+{"id":"m1-err-l13-1","sourceRef":"SIM 2026.pdf p.75 Ex.11.3","written":"I = ∫1/(2+5x)dx = -1/5 ln(2-5x)+c","correct":"المكامل هو 1/(2-5x)","note":"إشارة + في المقام خطأ طباعي."},
+{"id":"m1-err-l13-2","sourceRef":"SIM 2026.pdf p.76 Ex.11.7 K","written":"∫dx/(x√ln x) = √ln x + c","correct":"2√(ln x) + c","note":"سقط المعامل 2 من قاعدة ∫u'/√u = 2√u."},
+{"id":"m1-err-l13-3","sourceRef":"SIM 2026.pdf p.78 Ex.11.12 J","written":"du","correct":"dt","note":"خطأ طباعي في متغير التكامل."},
+{"id":"m1-err-l13-4","sourceRef":"SIM 2026.pdf p.80 P3(b) Hint","written":"(1/2)[(1-2x)^(5/6) - (1-2x)^(-1/6)]","correct":"(1/2)[(1-2x)^(-1/6) - (1-2x)^(5/6)]","note":"عكس الإشارة: لأن x = (1 - (1-2x))/2 وليس ((1-2x) - 1)/2."}
+],
+"blocks":[
+{"type":"paragraph","dir":"rtl","text":"التكامل هو العملية العكسية للاشتقاق (Anti-derivative): بندور على الدالة F(x) اللي مشتقتها f(x)، ودايماً بنضيف ثابت التكامل +c لأن مشتقة أي ثابت صفر."},
+{"type":"heading","level":2,"dir":"rtl","text":"1. فكرة ضبط المشتقة (Adjusting the Constant)"},
+{"type":"paragraph","dir":"rtl","text":"لو محتاج ثابت k جوه التكامل عشان تكمل u'، اضرب جوه التكامل في k واقسم برّه على k. القاعدة دي بتحل كل أمثلة 11.2 لحد 11.12 فوراً! (مثال: ∫x²/(1-x³) dx ⇒ اضرب جوه في -3 واقسم برّه على -3 ⇒ (-1/3)ln|1-x³|+c)."},
+{"type":"callout","variant":"tip","dir":"rtl","title":"أسئلة By differentiation, verify","text":"أوعى تكامل! خد الطرف اليمين، اشتقه، وبسّطه بالمتطابقات لحد ما يطلع بالظبط ما بداخل التكامل على الشمال."}
+],
+"workedExamples":[
+{"id":"m1-ex-l13-1","title":"Ex 11.1 p.74–75: Mixed Power/Root/ln","prompt":"Evaluate ∫(x⁴ + 1/x⁴ + ∛x + 1/∛x² + 1/√x + 1/x) dx.","steps":[{"type":"paragraph","dir":"ltr","text":"Rewrite: x⁴ + x⁻⁴ + x^(1/3) + x^(-2/3) + x^(-1/2) + x⁻¹"}],"finalAnswer":"x⁵/5 - 1/(3x³) + (3/4)x^(4/3) + 3x^(1/3) + 2√x + ln|x| + c","skillId":"m1-int-basic"},
+{"id":"m1-ex-l13-2","title":"Ex 11.9 p.77: sin 2φ as d/dφ(5+sin²φ)","prompt":"Evaluate ∫ sin(2φ)/(5+sin²φ) dφ.","steps":[{"type":"paragraph","dir":"ltr","text":"d/dφ(5+sin²φ) = 2sin φ cos φ = sin 2φ (ready!)"}],"finalAnswer":"ln(5 + sin²φ) + c","skillId":"m1-int-basic"},
+{"id":"m1-ex-l13-3","title":"Ex 11.17 p.79: Verify ∫ tan⁻¹x dx","prompt":"Verify ∫ tan⁻¹x dx = x tan⁻¹x - ln(sec(tan⁻¹x)) + c.","steps":[{"type":"paragraph","dir":"ltr","text":"d/dx = x/(1+x²) + tan⁻¹x - [sec·tan/(sec)]·1/(1+x²) = tan⁻¹x"}],"finalAnswer":"Verified (tan⁻¹x)","skillId":"m1-int-basic"}
+],
+"questionIds":["m1-s11a-p01","m1-s11a-p02","m1-s11a-p03","m1-s11a-p04","m1-s11a-p05","m1-s11a-p06","m1-s11a-p07","m1-s11a-p08","m1-s11a-p09","m1-s11a-p10","m1-s11a-p11","m1-s11a-p12","m1-s11a-p13","m1-s11a-p14","m1-s11a-p15"]
+},
+{
+"id":"m1-lec-14",
+"moduleId":"m1-mod-3",
+"title":"Sec 11B: Exp, Trig & Inverse-Trig / Quadratic Integration",
+"titleAr":"الدرس 11 (ب): تكامل الأسية والمثلثية وإكمال المربع",
+"order":14,
+"estimatedMinutes":65,
+"type":"lecture",
+"isStarterDemo":false,
+"skillIds":["m1-int-families"],
+"tags":["integration","exponential","trig-integration","completing-square","inverse-trig"],
+"formulas":[
+{"id":"m1-f-l14-exp","title":"Exponential Integrals","titleAr":"تكامل الدوال الأسية","expression":"∫e^(ax+b)dx=(1/a)e^(ax+b)+c  |  ∫e^u·u'dx=e^u+c","variables":"a≠0","note":"لاحظ: 1/e^(2x)=e^(-2x) و 1/cos²x=sec²x و 1/(1-cos²x)=csc²x.","skillId":"m1-int-families"},
+{"id":"m1-f-l14-trig","title":"10 Trig Integrals","titleAr":"تكامل الدوال المثلثية العشرة","expression":"∫sin u=-cos u | ∫cos u=sin u | ∫tan u=ln|sec u| | ∫cot u=-ln|csc u| | ∫sec u=ln|sec u+tan u| | ∫csc u=ln|csc u-cot u|","variables":"∫sec²u=tan u | ∫csc²u=-cot u | ∫sec u tan u=sec u | ∫csc u cot u=-csc u","note":"الكل مضروب في u' dx و +c.","skillId":"m1-int-families"},
+{"id":"m1-f-l14-quad","title":"5 Inverse-Trig & Quadratic Forms","titleAr":"القوانين الخمسة للتربيعية","expression":"∫u'/(a²+u²)=(1/a)tan⁻¹(u/a) | ∫u'/(a²-u²)=(1/2a)ln|(a+u)/(a-u)| | ∫u'/√(a²-u²)=sin⁻¹(u/a) | ∫u'/√(u²±a²)=ln|u+√(u²±a²)|","variables":"a>0","note":"كمل المربع في أي مقام تربيعي ax²+bx+c قبل تطبيق القانون.","skillId":"m1-int-families"}
+],
+"errata":[
+{"id":"m1-err-l14-1","sourceRef":"SIM 2026.pdf p.82 Ex.11.20 I","written":"-1/4 cot 4x","correct":"-1/4 csc 4x","note":"∫csc 4x cot 4x dx = -(1/4) csc 4x + c."},
+{"id":"m1-err-l14-2","sourceRef":"SIM 2026.pdf p.85 Ex.11.24 N.B.","written":"∫dx/(x(1-(ln x)²)) = ln((1+ln x)/(1-ln x))","correct":"(1/2) ln|(1+ln x)/(1-ln x)| + c","note":"سقوط المعامل 1/(2a) = 1/2."},
+{"id":"m1-err-l14-3","sourceRef":"SIM 2026.pdf p.87 Ex.11.27 K","written":"ln((x+1)²+2²) - 2 tan⁻¹((x+1)/2)","correct":"2 ln((x+1)²+4) - 2 tan⁻¹((x+1)/2) + c","note":"2 × ∫(2x+2)/((x+1)²+4) = 2 ln(...) وليس 1 ln(...)، وخطأ كتابي في السطر الأوسط 2 ln((4x+4)-4)."},
+{"id":"m1-err-l14-4","sourceRef":"SIM 2026.pdf p.87 Ex.11.28","written":"I = ln((x+1)²+4) - (3/4)tan⁻¹((x+1)/2)","correct":"∫(4x+1)/((x+1)²+4)dx = 2 ln((x+1)²+4) - (3/2)tan⁻¹((x+1)/2) + c","note":"المؤلف وضع 1/2 برّه التكامل في أول سطر من الحل دون ضرب الداخل في 2."}
+],
+"blocks":[
+{"type":"paragraph","dir":"rtl","text":"الجزء التاني من التكامل بيجمع كل العائلات: الأسية، المثلثية العشرة، والقوانين الخمسة بتاعة الجذور والكسور التربيعية + تقنية إكمال المربع وتقسيم البسط (مشتقة المقام + ثابت) وتقنية ضرب جذر الكسر √((1±x)/(1∓x)) في المرافق."},
+{"type":"table","dir":"ltr","caption":"مرجع سريع للقوانين الخمسة التربيعية","headers":["شكل التكامل","الناتج (+c)"],"rows":[["∫ u' / (a² + u²) dx","(1/a) tan⁻¹(u/a)"],["∫ u' / (a² - u²) dx","(1/(2a)) ln|(a+u)/(a-u)|"],["∫ u' / √(a² - u²) dx","sin⁻¹(u/a)"],["∫ u' / √(u² - a²) dx","ln|u + √(u² - a²)|"],["∫ u' / √(a² + u²) dx","ln|u + √(u² + a²)|"]]},
+{"type":"callout","variant":"tip","dir":"rtl","title":"خطة إكمال المربع في 10 ثواني","text":"مثال: -3-4x-x² = -(x²+4x+3) = -[(x+2)² - 1] = 1 - (x+2)². ومثال: 3-2x-x² = 4 - (x+1)². ومثال: √((1+x)/(1-x)) اضرب فوق وتحت في √(1+x) فتبقى (1+x)/√(1-x²) وقسمها تكاملين!"}
+],
+"workedExamples":[
+{"id":"m1-ex-l14-1","title":"Ex 11.25 p.85: Split Numerator","prompt":"Evaluate ∫ (1+x)/(1+x²) dx.","steps":[{"type":"paragraph","dir":"ltr","text":"∫dx/(1+x²) + (1/2)∫2x/(1+x²) dx"}],"finalAnswer":"tan⁻¹x + (1/2)ln(1+x²) + c","skillId":"m1-int-families"},
+{"id":"m1-ex-l14-2","title":"Ex 11.29 p.88: Multiply by √(1+x)/√(1+x)","prompt":"Prove ∫√((1+x)/(1-x)) dx = -√(1-x²) + sin⁻¹x + c.","steps":[{"type":"paragraph","dir":"ltr","text":"∫(1+x)/√(1-x²) dx = ∫dx/√(1-x²) - (1/2)∫(-2x)/√(1-x²) dx"}],"finalAnswer":"-√(1-x²) + sin⁻¹x + c","skillId":"m1-int-families"}
+],
+"questionIds":["m1-s11b-p01","m1-s11b-p02","m1-s11b-p03","m1-s11b-p04","m1-s11b-p05","m1-s11b-p06","m1-s11b-p07","m1-s11b-p08","m1-s11b-p09","m1-s11b-p10","m1-s11b-p11","m1-s11b-p12","m1-s11b-p13","m1-s11b-p14","m1-s11b-p15","m1-s11b-p16","m1-s11b-p17","m1-s11b-p18","m1-s11b-p19","m1-s11b-p20","m1-s11b-p21"]
+}
+]
+}
+],
+"questionBank":[
+{"id":"m1-s1-p01","skillId":"m1-basic-diff","lessonId":"m1-lec-1","section":"Section #1","type":"short","difficulty":"easy","prompt":"[Sec 1 P1] Find y' for y = 3x⁷ + x² + 1/x³ + √x + 1/(x√x) - ⁵√(x⁷) + 100.","correctAnswer":"21x⁶ + 2x - 3/x⁴ + 1/(2√x) - 3/(2x^(5/2)) - (7/5)x^(2/5)","explanation":"أعد الكتابة بأسس: 3x⁷+x²+x⁻³+x^(1/2)+x^(-3/2)-x^(7/5)+100 ثم اشتق كل حد."},
+{"id":"m1-s1-p02","skillId":"m1-basic-diff","lessonId":"m1-lec-1","section":"Section #1","type":"short","difficulty":"easy","prompt":"[Sec 1 P2] Find y' for y = x⁴ - 3x⁻² + 15x + 6√x + ⁷√(x¹¹) + 1/x³ + 17.","correctAnswer":"4x³ + 6/x³ + 15 + 3/√x + (11/7)x^(4/7) - 3/x⁴","explanation":"6√x→3/√x و ⁷√(x¹¹)=x^(11/7)→(11/7)x^(4/7) و -3x⁻²→+6x⁻³ و 1/x³→-3x⁻⁴."},
+{"id":"m1-s1-p03","skillId":"m1-basic-diff","lessonId":"m1-lec-1","section":"Section #1","type":"short","difficulty":"easy","prompt":"[Sec 1 P3] Find y' for y = (x² + 3)(x⁶ + 5x⁴ + 10).","correctAnswer":"8x⁷ + 48x⁵ + 60x³ + 20x","explanation":"فك الضرب x⁸+8x⁶+15x⁴+10x²+30 واشتق كل حد."},
+{"id":"m1-s1-p04","skillId":"m1-basic-diff","lessonId":"m1-lec-1","section":"Section #1","type":"short","difficulty":"medium","prompt":"[Sec 1 P4] Find y' for y = (x³+x²+1)/(x⁴+1) at x = 4.","correctAnswer":"-6344 / 66049","explanation":"بقاعدة القسمة عند x=4: [(257)(56) - (81)(256)] / 257² = (14392-20736)/66049."},
+{"id":"m1-s1-p05","skillId":"m1-basic-diff","lessonId":"m1-lec-1","section":"Section #1","type":"short","difficulty":"easy","prompt":"[Sec 1 P5] Find y' for y = 3(x⁴ + 2x² + 8)¹⁰.","correctAnswer":"120x(x² + 1)(x⁴ + 2x² + 8)⁹","explanation":"3·10(x⁴+2x²+8)⁹·(4x³+4x) = 120x(x²+1)(x⁴+2x²+8)⁹."},
+{"id":"m1-s1-p06","skillId":"m1-basic-diff","lessonId":"m1-lec-1","section":"Section #1","type":"short","difficulty":"medium","prompt":"[Sec 1 P6] Find y' for y = (1/x + 1/x²)(3x² + 27).","correctAnswer":"3 - 27/x² - 54/x³","explanation":"فك الأول: 3x + 3 + 27x⁻¹ + 27x⁻² ثم اشتق."},
+{"id":"m1-s1-p07","skillId":"m1-basic-diff","lessonId":"m1-lec-1","section":"Section #1","type":"short","difficulty":"easy","prompt":"[Sec 1 P7] Find y' for y = 1/(x² + √x - 1).","correctAnswer":"-(2x + 1/(2√x)) / (x² + √x - 1)²","explanation":"ارفع المقام أس -1 وطبق قاعدة القوى العامة."},
+{"id":"m1-s1-p08","skillId":"m1-basic-diff","lessonId":"m1-lec-1","section":"Section #1","type":"short","difficulty":"hard","prompt":"[Sec 1 P8] Find y' for y = ((x²-3)/(x⁻⁴+7))^(4/3) at x = -1.","correctAnswer":"∛2 / 12","explanation":"u(-1)=-1/4, u'(-1)=[8(-2)-(-2)(4)]/64=-1/8; y'(-1)=(4/3)(-1/4)^(1/3)(-1/8)=1/(6·4^(1/3))=∛2/12."},
+{"id":"m1-s1-p09","skillId":"m1-basic-diff","lessonId":"m1-lec-1","section":"Section #1","type":"short","difficulty":"medium","prompt":"[Sec 1 P9] Find y' for y = (x³ - 1)⁵(2 + 3x⁻⁴).","correctAnswer":"3(x³ - 1)⁴(10x² + 11x⁻² + 4x⁻⁵)","explanation":"Product rule ثم خذ 3(x³-1)⁴ عامل مشترك."},
+{"id":"m1-s1-p10","skillId":"m1-basic-diff","lessonId":"m1-lec-1","section":"Section #1","type":"short","difficulty":"hard","prompt":"[Sec 1 P10] Find y' for y = (x² + 1)³ / (x³ + 7)⁵.","correctAnswer":"3x(x² + 1)²(14 - 5x - 3x³) / (x³ + 7)⁶","explanation":"Quotient rule ثم اختصر (x³+7)⁴ وخذ 3x(x²+1)² مشترك."},
+{"id":"m1-s1-p11","skillId":"m1-basic-diff","lessonId":"m1-lec-1","section":"Section #1","type":"short","difficulty":"easy","prompt":"[Sec 1 P11] Find y' for y = √(x⁵ - 7) at x = 3.","correctAnswer":"405 / (4√59)","explanation":"y'=5x⁴/(2√(x⁵-7))؛ عند x=3: 405/(2√236)=405/(4√59)."},
+{"id":"m1-s1-p12","skillId":"m1-basic-diff","lessonId":"m1-lec-1","section":"Section #1","type":"short","difficulty":"medium","prompt":"[Sec 1 P12] Find y' for y = (x² + 4)⁶(1 - 2x)⁷.","correctAnswer":"2(x² + 4)⁵(1 - 2x)⁶(-19x² + 6x - 28)","explanation":"خذ 2(x²+4)⁵(1-2x)⁶ مشترك يتبقى 6x(1-2x)-7(x²+4)."},
+{"id":"m1-s1-p13","skillId":"m1-basic-diff","lessonId":"m1-lec-1","section":"Section #1","type":"short","difficulty":"easy","prompt":"[Sec 1 P13] Find y' for y = 1/x² + 2x + 3.","correctAnswer":"-2/x³ + 2","explanation":"x⁻²+2x+3 → -2x⁻³+2."},
+{"id":"m1-s1-p14","skillId":"m1-basic-diff","lessonId":"m1-lec-1","section":"Section #1","type":"short","difficulty":"easy","prompt":"[Sec 1 P14] Find y' for y = ⁵√((x³ + x + 2)⁸).","correctAnswer":"(8/5)(x³ + x + 2)^(3/5)(3x² + 1)","explanation":"اكتبها أس 8/5 وطبق General Power Rule."},
+
+{"id":"m1-s2-p01","skillId":"m1-trig-diff","lessonId":"m1-lec-2","section":"Section #2","type":"short","difficulty":"easy","prompt":"[Sec 2 P1] Find y' for y = tan(4x⁷).","correctAnswer":"28x⁶ sec²(4x⁷)","explanation":"sec²(4x⁷) · (4x⁷)'."},
+{"id":"m1-s2-p02","skillId":"m1-trig-diff","lessonId":"m1-lec-2","section":"Section #2","type":"short","difficulty":"easy","prompt":"[Sec 2 P2] Find y' for y = sin⁴x + sin(x⁴).","correctAnswer":"4sin³x cos x + 4x³ cos(x⁴)","explanation":"الأول قوة على الدالة والتاني قوة على الزاوية."},
+{"id":"m1-s2-p03","skillId":"m1-trig-diff","lessonId":"m1-lec-2","section":"Section #2","type":"short","difficulty":"medium","prompt":"[Sec 2 P3] Find y' for y = cos²(3√x).","correctAnswer":"-(3/(2√x)) sin(6√x)","explanation":"2cos(3√x)(-sin(3√x))(3/(2√x)) واستخدم 2sin u cos u = sin 2u."},
+{"id":"m1-s2-p04","skillId":"m1-trig-diff","lessonId":"m1-lec-2","section":"Section #2","type":"short","difficulty":"medium","prompt":"[Sec 2 P4] Find y' for y = cos³((x²+1)/(x+1)).","correctAnswer":"-3((x²+2x-1)/(x+1)²) cos²((x²+1)/(x+1)) sin((x²+1)/(x+1))","explanation":"مشتقة الزاوية = [2x(x+1)-(x²+1)]/(x+1)² = (x²+2x-1)/(x+1)²."},
+{"id":"m1-s2-p05","skillId":"m1-trig-diff","lessonId":"m1-lec-2","section":"Section #2","type":"short","difficulty":"easy","prompt":"[Sec 2 P5] Find y' for y = sin(x²) / sec(3x+2).","correctAnswer":"2x cos(x²) cos(3x+2) - 3 sin(x²) sin(3x+2)","explanation":"1/sec u = cos u، فالدالة sin(x²)cos(3x+2) ثم Product Rule."},
+{"id":"m1-s2-p06","skillId":"m1-trig-diff","lessonId":"m1-lec-2","section":"Section #2","type":"short","difficulty":"hard","prompt":"[Sec 2 P6] Find y' for y = (1+csc(x²)) / (1-cot(x³)).","correctAnswer":"[-2x(1-cot(x³))csc(x²)cot(x²) - 3x²(1+csc(x²))csc²(x³)] / (1-cot(x³))²","explanation":"Quotient rule مع (1-cot(x³))' = +3x² csc²(x³)."},
+{"id":"m1-s2-p07","skillId":"m1-trig-diff","lessonId":"m1-lec-2","section":"Section #2","type":"short","difficulty":"medium","prompt":"[Sec 2 P7] Find y' for y = ((1-sin x)/(1+sin x))³.","correctAnswer":"-6 cos x (1-sin x)² / (1+sin x)⁴","explanation":"3((1-sin x)/(1+sin x))² · (-2cos x/(1+sin x)²)."},
+{"id":"m1-s2-p08","skillId":"m1-trig-diff","lessonId":"m1-lec-2","section":"Section #2","type":"short","difficulty":"medium","prompt":"[Sec 2 P8] Find y' for y = √(1-x²) sin(4x²).","correctAnswer":"8x√(1-x²) cos(4x²) - (x/√(1-x²)) sin(4x²)","explanation":"Product rule مع (√(1-x²))' = -x/√(1-x²)."},
+{"id":"m1-s2-p09","skillId":"m1-trig-diff","lessonId":"m1-lec-2","section":"Section #2","type":"short","difficulty":"medium","prompt":"[Sec 2 P9] Find y' for y = x³ cos(x²) - 2 cot(x⁻³).","correctAnswer":"3x² cos(x²) - 2x⁴ sin(x²) - 6x⁻⁴ csc²(x⁻³)","explanation":"-2(-csc²(x⁻³))(-3x⁻⁴) = -6x⁻⁴ csc²(x⁻³)."},
+{"id":"m1-s2-p10","skillId":"m1-trig-diff","lessonId":"m1-lec-2","section":"Section #2","type":"short","difficulty":"medium","prompt":"[Sec 2 P10] Find y' for y = (1+cos³x) cos²x.","correctAnswer":"-sin x cos x (2 + 5cos³x)","explanation":"(1+cos³x)(-2cos x sin x) + cos²x(-3cos²x sin x)."},
+{"id":"m1-s2-p11","skillId":"m1-trig-diff","lessonId":"m1-lec-2","section":"Section #2","type":"short","difficulty":"easy","prompt":"[Sec 2 P11] Find y' for y = cos(cos x) at x = π/2.","correctAnswer":"0","explanation":"y'=sin x sin(cos x)؛ عند π/2: 1·sin(0) = 0."},
+
+{"id":"m1-s3-p01","skillId":"m1-invtrig-diff","lessonId":"m1-lec-3","section":"Section #3","type":"short","difficulty":"medium","prompt":"[Sec 3 P1] Find y' for y = √(cot⁻¹x) at x = √3.","correctAnswer":"-√6 / (8√π)","explanation":"y'=-1/(2(1+x²)√(cot⁻¹x))؛ عند √3: 1+x²=4, cot⁻¹√3=π/6 ⇒ -1/(8√(π/6))."},
+{"id":"m1-s3-p02","skillId":"m1-invtrig-diff","lessonId":"m1-lec-3","section":"Section #3","type":"short","difficulty":"easy","prompt":"[Sec 3 P2] Find y' for y = sec⁻¹(3x²).","correctAnswer":"2 / (x√(9x⁴ - 1))","explanation":"6x / (3x²√(9x⁴-1)) = 2/(x√(9x⁴-1))."},
+{"id":"m1-s3-p03","skillId":"m1-invtrig-diff","lessonId":"m1-lec-3","section":"Section #3","type":"short","difficulty":"hard","prompt":"[Sec 3 P3] Find y' for y = tan⁻¹((1-x)/(1+x³)).","correctAnswer":"(2x³ - 3x² - 1) / ((1+x³)² + (1-x)²)","explanation":"u'= (2x³-3x²-1)/(1+x³)² وتختصر (1+x³)² مع المقام."},
+{"id":"m1-s3-p04","skillId":"m1-invtrig-diff","lessonId":"m1-lec-3","section":"Section #3","type":"short","difficulty":"hard","prompt":"[Sec 3 P4] Find y' for y = (x³+√x)² csc⁻¹(x²) - cos³(5x⁴).","correctAnswer":"-2(x³+√x)²/(x√(x⁴-1)) + 2(x³+√x)(3x²+1/(2√x))csc⁻¹(x²) + 60x³ cos²(5x⁴)sin(5x⁴)","explanation":"Product rule للحد الأول + General Power للحد التاني."},
+{"id":"m1-s3-p05","skillId":"m1-invtrig-diff","lessonId":"m1-lec-3","section":"Section #3","type":"short","difficulty":"easy","prompt":"[Sec 3 P5] Find y' for y = csc⁻¹(√x) at x = 2.","correctAnswer":"-1/4","explanation":"y'=-1/(2x√(x-1))؛ عند x=2 الناتج -1/4."},
+{"id":"m1-s3-p06","skillId":"m1-invtrig-diff","lessonId":"m1-lec-3","section":"Section #3","type":"short","difficulty":"easy","prompt":"[Sec 3 P6] Find y' for y = sin⁻¹(x² + cos x).","correctAnswer":"(2x - sin x) / √(1 - (x² + cos x)²)","explanation":"تطبيق مباشر لقاعدة sin⁻¹(u)."},
+{"id":"m1-s3-p07","skillId":"m1-invtrig-diff","lessonId":"m1-lec-3","section":"Section #3","type":"short","difficulty":"easy","prompt":"[Sec 3 P7] Find y' for y = (1 - sec⁻¹x)⁴.","correctAnswer":"-4(1 - sec⁻¹x)³ / (|x|√(x² - 1))","explanation":"4(1-sec⁻¹x)³·(-1/(|x|√(x²-1)))."},
+{"id":"m1-s3-p08","skillId":"m1-invtrig-diff","lessonId":"m1-lec-3","section":"Section #3","type":"short","difficulty":"medium","prompt":"[Sec 3 P8] Find y' for y = (x²+4) csc⁻¹(2x).","correctAnswer":"-(x²+4)/(|x|√(4x²-1)) + 2x csc⁻¹(2x)","explanation":"2/|2x| تختصر إلى 1/|x|."},
+{"id":"m1-s3-p09","skillId":"m1-invtrig-diff","lessonId":"m1-lec-3","section":"Section #3","type":"short","difficulty":"medium","prompt":"[Sec 3 P9] Find y' for y = x³ sin⁻¹(√x) - 2 cot⁻¹(x²).","correctAnswer":"x^(5/2)/(2√(1-x)) + 3x² sin⁻¹(√x) + 4x/(1+x⁴)","explanation":"Product rule للأول، وسالب في سالب يعطي +4x/(1+x⁴)."},
+
+{"id":"m1-s4a-p01","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4A","type":"short","difficulty":"medium","prompt":"[Sec 4A P1] Find y' for y = x³ sin⁻¹(3x) + ln(cos²(3x)).","correctAnswer":"3x³/√(1-9x²) + 3x² sin⁻¹(3x) - 6 tan(3x)","explanation":"ln(cos²3x)=2ln(cos 3x) ⇒ -6 tan 3x."},
+{"id":"m1-s4a-p02","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4A","type":"short","difficulty":"hard","prompt":"[Sec 4A P2] Find y' for y = log₅[x+√(x²+1)] + cos(3x²) + √(sin⁻¹x)/(x³+4).","correctAnswer":"1/(√(x²+1)ln 5) - 6x sin(3x²) + [(x³+4)/(2√(sin⁻¹x)√(1-x²)) - 3x²√(sin⁻¹x)]/(x³+4)²","explanation":"d/dx ln(x+√(x²+1)) = 1/√(x²+1)."},
+{"id":"m1-s4a-p03","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4A","type":"short","difficulty":"hard","prompt":"[Sec 4A P3] Find y' for y = x⁴ sin⁻¹(x²/(x³+1)) + (x+ln((x²+1)⁴))/(x²+sin x).","correctAnswer":"4x³sin⁻¹(x²/(x³+1)) + x⁴(2x-x⁴)/(|x³+1|√((x³+1)²-x⁴)) + [(x²+sin x)(1+8x/(x²+1)) - (x+4ln(x²+1))(2x+cos x)]/(x²+sin x)²","explanation":"فك ln((x²+1)⁴) إلى 4ln(x²+1) ثم طبق القواعد."},
+{"id":"m1-s4a-p04","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4A","type":"short","difficulty":"hard","prompt":"[Sec 4A P4] Find y' for y = log₁₀(x+√(x²+1)) + cos(5x)/(x³+4)² + 3 sec⁻¹(5x).","correctAnswer":"1/(√(x²+1)ln 10) + [-5sin(5x)(x³+4)-6x²cos(5x)]/(x³+4)³ + 3/(|x|√(25x²-1))","explanation":"اختصر (x³+4) في الكسر التاني و5 في التالت."},
+{"id":"m1-s4a-p05","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4A","type":"short","difficulty":"medium","prompt":"[Sec 4A P5] Find y' for y = ln(((3x²+3x)⁴ ln x)/(⁵√(sec x)·x²)).","correctAnswer":"2/x + 4/(x+1) + 1/(x ln x) - (1/5)tan x","explanation":"3x²+3x=3x(x+1)، فك الـ ln: 4ln 3+2ln x+4ln(x+1)+ln(ln x)-(1/5)ln(sec x)."},
+{"id":"m1-s4a-p06","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4A","type":"short","difficulty":"easy","prompt":"[Sec 4A P6] Find y' for y = sec³(4 ln x).","correctAnswer":"(12/x) sec³(4 ln x) tan(4 ln x)","explanation":"3sec²u·sec u tan u·(4/x)."},
+{"id":"m1-s4a-p07","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4A","type":"short","difficulty":"medium","prompt":"[Sec 4A P7] Find y' for y = log₁₀√((1-cos x)/(1+cos x)).","correctAnswer":"csc x / ln 10","explanation":"(1/(2ln 10))[sin x/(1-cos x)+sin x/(1+cos x)] = sin x/(sin²x ln 10)."},
+{"id":"m1-s4a-p08","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4A","type":"short","difficulty":"easy","prompt":"[Sec 4A P8] Find y' for y = ln(tan x) + tan(ln x).","correctAnswer":"2 csc(2x) + sec²(ln x)/x","explanation":"sec²x/tan x = 1/(sin x cos x) = 2csc(2x)."},
+{"id":"m1-s4a-p09","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4A","type":"short","difficulty":"easy","prompt":"[Sec 4A P9] Find y' for y = x³ cos(ln x).","correctAnswer":"x²(3 cos(ln x) - sin(ln x))","explanation":"3x²cos(ln x) + x³(-sin(ln x)/x)."},
+{"id":"m1-s4a-p10","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4A","type":"short","difficulty":"easy","prompt":"[Sec 4A P10] Find y' for y = sin(log₂(x²+1)).","correctAnswer":"[2x / ((x²+1)ln 2)] cos(log₂(x²+1))","explanation":"Chain rule مع مشتقة log₂(x²+1)."},
+
+{"id":"m1-s4b-p01","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4B","type":"short","difficulty":"medium","prompt":"[Sec 4B P1] Find y' for y = 5^(x²) csc⁻¹(ln x).","correctAnswer":"5^(x²)[2x ln 5·csc⁻¹(ln x) - 1/(x|ln x|√((ln x)²-1))]","explanation":"Product rule مع (5^(x²))' = 2x·5^(x²)ln 5."},
+{"id":"m1-s4b-p02","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4B","type":"short","difficulty":"easy","prompt":"[Sec 4B P2] Find y' for y² = sin³(2x).","correctAnswer":"3 sin²(2x) cos(2x) / y","explanation":"2y y' = 6 sin²(2x) cos(2x)."},
+{"id":"m1-s4b-p03","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4B","type":"short","difficulty":"medium","prompt":"[Sec 4B P3] Find y' for tan⁻¹y = x² + y².","correctAnswer":"2x(1 + y²) / (1 - 2y - 2y³)","explanation":"y'/(1+y²) = 2x + 2y y' ثم اعزل y'."},
+{"id":"m1-s4b-p04","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4B","type":"short","difficulty":"medium","prompt":"[Sec 4B P4] Find y' for x + cos⁻¹y = xy.","correctAnswer":"(1 - y)√(1 - y²) / (x√(1 - y²) + 1)","explanation":"1 - y'/√(1-y²) = y + x y'."},
+{"id":"m1-s4b-p05","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4B","type":"short","difficulty":"easy","prompt":"[Sec 4B P5] Find y' for y = sec⁻¹(3x²).","correctAnswer":"2 / (x√(9x⁴ - 1))","explanation":"6x / (3x²√(9x⁴-1))."},
+{"id":"m1-s4b-p06","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4B","type":"short","difficulty":"easy","prompt":"[Sec 4B P6] Find y' for x³ + y² = x - y.","correctAnswer":"(1 - 3x²) / (2y + 1)","explanation":"3x² + 2y y' = 1 - y'."},
+{"id":"m1-s4b-p07","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4B","type":"short","difficulty":"medium","prompt":"[Sec 4B P7] Find y' for x⁴ sin y + y = x² + y ln x at (1, 0).","correctAnswer":"1","explanation":"عند (1,0): y'+y'=2 ⇒ 2y'=2 ⇒ y'=1."},
+{"id":"m1-s4b-p08","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4B","type":"short","difficulty":"medium","prompt":"[Sec 4B P8] Find y' for y = (1+2x²)^(sin 3x).","correctAnswer":"(1+2x²)^(sin 3x)[3cos(3x)ln(1+2x²) + 4x sin(3x)/(1+2x²)]","explanation":"خذ ln للطرفين واشتق."},
+{"id":"m1-s4b-p09","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4B","type":"short","difficulty":"medium","prompt":"[Sec 4B P9] Find y' for y = (x³+1)^(cot 2x).","correctAnswer":"(x³+1)^(cot 2x)[-2csc²(2x)ln(x³+1) + 3x²cot(2x)/(x³+1)]","explanation":"خذ ln للطرفين واشتق."},
+{"id":"m1-s4b-p10","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4B","type":"short","difficulty":"hard","prompt":"[Sec 4B P10] Find y' for y = [cot(x²-5x)]^(csc 4x).","correctAnswer":"y[-4csc(4x)cot(4x)ln(cot(x²-5x)) - 2csc(4x)(2x-5)/sin(2x²-10x)]","explanation":"csc²u/cot u = sec u csc u = 2/sin 2u."},
+{"id":"m1-s4b-p11","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4B","type":"short","difficulty":"hard","prompt":"[Sec 4B P11] Find y' for y = [csc(x³+3x)]^(ln √x).","correctAnswer":"y[ln(csc(x³+3x))/(2x) - (3/2)(x²+1)ln x·cot(x³+3x)]","explanation":"ln y = (1/2)ln x · ln(csc(x³+3x))."},
+{"id":"m1-s4b-p12","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4B","type":"short","difficulty":"medium","prompt":"[Sec 4B P12] Find y' for y = x^(sin x tan⁻¹x).","correctAnswer":"x^(sin x tan⁻¹x)[(cos x tan⁻¹x + sin x/(1+x²))ln x + (sin x tan⁻¹x)/x]","explanation":"ln y = (sin x tan⁻¹x) ln x."},
+{"id":"m1-s4b-p13","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4B","type":"short","difficulty":"medium","prompt":"[Sec 4B P13] Find y' for y = 7^(sin x) x^(cos x) / √(x²+3).","correctAnswer":"y[cos x ln 7 - sin x ln x + cos x/x - x/(x²+3)]","explanation":"ln y = sin x ln 7 + cos x ln x - (1/2)ln(x²+3)."},
+{"id":"m1-s4b-p14","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4B","type":"short","difficulty":"easy","prompt":"[Sec 4B P14] Find y' for y = x^x at x = 1.","correctAnswer":"1","explanation":"y'=x^x(1+ln x)؛ عند x=1 الناتج 1."},
+{"id":"m1-s4b-p15","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4B","type":"short","difficulty":"medium","prompt":"[Sec 4B P15] Find y' for y = (sin x)^(cos x).","correctAnswer":"(sin x)^(cos x)[cos x cot x - sin x ln(sin x)]","explanation":"ln y = cos x ln(sin x)."},
+{"id":"m1-s4b-p16","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4B","type":"short","difficulty":"easy","prompt":"[Sec 4B P16] Find y' for y = x^(ln x).","correctAnswer":"2 ln x · x^(ln x - 1)","explanation":"ln y = (ln x)² ⇒ y'/y = 2ln x/x."},
+{"id":"m1-s4b-p17","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4B","type":"short","difficulty":"medium","prompt":"[Sec 4B P17] Find y' for y = (x+cos x)^(1+tan x).","correctAnswer":"y[sec²x ln(x+cos x) + (1+tan x)(1-sin x)/(x+cos x)]","explanation":"ln y = (1+tan x) ln(x+cos x)."},
+{"id":"m1-s4b-p18","skillId":"m1-log-diff","lessonId":"m1-lec-4","section":"Section #4B","type":"short","difficulty":"medium","prompt":"[Sec 4B P18] Find y' for y = (sin⁻¹x)^(cot x).","correctAnswer":"y[-csc²x ln(sin⁻¹x) + cot x/(√(1-x²)sin⁻¹x)]","explanation":"ln y = cot x ln(sin⁻¹x)."},
+
+{"id":"m1-s5-p01","skillId":"m1-exp-diff","lessonId":"m1-lec-5","section":"Section #5","type":"short","difficulty":"easy","prompt":"[Sec 5 P1] Find y' for y = sin⁻¹(e^x) + e^(sin⁻¹x).","correctAnswer":"e^x/√(1-e^(2x)) + e^(sin⁻¹x)/√(1-x²)","explanation":"تطبيق مباشر لقاعدتي sin⁻¹ و e^u."},
+{"id":"m1-s5-p02","skillId":"m1-exp-diff","lessonId":"m1-lec-5","section":"Section #5","type":"short","difficulty":"hard","prompt":"[Sec 5 P2] Find y' for y = log₅[x+√(x²+1)] + e^(cos(3x²)) + √(sin⁻¹x)/(x³+4).","correctAnswer":"1/(√(x²+1)ln 5) - 6x sin(3x²)e^(cos(3x²)) + [(x³+4)/(2√(sin⁻¹x)√(1-x²)) - 3x²√(sin⁻¹x)]/(x³+4)²","explanation":"مشتقة e^(cos(3x²)) = -6x sin(3x²)e^(cos(3x²))."},
+{"id":"m1-s5-p03","skillId":"m1-exp-diff","lessonId":"m1-lec-5","section":"Section #5","type":"short","difficulty":"medium","prompt":"[Sec 5 P3] Find y' for y⁴ + ln(x+5) = e^(x+4) + 15 at (-4, 2).","correctAnswer":"0","explanation":"4y³y' + 1/(x+5) = e^(x+4)؛ عند (-4,2): 32y' + 1 = 1 ⇒ y' = 0."},
+{"id":"m1-s5-p04","skillId":"m1-exp-diff","lessonId":"m1-lec-5","section":"Section #5","type":"short","difficulty":"easy","prompt":"[Sec 5 P4] Find y' for y = ln(x³ + e^x).","correctAnswer":"(3x² + e^x) / (x³ + e^x)","explanation":"u'/u مباشرة."},
+{"id":"m1-s5-p05","skillId":"m1-exp-diff","lessonId":"m1-lec-5","section":"Section #5","type":"short","difficulty":"medium","prompt":"[Sec 5 P5] Find y' for x + y² = e^x / y.","correctAnswer":"(e^x - y) / (x + 3y²)","explanation":"اضرب في y: xy + y³ = e^x ثم اشتق ضمنياً."},
+{"id":"m1-s5-p06","skillId":"m1-exp-diff","lessonId":"m1-lec-5","section":"Section #5","type":"short","difficulty":"easy","prompt":"[Sec 5 P6] Find y' for ln y = x + e^y.","correctAnswer":"y / (1 - y e^y)","explanation":"y'/y = 1 + e^y y' ⇒ y'(1-ye^y)=y."},
+{"id":"m1-s5-p07","skillId":"m1-exp-diff","lessonId":"m1-lec-5","section":"Section #5","type":"short","difficulty":"hard","prompt":"[Sec 5 P7] Find y' for x² sin y + y³ e^(x²) = x³ + ln y.","correctAnswer":"(3x² - 2x sin y - 2xy³e^(x²)) / (x² cos y + 3y²e^(x²) - 1/y)","explanation":"اشتق ضمنياً واجمع معاملات y'."},
+
+{"id":"m1-s6-p01","skillId":"m1-hyp-diff","lessonId":"m1-lec-6","section":"Section #6","type":"short","difficulty":"easy","prompt":"[Sec 6 P1] Find y' for y = tanh(4x⁷).","correctAnswer":"28x⁶ sech²(4x⁷)","explanation":"مشتقة tanh هي sech² × مشتقة الزاوية."},
+{"id":"m1-s6-p02","skillId":"m1-hyp-diff","lessonId":"m1-lec-6","section":"Section #6","type":"short","difficulty":"medium","prompt":"[Sec 6 P2] Find y' for y = cosh³((x²+1)/(x+1)).","correctAnswer":"3((x²+2x-1)/(x+1)²) cosh²((x²+1)/(x+1)) sinh((x²+1)/(x+1))","explanation":"مشتقة cosh هي +sinh."},
+{"id":"m1-s6-p03","skillId":"m1-hyp-diff","lessonId":"m1-lec-6","section":"Section #6","type":"short","difficulty":"easy","prompt":"[Sec 6 P3] Find y' for y = sinh⁴x + sinh(x⁴).","correctAnswer":"4sinh³x cosh x + 4x³ cosh(x⁴)","explanation":"الأول قوة على الدالة والتاني على الزاوية."},
+{"id":"m1-s6-p04","skillId":"m1-hyp-diff","lessonId":"m1-lec-6","section":"Section #6","type":"short","difficulty":"easy","prompt":"[Sec 6 P4] Find y' for y = sech³(4 ln x).","correctAnswer":"-(12/x) sech³(4 ln x) tanh(4 ln x)","explanation":"مشتقة sech سالبة."},
+{"id":"m1-s6-p05","skillId":"m1-hyp-diff","lessonId":"m1-lec-6","section":"Section #6","type":"short","difficulty":"easy","prompt":"[Sec 6 P5] Find y' for y = sinh(log₂(x²+1)).","correctAnswer":"[2x / ((x²+1)ln 2)] cosh(log₂(x²+1))","explanation":"Chain rule مباشرة."},
+{"id":"m1-s6-p06","skillId":"m1-hyp-diff","lessonId":"m1-lec-6","section":"Section #6","type":"short","difficulty":"easy","prompt":"[Sec 6 P6] Find y' for y = tanh(x ln x) at x = e².","correctAnswer":"3 sech²(2e²)","explanation":"y'=(1+ln x)sech²(x ln x)؛ عند e²: 1+2=3."},
+{"id":"m1-s6-p07","skillId":"m1-hyp-diff","lessonId":"m1-lec-6","section":"Section #6","type":"short","difficulty":"medium","prompt":"[Sec 6 P7] Find y' for y = sin⁻¹(√x)(1 - cosh⁻¹(x²)).","correctAnswer":"-2x sin⁻¹(√x)/√(x⁴-1) + (1-cosh⁻¹(x²))/(2√x√(1-x))","explanation":"Product rule."},
+{"id":"m1-s6-p08","skillId":"m1-hyp-diff","lessonId":"m1-lec-6","section":"Section #6","type":"short","difficulty":"medium","prompt":"[Sec 6 P8] Find y' for y = ln(((x+1)² e^(csch x))/√(x³-1)).","correctAnswer":"2/(x+1) - csch x coth x - 3x²/(2(x³-1))","explanation":"فك الـ ln: 2ln(x+1)+csch x-(1/2)ln(x³-1)."},
+{"id":"m1-s6-p09","skillId":"m1-hyp-diff","lessonId":"m1-lec-6","section":"Section #6","type":"short","difficulty":"hard","prompt":"[Sec 6 P9] Find y' for y = log₁₀(cosh √x) + 3^x sinh⁻¹(5x²) + sech³(2x).","correctAnswer":"tanh(√x)/(2√x ln 10) + 3^x[ln 3·sinh⁻¹(5x²)+10x/√(25x⁴+1)] - 6sech³(2x)tanh(2x)","explanation":"اشتق كل حد لوحده."},
+{"id":"m1-s6-p10","skillId":"m1-hyp-diff","lessonId":"m1-lec-6","section":"Section #6","type":"short","difficulty":"easy","prompt":"[Sec 6 P10] Find y' for y = sinh⁻¹(2x).","correctAnswer":"2 / √(4x² + 1)","explanation":"تطبيق مباشر."},
+{"id":"m1-s6-p11","skillId":"m1-hyp-diff","lessonId":"m1-lec-6","section":"Section #6","type":"short","difficulty":"medium","prompt":"[Sec 6 P11] Find y' for y = cosh⁻¹(sin⁻¹x).","correctAnswer":"1 / (√(1-x²)√((sin⁻¹x)²-1))","explanation":"Chain rule مباشرة."},
+{"id":"m1-s6-p12","skillId":"m1-hyp-diff","lessonId":"m1-lec-6","section":"Section #6","type":"short","difficulty":"medium","prompt":"[Sec 6 P12] Find y' for y = tanh⁻¹(sech 2x).","correctAnswer":"-2 csch(2x)","explanation":"-2sech 2x tanh 2x / (1-sech²2x) = -2sech 2x / tanh 2x = -2 csch 2x."},
+{"id":"m1-s6-p13","skillId":"m1-hyp-diff","lessonId":"m1-lec-6","section":"Section #6","type":"short","difficulty":"medium","prompt":"[Sec 6 P13] Find y' for y = √(cosh⁻¹(e^(-x/2))).","correctAnswer":"-e^(-x/2) / (4√(e^(-x)-1)√(cosh⁻¹(e^(-x/2))))","explanation":"سلسلة من 3 طبقات."},
+{"id":"m1-s6-p14","skillId":"m1-hyp-diff","lessonId":"m1-lec-6","section":"Section #6","type":"short","difficulty":"easy","prompt":"[Sec 6 P14] Find y' for y = sinh⁻¹(sin 2x).","correctAnswer":"2 cos(2x) / √(1 + sin²(2x))","explanation":"تطبيق مباشر."},
+{"id":"m1-s6-p15","skillId":"m1-hyp-diff","lessonId":"m1-lec-6","section":"Section #6","type":"short","difficulty":"medium","prompt":"[Sec 6 P15] Find y' for y = x² coth³(√x).","correctAnswer":"2x coth³(√x) - (3/2)x^(3/2) coth²(√x) csch²(√x)","explanation":"Product rule مع (coth √x)' = -csch²(√x)/(2√x)."},
+{"id":"m1-s6-p16","skillId":"m1-hyp-diff","lessonId":"m1-lec-6","section":"Section #6","type":"short","difficulty":"medium","prompt":"[Sec 6 P16] Find y' for y = (x + sinh²x)^(log₃ x).","correctAnswer":"y[ln(x+sinh²x)/(x ln 3) + log₃(x)(1+sinh 2x)/(x+sinh²x)]","explanation":"التفاضل اللوغاريتمي (لو الأساس √x+sinh²x في النسخة المطبوعة استبدل x بـ √x ومشتقتها 1/(2√x))."},
+{"id":"m1-s6-p17","skillId":"m1-hyp-diff","lessonId":"m1-lec-6","section":"Section #6","type":"short","difficulty":"hard","prompt":"[Sec 6 P17] Find y' for y = √(sin x)/(x³+4) + cot(x²-5x) + 5^(x²)csc⁻¹(ln x).","correctAnswer":"[(x³+4)cos x/(2√sin x)-3x²√sin x]/(x³+4)² - (2x-5)csc²(x²-5x) + 5^(x²)[2x ln 5·csc⁻¹(ln x)-1/(x|ln x|√((ln x)²-1))]","explanation":"مجموع 3 حدود تُشتق منفردة."},
+
+{"id":"m1-s7-p01","skillId":"m1-param-diff","lessonId":"m1-lec-7","section":"Section #7","type":"short","difficulty":"easy","prompt":"[Sec 7 P1a] Find dy/dx for x=t²+2t, y=2t³-6t.","correctAnswer":"3(t - 1)","explanation":"(6t²-6)/(2t+2) = 6(t-1)(t+1)/[2(t+1)] = 3(t-1), t≠-1."},
+{"id":"m1-s7-p02","skillId":"m1-param-diff","lessonId":"m1-lec-7","section":"Section #7","type":"short","difficulty":"easy","prompt":"[Sec 7 P1b] Find dy/dx for x=a(cos t+t sin t), y=a(sin t-t cos t).","correctAnswer":"tan t","explanation":"(a t sin t)/(a t cos t) = tan t."},
+{"id":"m1-s7-p03","skillId":"m1-param-diff","lessonId":"m1-lec-7","section":"Section #7","type":"short","difficulty":"medium","prompt":"[Sec 7 P1c] Find dy/dx for x=t ln t, y=(ln t)/t at t=2.","correctAnswer":"(1 - ln 2) / (4(1 + ln 2))","explanation":"((1-ln t)/t²)/(1+ln t)؛ عوض بـ t=2."},
+{"id":"m1-s7-p04","skillId":"m1-param-diff","lessonId":"m1-lec-7","section":"Section #7","type":"short","difficulty":"medium","prompt":"[Sec 7 P1d] Find dy/dx for x=e^(t²), y=e^t - t cosh t.","correctAnswer":"(1 - t) sinh t / (2t e^(t²))","explanation":"e^t-cosh t=sinh t ⇒ y'=(sinh t-t sinh t)/(2t e^(t²))."},
+{"id":"m1-s7-p05","skillId":"m1-param-diff","lessonId":"m1-lec-7","section":"Section #7","type":"short","difficulty":"easy","prompt":"[Sec 7 P1e] Find dy/dx for x=√(1-t²), y=sin⁻¹t.","correctAnswer":"-1 / t","explanation":"(1/√(1-t²)) / (-t/√(1-t²)) = -1/t."},
+{"id":"m1-s7-p06","skillId":"m1-param-diff","lessonId":"m1-lec-7","section":"Section #7","type":"short","difficulty":"easy","prompt":"[Sec 7 P1f] Find dy/dx for x=tan⁻¹(e^t), y=ln(1+e^(2t)).","correctAnswer":"2e^t","explanation":"[2e^(2t)/(1+e^(2t))] / [e^t/(1+e^(2t))] = 2e^t."},
+{"id":"m1-s7-p07","skillId":"m1-param-diff","lessonId":"m1-lec-7","section":"Section #7","type":"short","difficulty":"hard","prompt":"[Sec 7 P2a] Find d²y/dx² for x=tanh⁻¹u, y=1/(1+u²) at u=3 (formal algebraic value).","correctAnswer":"56 / 125 (0.448)","explanation":"dy/dx=-2u(1-u²)/(1+u²)²؛ d²y/dx²=(1-u²)(-2+12u²-2u⁴)/(1+u²)³؛ عند u=3: (-8)(-56)/1000=56/125 (تنبيه: المجال الحقيقي لـ tanh⁻¹ هو |u|<1)."},
+{"id":"m1-s7-p08","skillId":"m1-param-diff","lessonId":"m1-lec-7","section":"Section #7","type":"short","difficulty":"hard","prompt":"[Sec 7 P2b] Find d²y/dx² for x=θ²cos θ+ln θ, y=√(θ²+1).","correctAnswer":"(y''x' - y'x'') / (x')³","explanation":"y'=θ/√(θ²+1), y''=1/(θ²+1)^(3/2), x'=2θcos θ-θ²sin θ+1/θ, x''=2cos θ-4θsin θ-θ²cos θ-1/θ²."},
+
+{"id":"m1-s8-p01","skillId":"m1-partial-diff","lessonId":"m1-lec-8","section":"Section #8","type":"short","difficulty":"medium","prompt":"[Sec 8 P1a] Find 2nd partials of f = x²sin y + y ln z - z⁴e^x.","correctAnswer":"f_xx=2sin y-z⁴e^x, f_yy=-x²sin y, f_zz=-y/z²-12z²e^x, f_xy=2x cos y, f_xz=-4z³e^x, f_yz=1/z","explanation":"ثبّت المتغيرين التانيين في كل اشتقاق."},
+{"id":"m1-s8-p02","skillId":"m1-partial-diff","lessonId":"m1-lec-8","section":"Section #8","type":"short","difficulty":"easy","prompt":"[Sec 8 P1b] Find 2nd partials of h = 2t⁷ ln s + e^(2s+3t).","correctAnswer":"h_tt=84t⁵ln s+9e^(2s+3t), h_ss=-2t⁷/s²+4e^(2s+3t), h_ts=14t⁶/s+6e^(2s+3t)","explanation":"المشتقتان المختلطتان متساويتان h_ts=h_st."},
+{"id":"m1-s8-p03","skillId":"m1-partial-diff","lessonId":"m1-lec-8","section":"Section #8","type":"short","difficulty":"easy","prompt":"[Sec 8 P1c] Find 2nd partials of f = x³ + y²ln z - 4xe^(y²).","correctAnswer":"f_xx=6x, f_yy=2ln z-8x(1+2y²)e^(y²), f_zz=-y²/z², f_xy=-8ye^(y²), f_xz=0, f_yz=2y/z","explanation":"f_y=2y ln z - 8xy e^(y²)."},
+{"id":"m1-s8-p04","skillId":"m1-partial-diff","lessonId":"m1-lec-8","section":"Section #8","type":"short","difficulty":"medium","prompt":"[Sec 8 P1d] Find 2nd partials of f = x³ - 3ln(y+u²) - e^(zy).","correctAnswer":"f_xx=6x, f_yy=3/(y+u²)²-z²e^(zy), f_zz=-y²e^(zy), f_uu=(6u²-6y)/(y+u²)², f_yu=6u/(y+u²)², f_yz=-(1+zy)e^(zy), باقي المختلط=0","explanation":"دالة في 4 متغيرات (x, y, z, u)."},
+{"id":"m1-s8-p05","skillId":"m1-partial-diff","lessonId":"m1-lec-8","section":"Section #8","type":"short","difficulty":"hard","prompt":"[Sec 8 P1e] Find 2nd partials of f = tan(ln(x/y)) + sin(e^(x²+z³)).","correctAnswer":"f_x=(1/x)sec²w+2x·E·cos E, f_y=-(1/y)sec²w, f_z=3z²·E·cos E (w=ln(x/y), E=e^(x²+z³))","explanation":"ثم اشتق مرة تانية: f_xy=-(2/(xy))sec²w tan w، f_xx=(2sec²w tan w-sec²w)/x² + [2E(1+2x²)cos E - 4x²E²sin E]، f_yy=(2sec²w tan w+sec²w)/y²."},
+{"id":"m1-s8-p06","skillId":"m1-partial-diff","lessonId":"m1-lec-8","section":"Section #8","type":"short","difficulty":"medium","prompt":"[Sec 8 P1f] Find 2nd partials of z = 2y / (y + cos x).","correctAnswer":"z_xx=2y(sin²x-cos x·y-cos²x? -> 2y[(y+cos x)cos x+2sin²x])/(y+cos x)³, z_yy=-4cos x/(y+cos x)³, z_xy=2sin x(cos x-y)/(y+cos x)³","explanation":"z_x=2y sin x/(y+cos x)² و z_y=2cos x/(y+cos x)²."},
+{"id":"m1-s8-p07","skillId":"m1-partial-diff","lessonId":"m1-lec-8","section":"Section #8","type":"short","difficulty":"hard","prompt":"[Sec 8 P1g] Find 2nd partials of f = sin⁻¹(xy²z³).","correctAnswer":"f_x=y²z³/S, f_y=2xyz³/S, f_z=3xy²z²/S حيث S=√(1-x²y⁴z⁶)","explanation":"اشتق كل واحد بـ d/dw(S⁻¹) = x y²z³·... / S³."},
+{"id":"m1-s8-p08","skillId":"m1-partial-diff","lessonId":"m1-lec-8","section":"Section #8","type":"short","difficulty":"medium","prompt":"[Sec 8 P2a] Find 2nd partials of f(u,v) = e^(u/v).","correctAnswer":"f_uu=e^(u/v)/v², f_vv=(u²/v⁴+2u/v³)e^(u/v), f_uv=-(1/v²+u/v³)e^(u/v)","explanation":"f_u=(1/v)e^(u/v) و f_v=(-u/v²)e^(u/v)."},
+{"id":"m1-s8-p09","skillId":"m1-partial-diff","lessonId":"m1-lec-8","section":"Section #8","type":"short","difficulty":"medium","prompt":"[Sec 8 P2b] Find 2nd partials of w = x sin(yz) + z e^(2y+3x).","correctAnswer":"w_xx=9ze^(2y+3x), w_yy=-xz²sin(yz)+4ze^(2y+3x), w_zz=-xy²sin(yz), w_xy=6ze^(2y+3x), w_xz=y cos(yz)+3e^(2y+3x), w_yz=x cos(yz)-xyz sin(yz)+2e^(2y+3x)","explanation":"حافظ على ترتيب الحدود عند اشتقاق z·e^(2y+3x)."},
+{"id":"m1-s8-p10","skillId":"m1-partial-diff","lessonId":"m1-lec-8","section":"Section #8","type":"short","difficulty":"medium","prompt":"[Sec 8 P2c] Find 2nd partials of g = sin(u+v) + ln(sin(uw)).","correctAnswer":"g_uu=-sin(u+v)-w²csc²(uw), g_vv=-sin(u+v), g_ww=-u²csc²(uw), g_uv=-sin(u+v), g_vw=0, g_uw=cot(uw)-uw csc²(uw)","explanation":"d/du ln(sin uw) = w cot(uw)."},
+{"id":"m1-s8-p11","skillId":"m1-partial-diff","lessonId":"m1-lec-8","section":"Section #8","type":"short","difficulty":"hard","prompt":"[Sec 8 P2d] Find 2nd partials of f(x,y) = x^y + y^x.","correctAnswer":"f_xx=y(y-1)x^(y-2)+y^x(ln y)², f_yy=x^y(ln x)²+x(x-1)y^(x-2), f_xy=x^(y-1)(1+y ln x)+y^(x-1)(1+x ln y)","explanation":"كل حد يُعامل كـ Power في متغيره وكـ Exponential في التاني."},
+{"id":"m1-s8-p12","skillId":"m1-partial-diff","lessonId":"m1-lec-8","section":"Section #8","type":"short","difficulty":"medium","prompt":"[Sec 8 P3a] Find 2nd partials of f(x,y) = sin(x²y³).","correctAnswer":"f_xx=2y³cos(x²y³)-4x²y⁶sin(x²y³), f_yy=6x²y cos(x²y³)-9x⁴y⁴sin(x²y³), f_xy=6xy²cos(x²y³)-6x³y⁵sin(x²y³)","explanation":"f_x=2xy³cos(x²y³) و f_y=3x²y²cos(x²y³)."},
+{"id":"m1-s8-p13","skillId":"m1-partial-diff","lessonId":"m1-lec-8","section":"Section #8","type":"short","difficulty":"easy","prompt":"[Sec 8 P3b] Find 2nd partials of f = y³ sinh⁻¹x + x² ln y.","correctAnswer":"f_xx=-xy³/(x²+1)^(3/2)+2ln y, f_yy=6y sinh⁻¹x-x²/y², f_xy=3y²/√(x²+1)+2x/y","explanation":"f_x=y³/√(x²+1)+2x ln y."},
+{"id":"m1-s8-p14","skillId":"m1-partial-diff","lessonId":"m1-lec-8","section":"Section #8","type":"short","difficulty":"medium","prompt":"[Sec 8 P3c] Find 2nd partials of g = √(x²+y³+z³).","correctAnswer":"g_xx=(y³+z³)/g³, g_yy=(3y(4x²+y³+4z³))/(4g³), g_zz=(3z(4x²+4y³+z³))/(4g³), g_xy=-3xy²/(2g³), g_xz=-3xz²/(2g³), g_yz=-9y²z²/(4g³)","explanation":"g_x=x/g, g_y=3y²/(2g), g_z=3z²/(2g)."},
+{"id":"m1-s8-p15","skillId":"m1-partial-diff","lessonId":"m1-lec-8","section":"Section #8","type":"short","difficulty":"medium","prompt":"[Sec 8 P3d] Find 2nd partials of h = x^(sin y) + ln(x²+y²).","correctAnswer":"h_xx=sin y(sin y-1)x^(sin y-2)+2(y²-x²)/(x²+y²)², h_yy=x^(sin y)[cos²y(ln x)²-sin y ln x]+2(x²-y²)/(x²+y²)², h_xy=cos y·x^(sin y-1)(1+sin y ln x)-4xy/(x²+y²)²","explanation":"ln(x²+y²) دالة توافقية (h_xx+h_yy لها = 0)."},
+
+{"id":"m1-s91-p01","skillId":"m1-lhopital","lessonId":"m1-lec-9","section":"Section #9.1","type":"short","difficulty":"easy","prompt":"[Sec 9.1 P1] Evaluate lim(x→2) (x²+2x-8)/(3x²-5x-2).","correctAnswer":"6/7","explanation":"لوبيتال مرة واحدة: (2x+2)/(6x-5) عند x=2 ⇒ 6/7."},
+{"id":"m1-s91-p02","skillId":"m1-lhopital","lessonId":"m1-lec-9","section":"Section #9.1","type":"short","difficulty":"medium","prompt":"[Sec 9.1 P2] Evaluate lim(x→0) (4x - ln(1+4x))/(6x²).","correctAnswer":"4/3","explanation":"(4 - 4/(1+4x))/(12x) ⇒ [16/(1+4x)²]/12 = 16/12 = 4/3."},
+{"id":"m1-s91-p03","skillId":"m1-lhopital","lessonId":"m1-lec-9","section":"Section #9.1","type":"short","difficulty":"medium","prompt":"[Sec 9.1 P3] Evaluate lim(x→0) (x - tan x)/(x - sin x).","correctAnswer":"-2","explanation":"(1-sec²x)/(1-cos x) ⇒ (-2tan x sec²x)/sin x = -2sec³x/cos x → -2."},
+{"id":"m1-s91-p04","skillId":"m1-lhopital","lessonId":"m1-lec-9","section":"Section #9.1","type":"short","difficulty":"medium","prompt":"[Sec 9.1 P4] Evaluate lim(x→0) (e^x - e^(-x) - 2x)/(x - sin x).","correctAnswer":"2","explanation":"طبق لوبيتال 3 مرات: (e^x+e^(-x))/(cos x) → 2/1 = 2."},
+{"id":"m1-s91-p05","skillId":"m1-lhopital","lessonId":"m1-lec-9","section":"Section #9.1","type":"short","difficulty":"easy","prompt":"[Sec 9.1 P5] Evaluate lim(x→0⁺) x ln x.","correctAnswer":"0","explanation":"ln x / (1/x) ⇒ (1/x)/(-1/x²) = -x → 0."},
+{"id":"m1-s91-p06","skillId":"m1-lhopital","lessonId":"m1-lec-9","section":"Section #9.1","type":"short","difficulty":"easy","prompt":"[Sec 9.1 P6] Evaluate lim(x→π/2) (x - π/2) tan x.","correctAnswer":"-1","explanation":"(x-π/2)/cot x ⇒ 1/(-csc²x) عند π/2 ⇒ -1."},
+{"id":"m1-s91-p07","skillId":"m1-lhopital","lessonId":"m1-lec-9","section":"Section #9.1","type":"short","difficulty":"medium","prompt":"[Sec 9.1 P7] Evaluate lim(x→π/2) (1 - sin x)/(1 + cos 2x).","correctAnswer":"1/4","explanation":"مرتين: (-cos x)/(-2sin 2x) ⇒ sin x / (-4cos 2x) → 1/(-4(-1)) = 1/4."},
+{"id":"m1-s91-p08","skillId":"m1-lhopital","lessonId":"m1-lec-9","section":"Section #9.1","type":"short","difficulty":"medium","prompt":"[Sec 9.1 P8] Evaluate lim(x→0) (e^(4x) - 4tan x - 1)/(5 - 5cos(2x)).","correctAnswer":"4/5","explanation":"مرتين: (16e^(4x) - 8sec²x tan x)/(20cos 2x) → 16/20 = 4/5."},
+{"id":"m1-s91-p09","skillId":"m1-lhopital","lessonId":"m1-lec-9","section":"Section #9.1","type":"short","difficulty":"easy","prompt":"[Sec 9.1 P9] Evaluate lim(x→0) (csc x - cot x).","correctAnswer":"0","explanation":"(1-cos x)/sin x ⇒ sin x / cos x → 0."},
+
+{"id":"m1-s92-p01","skillId":"m1-maclaurin","lessonId":"m1-lec-10","section":"Section #9.2","type":"short","difficulty":"medium","prompt":"[Sec 9.2 P1] Maclaurin polynomial of f(x) = ln(3 + 4x).","correctAnswer":"ln 3 + (4/3)x - (8/9)x² + (64/81)x³ - (64/81)x⁴ + ···","explanation":"ln(3(1+4x/3)) = ln 3 + ln(1+4x/3) وعوض u=4x/3."},
+{"id":"m1-s92-p02","skillId":"m1-maclaurin","lessonId":"m1-lec-10","section":"Section #9.2","type":"short","difficulty":"easy","prompt":"[Sec 9.2 P2] Maclaurin polynomial of f(x) = sin(x²).","correctAnswer":"x² - x⁶/3! + x¹⁰/5! - x¹⁴/7! + ···","explanation":"استبدل x بـ x² في مفكوك sin x."},
+{"id":"m1-s92-p03","skillId":"m1-maclaurin","lessonId":"m1-lec-10","section":"Section #9.2","type":"short","difficulty":"easy","prompt":"[Sec 9.2 P3] Maclaurin polynomial of f(x) = (sin x)/x.","correctAnswer":"1 - x²/3! + x⁴/5! - x⁶/7! + ···","explanation":"اقسم مفكوك sin x على x."},
+{"id":"m1-s92-p04","skillId":"m1-maclaurin","lessonId":"m1-lec-10","section":"Section #9.2","type":"short","difficulty":"medium","prompt":"[Sec 9.2 P4] Maclaurin polynomial of f(x) = cos²x.","correctAnswer":"1 - x² + x⁴/3 - (2/45)x⁶ + ···","explanation":"cos²x = (1+cos 2x)/2 وعوض بمفكوك cos(2x)."},
+{"id":"m1-s92-p05","skillId":"m1-maclaurin","lessonId":"m1-lec-10","section":"Section #9.2","type":"short","difficulty":"medium","prompt":"[Sec 9.2 P5] Maclaurin polynomial of f(x) = sin²x.","correctAnswer":"x² - x⁴/3 + (2/45)x⁶ - ···","explanation":"sin²x = (1-cos 2x)/2."},
+{"id":"m1-s92-p06","skillId":"m1-maclaurin","lessonId":"m1-lec-10","section":"Section #9.2","type":"short","difficulty":"medium","prompt":"[Sec 9.2 P6] Maclaurin polynomial of f(x) = 1/√(1+x).","correctAnswer":"1 - (1/2)x + (3/8)x² - (5/16)x³ + (35/128)x⁴ - ···","explanation":"f^(n)(0) = (-1/2)(-3/2)··· / n!."},
+{"id":"m1-s92-p07","skillId":"m1-maclaurin","lessonId":"m1-lec-10","section":"Section #9.2","type":"short","difficulty":"medium","prompt":"[Sec 9.2 P7] Maclaurin polynomial of f(x) = log₅(2x + 3).","correctAnswer":"(1/ln 5)[ln 3 + (2/3)x - (2/9)x² + (8/81)x³ - (4/81)x⁴ + ···]","explanation":"log₅(3(1+2x/3)) = (ln 3 + ln(1+2x/3)) / ln 5."},
+
+{"id":"m1-s93-p01","skillId":"m1-maxmin","lessonId":"m1-lec-11","section":"Section #9.3","type":"short","difficulty":"easy","prompt":"[Sec 9.3 Ex9.8] Find Max, Min & Inflection of f(x) = x³ - 3x + 11.","correctAnswer":"Max(-1,13), Min(1,9), Inflection(0,11)","explanation":"f'=3(x²-1)=0 ⇒ ±1؛ f''=6x=0 ⇒ 0."},
+{"id":"m1-s93-p02","skillId":"m1-maxmin","lessonId":"m1-lec-11","section":"Section #9.3","type":"short","difficulty":"medium","prompt":"[Sec 9.3 Ex9.9] Exact Max & Min points of f(x) = x³ - x (corrected).","correctAnswer":"Max(-1/√3, 2/(3√3)), Min(1/√3, -2/(3√3)), Inflection(0,0)","explanation":"(1/√3)(1 - 1/3) = 2/(3√3) — صحح غلطة الكتاب 8/(9√3)."},
+{"id":"m1-s93-p03","skillId":"m1-maxmin","lessonId":"m1-lec-11","section":"Section #9.3","type":"short","difficulty":"medium","prompt":"[Sec 9.3 Ex9.14] Exact Max, Min & Inflection of f(x) = x³+3x²-24x (corrected).","correctAnswer":"Max(-4,80), Min(2,-28), Inflection(-1,26)","explanation":"f(-1) = -1+3+24 = 26 (الكتاب كتب 27)."},
+{"id":"m1-s93-p04","skillId":"m1-maxmin","lessonId":"m1-lec-11","section":"Section #9.3","type":"short","difficulty":"easy","prompt":"[Sec 9.3 Ex9.15] Exact Max, Min & Inflection of f(x) = x³-6x²+9x+1 (corrected).","correctAnswer":"Max(1,5), Min(3,1), Inflection(2,3)","explanation":"f(2) = 8-24+18+1 = 3 (الكتاب كتب 15)."},
+
+{"id":"m1-s10-p01","skillId":"m1-opt","lessonId":"m1-lec-12","section":"Section #10","type":"short","difficulty":"easy","prompt":"[Sec 10 P1] Min & Max of (sin x)(sin y) if x+y=π, x,y≥0.","correctAnswer":"Min = 0, Max = 1","explanation":"sin(π-x)=sin x ⇒ f(x)=sin²x على [0,π]."},
+{"id":"m1-s10-p03","skillId":"m1-opt","lessonId":"m1-lec-12","section":"Section #10","type":"short","difficulty":"easy","prompt":"[Sec 10 P3] Critical, inflection & global extrema of y = x³ - 4x².","correctAnswer":"Local max (0,0), Local min (8/3,-256/27), Inflection (4/3,-128/27); No global extrema","explanation":"y'=x(3x-8), y''=6x-8."},
+{"id":"m1-s10-p04","skillId":"m1-opt","lessonId":"m1-lec-12","section":"Section #10","type":"short","difficulty":"medium","prompt":"[Sec 10 P4] Critical, inflection & global extrema of y = x⁴ + 27x.","correctAnswer":"Global min at x = -3/∛4, y = -243/(4·∛4); No inflection points","explanation":"y'=4x³+27=0؛ y''=12x²≥0 دائماً."},
+{"id":"m1-s10-p05","skillId":"m1-opt","lessonId":"m1-lec-12","section":"Section #10","type":"short","difficulty":"medium","prompt":"[Sec 10 P5] Global extrema & inflection points of y = x/(1+x²).","correctAnswer":"Global max (1,1/2), Global min (-1,-1/2), Inflection x = 0, ±√3","explanation":"y''=2x(x²-3)/(1+x²)³ بتغير إشارتها عند 0 و ±√3."},
+{"id":"m1-s10-p06","skillId":"m1-opt","lessonId":"m1-lec-12","section":"Section #10","type":"short","difficulty":"medium","prompt":"[Sec 10 P6] Global extrema & inflection of y = sin x + cos x on [0, 2π).","correctAnswer":"Global max √2 at π/4, Global min -√2 at 5π/4, Inflection at 3π/4, 7π/4","explanation":"y = √2 sin(x+π/4)."},
+{"id":"m1-s10-p07","skillId":"m1-opt","lessonId":"m1-lec-12","section":"Section #10","type":"short","difficulty":"medium","prompt":"[Sec 10 P7] Prove y = x/ln x has minimum y = e (on x > 1).","correctAnswer":"x = e, y_min = e","explanation":"y'=(ln x-1)/(ln x)²=0 ⇒ x=e، و y'<0 على (1,e) و y'>0 على (e,∞)."},
+{"id":"m1-s10-p08","skillId":"m1-opt","lessonId":"m1-lec-12","section":"Section #10","type":"short","difficulty":"medium","prompt":"[Sec 10 P8] Prove y = e^(3x)-4e^x has min at (1/2)ln(4/3) & inflection at ln(2/3).","correctAnswer":"Min: x=(1/2)ln(4/3), Inflection: x=ln(2/3)","explanation":"y'=e^x(3e^(2x)-4)=0، y''=e^x(9e^(2x)-4)=0، وعند الصغرى y''=8e^x>0."},
+
+{"id":"m1-s11a-p01","skillId":"m1-int-basic","lessonId":"m1-lec-13","section":"Section #11A","type":"short","difficulty":"easy","prompt":"[Sec 11A P1a] Evaluate ∫ x/(x²+5)³ dx.","correctAnswer":"-1 / (4(x²+5)²) + c","explanation":"اضرب في 2 واقسم على 2: (1/2)·(x²+5)⁻²/(-2)."},
+{"id":"m1-s11a-p02","skillId":"m1-int-basic","lessonId":"m1-lec-13","section":"Section #11A","type":"short","difficulty":"easy","prompt":"[Sec 11A P1b] Evaluate ∫ (1/x²)(1+1/x)² dx.","correctAnswer":"-(1/3)(1 + 1/x)³ + c","explanation":"مشتقة (1+1/x) هي -1/x²."},
+{"id":"m1-s11a-p03","skillId":"m1-int-basic","lessonId":"m1-lec-13","section":"Section #11A","type":"short","difficulty":"medium","prompt":"[Sec 11A P1c] Evaluate ∫ (t²+t)/(4-3t²-2t³)⁴ dt.","correctAnswer":"1 / (18(4 - 3t² - 2t³)³) + c","explanation":"مشتقة القوس = -6(t²+t)، اقسم على -6 واضرب في (-1/3)."},
+{"id":"m1-s11a-p04","skillId":"m1-int-basic","lessonId":"m1-lec-13","section":"Section #11A","type":"short","difficulty":"easy","prompt":"[Sec 11A P1d] Evaluate ∫ dx / (x(1-2ln x)).","correctAnswer":"-(1/2) ln|1 - 2ln x| + c","explanation":"مشتقة المقام = -2/x."},
+{"id":"m1-s11a-p05","skillId":"m1-int-basic","lessonId":"m1-lec-13","section":"Section #11A","type":"short","difficulty":"easy","prompt":"[Sec 11A P1e] Evaluate ∫ x² √(2+x³) dx.","correctAnswer":"(2/9)(2 + x³)^(3/2) + c","explanation":"(1/3)·(2/3)(2+x³)^(3/2)."},
+{"id":"m1-s11a-p06","skillId":"m1-int-basic","lessonId":"m1-lec-13","section":"Section #11A","type":"short","difficulty":"easy","prompt":"[Sec 11A P1f] Evaluate ∫ sec²x tan⁶x dx.","correctAnswer":"(1/7) tan⁷x + c","explanation":"(tan x)' = sec²x."},
+{"id":"m1-s11a-p07","skillId":"m1-int-basic","lessonId":"m1-lec-13","section":"Section #11A","type":"short","difficulty":"medium","prompt":"[Sec 11A P1g] Evaluate ∫ sin(3x)/(2-5cos 3x)^(9/4) dx.","correctAnswer":"-4 / (75(2 - 5cos 3x)^(5/4)) + c","explanation":"u'=15sin 3x؛ (1/15)·(-4/5)u^(-5/4)."},
+{"id":"m1-s11a-p08","skillId":"m1-int-basic","lessonId":"m1-lec-13","section":"Section #11A","type":"short","difficulty":"hard","prompt":"[Sec 11A P1h] Evaluate ∫ sec³(3x)tan(3x)/√(3+5sec³(3x)) dx.","correctAnswer":"(2/45)√(3 + 5sec³(3x)) + c","explanation":"d/dx(3+5sec³3x) = 45sec³3x tan 3x، و∫u'/√u = 2√u."},
+{"id":"m1-s11a-p09","skillId":"m1-int-basic","lessonId":"m1-lec-13","section":"Section #11A","type":"short","difficulty":"easy","prompt":"[Sec 11A P2a] Verify ∫ tan²x dx = tan x - x + c.","correctAnswer":"d/dx(tan x - x + c) = sec²x - 1 = tan²x","explanation":"متطابقة فيثاغورس المثلثية."},
+{"id":"m1-s11a-p10","skillId":"m1-int-basic","lessonId":"m1-lec-13","section":"Section #11A","type":"short","difficulty":"medium","prompt":"[Sec 11A P2b] Verify ∫ cos⁻¹x dx = x cos⁻¹x - sin(cos⁻¹x) + c.","correctAnswer":"cos⁻¹x - x/√(1-x²) + cos(cos⁻¹x)/√(1-x²) = cos⁻¹x","explanation":"cos(cos⁻¹x) = x فتُلغى الكسور."},
+{"id":"m1-s11a-p11","skillId":"m1-int-basic","lessonId":"m1-lec-13","section":"Section #11A","type":"short","difficulty":"medium","prompt":"[Sec 11A P2c] Verify ∫ dx/(x²√(1+x²)) = -√(1+x²)/x + c.","correctAnswer":"-[x·x/√(1+x²) - √(1+x²)]/x² = 1/(x²√(1+x²))","explanation":"Quotient rule مع توحيد المقام."},
+{"id":"m1-s11a-p12","skillId":"m1-int-basic","lessonId":"m1-lec-13","section":"Section #11A","type":"short","difficulty":"easy","prompt":"[Sec 11A P2d] Verify ∫ ln x dx = x ln x - x + c.","correctAnswer":"(x·1/x + ln x) - 1 = ln x","explanation":"Product rule مباشرة."},
+{"id":"m1-s11a-p13","skillId":"m1-int-basic","lessonId":"m1-lec-13","section":"Section #11A","type":"short","difficulty":"easy","prompt":"[Sec 11A P3a] Find y if dy/dx = 1/(x√(1+ln x)).","correctAnswer":"2√(1 + ln x) + c","explanation":"u=1+ln x, u'=1/x ⇒ 2√u."},
+{"id":"m1-s11a-p14","skillId":"m1-int-basic","lessonId":"m1-lec-13","section":"Section #11A","type":"short","difficulty":"hard","prompt":"[Sec 11A P3b] Find y if dy/dx = x / ³√(√(1-2x)).","correctAnswer":"(3/22)(1-2x)^(11/6) - (3/10)(1-2x)^(5/6) + c","explanation":"x/u^(1/6) = (1/2)[u^(-1/6)-u^(5/6)] حيث u=1-2x, dx=-du/2."},
+{"id":"m1-s11a-p15","skillId":"m1-int-basic","lessonId":"m1-lec-13","section":"Section #11A","type":"short","difficulty":"easy","prompt":"[Sec 11A P3c] Find y if dy/dx = x² ∛(3x³+9).","correctAnswer":"(1/12)(3x³ + 9)^(4/3) + c","explanation":"u'=9x² ⇒ (1/9)·(3/4)u^(4/3)."},
+
+{"id":"m1-s11b-p01","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"easy","prompt":"[Sec 11B p.81 P1a] Evaluate ∫ (1/√x) e^(√x) dx.","correctAnswer":"2e^(√x) + c","explanation":"(√x)' = 1/(2√x)؛ اضرب برّه في 2."},
+{"id":"m1-s11b-p02","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"easy","prompt":"[Sec 11B p.81 P1b] Evaluate ∫ e^(cot 2x) / sin²(2x) dx.","correctAnswer":"-(1/2)e^(cot 2x) + c","explanation":"(cot 2x)' = -2csc²(2x)."},
+{"id":"m1-s11b-p03","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"easy","prompt":"[Sec 11B p.81 P1c] Evaluate ∫ (1+e^(-x))⁴ / e^x dx.","correctAnswer":"-(1/5)(1 + e^(-x))⁵ + c","explanation":"1/e^x = e^(-x) وهي سالب مشتقة القوس."},
+{"id":"m1-s11b-p04","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"easy","prompt":"[Sec 11B p.81 P2a] Evaluate ∫ e^x √(1+e^x) dx.","correctAnswer":"(2/3)(1 + e^x)^(3/2) + c","explanation":"u=1+e^x, u'=e^x."},
+{"id":"m1-s11b-p05","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"easy","prompt":"[Sec 11B p.81 P2b] Evaluate ∫ e^x / √(1+e^x) dx.","correctAnswer":"2√(1 + e^x) + c","explanation":"∫u'/√u = 2√u."},
+{"id":"m1-s11b-p06","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"easy","prompt":"[Sec 11B p.81 P2c] Evaluate ∫ e^x / (1+e^x) dx.","correctAnswer":"ln(1 + e^x) + c","explanation":"∫u'/u = ln|u|."},
+{"id":"m1-s11b-p07","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"easy","prompt":"[Sec 11B p.89 P1] Evaluate ∫ dx / √(-3-4x-x²).","correctAnswer":"sin⁻¹(x + 2) + c","explanation":"إكمال المربع: 1 - (x+2)²."},
+{"id":"m1-s11b-p08","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"medium","prompt":"[Sec 11B p.89 P2] Evaluate ∫ dx / (-3-4x-x²).","correctAnswer":"(1/2) ln|(x+3)/(x+1)| + c","explanation":"1/(1-(x+2)²) ⇒ (1/2)ln|(1+(x+2))/(1-(x+2))|."},
+{"id":"m1-s11b-p09","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"easy","prompt":"[Sec 11B p.89 P3] Evaluate ∫ dx / √(x²+6x+7).","correctAnswer":"ln|x + 3 + √(x²+6x+7)| + c","explanation":"إكمال المربع: (x+3)² - 2."},
+{"id":"m1-s11b-p10","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"medium","prompt":"[Sec 11B p.89 P4] Evaluate ∫ dx / (2x²+6x+7).","correctAnswer":"(1/√5) tan⁻¹((2x+3)/√5) + c","explanation":"2[(x+3/2)² + 5/4]."},
+{"id":"m1-s11b-p11","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"easy","prompt":"[Sec 11B p.89 P5] Evaluate ∫ (x+1)/√(x²+2x+4) dx.","correctAnswer":"√(x² + 2x + 4) + c","explanation":"(1/2)∫(2x+2)/√u = √u."},
+{"id":"m1-s11b-p12","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"easy","prompt":"[Sec 11B p.89 P6] Evaluate ∫ dx / √(3-2x-x²).","correctAnswer":"sin⁻¹((x + 1)/2) + c","explanation":"إكمال المربع: 4 - (x+1)²."},
+{"id":"m1-s11b-p13","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"easy","prompt":"[Sec 11B p.89 P7] Evaluate ∫ (x+1)/√(3-2x-x²) dx.","correctAnswer":"-√(3 - 2x - x²) + c","explanation":"-(1/2)∫(-2-2x)/√u = -√u."},
+{"id":"m1-s11b-p14","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"medium","prompt":"[Sec 11B p.89 P8] Evaluate ∫ dx / (3-2x-x²).","correctAnswer":"(1/4) ln|(x+3)/(1-x)| + c","explanation":"4 - (x+1)² ⇒ (1/(2·2))ln|(2+x+1)/(2-x-1)|."},
+{"id":"m1-s11b-p15","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"easy","prompt":"[Sec 11B p.89 P9] Evaluate ∫ (x+1)/(3-2x-x²) dx.","correctAnswer":"-(1/2) ln|3 - 2x - x²| + c","explanation":"مشتقة المقام = -2(x+1)."},
+{"id":"m1-s11b-p16","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"medium","prompt":"[Sec 11B p.89 P10a] Evaluate ∫ dx / (e^(-x) + e^x).","correctAnswer":"tan⁻¹(e^x) + c","explanation":"اضرب بسط ومقام في e^x ⇒ ∫e^x/(1+e^(2x))."},
+{"id":"m1-s11b-p17","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"easy","prompt":"[Sec 11B p.89 P10b] Evaluate ∫ e^x / (16 - e^(2x)) dx.","correctAnswer":"(1/8) ln|(4 + e^x)/(4 - e^x)| + c","explanation":"a=4, u=e^x."},
+{"id":"m1-s11b-p18","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"easy","prompt":"[Sec 11B p.89 P11a] Evaluate ∫ (sec x tan x)/(1+sec²x) dx.","correctAnswer":"tan⁻¹(sec x) + c","explanation":"u = sec x, u' = sec x tan x."},
+{"id":"m1-s11b-p19","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"easy","prompt":"[Sec 11B p.89 P11b] Evaluate ∫ dx / (x√(1+(ln x)²)).","correctAnswer":"ln(ln x + √(1 + (ln x)²)) + c","explanation":"u = ln x, u' = 1/x."},
+{"id":"m1-s11b-p20","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"medium","prompt":"[Sec 11B p.89 P12a] Evaluate ∫ √((1-x)/(1+x)) dx.","correctAnswer":"sin⁻¹x + √(1 - x²) + c","explanation":"اضرب في √(1-x)/√(1-x) ⇒ ∫(1-x)/√(1-x²)."},
+{"id":"m1-s11b-p21","skillId":"m1-int-families","lessonId":"m1-lec-14","section":"Section #11B","type":"short","difficulty":"hard","prompt":"[Sec 11B p.89 P12b] Evaluate ∫ √(x-1)/x dx.","correctAnswer":"2√(x - 1) - 2 tan⁻¹(√(x - 1)) + c","explanation":"تعويض u=√(x-1) ⇒ x=u²+1, dx=2u du ⇒ ∫2u²/(u²+1)du = ∫(2 - 2/(u²+1))du."}
+]
 }
