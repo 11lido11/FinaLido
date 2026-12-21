@@ -36,6 +36,8 @@ export const SUBJECT_REGISTRY: readonly Subject[] = [
   math1 as Subject,
   physicsHeat as Subject,
   physicsProperties as Subject,
+  psychology as Subject,
+selfManagement as Subject,
 ];
 
 export function getAllSubjects(): readonly Subject[] {
