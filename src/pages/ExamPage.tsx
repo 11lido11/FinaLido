@@ -52,7 +52,12 @@ interface ExamPageProps {
     isCorrect: boolean;
     userAnswer: string;
   }) => void;
-  onTriggerRemediation: (subjectId: string, skillId: string, consecutiveWrong: number) => void;
+  onTriggerRemediation: (
+    subjectId: string,
+    skillId: string,
+    consecutiveWrong: number,
+    questionId?: string
+  ) => void;
   onOpenSkillRemediation: (subjectId: string, skillId: string) => void;
   onNavigate: (route: RouteView) => void;
   onToast: (message: string, variant?: 'success' | 'info' | 'warning') => void;

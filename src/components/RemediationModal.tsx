@@ -1,28 +1,83 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, CheckCircle2, LifeBuoy, Play, X } from 'lucide-react';
-import type { SkillDefinition } from '../types/curriculum';
+import { BookOpen, CheckCircle2, ChevronDown, ExternalLink, LifeBuoy, Play, X } from 'lucide-react';
+import type { Question, SkillDefinition } from '../types/curriculum';
+import { getLessonByIds } from '../data/registry';
+import { normalizeBooleanAnswer } from '../engine/assessmentEngine';
 import { useAnimatedMount } from '../hooks/useAnimatedMount';
 import { useLanguage } from '../i18n/LanguageContext';
 import { BlockRenderer } from './BlockRenderer';
+import { hasMathDelimiters, MathText } from './MathText';
 
 interface RemediationModalProps {
   open: boolean;
   skill: SkillDefinition | null;
+  subjectId?: string;
   subjectTitle?: string;
+  question?: Question | null;
   consecutiveWrong: number;
   language: 'bilingual' | 'en';
   onClose: () => void;
+  onOpenLesson?: (subjectId: string, lessonId: string) => void;
   onStartMiniQuiz: (skillId: string) => void;
   onMarkReviewed: (skillId: string) => void;
+}
+
+function formatCorrectAnswerText(question: Question, isRTL: boolean): string {
+  if (question.type === 'mcq' && question.options && question.options.length > 0) {
+    const target = String(question.correctAnswer).trim().toLowerCase();
+    const matched = question.options.find(
+      (opt) => opt.id.trim().toLowerCase() === target
+    );
+    return matched ? matched.text : question.correctAnswer;
+  }
+  if (question.type === 'tf') {
+    const norm = normalizeBooleanAnswer(question.correctAnswer);
+    if (norm === 'true') return isRTL ? 'صواب (True)' : 'True';
+    if (norm === 'false') return isRTL ? 'خطأ (False)' : 'False';
+  }
+  return question.correctAnswer;
+}
+
+function isRedundantExplanation(explanation: string, correctAnswerText: string): boolean {
+  const clean = (s: string) =>
+    s
+      .trim()
+      .toLowerCase()
+      .replace(/[.،,:;()[\]"'`]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+  const exp = clean(explanation);
+  const ans = clean(correctAnswerText);
+  if (!exp) return true;
+  if (!ans) return false;
+  if (exp === ans) return true;
+
+  const prefixes = [
+    'الإجابة الصحيحة',
+    'الاجابة الصحيحة',
+    'الإجابة الصح',
+    'الاجابة الصح',
+    'الجواب الصحيح',
+    'correct answer',
+    'answer',
+  ];
+  for (const prefix of prefixes) {
+    if (exp === `${prefix} ${ans}`) return true;
+  }
+  return false;
 }
 
 export function RemediationModal({
   open,
   skill,
+  subjectId,
   subjectTitle,
+  question,
   consecutiveWrong,
   language,
   onClose,
+  onOpenLesson,
   onStartMiniQuiz,
   onMarkReviewed,
 }: RemediationModalProps) {
@@ -34,7 +89,7 @@ export function RemediationModal({
     if (open) {
       setShowExplanation(false);
     }
-  }, [open, skill?.id]);
+  }, [open, skill?.id, question?.id]);
 
   useEffect(() => {
     if (!open) return;
@@ -46,6 +101,15 @@ export function RemediationModal({
   }, [open, onClose]);
 
   if (!rendered || !skill) return null;
+
+  const resolvedLesson =
+    question?.lessonId && subjectId ? getLessonByIds(subjectId, question.lessonId) : undefined;
+  const correctAnswerText = question ? formatCorrectAnswerText(question, isRTL) : '';
+  const showQuestionExplanation =
+    question && !isRedundantExplanation(question.explanation, correctAnswerText);
+  const hasSkillSummary =
+    Boolean(skill.simplifiedExplanation && skill.simplifiedExplanation.length > 0) ||
+    Boolean(skill.description);
 
   return (
     <div
@@ -145,18 +209,110 @@ export function RemediationModal({
 
           {showExplanation && (
             <div className="modal-inset rounded-xl border border-white/[0.08] bg-[#070B14] p-5 space-y-4">
-              <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/[0.08]">
-                <h3 className="text-sm font-semibold text-[#F8FAFC]">
-                  {isRTL ? 'الشرح المبسّط' : 'Simplified Breakdown'}
-                </h3>
-              </div>
+              {question ? (
+                <>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/[0.08]">
+                    <h3 className="text-sm font-semibold text-[#F8FAFC]">
+                      {isRTL
+                        ? 'شرح السؤال اللي غلطت فيه'
+                        : 'Explanation for the question you missed'}
+                    </h3>
+                    {resolvedLesson && onOpenLesson && subjectId && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenLesson(subjectId, resolvedLesson.lesson.id)}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border border-[#06B6D4]/40 bg-[#06B6D4]/12 text-[#22D3EE] hover:border-[#06B6D4] transition-colors cursor-pointer"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{isRTL ? 'افتح الدرس المرتبط' : 'Open Linked Lesson'}</span>
+                      </button>
+                    )}
+                  </div>
 
-              {skill.simplifiedExplanation && skill.simplifiedExplanation.length > 0 ? (
-                <BlockRenderer blocks={skill.simplifiedExplanation} language={language} />
+                  <div className="space-y-3">
+                    <p
+                      dir="auto"
+                      className="modal-body-ink text-sm font-medium text-[#F8FAFC]/90 leading-relaxed"
+                    >
+                      <MathText text={question.prompt} />
+                    </p>
+
+                    {question.codeSnippet && (
+                      <div
+                        dir="ltr"
+                        className="code-surface ltr-isolate rounded-xl border border-slate-400/15 bg-[#0B1120] overflow-hidden"
+                      >
+                        <pre className="p-3.5 overflow-x-auto text-xs leading-relaxed font-mono text-[#E2E8F0]">
+                          <code>{question.codeSnippet}</code>
+                        </pre>
+                      </div>
+                    )}
+
+                    <div className="rounded-lg border border-[#10B981]/35 bg-[#10B981]/12 px-3.5 py-2.5 space-y-1">
+                      <p className="text-[11px] font-bold text-[#34D399]">
+                        {isRTL ? 'الإجابة الصحيحة' : 'Correct Answer'}
+                      </p>
+                      <p
+                        dir="auto"
+                        className={`text-sm font-semibold text-[#F8FAFC] leading-relaxed ${
+                          question.type === 'short' && !hasMathDelimiters(correctAnswerText)
+                            ? 'ltr-isolate font-mono text-left'
+                            : ''
+                        }`}
+                      >
+                        <MathText text={correctAnswerText} />
+                      </p>
+                    </div>
+
+                    {showQuestionExplanation && (
+                      <p
+                        dir="auto"
+                        className="modal-body-ink text-sm text-[#CBD5E1] leading-relaxed"
+                      >
+                        <MathText text={question.explanation} />
+                      </p>
+                    )}
+                  </div>
+
+                  {hasSkillSummary && (
+                    <details className="group rounded-lg border border-white/[0.08] bg-[#0F1624] overflow-hidden">
+                      <summary className="flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs font-semibold text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden">
+                        <span>
+                          {isRTL ? 'عرض الملخص العام للمهارة' : 'View General Skill Summary'}
+                        </span>
+                        <ChevronDown
+                          className="w-4 h-4 shrink-0 transition-transform group-open:rotate-180"
+                          aria-hidden="true"
+                        />
+                      </summary>
+                      <div className="px-3.5 pb-3.5 pt-2 border-t border-white/[0.06]">
+                        {skill.simplifiedExplanation && skill.simplifiedExplanation.length > 0 ? (
+                          <BlockRenderer blocks={skill.simplifiedExplanation} language={language} />
+                        ) : (
+                          <p dir="auto" className="text-sm text-[#94A3B8] leading-relaxed">
+                            {skill.description}
+                          </p>
+                        )}
+                      </div>
+                    </details>
+                  )}
+                </>
               ) : (
-                <p dir="auto" className="text-sm text-[#94A3B8] leading-relaxed">
-                  {skill.description}
-                </p>
+                <>
+                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/[0.08]">
+                    <h3 className="text-sm font-semibold text-[#F8FAFC]">
+                      {isRTL ? 'الشرح المبسّط' : 'Simplified Breakdown'}
+                    </h3>
+                  </div>
+
+                  {skill.simplifiedExplanation && skill.simplifiedExplanation.length > 0 ? (
+                    <BlockRenderer blocks={skill.simplifiedExplanation} language={language} />
+                  ) : (
+                    <p dir="auto" className="text-sm text-[#94A3B8] leading-relaxed">
+                      {skill.description}
+                    </p>
+                  )}
+                </>
               )}
 
               <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">

@@ -34,7 +34,12 @@ interface AssessmentPageProps {
     userAnswer: string;
   }) => void;
   onOpenExamMode?: (subjectId?: string) => void;
-  onTriggerRemediation: (subjectId: string, skillId: string, consecutiveWrong: number) => void;
+  onTriggerRemediation: (
+    subjectId: string,
+    skillId: string,
+    consecutiveWrong: number,
+    questionId?: string
+  ) => void;
   onToast?: (message: string, variant?: 'success' | 'info' | 'warning') => void;
   onCelebrate?: () => void;
 }

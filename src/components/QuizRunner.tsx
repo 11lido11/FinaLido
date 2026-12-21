@@ -41,7 +41,12 @@ interface QuizRunnerProps {
     isCorrect: boolean;
     userAnswer: string;
   }) => void;
-  onTriggerRemediation: (subjectId: string, skillId: string, consecutiveWrong: number) => void;
+  onTriggerRemediation: (
+    subjectId: string,
+    skillId: string,
+    consecutiveWrong: number,
+    questionId?: string
+  ) => void;
   onExit?: () => void;
   onToast?: (message: string, variant?: 'success' | 'info' | 'warning') => void;
   onCelebrate?: () => void;
@@ -166,6 +171,7 @@ export function QuizRunner({
     subjectId: string;
     skillId: string;
     consecutiveWrong: number;
+    questionId?: string;
   } | null>(null);
   const [burstKey, setBurstKey] = useState<number | null>(null);
   const [sessionStreak, setSessionStreak] = useState(0);
@@ -340,6 +346,7 @@ export function QuizRunner({
           subjectId: resolvedSubjectId,
           skillId: currentQ.skillId,
           consecutiveWrong: outcome.updatedMetric.consecutiveWrong,
+          questionId: currentQ.id,
         };
         setPendingTriggerInfo(triggerPayload);
         // Delay modal ~850ms so wrong-answer shake, reveal, and explanation are clearly seen first
@@ -348,7 +355,8 @@ export function QuizRunner({
           onTriggerRemediation(
             triggerPayload.subjectId,
             triggerPayload.skillId,
-            triggerPayload.consecutiveWrong
+            triggerPayload.consecutiveWrong,
+            triggerPayload.questionId
           );
         }, 850);
       }
@@ -553,13 +561,17 @@ export function QuizRunner({
                     {row.triggered ? (
                       <button
                         type="button"
-                        onClick={() =>
+                        onClick={() => {
+                          const lastWrongQuestionId = [...answersRef.current]
+                            .reverse()
+                            .find((a) => a.skillId === row.skillId && !a.isCorrect)?.questionId;
                           onTriggerRemediation(
                             info?.subject.id ?? subjectId,
                             row.skillId,
-                            latestProgressRef.current.skillMetrics[row.skillId]?.consecutiveWrong ?? 2
-                          )
-                        }
+                            latestProgressRef.current.skillMetrics[row.skillId]?.consecutiveWrong ?? 2,
+                            lastWrongQuestionId
+                          );
+                        }}
                         className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/40 hover:border-[#F59E0B] cursor-pointer"
                       >
                         <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
@@ -933,7 +945,8 @@ export function QuizRunner({
                   onTriggerRemediation(
                     pendingTriggerInfo.subjectId,
                     pendingTriggerInfo.skillId,
-                    pendingTriggerInfo.consecutiveWrong
+                    pendingTriggerInfo.consecutiveWrong,
+                    pendingTriggerInfo.questionId
                   );
                 }}
                 className="remediation-inline-text inline-flex items-center gap-1.5 text-xs font-semibold text-[#FBBF24] hover:underline cursor-pointer"

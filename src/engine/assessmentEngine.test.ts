@@ -163,7 +163,7 @@ test('gradeQuestionAnswer normalizes True/False across boolean, casing, and t/f 
   assert.equal(gradeQuestionAnswer(tfFalse, 'true'), false);
 });
 
-test('failure trigger fires strictly when consecutiveWrong >= 2 on the same skillId', () => {
+test('failure trigger fires strictly once per skill while continuing to track needsRemediation', () => {
   let progress = createEmptyProgress();
 
   // 1st wrong on skill A -> no trigger
@@ -172,6 +172,7 @@ test('failure trigger fires strictly when consecutiveWrong >= 2 on the same skil
   assert.equal(r1.triggeredRemediation, false);
   assert.equal(r1.updatedMetric.consecutiveWrong, 1);
   assert.equal(r1.updatedMetric.needsRemediation, false);
+  assert.equal(r1.updatedMetric.remediationAlertShown, false);
 
   // 1st wrong on skill B -> still no trigger for either
   const rB = recordSkillAnswer(progress, 'java', 'arrays_1d', false);
@@ -179,13 +180,23 @@ test('failure trigger fires strictly when consecutiveWrong >= 2 on the same skil
   assert.equal(rB.triggeredRemediation, false);
   assert.equal(rB.updatedMetric.consecutiveWrong, 1);
 
-  // 2nd consecutive wrong on skill A -> TRIGGERS remediation
+  // 2nd consecutive wrong on skill A -> TRIGGERS remediation ONCE
   const r2 = recordSkillAnswer(progress, 'java', 'loops_control', false);
   progress = r2.updatedProgress;
   assert.equal(r2.triggeredRemediation, true);
   assert.equal(r2.updatedMetric.consecutiveWrong, 2);
   assert.equal(r2.updatedMetric.needsRemediation, true);
+  assert.equal(r2.updatedMetric.remediationAlertShown, true);
+  assert.ok(r2.updatedMetric.remediationAlertShownAt);
   assert.equal(getSkillStatus(r2.updatedMetric), 'needs_review');
+
+  // 3rd consecutive wrong on skill A -> stays weak, does NOT re-trigger automatic popup
+  const r2b = recordSkillAnswer(progress, 'java', 'loops_control', false);
+  progress = r2b.updatedProgress;
+  assert.equal(r2b.triggeredRemediation, false);
+  assert.equal(r2b.updatedMetric.consecutiveWrong, 3);
+  assert.equal(r2b.updatedMetric.needsRemediation, true);
+  assert.equal(r2b.updatedMetric.remediationAlertShown, true);
 
   // 1 correct answer on skill A does not clear needsRemediation yet
   const r3 = recordSkillAnswer(progress, 'java', 'loops_control', true);
@@ -193,23 +204,81 @@ test('failure trigger fires strictly when consecutiveWrong >= 2 on the same skil
   assert.equal(r3.clearedRemediation, false);
   assert.equal(r3.updatedMetric.needsRemediation, true);
 
-  // 2nd consecutive correct answer clears needsRemediation
+  // 2nd consecutive correct answer clears needsRemediation, preserves remediationAlertShown
   const r4 = recordSkillAnswer(progress, 'java', 'loops_control', true);
   progress = r4.updatedProgress;
   assert.equal(r4.clearedRemediation, true);
   assert.equal(r4.updatedMetric.needsRemediation, false);
+  assert.equal(r4.updatedMetric.remediationAlertShown, true);
   assert.notEqual(getSkillStatus(r4.updatedMetric), 'needs_review');
+
+  // Missing 2 more times after clearing sets needsRemediation again, still NEVER auto-pops
+  progress = recordSkillAnswer(progress, 'java', 'loops_control', false).updatedProgress;
+  const r6 = recordSkillAnswer(progress, 'java', 'loops_control', false);
+  progress = r6.updatedProgress;
+  assert.equal(r6.updatedMetric.needsRemediation, true);
+  assert.equal(r6.triggeredRemediation, false);
+  assert.equal(r6.updatedMetric.remediationAlertShown, true);
 });
 
-test('markSkillRemediationReviewed clears needsRemediation flag cleanly', () => {
+test('markSkillRemediationReviewed clears needsRemediation flag while preserving remediationAlertShown', () => {
   let progress = createEmptyProgress();
   progress = recordSkillAnswer(progress, 'java', 'arrays_2d', false).updatedProgress;
-  progress = recordSkillAnswer(progress, 'java', 'arrays_2d', false).updatedProgress;
+  const firstTrigger = recordSkillAnswer(progress, 'java', 'arrays_2d', false);
+  progress = firstTrigger.updatedProgress;
+  assert.equal(firstTrigger.triggeredRemediation, true);
   assert.equal(progress.skillMetrics['arrays_2d'].needsRemediation, true);
+  assert.equal(progress.skillMetrics['arrays_2d'].remediationAlertShown, true);
 
   progress = markSkillRemediationReviewed(progress, 'java', 'arrays_2d');
   assert.equal(progress.skillMetrics['arrays_2d'].needsRemediation, false);
   assert.equal(progress.skillMetrics['arrays_2d'].consecutiveWrong, 0);
+  assert.equal(progress.skillMetrics['arrays_2d'].remediationAlertShown, true);
+
+  // Missing 2 more times after clicking Later/reviewed does NOT auto-trigger again
+  progress = recordSkillAnswer(progress, 'java', 'arrays_2d', false).updatedProgress;
+  const secondStreak = recordSkillAnswer(progress, 'java', 'arrays_2d', false);
+  progress = secondStreak.updatedProgress;
+  assert.equal(secondStreak.updatedMetric.needsRemediation, true);
+  assert.equal(secondStreak.triggeredRemediation, false);
+});
+
+test('storage round-trip preserves remediationAlertShown and defaults legacy records to false', () => {
+  const mem = new MemoryStorage();
+  let p = createEmptyProgress();
+  p = recordSkillAnswer(p, 'java', 'legacy_alerted', false).updatedProgress;
+  p = recordSkillAnswer(p, 'java', 'legacy_alerted', false).updatedProgress;
+  saveProgress(p, mem);
+
+  const loaded = loadProgress(mem);
+  assert.equal(loaded.skillMetrics['legacy_alerted'].remediationAlertShown, true);
+  assert.ok(loaded.skillMetrics['legacy_alerted'].remediationAlertShownAt);
+
+  const legacyImport = parseImportedProgress(
+    JSON.stringify({
+      version: 1,
+      completedLessonIds: [],
+      skillMetrics: {
+        old_skill: {
+          skillId: 'old_skill',
+          subjectId: 'java',
+          attempts: 2,
+          correct: 0,
+          consecutiveWrong: 2,
+          consecutiveCorrect: 0,
+          totalWrong: 2,
+          masteryScore: 0,
+          needsRemediation: true,
+          lastReviewed: '2026-12-01T00:00:00.000Z',
+        },
+      },
+    })
+  );
+  assert.equal(legacyImport.ok, true);
+  if (legacyImport.ok) {
+    assert.equal(legacyImport.progress.skillMetrics['old_skill'].remediationAlertShown, false);
+    assert.equal(legacyImport.progress.skillMetrics['old_skill'].remediationAlertShownAt, undefined);
+  }
 });
 
 test('selectQuizQuestions filters strictly by weak skills and remediation skill', () => {

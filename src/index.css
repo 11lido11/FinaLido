@@ -1475,13 +1475,16 @@ html[data-theme="light"] .code-surface-bar button:hover {
   color: #F8FAFC;
 }
 
-html[data-theme="light"] pre {
+html[data-theme="light"] pre,
+html[data-theme="light"] .code-surface pre,
+html[data-theme="light"] pre[class*="text-[#"] {
   background-color: #0F172A;
   color: #E2E8F0;
   border-color: rgba(15, 23, 42, 0.18);
 }
 
-html[data-theme="light"] pre code {
+html[data-theme="light"] pre code,
+html[data-theme="light"] .code-surface pre code {
   color: #E2E8F0;
 }
 

@@ -92,6 +92,9 @@ export function sanitizeProgress(raw: unknown): StudentProgress {
               ? Math.min(100, Math.max(0, Math.round(m.masteryScore)))
               : 0,
           needsRemediation: Boolean(m.needsRemediation),
+          remediationAlertShown: Boolean(m.remediationAlertShown),
+          remediationAlertShownAt:
+            typeof m.remediationAlertShownAt === 'string' ? m.remediationAlertShownAt : undefined,
           remediationCompletedAt:
             typeof m.remediationCompletedAt === 'string' ? m.remediationCompletedAt : undefined,
           lastReviewed: typeof m.lastReviewed === 'string' ? m.lastReviewed : new Date().toISOString(),

@@ -42,7 +42,12 @@ interface LecturePageProps {
   onToggleComplete: (subjectId: string, lessonId: string) => void;
   onToggleBookmark: (subjectId: string, lessonId: string) => void;
   onVisitLesson: (subjectId: string, lessonId: string, title: string, subjectTitle: string) => void;
-  onTriggerRemediation: (subjectId: string, skillId: string, consecutiveWrong: number) => void;
+  onTriggerRemediation: (
+    subjectId: string,
+    skillId: string,
+    consecutiveWrong: number,
+    questionId?: string
+  ) => void;
   onNavigate: (route: RouteView) => void;
   onToast: (message: string, variant?: 'success' | 'info' | 'warning') => void;
   onCelebrate?: () => void;

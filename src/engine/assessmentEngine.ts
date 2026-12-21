@@ -289,15 +289,17 @@ export function createInitialSkillMetric(skillId: string, subjectId: string): Sk
     totalWrong: 0,
     masteryScore: 0,
     needsRemediation: false,
+    remediationAlertShown: false,
     lastReviewed: new Date().toISOString(),
   };
 }
 
 /**
  * Applies the exact rule-based assessment & interactive failure trigger:
- * - Same skillId wrong twice consecutively (`consecutiveWrong >= 2`) activates `needsRemediation`
- *   and flags `triggeredRemediation = true`.
- * - Two consecutive correct answers (or completing remediation) clears `needsRemediation`.
+ * - Same skillId wrong twice consecutively (`consecutiveWrong >= 2`) activates `needsRemediation`,
+ *   and flags `triggeredRemediation = true` STRICTLY ONCE per skill (`!remediationAlertShown`).
+ * - Two consecutive correct answers (or completing remediation) clears `needsRemediation`
+ *   while preserving `remediationAlertShown` so the automatic popup does not repeat.
  */
 export function recordSkillAnswer(
   progress: StudentProgress,
@@ -320,12 +322,19 @@ export function recordSkillAnswer(
   const consecutiveCorrect = isCorrect ? existing.consecutiveCorrect + 1 : 0;
 
   let needsRemediation = existing.needsRemediation;
+  const alreadyAlerted = Boolean(existing.remediationAlertShown);
+  let remediationAlertShown = alreadyAlerted;
+  let remediationAlertShownAt = existing.remediationAlertShownAt;
   let triggeredRemediation = false;
   let clearedRemediation = false;
 
   if (!isCorrect && consecutiveWrong >= FAILURE_TRIGGER_THRESHOLD) {
     needsRemediation = true;
-    triggeredRemediation = true;
+    if (!alreadyAlerted) {
+      triggeredRemediation = true;
+      remediationAlertShown = true;
+      remediationAlertShownAt = now.toISOString();
+    }
   } else if (isCorrect && existing.needsRemediation && consecutiveCorrect >= 2) {
     needsRemediation = false;
     clearedRemediation = true;
@@ -348,6 +357,8 @@ export function recordSkillAnswer(
     totalWrong,
     masteryScore,
     needsRemediation,
+    remediationAlertShown,
+    remediationAlertShownAt,
     remediationCompletedAt: clearedRemediation
       ? now.toISOString()
       : existing.remediationCompletedAt,
@@ -397,6 +408,8 @@ export function markSkillRemediationReviewed(
     ...existing,
     needsRemediation: false,
     consecutiveWrong: 0,
+    remediationAlertShown: existing.remediationAlertShown,
+    remediationAlertShownAt: existing.remediationAlertShownAt,
     remediationCompletedAt: now.toISOString(),
     masteryScore: Math.max(existing.masteryScore, 50),
     lastReviewed: now.toISOString(),

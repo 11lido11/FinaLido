@@ -30,7 +30,7 @@ import {
   saveMistakeVault,
   type MistakeVaultMap,
 } from './engine/mistakeVault';
-import { getLessonByIds, getSkillById, getSubjectById } from './data/registry';
+import { getLessonByIds, getQuestionById, getSkillById, getSubjectById } from './data/registry';
 import {
   getGroupForChildSubjectId,
   getSubjectGroupById,
@@ -69,6 +69,7 @@ interface RemediationState {
   subjectId: string;
   skillId: string;
   consecutiveWrong: number;
+  questionId?: string;
 }
 
 export default function App() {
@@ -231,16 +232,36 @@ export default function App() {
     []
   );
 
+  const resolveLatestWrongQuestionId = useCallback(
+    (skillId: string): string | undefined => {
+      const vaultMatches = Object.values(mistakeVault)
+        .filter((entry) => entry.skillId === skillId)
+        .sort((a, b) => b.lastMissedAt.localeCompare(a.lastMissedAt));
+      if (vaultMatches.length > 0) {
+        return vaultMatches[0].questionId;
+      }
+      for (const session of progress.quizHistory) {
+        const wrong = [...session.answers]
+          .reverse()
+          .find((a) => a.skillId === skillId && !a.isCorrect);
+        if (wrong) return wrong.questionId;
+      }
+      return undefined;
+    },
+    [mistakeVault, progress.quizHistory]
+  );
+
   const handleTriggerRemediation = useCallback(
-    (subjectId: string, skillId: string, consecutiveWrong: number) => {
+    (subjectId: string, skillId: string, consecutiveWrong: number, questionId?: string) => {
       setRemediation({
         open: true,
         subjectId,
         skillId,
         consecutiveWrong,
+        questionId: questionId ?? resolveLatestWrongQuestionId(skillId),
       });
     },
-    []
+    [resolveLatestWrongQuestionId]
   );
 
   const handleOpenSkillRemediation = useCallback(
@@ -251,9 +272,10 @@ export default function App() {
         subjectId,
         skillId,
         consecutiveWrong: metric?.consecutiveWrong ?? 2,
+        questionId: resolveLatestWrongQuestionId(skillId),
       });
     },
-    [progress.skillMetrics]
+    [progress.skillMetrics, resolveLatestWrongQuestionId]
   );
 
   const handleStartMiniQuizFromModal = useCallback(
@@ -364,6 +386,9 @@ export default function App() {
 
   const activeSkillInfo = remediation.skillId
     ? getSkillById(remediation.skillId)
+    : undefined;
+  const activeQuestionInfo = remediation.questionId
+    ? getQuestionById(remediation.questionId)
     : undefined;
 
   const containerWidth =
@@ -756,10 +781,16 @@ export default function App() {
       <RemediationModal
         open={remediation.open}
         skill={activeSkillInfo?.skill ?? null}
+        subjectId={activeQuestionInfo?.subject.id ?? activeSkillInfo?.subject.id ?? remediation.subjectId}
         subjectTitle={activeSkillInfo?.subject.title}
+        question={activeQuestionInfo?.question ?? null}
         consecutiveWrong={remediation.consecutiveWrong}
         language={progress.preferences.language}
         onClose={() => setRemediation((r) => ({ ...r, open: false }))}
+        onOpenLesson={(subjectId, lessonId) => {
+          setRemediation((r) => ({ ...r, open: false }));
+          navigate({ name: 'lesson', subjectId, lessonId });
+        }}
         onStartMiniQuiz={handleStartMiniQuizFromModal}
         onMarkReviewed={handleMarkSkillReviewed}
       />

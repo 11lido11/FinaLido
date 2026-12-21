@@ -11,6 +11,8 @@ export interface SkillProgress {
   totalWrong: number;
   masteryScore: number; // 0-100
   needsRemediation: boolean;
+  remediationAlertShown?: boolean;
+  remediationAlertShownAt?: string;
   remediationCompletedAt?: string;
   lastReviewed: string;
 }

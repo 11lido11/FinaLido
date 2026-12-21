@@ -33,7 +33,12 @@ interface MistakeVaultPageProps {
     userAnswer: string;
   }) => void;
   onClearVault: () => void;
-  onTriggerRemediation: (subjectId: string, skillId: string, consecutiveWrong: number) => void;
+  onTriggerRemediation: (
+    subjectId: string,
+    skillId: string,
+    consecutiveWrong: number,
+    questionId?: string
+  ) => void;
   onNavigate: (route: RouteView) => void;
   onToast: (message: string, variant?: 'success' | 'info' | 'warning') => void;
   onCelebrate: () => void;
