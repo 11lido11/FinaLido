@@ -457,9 +457,9 @@ export function LecturePage({
                     {(f.variables || f.note) && (
                       <div className="text-xs text-[#94A3B8] space-y-1">
                         {f.variables && (
-                          <p dir="ltr" className="ltr-isolate font-mono text-[#CBD5E1] text-right">
-                            <MathText text={f.variables} />
-                          </p>
+                          <p dir="auto" className="text-[#CBD5E1] text-start">
+  <MathText text={f.variables} />
+</p>
                         )}
                         {f.note && (
                           <p className="leading-relaxed">
