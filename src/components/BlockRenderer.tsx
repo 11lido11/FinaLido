@@ -165,37 +165,44 @@ export function BlockRenderer({
                 className="ltr-isolate rounded-xl border border-[#3B82F6]/25 bg-gradient-to-br from-[#0B1120] to-[#162032] px-5 py-4 space-y-1.5 shadow-inner"
               >
                 {block.label && (
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-[#60A5FA]">
-                    {block.label}
+                  <p dir="auto" className="text-[11px] font-medium uppercase tracking-wider text-[#60A5FA]">
+                    <MathText text={block.label} />
                   </p>
                 )}
                 <div className="font-mono text-sm sm:text-base font-medium text-[#F8FAFC] overflow-x-auto py-1">
                   <MathFormula expression={block.expression} />
                 </div>
                 {block.explanation && (
-                  <p dir="auto" className="text-xs text-[#94A3B8] leading-relaxed">
+                  <p dir="auto" className="text-xs text-[#94A3B8] leading-relaxed text-start">
                     <MathText text={block.explanation} />
                   </p>
                 )}
               </div>
             );
 
-          case 'table':
+          case 'table': {
+            const tableDir = effectiveDir === 'rtl' ? 'rtl' : 'ltr';
             return (
-              <div key={key} dir="ltr" className="ltr-isolate my-5 space-y-2">
+              <div key={key} dir={tableDir} className="my-5 space-y-2">
                 {block.caption && (
-                  <p className="text-xs font-medium text-[#94A3B8]">{block.caption}</p>
+                  <p className="text-xs font-medium text-[#94A3B8] text-start">
+                    <MathText text={block.caption} />
+                  </p>
                 )}
                 <div className="overflow-x-auto rounded-xl border border-slate-400/15 bg-[#0B1120]/70">
-                  <table className="w-full text-left border-collapse text-sm">
+                  <table
+                    className={`w-full border-collapse text-sm ${
+                      tableDir === 'rtl' ? 'text-right' : 'text-left'
+                    }`}
+                  >
                     <thead className="bg-[#162032]/90 border-b border-slate-400/15">
                       <tr>
                         {block.headers.map((h, i) => (
                           <th
                             key={i}
-                            className="px-4 py-3 text-xs font-semibold text-[#F8FAFC] whitespace-nowrap"
+                            className="px-4 py-3 text-xs font-semibold text-[#F8FAFC] whitespace-nowrap text-start"
                           >
-                            {h}
+                            <MathText text={h} />
                           </th>
                         ))}
                       </tr>
@@ -206,11 +213,11 @@ export function BlockRenderer({
                           {row.map((cell, ci) => (
                             <td
                               key={ci}
-                              className={`px-4 py-3 ${
+                              className={`px-4 py-3 text-start tabular-nums ${
                                 ci === 0
-                                  ? 'font-mono text-xs text-[#60A5FA] whitespace-nowrap'
+                                  ? 'text-xs font-medium text-[#60A5FA] whitespace-nowrap'
                                   : 'text-sm text-[#E2E8F0]'
-                              } tabular-nums`}
+                              }`}
                             >
                               {cell ? <MathText text={cell} /> : cell}
                             </td>
@@ -222,6 +229,7 @@ export function BlockRenderer({
                 </div>
               </div>
             );
+          
 
           case 'callout': {
             const styles = {
@@ -272,7 +280,9 @@ export function BlockRenderer({
             return (
               <div key={key} dir={effectiveDir} className="space-y-2.5 my-5">
                 {block.title && (
-                  <p className="text-xs font-medium text-[#94A3B8]">{block.title}</p>
+                  <p className="text-xs font-medium text-[#94A3B8] text-start">
+                    <MathText text={block.title} />
+                  </p>
                 )}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {block.columns.map((col, ci) => (
@@ -280,12 +290,15 @@ export function BlockRenderer({
                       key={ci}
                       className="rounded-xl border border-slate-400/15 bg-[#0B1120]/80 p-4 space-y-2.5 shadow-inner"
                     >
-                      <h4 className="text-sm font-semibold text-[#F8FAFC] font-mono pb-2 border-b border-slate-400/12">
-                        {col.title}
+                      <h4
+                        dir="auto"
+                        className="text-sm font-semibold text-[#F8FAFC] pb-2 border-b border-slate-400/12 text-start"
+                      >
+                        <MathText text={col.title} />
                       </h4>
                       <ul className="space-y-1.5 text-sm text-[#94A3B8]">
                         {col.items.map((it, ii) => (
-                          <li key={ii} dir="auto" className="leading-relaxed">
+                          <li key={ii} dir="auto" className="leading-relaxed text-start">
                             <MathText text={it} />
                           </li>
                         ))}
@@ -295,7 +308,6 @@ export function BlockRenderer({
                 </div>
               </div>
             );
-
           default:
             return null;
         }
