@@ -897,6 +897,47 @@ th:has(.katex) {
   animation: exam-ring-pulse-kf 2.2s ease-in-out infinite;
 }
 
+/* Semantic opaque chrome bars (zero text bleed-through on mobile & desktop) */
+.app-header {
+  background-color: #070B14;
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+}
+
+.app-footer {
+  background-color: #070B14;
+  border-top-color: rgba(255, 255, 255, 0.07);
+}
+
+.app-bottom-nav {
+  background-color: #070B14;
+  border-top-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 -6px 20px -10px rgba(0, 0, 0, 0.7);
+}
+
+.modal-backdrop {
+  background-color: rgba(7, 11, 20, 0.88);
+}
+
+.modal-surface {
+  background-color: #0F1624;
+}
+
+.snake-modal-surface {
+  background-color: #0B1220;
+}
+
+.mascot-bubble {
+  background-color: #0F1624;
+}
+
+.toast-surface {
+  background-color: #1E293B;
+}
+
+.alert-surface {
+  background-color: #0F1624;
+}
+
 /* ---------- Light Theme ("Crisp Technical Ice") ---------- */
 html[data-theme="light"] {
   background-color: #F4F7FB;
@@ -1010,22 +1051,112 @@ html[data-theme="light"] .katex-display-wrap::-webkit-scrollbar-thumb {
   background: rgba(15, 23, 42, 0.24);
 }
 
-/* Page canvas & chrome bars (header, footer, mobile bottom nav) */
-html[data-theme="light"] [class~="bg-[#070B14]"].min-h-screen {
-  background-color: #F4F7FB;
+/* Solid opaque chrome bars in light mode (zero text bleed-through) */
+html[data-theme="light"] .app-header,
+html[data-theme="light"] header[class*="bg-[#070B14]"] {
+  background-color: #FFFFFF;
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 4px 16px -12px rgba(15, 23, 42, 0.14);
 }
 
-html[data-theme="light"] header[class*="bg-[#070B14]/"],
-html[data-theme="light"] footer[class*="bg-[#070B14]/"],
-html[data-theme="light"] nav[class*="bg-[#070B14]/"] {
-  background-color: rgba(244, 247, 251, 0.94);
-  border-color: rgba(15, 23, 42, 0.09);
+html[data-theme="light"] .app-footer,
+html[data-theme="light"] footer[class*="bg-[#070B14]"] {
+  background-color: #FFFFFF;
+  border-top-color: rgba(15, 23, 42, 0.1);
 }
 
-/* Modal / drawer backdrops */
+html[data-theme="light"] .app-bottom-nav,
+html[data-theme="light"] nav.fixed[class*="bg-[#070B14]"] {
+  background-color: #FFFFFF;
+  border-top-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 -6px 20px -12px rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="light"] .app-bottom-nav-tab {
+  color: #475569;
+}
+
+html[data-theme="light"] .app-bottom-nav-tab:hover {
+  color: #0F172A;
+}
+
+html[data-theme="light"] .app-bottom-nav-tab-active {
+  color: #0E7490;
+}
+
+/* Semantic modals, backdrops, mascot bubbles, toasts & alert banners (light mode) */
+html[data-theme="light"] .modal-backdrop,
 html[data-theme="light"] [class~="fixed"][class*="bg-[#070B14]/"],
 html[data-theme="light"] [class~="fixed"][class*="bg-slate-950/"] {
-  background-color: rgba(15, 23, 42, 0.42);
+  background-color: rgba(15, 23, 42, 0.45);
+}
+
+html[data-theme="light"] .modal-surface,
+html[data-theme="light"] .snake-modal-surface {
+  background-color: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow:
+    0 24px 48px -18px rgba(15, 23, 42, 0.28),
+    0 0 0 1px rgba(15, 23, 42, 0.05);
+}
+
+html[data-theme="light"] .modal-surface .modal-inset {
+  background-color: #F1F5F9;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .modal-body-ink,
+html[data-theme="light"] .quiz-explanation-ink {
+  color: #1E293B;
+}
+
+html[data-theme="light"] .remediation-inline-banner {
+  border-top-color: rgba(217, 119, 6, 0.28);
+}
+
+html[data-theme="light"] .remediation-inline-text {
+  color: #92400E;
+}
+
+html[data-theme="light"] .mascot-bubble {
+  background-color: #FFFFFF;
+  box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.22);
+}
+
+html[data-theme="light"] .mascot-review-btn {
+  background-color: rgba(245, 158, 11, 0.16);
+  border-color: rgba(217, 119, 6, 0.55);
+  color: #92400E;
+}
+
+html[data-theme="light"] .mascot-review-btn:hover {
+  background-color: rgba(245, 158, 11, 0.26);
+}
+
+html[data-theme="light"] .toast-surface {
+  background-color: #FFFFFF;
+  box-shadow: 0 16px 34px -14px rgba(15, 23, 42, 0.24);
+}
+
+html[data-theme="light"] .alert-surface {
+  background-color: #FFFDF5;
+  border-color: rgba(217, 119, 6, 0.36);
+}
+
+html[data-theme="light"] .alert-skill-chip {
+  background-color: #F1F5F9;
+  border-color: rgba(217, 119, 6, 0.38);
+  color: #0F172A;
+}
+
+html[data-theme="light"] .alert-skill-chip:hover {
+  background-color: #FEF3C7;
+  border-color: #D97706;
+}
+
+/* Page canvas */
+html[data-theme="light"] [class~="bg-[#070B14]"].min-h-screen {
+  background-color: #F4F7FB;
 }
 
 /* Primary elevated surfaces (drawers, dialogs, toasts, mode switch) */
@@ -1037,10 +1168,10 @@ html[data-theme="light"] [class*=" bg-[#1E293B]/"] {
   background-color: #FFFFFF;
 }
 
-/* Inset & secondary surfaces */
-html[data-theme="light"] [class~="bg-[#070B14]"]:not(.min-h-screen),
-html[data-theme="light"] [class^="bg-[#070B14]/"]:not([class~="fixed"]):not(header):not(footer):not(nav),
-html[data-theme="light"] [class*=" bg-[#070B14]/"]:not([class~="fixed"]):not(header):not(footer):not(nav),
+/* Inset & secondary surfaces (covering all opacity variants) */
+html[data-theme="light"] [class~="bg-[#070B14]"]:not(.min-h-screen):not(.app-header):not(.app-footer):not(.app-bottom-nav),
+html[data-theme="light"] [class^="bg-[#070B14]/"]:not([class~="fixed"]):not(header):not(footer):not(nav):not(.modal-backdrop),
+html[data-theme="light"] [class*=" bg-[#070B14]/"]:not([class~="fixed"]):not(header):not(footer):not(nav):not(.modal-backdrop),
 html[data-theme="light"] [class~="bg-[#060b14]"],
 html[data-theme="light"] [class^="bg-[#060b14]/"],
 html[data-theme="light"] [class*=" bg-[#060b14]/"],
@@ -1048,7 +1179,11 @@ html[data-theme="light"] [class~="bg-[#0B1120]"],
 html[data-theme="light"] [class^="bg-[#0B1120]/"],
 html[data-theme="light"] [class*=" bg-[#0B1120]/"],
 html[data-theme="light"] [class~="bg-[#0B1220]"],
+html[data-theme="light"] [class^="bg-[#0B1220]/"],
+html[data-theme="light"] [class*=" bg-[#0B1220]/"],
 html[data-theme="light"] [class~="bg-[#0B111E]"],
+html[data-theme="light"] [class^="bg-[#0B111E]/"],
+html[data-theme="light"] [class*=" bg-[#0B111E]/"],
 html[data-theme="light"] [class~="bg-[#141D2F]"],
 html[data-theme="light"] [class^="bg-[#141D2F]/"],
 html[data-theme="light"] [class*=" bg-[#141D2F]/"],
@@ -1059,6 +1194,18 @@ html[data-theme="light"] [class~="bg-[#1E293B]"],
 html[data-theme="light"] [class^="bg-slate-900/"],
 html[data-theme="light"] [class*=" bg-slate-900/"] {
   background-color: #EAF0F7;
+}
+
+/* Re-apply semantic solid #FFFFFF after general inset rules so modal/toast/mascot cards stay crisp white */
+html[data-theme="light"] .modal-surface,
+html[data-theme="light"] .snake-modal-surface,
+html[data-theme="light"] .mascot-bubble,
+html[data-theme="light"] .toast-surface {
+  background-color: #FFFFFF;
+}
+
+html[data-theme="light"] .alert-surface {
+  background-color: #FFFDF5;
 }
 
 /* Subtle dark card gradients (formula blocks, errata cards) */
@@ -1144,32 +1291,49 @@ html[data-theme="light"] svg circle[stroke="rgba(255, 255, 255, 0.08)"] {
   stroke: rgba(15, 23, 42, 0.12);
 }
 
-/* Primary, secondary, and muted inks (WCAG AA on #FFFFFF and #F4F7FB) */
+/* Primary, secondary, and muted inks (WCAG AA on #FFFFFF and #F4F7FB) — incl. all opacity variants */
 html[data-theme="light"] [class~="text-[#F8FAFC]"],
 html[data-theme="light"] [class~="hover:text-[#F8FAFC]"]:hover,
 html[data-theme="light"] .group:hover [class~="group-hover:text-[#F8FAFC]"] {
   color: #0F172A;
 }
 
+html[data-theme="light"] [class^="text-[#F8FAFC]/"],
+html[data-theme="light"] [class*=" text-[#F8FAFC]/"],
+html[data-theme="light"] [class~="text-[#F8FAFC]/90"] {
+  color: #1E293B;
+}
+
 html[data-theme="light"] [class~="text-[#E2E8F0]"],
+html[data-theme="light"] [class^="text-[#E2E8F0]/"],
+html[data-theme="light"] [class*=" text-[#E2E8F0]/"],
 html[data-theme="light"] [class~="text-[#CBD5E1]"],
+html[data-theme="light"] [class^="text-[#CBD5E1]/"],
+html[data-theme="light"] [class*=" text-[#CBD5E1]/"],
+html[data-theme="light"] [class~="text-[#CBD5E1]/85"],
 html[data-theme="light"] [class~="hover:text-[#E2E8F0]"]:hover,
 html[data-theme="light"] [class~="hover:text-[#CBD5E1]"]:hover {
   color: #334155;
 }
 
 html[data-theme="light"] [class~="text-[#94A3B8]"],
+html[data-theme="light"] [class^="text-[#94A3B8]/"],
+html[data-theme="light"] [class*=" text-[#94A3B8]/"],
+html[data-theme="light"] [class~="text-[#94A3B8]/80"],
+html[data-theme="light"] [class~="text-[#94A3B8]/70"],
+html[data-theme="light"] [class~="text-[#94A3B8]/60"],
 html[data-theme="light"] [class~="text-[#64748B]"],
 html[data-theme="light"] [class~="hover:text-[#94A3B8]"]:hover {
   color: #475569;
 }
 
 html[data-theme="light"] [class~="placeholder:text-[#94A3B8]"]::placeholder,
+html[data-theme="light"] [class*="placeholder:text-[#94A3B8]/"]::placeholder,
 html[data-theme="light"] [class~="placeholder:text-[#64748B]"]::placeholder {
   color: #64748B;
 }
 
-/* High-contrast tuned accent inks for light backgrounds */
+/* High-contrast tuned accent inks for light backgrounds (incl. all pale/opacity variants) */
 html[data-theme="light"] [class~="text-[#22D3EE]"],
 html[data-theme="light"] [class~="text-[#67E8F9]"],
 html[data-theme="light"] [class~="text-[#38BDF8]"],
@@ -1182,7 +1346,14 @@ html[data-theme="light"] .group:hover [class~="group-hover:text-[#22D3EE]"] {
 }
 
 html[data-theme="light"] [class~="text-[#34D399]"],
+html[data-theme="light"] [class^="text-[#34D399]/"],
+html[data-theme="light"] [class*=" text-[#34D399]/"],
+html[data-theme="light"] [class~="text-[#34D399]/85"],
 html[data-theme="light"] [class~="text-[#6EE7B7]"],
+html[data-theme="light"] [class^="text-[#6EE7B7]/"],
+html[data-theme="light"] [class*=" text-[#6EE7B7]/"],
+html[data-theme="light"] [class~="text-[#6EE7B7]/80"],
+html[data-theme="light"] [class~="text-[#6EE7B7]/85"],
 html[data-theme="light"] [class~="text-[#86EFAC]"],
 html[data-theme="light"] [class~="text-[#10B981]"],
 html[data-theme="light"] [class~="text-[#22C55E]"],
@@ -1195,16 +1366,26 @@ html[data-theme="light"] .group:hover [class~="group-hover:text-[#34D399]"] {
 
 html[data-theme="light"] [class~="text-[#FBBF24]"],
 html[data-theme="light"] [class~="text-[#FCD34D]"],
+html[data-theme="light"] [class^="text-[#FCD34D]/"],
+html[data-theme="light"] [class*=" text-[#FCD34D]/"],
+html[data-theme="light"] [class~="text-[#FCD34D]/75"],
+html[data-theme="light"] [class~="text-[#FCD34D]/85"],
 html[data-theme="light"] [class~="text-[#FDE68A]"],
-html[data-theme="light"] [class~="text-[#F59E0B]"],
 html[data-theme="light"] [class~="text-amber-200"],
 html[data-theme="light"] [class~="text-amber-300"],
 html[data-theme="light"] [class~="hover:text-[#FCD34D]"]:hover,
 html[data-theme="light"] .group:hover [class~="group-hover:text-[#FBBF24]"] {
+  color: #92400E;
+}
+
+html[data-theme="light"] [class~="text-[#F59E0B]"] {
   color: #B45309;
 }
 
-html[data-theme="light"] [class~="text-[#FCA5A5]"],
+html[data-theme="light"] [class~="text-[#FCA5A5]"] {
+  color: #B91C1C;
+}
+
 html[data-theme="light"] [class~="text-[#F87171]"],
 html[data-theme="light"] [class~="text-[#FB7185]"],
 html[data-theme="light"] [class~="text-[#EF4444]"],

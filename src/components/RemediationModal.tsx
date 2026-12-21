@@ -50,7 +50,7 @@ export function RemediationModal({
   return (
     <div
       dir={isRTL ? 'rtl' : 'ltr'}
-      className={`fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070B14]/92 ${
+      className={`modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070B14]/92 ${
         closing ? 'animate-modal-backdrop-out' : 'animate-modal-backdrop-in'
       }`}
       role="dialog"
@@ -59,7 +59,7 @@ export function RemediationModal({
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
       <div
-        className={`relative z-10 w-full max-w-xl rounded-2xl border border-[#F59E0B]/35 bg-[#0F1624]/98 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col ${
+        className={`modal-surface relative z-10 w-full max-w-xl rounded-2xl border border-[#F59E0B]/35 bg-[#0F1624] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col ${
           closing ? 'animate-modal-spring-out' : 'animate-modal-spring-in'
         }`}
       >
@@ -104,7 +104,7 @@ export function RemediationModal({
 
         <div className="p-6 overflow-y-auto space-y-5">
           <div className="space-y-2">
-            <p className="text-sm leading-relaxed text-[#F8FAFC]/90">
+            <p className="modal-body-ink text-sm leading-relaxed text-[#F8FAFC]/90">
               {t.remediation.subtitle}
             </p>
             {subjectTitle && (
@@ -144,7 +144,7 @@ export function RemediationModal({
           </div>
 
           {showExplanation && (
-            <div className="rounded-xl border border-white/[0.08] bg-[#070B14] p-5 space-y-4">
+            <div className="modal-inset rounded-xl border border-white/[0.08] bg-[#070B14] p-5 space-y-4">
               <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/[0.08]">
                 <h3 className="text-sm font-semibold text-[#F8FAFC]">
                   {isRTL ? 'الشرح المبسّط' : 'Simplified Breakdown'}

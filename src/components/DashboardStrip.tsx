@@ -154,7 +154,7 @@ export function DashboardStrip({
         <div
           role="region"
           aria-label={t.stats.reviewBannerAria}
-          className="amber-review-pulse rounded-2xl border border-[#F59E0B]/30 bg-[#0F1624]/95 p-4 sm:px-5 sm:py-4"
+          className="alert-surface amber-review-pulse rounded-2xl border border-[#F59E0B]/30 bg-[#0F1624] p-4 sm:px-5 sm:py-4"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex flex-col gap-1.5 min-w-0">
@@ -171,7 +171,7 @@ export function DashboardStrip({
                       key={skillId}
                       type="button"
                       onClick={() => onOpenSkillRemediation(found?.subject.id ?? '', skillId)}
-                      className="ltr-isolate inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-medium bg-[#070B14] border border-[#F59E0B]/30 text-[#F8FAFC] hover:border-[#F59E0B] transition-colors cursor-pointer"
+                      className="alert-skill-chip ltr-isolate inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-medium bg-[#070B14] border border-[#F59E0B]/30 text-[#F8FAFC] hover:border-[#F59E0B] transition-colors cursor-pointer"
                     >
                       <span>{found?.skill.name ?? skillId}</span>
                     </button>

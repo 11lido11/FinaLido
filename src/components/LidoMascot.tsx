@@ -9,11 +9,11 @@ interface LidoMascotProps {
 }
 
 const BUBBLE_ACCENT_CLASS: Record<MascotMode, string> = {
-  sleep: 'border-white/[0.12] bg-[#0F1624]/96',
-  notice: 'border-[#06B6D4]/45 bg-[#0F1624]/97',
-  clap: 'border-[#10B981]/45 bg-[#0F1624]/97',
-  wow: 'border-[#F59E0B]/50 bg-[#0F1624]/97',
-  alert: 'border-[#F59E0B]/55 bg-[#0F1624]/97',
+  sleep: 'border-white/[0.12] bg-[#0F1624]',
+  notice: 'border-[#06B6D4]/45 bg-[#0F1624]',
+  clap: 'border-[#10B981]/45 bg-[#0F1624]',
+  wow: 'border-[#F59E0B]/50 bg-[#0F1624]',
+  alert: 'border-[#F59E0B]/55 bg-[#0F1624]',
 };
 
 const MODE_EMOJI_FALLBACK: Record<MascotMode, string> = {
@@ -61,7 +61,7 @@ export const LidoMascot = memo(function LidoMascot({
       data-testid="lido-mascot"
       data-mascot-mode={mode}
       data-reaction-tick={reactionTick}
-      className={`print-hide fixed bottom-[4.25rem] md:bottom-4 z-30 flex flex-col items-end gap-2 pointer-events-none ${
+      className={`print-hide fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom))] md:bottom-4 z-30 flex flex-col items-end gap-2 pointer-events-none ${
         isRTL ? 'left-3 sm:left-5' : 'right-3 sm:right-5'
       }`}
     >
@@ -71,7 +71,7 @@ export const LidoMascot = memo(function LidoMascot({
           key={`bubble-${reactionTick}`}
           role={isAlert ? 'alert' : 'status'}
           aria-live="polite"
-          className={`pointer-events-auto animate-mascot-bubble relative max-w-[235px] sm:max-w-[280px] rounded-2xl border px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(0,0,0,0.85)] ${BUBBLE_ACCENT_CLASS[mode]}`}
+          className={`mascot-bubble pointer-events-auto animate-mascot-bubble relative max-w-[235px] sm:max-w-[280px] rounded-2xl border px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(0,0,0,0.85)] ${BUBBLE_ACCENT_CLASS[mode]}`}
         >
           <button
             type="button"
@@ -108,7 +108,7 @@ export const LidoMascot = memo(function LidoMascot({
                   dismissBubble();
                   onReviewConcept(targetSkillId);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/50 bg-[#F59E0B]/18 px-2.5 py-1.5 text-[11px] font-semibold text-[#FDE68A] hover:bg-[#F59E0B]/28 transition-colors cursor-pointer"
+                className="mascot-review-btn inline-flex items-center gap-1.5 rounded-lg border border-[#F59E0B]/50 bg-[#F59E0B]/18 px-2.5 py-1.5 text-[11px] font-semibold text-[#FDE68A] hover:bg-[#F59E0B]/28 transition-colors cursor-pointer"
               >
                 <BookOpen className="w-3 h-3 shrink-0" aria-hidden="true" />
                 <span>{reviewBtnLabel}</span>

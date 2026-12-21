@@ -905,7 +905,7 @@ export function QuizRunner({
 
           <p
             dir="auto"
-            className="text-sm text-[#F8FAFC]/90 leading-relaxed"
+            className="quiz-explanation-ink text-sm text-[#F8FAFC]/90 leading-relaxed"
           >
             <MathText text={currentQ.explanation} />
           </p>
@@ -924,8 +924,8 @@ export function QuizRunner({
           </div>
 
           {pendingTriggerInfo && (
-            <div className="pt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#EF4444]/20">
-              <p className="text-xs text-[#FBBF24]">{t.quiz.remediationTriggered}</p>
+            <div className="remediation-inline-banner pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#EF4444]/20">
+              <p className="remediation-inline-text text-xs font-medium text-[#FBBF24]">{t.quiz.remediationTriggered}</p>
               <button
                 type="button"
                 onClick={() => {
@@ -936,7 +936,7 @@ export function QuizRunner({
                     pendingTriggerInfo.consecutiveWrong
                   );
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FBBF24] hover:underline cursor-pointer"
+                className="remediation-inline-text inline-flex items-center gap-1.5 text-xs font-semibold text-[#FBBF24] hover:underline cursor-pointer"
               >
                 <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t.remediation.practiceBtn}</span>

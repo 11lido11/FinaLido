@@ -18,7 +18,7 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
     <div
       aria-live="polite"
       aria-label="Notifications"
-      className="print-hide fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-[calc(100vw-2.5rem)] pointer-events-none"
+      className="print-hide fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom))] md:bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-[calc(100vw-2.5rem)] pointer-events-none"
     >
       {toasts.map((toast) => {
         const variant = toast.variant ?? 'success';
@@ -41,7 +41,7 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
           <div
             key={toast.id}
             role="status"
-            className={`pointer-events-auto animate-toast-enter flex items-center gap-3 px-4 py-3 rounded-xl bg-[#1E293B]/98 border ${palette.border} shadow-2xl`}
+            className={`toast-surface pointer-events-auto animate-toast-enter flex items-center gap-3 px-4 py-3 rounded-xl bg-[#1E293B] border ${palette.border} shadow-2xl`}
           >
             {palette.icon}
             <p className="text-xs sm:text-sm font-medium text-[#F8FAFC] flex-1 leading-snug">

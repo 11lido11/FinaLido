@@ -634,7 +634,7 @@ export function BreakSnakeModal({ open, onClose }: BreakSnakeModalProps) {
     <div
       dir={isRTL ? 'rtl' : 'ltr'}
       data-testid="break-snake-modal"
-      className={`fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/90 ${
+      className={`modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/90 ${
         closing ? 'animate-modal-backdrop-out' : 'animate-modal-backdrop-in'
       }`}
       role="dialog"
@@ -644,7 +644,7 @@ export function BreakSnakeModal({ open, onClose }: BreakSnakeModalProps) {
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
       <div
-        className={`relative z-10 w-full max-w-[420px] max-h-[100dvh] rounded-2xl border border-cyan-500/25 bg-[#0B1220]/98 shadow-2xl shadow-black/75 overflow-hidden ${
+        className={`snake-modal-surface relative z-10 w-full max-w-[420px] max-h-[100dvh] rounded-2xl border border-cyan-500/25 bg-[#0B1220] shadow-2xl shadow-black/75 overflow-hidden ${
           closing ? 'animate-modal-spring-out' : 'animate-modal-spring-in'
         }`}
       >

@@ -391,7 +391,7 @@ export default function App() {
       </div>
 
       {/* Persistent Top Navbar */}
-      <header className="print-hide sticky top-0 z-40 h-14 sm:h-16 border-b border-white/[0.07] bg-[#070B14]/95">
+      <header className="app-header print-hide sticky top-0 z-40 h-14 sm:h-16 border-b border-white/[0.07] bg-[#070B14]">
         <div className={`${containerWidth} mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4`}>
           {/* Brand + Breadcrumb */}
           <div className="flex items-center gap-3 min-w-0">
@@ -630,7 +630,7 @@ export default function App() {
       {/* Footer */}
       <footer
         dir={isRTL ? 'rtl' : 'ltr'}
-        className="print-hide relative z-10 border-t border-white/[0.07] bg-[#070B14]/95 pt-6 pb-20 md:pb-6"
+        className="app-footer print-hide relative z-10 border-t border-white/[0.07] bg-[#070B14] pt-6 pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-6"
       >
         <div className={`${containerWidth} mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#94A3B8]`}>
           <div className="flex flex-wrap items-center gap-3">
@@ -676,7 +676,7 @@ export default function App() {
       <nav
         dir={isRTL ? 'rtl' : 'ltr'}
         aria-label={t.nav.mobileNavAria}
-        className="print-hide md:hidden fixed bottom-0 inset-x-0 z-30 h-14 border-t border-white/[0.08] bg-[#070B14]/96 px-1 grid grid-cols-6 items-center"
+        className="app-bottom-nav print-hide md:hidden fixed bottom-0 inset-x-0 z-40 min-h-14 pb-[env(safe-area-inset-bottom)] border-t border-white/[0.09] bg-[#070B14] px-1 grid grid-cols-6 items-center"
       >
         {[
           { label: t.nav.home, icon: Home, active: route.name === 'home', onClick: () => navigate({ name: 'home' }) },
@@ -703,8 +703,10 @@ export default function App() {
               key={item.label}
               type="button"
               onClick={item.onClick}
-              className={`relative flex flex-col items-center justify-center gap-0.5 py-1.5 text-[9.5px] font-semibold transition-colors cursor-pointer ${
-                item.active ? 'text-[#22D3EE]' : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+              className={`app-bottom-nav-tab relative flex flex-col items-center justify-center gap-0.5 py-2 text-[9.5px] font-semibold transition-colors cursor-pointer ${
+                item.active
+                  ? 'app-bottom-nav-tab-active text-[#22D3EE]'
+                  : 'text-[#94A3B8] hover:text-[#F8FAFC]'
               }`}
             >
               <span className="relative">
