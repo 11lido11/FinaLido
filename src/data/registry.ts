@@ -14,6 +14,8 @@ import math0 from './subjects/math-0.json';
 import math1 from './subjects/math-1.json';
 import physicsHeat from './subjects/physics-heat.json';
 import physicsProperties from './subjects/physics-properties.json';
+import psychology from './subjects/psychology.json';
+import selfManagement from './subjects/self-management.json';
 import {
   CHILD_BRANCH_IDS,
   LEGACY_GROUP_SUBJECT_IDS,
