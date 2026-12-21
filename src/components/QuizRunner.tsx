@@ -532,12 +532,18 @@ export function QuizRunner({
                       {info?.skill.name ?? row.skillId}
                     </p>
                     <p
-                      dir="ltr"
-                      className={`ltr-isolate text-xs text-[#94A3B8] ${
-                        isRTL ? 'text-right' : 'text-left'
+                      dir={isRTL ? 'rtl' : 'ltr'}
+                      className={`text-xs text-[#94A3B8] ${
+                        isRTL ? 'text-right' : 'text-left ltr-isolate'
                       }`}
                     >
-                      {info?.subject.title ?? (lang === 'ar' ? 'موضوع تدريب' : 'Practice topic')}
+                      {info?.subject
+                        ? isRTL && info.subject.titleAr
+                          ? info.subject.titleAr
+                          : info.subject.title
+                        : lang === 'ar'
+                        ? 'موضوع تدريب'
+                        : 'Practice topic'}
                     </p>
                   </div>
                   <div className="flex items-center gap-3">

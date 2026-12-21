@@ -282,12 +282,14 @@ export function HomePage({
                     {resumeTarget.lesson.title}
                   </h2>
                   <p
-                    dir="ltr"
-                    className={`ltr-isolate text-xs text-[#94A3B8] truncate ${
-                      isRTL ? 'text-right' : 'text-left'
+                    dir={isRTL ? 'rtl' : 'ltr'}
+                    className={`text-xs text-[#94A3B8] truncate ${
+                      isRTL ? 'text-right' : 'text-left ltr-isolate'
                     }`}
                   >
-                    {resumeTarget.subject.title}
+                    {isRTL && resumeTarget.subject.titleAr
+                      ? resumeTarget.subject.titleAr
+                      : resumeTarget.subject.title}
                   </p>
                 </>
               ) : (
@@ -518,6 +520,9 @@ export function HomePage({
             const linkedExam = getExamForSubject(subject.id, hiddenExamIds);
             const examCd = linkedExam ? getExamCountdown(linkedExam, nowMs, lang) : null;
             const examFields = linkedExam ? getExamLocalizedFields(linkedExam, lang) : null;
+            const displayTitle = isRTL && subject.titleAr ? subject.titleAr : subject.title;
+            const displayDesc =
+              isRTL && subject.descriptionAr ? subject.descriptionAr : subject.description;
 
             if (!isActive) {
               return (
@@ -557,20 +562,20 @@ export function HomePage({
 
                     <div className="space-y-1.5">
                       <h3
-                        dir="ltr"
-                        className={`ltr-isolate text-base sm:text-lg font-display font-bold text-[#E2E8F0] leading-snug ${
-                          isRTL ? 'text-right' : 'text-left'
+                        dir={isRTL ? 'rtl' : 'ltr'}
+                        className={`text-base sm:text-lg font-display font-bold text-[#E2E8F0] leading-snug ${
+                          isRTL ? 'text-right' : 'text-left ltr-isolate'
                         }`}
                       >
-                        {subject.title}
+                        {displayTitle}
                       </h3>
                       <p
-                        dir="ltr"
-                        className={`ltr-isolate text-xs sm:text-sm text-[#94A3B8] leading-relaxed line-clamp-2 ${
-                          isRTL ? 'text-right' : 'text-left'
+                        dir={isRTL ? 'rtl' : 'ltr'}
+                        className={`text-xs sm:text-sm text-[#94A3B8] leading-relaxed line-clamp-2 ${
+                          isRTL ? 'text-right' : 'text-left ltr-isolate'
                         }`}
                       >
-                        {cleanStudentDescription(subject.description)}
+                        {cleanStudentDescription(displayDesc)}
                       </p>
                     </div>
                   </div>
@@ -634,12 +639,12 @@ export function HomePage({
 
                   <div className="space-y-1.5">
                     <h3
-                      dir="ltr"
-                      className={`ltr-isolate text-base sm:text-lg font-display font-bold text-[#F8FAFC] leading-snug ${
-                        isRTL ? 'text-right' : 'text-left'
+                      dir={isRTL ? 'rtl' : 'ltr'}
+                      className={`text-base sm:text-lg font-display font-bold text-[#F8FAFC] leading-snug ${
+                        isRTL ? 'text-right' : 'text-left ltr-isolate'
                       }`}
                     >
-                      {subject.title}
+                      {displayTitle}
                     </h3>
                     <p className="text-xs text-[#94A3B8] font-medium tabular-nums">
                       <span>{t.common.lessonsCount(totalLessons)}</span>
@@ -651,12 +656,12 @@ export function HomePage({
                       </span>
                     </p>
                     <p
-                      dir="ltr"
-                      className={`ltr-isolate text-xs sm:text-sm text-[#94A3B8] leading-relaxed line-clamp-2 pt-0.5 ${
-                        isRTL ? 'text-right' : 'text-left'
+                      dir={isRTL ? 'rtl' : 'ltr'}
+                      className={`text-xs sm:text-sm text-[#94A3B8] leading-relaxed line-clamp-2 pt-0.5 ${
+                        isRTL ? 'text-right' : 'text-left ltr-isolate'
                       }`}
                     >
-                      {subject.description}
+                      {displayDesc}
                     </p>
                   </div>
                 </div>
@@ -685,7 +690,7 @@ export function HomePage({
                           ? `${t.common.quiz} (${t.common.questionsCount(subject.questionBank.length)})`
                           : t.common.comingSoon
                       }
-                      aria-label={`${t.common.quiz} ${subject.title}`}
+                      aria-label={`${t.common.quiz} ${displayTitle}`}
                       onClick={(e) => {
                         e.stopPropagation();
                         if (!hasQuestions) {
@@ -785,12 +790,12 @@ export function HomePage({
 
                   <div className="space-y-1.5">
                     <h3
-                      dir="ltr"
-                      className={`ltr-isolate text-base sm:text-lg font-display font-bold leading-snug ${
+                      dir={isRTL ? 'rtl' : 'ltr'}
+                      className={`text-base sm:text-lg font-display font-bold leading-snug ${
                         isActive ? 'text-[#F8FAFC]' : 'text-[#E2E8F0]'
-                      } ${isRTL ? 'text-right' : 'text-left'}`}
+                      } ${isRTL ? 'text-right' : 'text-left ltr-isolate'}`}
                     >
-                      {group.title}
+                      {isRTL ? group.titleAr : group.title}
                     </h3>
 
                     <p className="text-xs text-[#94A3B8] font-medium tabular-nums">

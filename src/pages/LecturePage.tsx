@@ -244,7 +244,9 @@ export function LecturePage({
                 className="inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
-                <span dir="ltr" className="ltr-isolate">{subject.title}</span>
+                <span dir={isRTL ? 'rtl' : 'ltr'} className={isRTL ? '' : 'ltr-isolate'}>
+                  {isRTL && subject.titleAr ? subject.titleAr : subject.title}
+                </span>
               </button>
 
               <div className="print-hide flex items-center gap-2">

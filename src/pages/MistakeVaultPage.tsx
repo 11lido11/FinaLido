@@ -361,10 +361,12 @@ export function MistakeVaultPage({
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
-                        dir="ltr"
-                        className="ltr-isolate px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-[#CBD5E1] font-medium"
+                        dir={isRTL ? 'rtl' : 'ltr'}
+                        className={`${
+                          isRTL ? '' : 'ltr-isolate '
+                        }px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-[#CBD5E1] font-medium`}
                       >
-                        {subject.title}
+                        {isRTL && subject.titleAr ? subject.titleAr : subject.title}
                       </span>
                       <span
                         dir="ltr"

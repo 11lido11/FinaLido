@@ -80,12 +80,12 @@ export function SubjectSidebar({
             </p>
           )}
           <p
-            dir="ltr"
-            className={`ltr-isolate text-xs font-bold text-[#F8FAFC] truncate group-hover:text-[#22D3EE] transition-colors ${
-              isRTL ? 'text-right' : 'text-left'
+            dir={isRTL ? 'rtl' : 'ltr'}
+            className={`text-xs font-bold text-[#F8FAFC] truncate group-hover:text-[#22D3EE] transition-colors ${
+              isRTL ? 'text-right' : 'text-left ltr-isolate'
             }`}
           >
-            {subject.title}
+            {isRTL && subject.titleAr ? subject.titleAr : subject.title}
           </p>
         </button>
         <button

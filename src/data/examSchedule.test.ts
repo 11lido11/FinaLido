@@ -140,5 +140,7 @@ test('hidden exams are skipped by getNextExam, timeline, summary counts, and sub
 
   assert.equal(getExamForSubject('calculus', [])?.id, 'math-1');
   assert.equal(getExamForSubject('calculus', ['math-1']), undefined);
+  assert.equal(getExamForSubject('psychology', [])?.id, 'psychology-sim');
+  assert.equal(getExamForSubject('psychology', ['psychology-sim']), undefined);
   assert.equal(getExamForSubject('computer-programming-1', [])?.id, 'computer-programming');
 });

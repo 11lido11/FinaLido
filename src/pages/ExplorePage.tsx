@@ -64,6 +64,7 @@ export function ExplorePage({
           formula.expression.toLowerCase().includes(q) ||
           (formula.note ?? '').toLowerCase().includes(q) ||
           subject.title.toLowerCase().includes(q) ||
+          (subject.titleAr ?? '').toLowerCase().includes(q) ||
           (formula.skillId ?? '').toLowerCase().includes(q)
       ),
     [allFormulas, q]
@@ -78,7 +79,8 @@ export function ExplorePage({
           errata.written.toLowerCase().includes(q) ||
           errata.correct.toLowerCase().includes(q) ||
           errata.note.toLowerCase().includes(q) ||
-          subject.title.toLowerCase().includes(q)
+          subject.title.toLowerCase().includes(q) ||
+          (subject.titleAr ?? '').toLowerCase().includes(q)
       ),
     [allErrata, q]
   );
@@ -92,7 +94,8 @@ export function ExplorePage({
           skill.name.toLowerCase().includes(q) ||
           (skill.nameAr ?? '').toLowerCase().includes(q) ||
           skill.description.toLowerCase().includes(q) ||
-          subject.title.toLowerCase().includes(q)
+          subject.title.toLowerCase().includes(q) ||
+          (subject.titleAr ?? '').toLowerCase().includes(q)
       ),
     [allSkills, q]
   );
@@ -235,8 +238,11 @@ export function ExplorePage({
                 >
                   <div className="space-y-2.5">
                     <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#94A3B8]">
-                      <span dir="ltr" className="ltr-isolate font-medium text-[#CBD5E1]">
-                        {subject.title}
+                      <span
+                        dir={isRTL ? 'rtl' : 'ltr'}
+                        className={`${isRTL ? '' : 'ltr-isolate '}font-medium text-[#CBD5E1]`}
+                      >
+                        {isRTL && subject.titleAr ? subject.titleAr : subject.title}
                       </span>
                     </div>
                     <h3
@@ -316,10 +322,12 @@ export function ExplorePage({
                           tab: 'errata',
                         })
                       }
-                      dir="ltr"
-                      className="ltr-isolate text-xs font-medium text-[#CBD5E1] hover:text-[#F8FAFC] hover:underline cursor-pointer"
+                      dir={isRTL ? 'rtl' : 'ltr'}
+                      className={`${
+                        isRTL ? '' : 'ltr-isolate '
+                      }text-xs font-medium text-[#CBD5E1] hover:text-[#F8FAFC] hover:underline cursor-pointer`}
                     >
-                      {subject.title}
+                      {isRTL && subject.titleAr ? subject.titleAr : subject.title}
                     </button>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 ltr-isolate" dir="ltr">
@@ -427,12 +435,12 @@ export function ExplorePage({
                         {skill.name}
                       </p>
                       <p
-                        dir="ltr"
-                        className={`ltr-isolate text-[11px] text-[#22D3EE] truncate ${
-                          isRTL ? 'text-right' : 'text-left'
+                        dir={isRTL ? 'rtl' : 'ltr'}
+                        className={`text-[11px] text-[#22D3EE] truncate ${
+                          isRTL ? 'text-right' : 'text-left ltr-isolate'
                         }`}
                       >
-                        {subject.title}
+                        {isRTL && subject.titleAr ? subject.titleAr : subject.title}
                       </p>
                     </div>
                   </button>

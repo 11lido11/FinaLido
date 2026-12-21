@@ -61,6 +61,10 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
   }
 
   const allLessons = subject.modules.flatMap((m) => m.lessons);
+  const displayTitle = isRTL && subject.titleAr ? subject.titleAr : subject.title;
+  const secondaryTitle = isRTL ? (subject.titleAr ? subject.title : null) : subject.titleAr;
+  const displayDesc =
+    isRTL && subject.descriptionAr ? subject.descriptionAr : subject.description;
   const completedLessons = allLessons.filter((l) =>
     progress.completedLessonIds.includes(lessonKey(subject.id, l.id))
   ).length;
@@ -133,20 +137,30 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
 
             <div className="space-y-1.5">
               <h1
-                dir="ltr"
-                className={`ltr-isolate font-display text-2xl sm:text-3xl font-extrabold text-[#F8FAFC] tracking-tight ${
+                dir={isRTL ? 'rtl' : 'ltr'}
+                className={`font-display text-2xl sm:text-3xl font-extrabold text-[#F8FAFC] tracking-tight ${
+                  isRTL ? 'text-right' : 'text-left ltr-isolate'
+                }`}
+              >
+                {displayTitle}
+              </h1>
+              {secondaryTitle && (
+                <p
+                  dir={isRTL ? 'ltr' : 'rtl'}
+                  className={`text-base text-[#94A3B8] ${
+                    isRTL ? 'text-right ltr-isolate' : 'text-left'
+                  }`}
+                >
+                  {secondaryTitle}
+                </p>
+              )}
+              <p
+                dir={isRTL ? 'rtl' : 'ltr'}
+                className={`text-sm text-[#94A3B8] leading-relaxed max-w-2xl ${
                   isRTL ? 'text-right' : 'text-left'
                 }`}
               >
-                {subject.title}
-              </h1>
-              {subject.titleAr && (
-                <p dir="rtl" className={`text-base text-[#94A3B8] ${isRTL ? 'text-right' : 'text-left'}`}>
-                  {subject.titleAr}
-                </p>
-              )}
-              <p dir="auto" className="text-sm text-[#94A3B8] leading-relaxed max-w-2xl">
-                {subject.description.replace(
+                {displayDesc.replace(
                   /\s*prepared as a modular JSON shell\.?/i,
                   '.'
                 )}
