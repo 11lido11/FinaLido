@@ -11,6 +11,28 @@
     <meta property="og:image" content="https://REPLACE_WITH_YOUR_FINAL_URL/logo-full.jpeg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#070B14" />
+    <script>
+      (function () {
+        var theme = 'dark';
+        try {
+          if (localStorage.getItem('finalido_v1_theme') === 'light') {
+            theme = 'light';
+          }
+        } catch (e) {}
+        var html = document.documentElement;
+        if (theme === 'light') {
+          html.classList.remove('dark');
+          html.dataset.theme = 'light';
+          html.style.colorScheme = 'light';
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', '#F4F7FB');
+        } else {
+          html.classList.add('dark');
+          html.dataset.theme = 'dark';
+          html.style.colorScheme = 'dark';
+        }
+      })();
+    </script>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -25,7 +47,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#070B14] text-[#F8FAFC] antialiased leading-[1.7] selection:bg-[#06B6D4]/30 selection:text-[#F8FAFC]">
+  <body class="antialiased leading-[1.7] selection:bg-[#06B6D4]/30 selection:text-[#F8FAFC]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

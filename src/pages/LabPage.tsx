@@ -27,6 +27,7 @@ import {
 import type { LabTabId, RouteView } from '../engine/router';
 import { handleCardSpotlight } from '../utils/spotlight';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 
 interface LabPageProps {
   initialTab?: LabTabId;
@@ -881,6 +882,7 @@ function BinaryComplementTab({ onCopy }: { onCopy: (v: string, label: string) =>
 /* ==================== TAB 3: ENTROPY & HUFFMAN TREE VISUALIZER ==================== */
 function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void }) {
   const { isRTL, t } = useLanguage();
+  const { isDark } = useTheme();
   const [inputMode, setInputMode] = useState<'string' | 'table'>('string');
   const [rawString, setRawString] = useState('AABBCDDDCAD');
   const [caseSensitive, setCaseSensitive] = useState(true);
@@ -1227,8 +1229,16 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
                         y1={edge.fromY}
                         x2={edge.toX}
                         y2={edge.toY}
-                        stroke={edge.bit === '0' ? '#06B6D4' : '#10B981'}
-                        strokeOpacity={0.75}
+                        stroke={
+                          edge.bit === '0'
+                            ? isDark
+                              ? '#06B6D4'
+                              : '#0891B2'
+                            : isDark
+                            ? '#10B981'
+                            : '#059669'
+                        }
+                        strokeOpacity={isDark ? 0.75 : 0.85}
                         strokeWidth={2}
                       />
                       <rect
@@ -1237,8 +1247,16 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
                         width={18}
                         height={18}
                         rx={5}
-                        fill="#070B14"
-                        stroke={edge.bit === '0' ? '#06B6D4' : '#10B981'}
+                        fill={isDark ? '#070B14' : '#FFFFFF'}
+                        stroke={
+                          edge.bit === '0'
+                            ? isDark
+                              ? '#06B6D4'
+                              : '#0891B2'
+                            : isDark
+                            ? '#10B981'
+                            : '#059669'
+                        }
                         strokeWidth={1}
                         className="print-edge-bg"
                       />
@@ -1249,7 +1267,15 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
                         fontSize="11"
                         fontFamily="JetBrains Mono, monospace"
                         fontWeight="700"
-                        fill={edge.bit === '0' ? '#22D3EE' : '#34D399'}
+                        fill={
+                          edge.bit === '0'
+                            ? isDark
+                              ? '#22D3EE'
+                              : '#0891B2'
+                            : isDark
+                            ? '#34D399'
+                            : '#047857'
+                        }
                       >
                         {edge.bit}
                       </text>
@@ -1266,8 +1292,24 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
                       width={node.isLeaf ? 60 : 48}
                       height={40}
                       rx={node.isLeaf ? 10 : 20}
-                      fill={node.isLeaf ? '#0F1624' : '#141D2F'}
-                      stroke={node.isLeaf ? '#10B981' : '#06B6D4'}
+                      fill={
+                        isDark
+                          ? node.isLeaf
+                            ? '#0F1624'
+                            : '#141D2F'
+                          : node.isLeaf
+                          ? '#FFFFFF'
+                          : '#E5EDF5'
+                      }
+                      stroke={
+                        node.isLeaf
+                          ? isDark
+                            ? '#10B981'
+                            : '#059669'
+                          : isDark
+                          ? '#06B6D4'
+                          : '#0891B2'
+                      }
                       strokeWidth={node.isLeaf ? 2 : 1.5}
                       className={node.isLeaf ? 'print-leaf-node' : 'print-inner-node'}
                     />
@@ -1277,7 +1319,7 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
                       fontSize={node.isLeaf ? '12' : '11'}
                       fontFamily="JetBrains Mono, monospace"
                       fontWeight="700"
-                      fill="#F8FAFC"
+                      fill={isDark ? '#F8FAFC' : '#0F172A'}
                     >
                       {node.isLeaf ? node.label.slice(0, 6) : node.weight}
                     </text>
@@ -1287,7 +1329,7 @@ function HuffmanLabTab({ onCopy }: { onCopy: (v: string, label: string) => void 
                         textAnchor="middle"
                         fontSize="10"
                         fontFamily="JetBrains Mono, monospace"
-                        fill="#94A3B8"
+                        fill={isDark ? '#94A3B8' : '#475569'}
                       >
                         w={node.weight}
                       </text>

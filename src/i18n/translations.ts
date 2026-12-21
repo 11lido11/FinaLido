@@ -50,6 +50,8 @@ export interface Translations {
     menu: string;
     openMenuAria: string;
     languageToggleAria: string;
+    themeToggleToLight: string;
+    themeToggleToDark: string;
     study: string;
     assess: string;
     modeSwitchAria: string;
@@ -481,6 +483,10 @@ export interface Translations {
     lessonEnglishOnly: string;
     soundTitle: string;
     soundDesc: string;
+    themeTitle: string;
+    themeDesc: string;
+    themeDark: string;
+    themeLight: string;
     soundEnabled: string;
     soundMuted: string;
     backupTitle: string;
@@ -628,6 +634,8 @@ export const translations: Record<UILang, Translations> = {
       menu: 'المزيد',
       openMenuAria: 'فتح القائمة',
       languageToggleAria: 'تبديل لغة الواجهة بين العربية والإنجليزية',
+      themeToggleToLight: 'تبديل للوضع الفاتح',
+      themeToggleToDark: 'تبديل للوضع الداكن',
       study: 'المذاكرة',
       assess: 'التقييم',
       modeSwitchAria: 'التبديل بين وضع المذاكرة والتقييم',
@@ -1081,6 +1089,10 @@ export const translations: Record<UILang, Translations> = {
       lessonEnglishOnly: 'EN فقط',
       soundTitle: 'أصوات التفاعل في الكويز',
       soundDesc: 'نغمات خفيفة ومريحة لما تجاوب صح أو غلط.',
+      themeTitle: 'المظهر (الوضع)',
+      themeDesc: 'اختار بين الوضع الداكن الافتراضي أو الوضع الفاتح المريح للقراءة الطويلة.',
+      themeDark: 'داكن',
+      themeLight: 'فاتح',
       soundEnabled: 'مفعّل',
       soundMuted: 'مكتوم',
       backupTitle: 'نسخة احتياطية من تقدمك',
@@ -1226,6 +1238,8 @@ export const translations: Record<UILang, Translations> = {
       menu: 'More',
       openMenuAria: 'Open menu',
       languageToggleAria: 'Switch interface language between Arabic and English',
+      themeToggleToLight: 'Switch to light mode',
+      themeToggleToDark: 'Switch to dark mode',
       study: 'Study',
       assess: 'Assess',
       modeSwitchAria: 'Switch between Study and Assess modes',
@@ -1678,6 +1692,10 @@ export const translations: Record<UILang, Translations> = {
       lessonEnglishOnly: 'EN only',
       soundTitle: 'Quiz Feedback Sounds',
       soundDesc: 'Subtle audio chimes when answering correctly or incorrectly.',
+      themeTitle: 'Appearance',
+      themeDesc: 'Choose between the default Dark mode or the crisp Light mode for long study sessions.',
+      themeDark: 'Dark',
+      themeLight: 'Light',
       soundEnabled: 'On',
       soundMuted: 'Muted',
       backupTitle: 'Progress Backup',

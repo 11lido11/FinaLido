@@ -38,9 +38,9 @@ function CodeBlockView({
   return (
     <div
       dir="ltr"
-      className="ltr-isolate rounded-xl border border-slate-400/15 bg-[#0B1120] overflow-hidden my-5 shadow-lg shadow-black/30"
+      className="code-surface ltr-isolate rounded-xl border border-slate-400/15 bg-[#0B1120] overflow-hidden my-5 shadow-lg shadow-black/30"
     >
-      <div className="flex items-center justify-between gap-4 px-4 py-2.5 border-b border-slate-400/12 bg-[#162032]/85">
+      <div className="code-surface-bar flex items-center justify-between gap-4 px-4 py-2.5 border-b border-slate-400/12 bg-[#162032]/85">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="inline-flex items-center gap-1.5 shrink-0" aria-hidden="true">
             <span className="w-2.5 h-2.5 rounded-full bg-slate-600/70" />

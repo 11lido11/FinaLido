@@ -897,6 +897,413 @@ th:has(.katex) {
   animation: exam-ring-pulse-kf 2.2s ease-in-out infinite;
 }
 
+/* ---------- Light Theme ("Crisp Technical Ice") ---------- */
+html[data-theme="light"] {
+  background-color: #F4F7FB;
+  color: #0F172A;
+  color-scheme: light;
+}
+
+html[data-theme="light"] body {
+  background-color: #F4F7FB;
+  color: #0F172A;
+}
+
+html[data-theme="light"] ::selection {
+  background-color: rgba(6, 182, 212, 0.22);
+  color: #0F172A;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #E5EDF5;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.22);
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.36);
+}
+
+/* Ambient textures & spotlight in light mode */
+html[data-theme="light"] .bg-tech-grid {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.085) 1px, transparent 1px);
+}
+
+html[data-theme="light"] .bg-hero-glow {
+  background: radial-gradient(ellipse 55% 42% at 50% -6%, rgba(6, 182, 212, 0.13), transparent 72%);
+}
+
+html[data-theme="light"] .aurora-blob-blue {
+  background: radial-gradient(circle closest-side, rgba(59, 130, 246, 0.12) 0%, rgba(59, 130, 246, 0.04) 50%, transparent 100%);
+}
+
+html[data-theme="light"] .aurora-blob-indigo {
+  background: radial-gradient(circle closest-side, rgba(16, 185, 129, 0.1) 0%, rgba(6, 182, 212, 0.03) 50%, transparent 100%);
+}
+
+html[data-theme="light"] .aurora-blob-cyan {
+  background: radial-gradient(circle closest-side, rgba(6, 182, 212, 0.11) 0%, rgba(59, 130, 246, 0.03) 50%, transparent 100%);
+}
+
+html[data-theme="light"] .spotlight-card::before {
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    rgba(6, 182, 212, 0.08),
+    transparent 68%
+  );
+}
+
+html[data-theme="light"] .spotlight-card::after {
+  background: radial-gradient(
+    260px circle at var(--mx) var(--my),
+    rgba(8, 145, 178, 0.42),
+    rgba(15, 23, 42, 0.12) 48%,
+    transparent 70%
+  );
+}
+
+/* Primary cards & dashed surfaces */
+html[data-theme="light"] .surface-card {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.09);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    0 8px 24px -12px rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .surface-card-interactive {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.09);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    0 8px 24px -12px rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .surface-card-interactive:hover {
+  background: #F8FAFC;
+  border-color: rgba(8, 145, 178, 0.45);
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.06),
+    0 12px 28px -12px rgba(15, 23, 42, 0.16),
+    0 0 0 1px rgba(6, 182, 212, 0.14);
+}
+
+html[data-theme="light"] .card-interactive-dashed {
+  background: #EEF3F9;
+  border: 1px dashed rgba(15, 23, 42, 0.18);
+}
+
+html[data-theme="light"] .card-interactive-dashed:hover {
+  background: #FFFFFF;
+  border-color: rgba(8, 145, 178, 0.4);
+  box-shadow: 0 8px 22px -12px rgba(15, 23, 42, 0.14);
+}
+
+/* Scrollbar for KaTeX display wrapper */
+html[data-theme="light"] .katex-display-wrap {
+  scrollbar-color: rgba(15, 23, 42, 0.25) transparent;
+}
+
+html[data-theme="light"] .katex-display-wrap::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.24);
+}
+
+/* Page canvas & chrome bars (header, footer, mobile bottom nav) */
+html[data-theme="light"] [class~="bg-[#070B14]"].min-h-screen {
+  background-color: #F4F7FB;
+}
+
+html[data-theme="light"] header[class*="bg-[#070B14]/"],
+html[data-theme="light"] footer[class*="bg-[#070B14]/"],
+html[data-theme="light"] nav[class*="bg-[#070B14]/"] {
+  background-color: rgba(244, 247, 251, 0.94);
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+/* Modal / drawer backdrops */
+html[data-theme="light"] [class~="fixed"][class*="bg-[#070B14]/"],
+html[data-theme="light"] [class~="fixed"][class*="bg-slate-950/"] {
+  background-color: rgba(15, 23, 42, 0.42);
+}
+
+/* Primary elevated surfaces (drawers, dialogs, toasts, mode switch) */
+html[data-theme="light"] [class~="bg-[#0F1624]"],
+html[data-theme="light"] [class^="bg-[#0F1624]/"],
+html[data-theme="light"] [class*=" bg-[#0F1624]/"],
+html[data-theme="light"] [class^="bg-[#1E293B]/"],
+html[data-theme="light"] [class*=" bg-[#1E293B]/"] {
+  background-color: #FFFFFF;
+}
+
+/* Inset & secondary surfaces */
+html[data-theme="light"] [class~="bg-[#070B14]"]:not(.min-h-screen),
+html[data-theme="light"] [class^="bg-[#070B14]/"]:not([class~="fixed"]):not(header):not(footer):not(nav),
+html[data-theme="light"] [class*=" bg-[#070B14]/"]:not([class~="fixed"]):not(header):not(footer):not(nav),
+html[data-theme="light"] [class~="bg-[#060b14]"],
+html[data-theme="light"] [class^="bg-[#060b14]/"],
+html[data-theme="light"] [class*=" bg-[#060b14]/"],
+html[data-theme="light"] [class~="bg-[#0B1120]"],
+html[data-theme="light"] [class^="bg-[#0B1120]/"],
+html[data-theme="light"] [class*=" bg-[#0B1120]/"],
+html[data-theme="light"] [class~="bg-[#0B1220]"],
+html[data-theme="light"] [class~="bg-[#0B111E]"],
+html[data-theme="light"] [class~="bg-[#141D2F]"],
+html[data-theme="light"] [class^="bg-[#141D2F]/"],
+html[data-theme="light"] [class*=" bg-[#141D2F]/"],
+html[data-theme="light"] [class~="bg-[#162032]"],
+html[data-theme="light"] [class^="bg-[#162032]/"],
+html[data-theme="light"] [class*=" bg-[#162032]/"],
+html[data-theme="light"] [class~="bg-[#1E293B]"],
+html[data-theme="light"] [class^="bg-slate-900/"],
+html[data-theme="light"] [class*=" bg-slate-900/"] {
+  background-color: #EAF0F7;
+}
+
+/* Subtle dark card gradients (formula blocks, errata cards) */
+html[data-theme="light"] [class~="from-[#0B1120]"] {
+  --tw-gradient-from: #EAF0F7;
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+}
+
+html[data-theme="light"] [class~="to-[#162032]"] {
+  --tw-gradient-to: #FFFFFF;
+}
+
+html[data-theme="light"] [class^="via-[#0F1624]"],
+html[data-theme="light"] [class*=" via-[#0F1624]"] {
+  --tw-gradient-via: #FFFFFF;
+}
+
+html[data-theme="light"] [class^="to-[#0F1624]"],
+html[data-theme="light"] [class*=" to-[#0F1624]"] {
+  --tw-gradient-to: #FFFFFF;
+}
+
+/* Translucent white utility chips -> soft slate washes */
+html[data-theme="light"] [class~="bg-white/[0.02]"],
+html[data-theme="light"] [class~="bg-white/[0.03]"],
+html[data-theme="light"] [class~="bg-white/[0.04]"],
+html[data-theme="light"] [class~="bg-white/[0.05]"],
+html[data-theme="light"] [class~="bg-white/[0.06]"] {
+  background-color: rgba(15, 23, 42, 0.045);
+}
+
+/* Hover surface transitions */
+html[data-theme="light"] [class~="hover:bg-[#141D2F]"]:hover,
+html[data-theme="light"] [class~="hover:bg-[#19253D]"]:hover,
+html[data-theme="light"] [class~="hover:bg-[#1E293B]"]:hover,
+html[data-theme="light"] [class*="hover:bg-[#1E293B]/"]:hover,
+html[data-theme="light"] [class~="hover:bg-[#070B14]"]:hover,
+html[data-theme="light"] [class*="hover:bg-slate-800/"]:hover,
+html[data-theme="light"] [class*="hover:bg-white/"]:hover {
+  background-color: #DCE6F2;
+}
+
+/* Borders, dividers, and subtle rings */
+html[data-theme="light"] [class~="border-white/[0.05]"],
+html[data-theme="light"] [class~="border-white/[0.06]"],
+html[data-theme="light"] [class~="border-white/[0.07]"],
+html[data-theme="light"] [class~="border-white/[0.08]"],
+html[data-theme="light"] [class~="border-white/[0.09]"],
+html[data-theme="light"] [class~="border-slate-400/12"],
+html[data-theme="light"] [class~="border-slate-400/15"] {
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+html[data-theme="light"] [class~="border-white/[0.1]"],
+html[data-theme="light"] [class~="border-white/[0.12]"],
+html[data-theme="light"] [class~="border-white/[0.14]"],
+html[data-theme="light"] [class~="border-white/[0.15]"],
+html[data-theme="light"] [class~="border-white/[0.2]"] {
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="light"] [class*="hover:border-white/"]:hover {
+  border-color: rgba(15, 23, 42, 0.24);
+}
+
+html[data-theme="light"] [class*="divide-white/"] > :not(:first-child),
+html[data-theme="light"] [class*="divide-slate-400/"] > :not(:first-child) {
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] [class~="ring-white/10"] {
+  --tw-ring-color: rgba(15, 23, 42, 0.12);
+}
+
+/* Soften dark elevation shadows on light canvas */
+html[data-theme="light"] [class*="shadow-black/"] {
+  --tw-shadow-color: rgba(15, 23, 42, 0.14);
+}
+
+/* SVG circular track backgrounds */
+html[data-theme="light"] svg circle[stroke="rgba(255,255,255,0.08)"],
+html[data-theme="light"] svg circle[stroke="rgba(255, 255, 255, 0.08)"] {
+  stroke: rgba(15, 23, 42, 0.12);
+}
+
+/* Primary, secondary, and muted inks (WCAG AA on #FFFFFF and #F4F7FB) */
+html[data-theme="light"] [class~="text-[#F8FAFC]"],
+html[data-theme="light"] [class~="hover:text-[#F8FAFC]"]:hover,
+html[data-theme="light"] .group:hover [class~="group-hover:text-[#F8FAFC]"] {
+  color: #0F172A;
+}
+
+html[data-theme="light"] [class~="text-[#E2E8F0]"],
+html[data-theme="light"] [class~="text-[#CBD5E1]"],
+html[data-theme="light"] [class~="hover:text-[#E2E8F0]"]:hover,
+html[data-theme="light"] [class~="hover:text-[#CBD5E1]"]:hover {
+  color: #334155;
+}
+
+html[data-theme="light"] [class~="text-[#94A3B8]"],
+html[data-theme="light"] [class~="text-[#64748B]"],
+html[data-theme="light"] [class~="hover:text-[#94A3B8]"]:hover {
+  color: #475569;
+}
+
+html[data-theme="light"] [class~="placeholder:text-[#94A3B8]"]::placeholder,
+html[data-theme="light"] [class~="placeholder:text-[#64748B]"]::placeholder {
+  color: #64748B;
+}
+
+/* High-contrast tuned accent inks for light backgrounds */
+html[data-theme="light"] [class~="text-[#22D3EE]"],
+html[data-theme="light"] [class~="text-[#67E8F9]"],
+html[data-theme="light"] [class~="text-[#38BDF8]"],
+html[data-theme="light"] [class~="text-cyan-200"],
+html[data-theme="light"] [class~="text-cyan-200/90"],
+html[data-theme="light"] [class~="text-cyan-300"],
+html[data-theme="light"] [class~="hover:text-[#67E8F9]"]:hover,
+html[data-theme="light"] .group:hover [class~="group-hover:text-[#22D3EE]"] {
+  color: #0E7490;
+}
+
+html[data-theme="light"] [class~="text-[#34D399]"],
+html[data-theme="light"] [class~="text-[#6EE7B7]"],
+html[data-theme="light"] [class~="text-[#86EFAC]"],
+html[data-theme="light"] [class~="text-[#10B981]"],
+html[data-theme="light"] [class~="text-[#22C55E]"],
+html[data-theme="light"] [class~="text-emerald-200"],
+html[data-theme="light"] [class~="text-emerald-300"],
+html[data-theme="light"] [class~="hover:text-[#6EE7B7]"]:hover,
+html[data-theme="light"] .group:hover [class~="group-hover:text-[#34D399]"] {
+  color: #047857;
+}
+
+html[data-theme="light"] [class~="text-[#FBBF24]"],
+html[data-theme="light"] [class~="text-[#FCD34D]"],
+html[data-theme="light"] [class~="text-[#FDE68A]"],
+html[data-theme="light"] [class~="text-[#F59E0B]"],
+html[data-theme="light"] [class~="text-amber-200"],
+html[data-theme="light"] [class~="text-amber-300"],
+html[data-theme="light"] [class~="hover:text-[#FCD34D]"]:hover,
+html[data-theme="light"] .group:hover [class~="group-hover:text-[#FBBF24]"] {
+  color: #B45309;
+}
+
+html[data-theme="light"] [class~="text-[#FCA5A5]"],
+html[data-theme="light"] [class~="text-[#F87171]"],
+html[data-theme="light"] [class~="text-[#FB7185]"],
+html[data-theme="light"] [class~="text-[#EF4444]"],
+html[data-theme="light"] [class~="text-rose-200"],
+html[data-theme="light"] [class~="text-rose-300"] {
+  color: #BE123C;
+}
+
+html[data-theme="light"] [class~="text-[#60A5FA]"] {
+  color: #1D4ED8;
+}
+
+/* Soft light fills for translucent alert/badge chips */
+html[data-theme="light"] [class~="bg-amber-500/20"],
+html[data-theme="light"] [class~="bg-amber-500/15"],
+html[data-theme="light"] [class~="bg-amber-500/12"] {
+  background-color: rgba(245, 158, 11, 0.14);
+}
+
+html[data-theme="light"] [class~="bg-emerald-500/20"],
+html[data-theme="light"] [class~="bg-emerald-500/15"] {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+
+html[data-theme="light"] [class~="bg-rose-500/20"],
+html[data-theme="light"] [class~="bg-rose-500/15"] {
+  background-color: rgba(244, 63, 94, 0.12);
+}
+
+/* ---------- Critical Contrast Safeguards (Light Mode) ---------- */
+/* Keep white text crisp on primary gradient CTA and active sliding pills */
+html[data-theme="light"] .btn-primary-tech,
+html[data-theme="light"] .btn-primary-tech *,
+html[data-theme="light"] .pill-active-label,
+html[data-theme="light"] .pill-active-label * {
+  color: #FFFFFF;
+}
+
+/* Keep dark ink on bright solid colored badges/buttons */
+html[data-theme="light"] [class~="bg-[#10B981]"][class~="text-[#070B14]"],
+html[data-theme="light"] [class~="bg-[#06B6D4]"][class~="text-[#070B14]"],
+html[data-theme="light"] [class~="bg-[#F59E0B]"][class~="text-[#070B14]"],
+html[data-theme="light"] [class~="bg-[#10B981]"] [class~="text-[#070B14]"],
+html[data-theme="light"] [class~="bg-[#06B6D4]"] [class~="text-[#070B14]"],
+html[data-theme="light"] [class~="bg-[#F59E0B]"] [class~="text-[#070B14]"] {
+  color: #070B14;
+}
+
+/* Keep white ink on solid saturated buttons/badges */
+html[data-theme="light"] [class~="bg-[#2563EB]"],
+html[data-theme="light"] [class~="bg-[#EF4444]"],
+html[data-theme="light"] [class~="bg-[#059669]"],
+html[data-theme="light"] [class~="bg-[#F43F5E]"] {
+  color: #FFFFFF;
+}
+
+/* Keep header ThemeToggle icon crisp amber/cyan rather than overwritten by parent color */
+html[data-theme="light"] .theme-toggle-btn {
+  background-color: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .theme-toggle-btn:hover {
+  background-color: #EAF0F7;
+  border-color: rgba(8, 145, 178, 0.45);
+}
+
+/* Keep code editor blocks sleek slate-dark in light mode (modern dev docs style) */
+html[data-theme="light"] .code-surface {
+  background-color: #0F172A;
+  border-color: rgba(15, 23, 42, 0.18);
+  box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.35);
+}
+
+html[data-theme="light"] .code-surface-bar {
+  background-color: #1E293B;
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+html[data-theme="light"] .code-surface-bar span,
+html[data-theme="light"] .code-surface-bar button {
+  color: #CBD5E1;
+}
+
+html[data-theme="light"] .code-surface-bar button:hover {
+  background-color: rgba(148, 163, 184, 0.16);
+  color: #F8FAFC;
+}
+
+html[data-theme="light"] pre {
+  background-color: #0F172A;
+  color: #E2E8F0;
+  border-color: rgba(15, 23, 42, 0.18);
+}
+
+html[data-theme="light"] pre code {
+  color: #E2E8F0;
+}
+
 /* ---------- Clean Print / Save PDF Stylesheet ---------- */
 .print-only-header {
   display: none;

@@ -78,7 +78,7 @@ export function ModeSwitch({
           compact ? 'px-3.5 py-1.5 text-xs' : 'px-4 py-1.5 text-xs sm:text-sm'
         } font-semibold rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
           mode === 'course'
-            ? 'text-[#F8FAFC]'
+            ? 'pill-active-label text-[#F8FAFC]'
             : 'text-[#94A3B8] hover:text-[#F8FAFC]'
         }`}
       >
@@ -95,7 +95,7 @@ export function ModeSwitch({
           compact ? 'px-3.5 py-1.5 text-xs' : 'px-4 py-1.5 text-xs sm:text-sm'
         } font-semibold rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
           mode === 'explore'
-            ? 'text-[#F8FAFC]'
+            ? 'pill-active-label text-[#F8FAFC]'
             : 'text-[#94A3B8] hover:text-[#F8FAFC]'
         }`}
       >

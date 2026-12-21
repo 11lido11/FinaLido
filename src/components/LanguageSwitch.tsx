@@ -63,7 +63,7 @@ export function LanguageSwitch({ compact = false, className = '' }: LanguageSwit
         onClick={() => setLang('ar')}
         className={`relative z-10 rounded-full font-mono font-bold tracking-wide transition-colors cursor-pointer whitespace-nowrap ${
           compact ? 'px-2 py-1 text-[10px]' : 'px-2.5 py-1 text-[11px]'
-        } ${lang === 'ar' ? 'text-[#F8FAFC]' : 'text-[#94A3B8] hover:text-[#E2E8F0]'}`}
+        } ${lang === 'ar' ? 'pill-active-label text-[#F8FAFC]' : 'text-[#94A3B8] hover:text-[#E2E8F0]'}`}
       >
         AR
       </button>
@@ -74,7 +74,7 @@ export function LanguageSwitch({ compact = false, className = '' }: LanguageSwit
         onClick={() => setLang('en')}
         className={`relative z-10 rounded-full font-mono font-bold tracking-wide transition-colors cursor-pointer whitespace-nowrap ${
           compact ? 'px-2 py-1 text-[10px]' : 'px-2.5 py-1 text-[11px]'
-        } ${lang === 'en' ? 'text-[#F8FAFC]' : 'text-[#94A3B8] hover:text-[#E2E8F0]'}`}
+        } ${lang === 'en' ? 'pill-active-label text-[#F8FAFC]' : 'text-[#94A3B8] hover:text-[#E2E8F0]'}`}
       >
         EN
       </button>

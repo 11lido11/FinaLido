@@ -3,8 +3,10 @@ import {
   Download,
   Globe,
   Languages,
+  Moon,
   RotateCcw,
   Smartphone,
+  Sun,
   Upload,
   Volume2,
   VolumeX,
@@ -15,6 +17,7 @@ import { exportProgressJSON, parseImportedProgress } from '../engine/storage';
 import { useAnimatedMount } from '../hooks/useAnimatedMount';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 
 interface SettingsDrawerProps {
   open: boolean;
@@ -36,6 +39,7 @@ export function SettingsDrawer({
   onResetProgress,
 }: SettingsDrawerProps) {
   const { lang, isRTL, setLang, t } = useLanguage();
+  const { theme, setTheme } = useTheme();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{
@@ -153,6 +157,51 @@ export function SettingsDrawer({
 
           <hr className="border-white/[0.07]" />
 
+          {/* Theme Mode (Dark / Light) */}
+          <section className="space-y-2.5">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
+              {theme === 'dark' ? (
+                <Moon className="w-4 h-4 text-[#22D3EE]" aria-hidden="true" />
+              ) : (
+                <Sun className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
+              )}
+              <span>{t.settings.themeTitle}</span>
+            </div>
+            <p className="text-xs text-[#94A3B8] leading-relaxed">
+              {t.settings.themeDesc}
+            </p>
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              <button
+                type="button"
+                aria-pressed={theme === 'dark'}
+                onClick={() => setTheme('dark')}
+                className={`inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                  theme === 'dark'
+                    ? 'btn-primary-tech'
+                    : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC]'
+                }`}
+              >
+                <Moon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{t.settings.themeDark}</span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={theme === 'light'}
+                onClick={() => setTheme('light')}
+                className={`inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                  theme === 'light'
+                    ? 'btn-primary-tech'
+                    : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC]'
+                }`}
+              >
+                <Sun className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{t.settings.themeLight}</span>
+              </button>
+            </div>
+          </section>
+
+          <hr className="border-white/[0.07]" />
+
           {/* Sound effects toggle */}
           {onToggleSound && (
             <>
@@ -178,7 +227,7 @@ export function SettingsDrawer({
                     }`}
                   >
                     <span
-                      className={`absolute top-0.5 left-0.5 w-4.5 h-4.5 rounded-full bg-[#F8FAFC] transition-transform duration-150 ${
+                      className={`absolute top-0.5 left-0.5 w-4.5 h-4.5 rounded-full bg-white shadow-sm transition-transform duration-150 ${
                         soundEnabled ? 'translate-x-0' : 'translate-x-5'
                       }`}
                     />

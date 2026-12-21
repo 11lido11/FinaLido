@@ -31,6 +31,7 @@ import {
 } from '../engine/snakeEngine';
 import { useAnimatedMount } from '../hooks/useAnimatedMount';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 
 interface BreakSnakeModalProps {
   open: boolean;
@@ -119,6 +120,8 @@ function drawRoundedRect(
 
 export function BreakSnakeModal({ open, onClose }: BreakSnakeModalProps) {
   const { lang, isRTL } = useLanguage();
+  const { isDark } = useTheme();
+  const isDarkRef = useRef(isDark);
   const { rendered, closing } = useAnimatedMount(open, 180);
 
   const [phase, setPhase] = useState<GamePhase>('start');
@@ -180,14 +183,16 @@ export function BreakSnakeModal({ open, onClose }: BreakSnakeModalProps) {
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Deep obsidian board background
-    ctx.fillStyle = '#060b14';
+    const dark = isDarkRef.current;
+
+    // Board background (deep obsidian in dark mode, crisp slate-ice in light mode)
+    ctx.fillStyle = dark ? '#060b14' : '#E9EFF6';
     ctx.fillRect(0, 0, cssSize, cssSize);
 
     const cell = cssSize / SNAKE_GRID_SIZE;
 
-    // Subtle Dark-Tech grid lines & intersection dots
-    ctx.strokeStyle = 'rgba(34, 211, 238, 0.055)';
+    // Subtle grid lines & intersection dots
+    ctx.strokeStyle = dark ? 'rgba(34, 211, 238, 0.055)' : 'rgba(8, 145, 178, 0.14)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let i = 1; i < SNAKE_GRID_SIZE; i += 1) {
@@ -199,7 +204,7 @@ export function BreakSnakeModal({ open, onClose }: BreakSnakeModalProps) {
     }
     ctx.stroke();
 
-    ctx.fillStyle = 'rgba(34, 211, 238, 0.09)';
+    ctx.fillStyle = dark ? 'rgba(34, 211, 238, 0.09)' : 'rgba(8, 145, 178, 0.18)';
     for (let y = 1; y < SNAKE_GRID_SIZE; y += 2) {
       for (let x = 1; x < SNAKE_GRID_SIZE; x += 2) {
         ctx.fillRect(x * cell - 1, y * cell - 1, 2, 2);
@@ -296,18 +301,23 @@ export function BreakSnakeModal({ open, onClose }: BreakSnakeModalProps) {
       const eyeR = Math.max(1.8, cell * 0.11);
       const pupilR = Math.max(0.9, eyeR * 0.5);
       for (const eye of [e1, e2]) {
-        ctx.fillStyle = '#f8fafc';
+        ctx.fillStyle = dark ? '#f8fafc' : '#ffffff';
         ctx.beginPath();
         ctx.arc(eye.x, eye.y, eyeR, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = '#060b14';
+        ctx.fillStyle = dark ? '#060b14' : '#0f172a';
         ctx.beginPath();
         ctx.arc(eye.x, eye.y, pupilR, 0, Math.PI * 2);
         ctx.fill();
       }
     }
   }, []);
+
+  useEffect(() => {
+    isDarkRef.current = isDark;
+    drawBoard(performance.now());
+  }, [isDark, drawBoard]);
 
   const resetRoundState = useCallback(() => {
     const initSnake = createInitialSnake();

@@ -41,6 +41,7 @@ import type { StudentProgress, StudyMode, UILanguage } from './types/progress';
 import { BrandLogo } from './components/BrandLogo';
 import { CelebrationBurst } from './components/CelebrationBurst';
 import { LanguageSwitch } from './components/LanguageSwitch';
+import { ThemeToggle } from './components/ThemeToggle';
 import { ModeSwitch } from './components/ModeSwitch';
 import { CommandPalette } from './components/CommandPalette';
 import { CreatorModal } from './components/CreatorModal';
@@ -451,6 +452,8 @@ export default function App() {
             <div className="hidden sm:flex">
               <LanguageSwitch />
             </div>
+
+            <ThemeToggle />
 
             <button
               type="button"
