@@ -36,7 +36,7 @@ export function CreatorModal({ open, onClose }: CreatorModalProps) {
   return createPortal(
     <div
       dir={isRTL ? 'rtl' : 'ltr'}
-      className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto bg-[#070B14]/92 md:bg-[#070B14]/84 md:backdrop-blur-sm ${
+      className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto bg-[#070B14]/92 ${
         closing ? 'animate-modal-backdrop-out' : 'animate-modal-backdrop-in'
       }`}
       role="dialog"
@@ -46,7 +46,7 @@ export function CreatorModal({ open, onClose }: CreatorModalProps) {
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
       <div
-        className={`relative z-10 my-auto w-full max-w-[420px] sm:max-w-[460px] max-h-[calc(100vh-2rem)] overflow-y-auto rounded-2xl border border-white/[0.12] bg-[#0F1624]/98 md:bg-[#0F1624]/95 md:backdrop-blur-sm shadow-2xl shadow-black/70 ${
+        className={`relative z-10 my-auto w-full max-w-[420px] sm:max-w-[460px] max-h-[calc(100vh-2rem)] overflow-y-auto rounded-2xl border border-white/[0.12] bg-[#0F1624]/98 shadow-2xl shadow-black/70 ${
           closing ? 'animate-modal-spring-out' : 'animate-modal-spring-in'
         }`}
       >

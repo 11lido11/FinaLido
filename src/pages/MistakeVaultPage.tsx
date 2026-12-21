@@ -14,6 +14,7 @@ import type { MistakeVaultMap } from '../engine/mistakeVault';
 import type { Question } from '../types/curriculum';
 import type { StudentProgress } from '../types/progress';
 import { DifficultyBadge } from '../components/DifficultyBadge';
+import { MathText } from '../components/MathText';
 import { QuizRunner } from '../components/QuizRunner';
 import { ReportIssueButton } from '../components/ReportIssueButton';
 import { handleCardSpotlight } from '../utils/spotlight';
@@ -387,7 +388,7 @@ export function MistakeVaultPage({
                       dir="ltr"
                       className="ltr-isolate text-sm sm:text-base font-semibold text-[#F8FAFC] leading-relaxed text-left"
                     >
-                      {question.prompt}
+                      <MathText text={question.prompt} />
                     </h3>
                     {question.codeSnippet && (
                       <pre
@@ -444,7 +445,7 @@ export function MistakeVaultPage({
                             {t.mistakes.lastWrongLabel}
                           </span>
                           <p dir="ltr" className="ltr-isolate font-mono text-[#FCA5A5] break-words text-left">
-                            {formatReadableAnswer(question, entry.lastWrongAnswer)}
+                            <MathText text={formatReadableAnswer(question, entry.lastWrongAnswer)} />
                           </p>
                         </div>
                         <div className="rounded-lg border border-[#10B981]/30 bg-[#10B981]/8 p-3 space-y-1">
@@ -452,12 +453,12 @@ export function MistakeVaultPage({
                             {t.quiz.correctAnswer}
                           </span>
                           <p dir="ltr" className="ltr-isolate font-mono text-[#86EFAC] break-words text-left">
-                            {formatReadableAnswer(question, question.correctAnswer)}
+                            <MathText text={formatReadableAnswer(question, question.correctAnswer)} />
                           </p>
                         </div>
                       </div>
                       <p dir="auto" className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
-                        {question.explanation}
+                        <MathText text={question.explanation} />
                       </p>
                     </div>
                   )}

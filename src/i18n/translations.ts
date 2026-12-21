@@ -563,6 +563,18 @@ export interface Translations {
   print: {
     brandHeader: string;
   };
+  branches: {
+    sectionLabel: string;
+    branchesCount: (n: number) => string;
+    availableOf: (active: number, total: number) => string;
+    backToGroup: (title: string) => string;
+    openBranches: string;
+    chooseBranchHint: string;
+    emptyBranchNote: string;
+    branchReady: string;
+    mathPreview: string;
+    physicsPreview: string;
+  };
 }
 
 export const translations: Record<UILang, Translations> = {
@@ -1151,6 +1163,18 @@ export const translations: Record<UILang, Translations> = {
     print: {
       brandHeader: 'FINALIDO — منصة مذاكرة فاينل الترم الأول (SIM · كلية العلوم، جامعة الإسكندرية)',
     },
+    branches: {
+      sectionLabel: 'الفروع الدراسية',
+      branchesCount: (n) => (n === 1 ? 'فرع واحد' : n === 2 ? 'فرعان' : `${n} فروع`),
+      availableOf: (active, total) => `${active} من ${total} فرع متاح`,
+      backToGroup: (title) => `رجوع إلى ${title}`,
+      openBranches: 'عرض الفروع',
+      chooseBranchHint: 'اختار الفرع اللي عايز تذاكره — كل فرع مستقل بمحتواه وأسئلته وتقدّمه.',
+      emptyBranchNote: 'المحتوى بيتجهّز وهيتضاف قريب.',
+      branchReady: 'متاح الآن',
+      mathPreview: 'Math 0 · Math 1',
+      physicsPreview: 'Heat · Properties of Matter',
+    },
   },
   en: {
     meta: {
@@ -1735,6 +1759,18 @@ export const translations: Record<UILang, Translations> = {
     },
     print: {
       brandHeader: 'FINALIDO — Term 1 Finals Study Platform (SIM · Faculty of Science, Alexandria University)',
+    },
+    branches: {
+      sectionLabel: 'Branches',
+      branchesCount: (n) => (n === 1 ? '1 branch' : `${n} branches`),
+      availableOf: (active, total) => `${active} of ${total} branches ready`,
+      backToGroup: (title) => `Back to ${title}`,
+      openBranches: 'View Branches',
+      chooseBranchHint: 'Pick a branch to study — each branch has its own lessons, questions, and progress.',
+      emptyBranchNote: 'Content is being prepared and will arrive soon.',
+      branchReady: 'Available',
+      mathPreview: 'Math 0 · Math 1',
+      physicsPreview: 'Heat · Properties of Matter',
     },
   },
 };

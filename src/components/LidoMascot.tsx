@@ -71,7 +71,7 @@ export const LidoMascot = memo(function LidoMascot({
           key={`bubble-${reactionTick}`}
           role={isAlert ? 'alert' : 'status'}
           aria-live="polite"
-          className={`pointer-events-auto animate-mascot-bubble relative max-w-[235px] sm:max-w-[280px] rounded-2xl border px-3.5 py-2.5 md:backdrop-blur-sm shadow-[0_14px_32px_-12px_rgba(0,0,0,0.85)] ${BUBBLE_ACCENT_CLASS[mode]}`}
+          className={`pointer-events-auto animate-mascot-bubble relative max-w-[235px] sm:max-w-[280px] rounded-2xl border px-3.5 py-2.5 shadow-[0_14px_32px_-12px_rgba(0,0,0,0.85)] ${BUBBLE_ACCENT_CLASS[mode]}`}
         >
           <button
             type="button"

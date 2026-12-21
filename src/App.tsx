@@ -31,6 +31,10 @@ import {
   type MistakeVaultMap,
 } from './engine/mistakeVault';
 import { getLessonByIds, getSkillById, getSubjectById } from './data/registry';
+import {
+  getGroupForChildSubjectId,
+  getSubjectGroupById,
+} from './data/subjectGroups';
 import { loadHiddenExamIds, saveHiddenExamIds } from './data/examSchedule';
 import { useLanguage } from './i18n/LanguageContext';
 import type { StudentProgress, StudyMode, UILanguage } from './types/progress';
@@ -49,6 +53,7 @@ const BreakSnakeModal = lazy(() =>
   import('./components/BreakSnakeModal').then((m) => ({ default: m.BreakSnakeModal }))
 );
 import { HomePage } from './pages/HomePage';
+import { SubjectGroupPage } from './pages/SubjectGroupPage';
 import { SubjectPage } from './pages/SubjectPage';
 import { LecturePage } from './pages/LecturePage';
 import { ExplorePage } from './pages/ExplorePage';
@@ -318,22 +323,43 @@ export default function App() {
     if (route.name === 'schedule') {
       return [{ label: t.schedule.title }];
     }
+    if (route.name === 'group') {
+      const grp = getSubjectGroupById(route.groupId);
+      return [{ label: grp ? (isRTL ? grp.titleAr : grp.title) : route.groupId }];
+    }
     if (route.name === 'subject') {
       const sub = getSubjectById(route.subjectId);
+      const parentGrp = getGroupForChildSubjectId(route.subjectId);
+      if (parentGrp) {
+        return [
+          {
+            label: isRTL ? parentGrp.titleAr : parentGrp.title,
+            onClick: () => navigate({ name: 'group', groupId: parentGrp.id }),
+          },
+          { label: sub?.title ?? route.subjectId },
+        ];
+      }
       return [{ label: sub?.code ?? sub?.title ?? route.subjectId }];
     }
     if (route.name === 'lesson') {
       const found = getLessonByIds(route.subjectId, route.lessonId);
-      return [
-        {
-          label: found?.subject.code ?? found?.subject.title ?? route.subjectId,
-          onClick: () => navigate({ name: 'subject', subjectId: route.subjectId }),
-        },
-        { label: found?.lesson.title ?? route.lessonId },
-      ];
+      const parentGrp = getGroupForChildSubjectId(route.subjectId);
+      const crumbs: Array<{ label: string; onClick?: () => void }> = [];
+      if (parentGrp) {
+        crumbs.push({
+          label: isRTL ? parentGrp.titleAr : parentGrp.title,
+          onClick: () => navigate({ name: 'group', groupId: parentGrp.id }),
+        });
+      }
+      crumbs.push({
+        label: found?.subject.code ?? found?.subject.title ?? route.subjectId,
+        onClick: () => navigate({ name: 'subject', subjectId: route.subjectId }),
+      });
+      crumbs.push({ label: found?.lesson.title ?? route.lessonId });
+      return crumbs;
     }
     return null;
-  }, [route, navigate, t]);
+  }, [route, navigate, t, isRTL]);
 
   const activeSkillInfo = remediation.skillId
     ? getSkillById(remediation.skillId)
@@ -364,7 +390,7 @@ export default function App() {
       </div>
 
       {/* Persistent Top Navbar */}
-      <header className="print-hide sticky top-0 z-40 h-14 sm:h-16 border-b border-white/[0.07] bg-[#070B14]/95 md:bg-[#070B14]/88 md:backdrop-blur-sm">
+      <header className="print-hide sticky top-0 z-40 h-14 sm:h-16 border-b border-white/[0.07] bg-[#070B14]/95">
         <div className={`${containerWidth} mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4`}>
           {/* Brand + Breadcrumb */}
           <div className="flex items-center gap-3 min-w-0">
@@ -464,7 +490,9 @@ export default function App() {
       <main className={`relative z-10 flex-1 w-full ${containerWidth} mx-auto px-4 sm:px-6 pt-4`}>
         <div
           key={
-            route.name === 'subject'
+            route.name === 'group'
+              ? `group-${route.groupId}`
+              : route.name === 'subject'
               ? `subject-${route.subjectId}`
               : route.name === 'lesson'
               ? `lesson-${route.subjectId}-${route.lessonId}`
@@ -484,6 +512,15 @@ export default function App() {
               onOpenCreatorModal={() => setCreatorOpen(true)}
               onOpenSkillRemediation={handleOpenSkillRemediation}
               onToast={pushToast}
+            />
+          )}
+
+          {route.name === 'group' && (
+            <SubjectGroupPage
+              groupId={route.groupId}
+              progress={progress}
+              hiddenExamIds={hiddenExamIds}
+              onNavigate={navigate}
             />
           )}
 
@@ -590,7 +627,7 @@ export default function App() {
       {/* Footer */}
       <footer
         dir={isRTL ? 'rtl' : 'ltr'}
-        className="print-hide relative z-10 border-t border-white/[0.07] bg-[#070B14]/95 md:bg-[#070B14]/90 md:backdrop-blur-sm pt-6 pb-20 md:pb-6"
+        className="print-hide relative z-10 border-t border-white/[0.07] bg-[#070B14]/95 pt-6 pb-20 md:pb-6"
       >
         <div className={`${containerWidth} mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#94A3B8]`}>
           <div className="flex flex-wrap items-center gap-3">
@@ -643,7 +680,7 @@ export default function App() {
           {
             label: t.nav.subjects,
             icon: BookOpen,
-            active: route.name === 'subject' || route.name === 'lesson',
+            active: route.name === 'group' || route.name === 'subject' || route.name === 'lesson',
             onClick: handleSubjectsNav,
           },
           { label: t.nav.schedule, icon: CalendarDays, active: route.name === 'schedule', onClick: () => navigate({ name: 'schedule' }) },

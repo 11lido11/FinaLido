@@ -14,6 +14,7 @@ import {
 import { getLessonByIds, getOrderedLessons } from '../data/registry';
 import { getSkillStatus } from '../engine/assessmentEngine';
 import { BlockRenderer } from '../components/BlockRenderer';
+import { MathFormula, MathText } from '../components/MathText';
 import { QuizRunner } from '../components/QuizRunner';
 import { EmptyContentState } from '../components/EmptyContentState';
 import { SubjectSidebar } from '../components/SubjectSidebar';
@@ -410,6 +411,7 @@ export function LecturePage({
           </header>
 
           {/* Active section content */}
+          <div key={activeTab} className="animate-panel-enter">
           {activeTab === 'explanation' && (
             <div className="surface-card rounded-2xl p-6 sm:p-8">
               <BlockRenderer
@@ -450,16 +452,20 @@ export function LecturePage({
                       dir="ltr"
                       className="ltr-isolate rounded-xl border border-[#06B6D4]/25 bg-[#070B14] px-4 py-3.5 font-mono text-sm sm:text-base text-[#F8FAFC] overflow-x-auto text-left"
                     >
-                      {f.expression}
+                      <MathFormula expression={f.expression} />
                     </div>
                     {(f.variables || f.note) && (
                       <div className="text-xs text-[#94A3B8] space-y-1">
                         {f.variables && (
                           <p dir="ltr" className="ltr-isolate font-mono text-[#CBD5E1] text-right">
-                            {f.variables}
+                            <MathText text={f.variables} />
                           </p>
                         )}
-                        {f.note && <p className="leading-relaxed">{f.note}</p>}
+                        {f.note && (
+                          <p className="leading-relaxed">
+                            <MathText text={f.note} />
+                          </p>
+                        )}
                       </div>
                     )}
                   </div>
@@ -498,7 +504,7 @@ export function LecturePage({
                           {lang === 'ar' ? '− المكتوب في السلايد' : '− Written in Slide'}
                         </span>
                         <p className="font-mono text-xs sm:text-sm text-[#FCA5A5] break-words leading-relaxed">
-                          {err.written}
+                          <MathText text={err.written} />
                         </p>
                       </div>
                       <div className="rounded-xl border border-[#10B981]/35 bg-[#070B14] p-4 space-y-1.5 text-left">
@@ -509,11 +515,13 @@ export function LecturePage({
                           {lang === 'ar' ? '+ التصحيح' : '+ Correct'}
                         </span>
                         <p className="font-mono text-xs sm:text-sm text-[#86EFAC] break-words leading-relaxed">
-                          {err.correct}
+                          <MathText text={err.correct} />
                         </p>
                       </div>
                     </div>
-                    <p dir="auto" className="text-sm text-[#E2E8F0] leading-relaxed">{err.note}</p>
+                    <p dir="auto" className="text-sm text-[#E2E8F0] leading-relaxed">
+                      <MathText text={err.note} />
+                    </p>
                   </div>
                 ))
               )}
@@ -543,7 +551,7 @@ export function LecturePage({
                           {ex.title}
                         </h3>
                         <p dir="ltr" className="ltr-isolate text-sm text-[#E2E8F0] leading-relaxed text-left">
-                          {ex.prompt}
+                          <MathText text={ex.prompt} />
                         </p>
                         <button
                           type="button"
@@ -586,7 +594,7 @@ export function LecturePage({
                                 dir="ltr"
                                 className="ltr-isolate font-mono font-semibold text-[#34D399] px-3 py-1 rounded-lg bg-[#10B981]/12 border border-[#10B981]/30"
                               >
-                                {ex.finalAnswer}
+                                <MathText text={ex.finalAnswer} />
                               </span>
                             </div>
                           </div>
@@ -616,6 +624,7 @@ export function LecturePage({
               />
             </div>
           )}
+          </div>
 
           {/* Subtle Report Issue footer */}
           <div className="print-hide flex items-center justify-between gap-3 pt-2 border-t border-white/[0.06]">

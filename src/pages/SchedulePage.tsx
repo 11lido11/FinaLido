@@ -110,7 +110,7 @@ export function SchedulePage({
     if (status === 'ongoing') {
       return (
         <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F43F5E]/15 border border-[#F43F5E]/40 text-[#FB7185]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#F43F5E] md:animate-pulse" aria-hidden="true" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#F43F5E] animate-pulse" aria-hidden="true" />
           <span>{t.schedule.statusInProgress}</span>
         </span>
       );

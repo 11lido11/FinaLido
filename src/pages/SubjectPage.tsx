@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -12,6 +12,10 @@ import {
   Timer,
 } from 'lucide-react';
 import { getSubjectById } from '../data/registry';
+import {
+  getGroupForChildSubjectId,
+  getGroupForLegacySubjectId,
+} from '../data/subjectGroups';
 import { getSkillStatus } from '../engine/assessmentEngine';
 import { EmptyContentState } from '../components/EmptyContentState';
 import { SubjectSidebar } from '../components/SubjectSidebar';
@@ -28,8 +32,20 @@ interface SubjectPageProps {
 
 export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProps) {
   const { isRTL, t } = useLanguage();
+  const legacyGroup = getGroupForLegacySubjectId(subjectId);
+  const parentGroup = getGroupForChildSubjectId(subjectId);
   const subject = getSubjectById(subjectId);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+
+  useEffect(() => {
+    if (legacyGroup) {
+      onNavigate({ name: 'group', groupId: legacyGroup.id });
+    }
+  }, [legacyGroup, onNavigate]);
+
+  if (legacyGroup) {
+    return null;
+  }
 
   if (!subject) {
     return (
@@ -77,11 +93,19 @@ export function SubjectPage({ subjectId, progress, onNavigate }: SubjectPageProp
           <div className="surface-card rounded-2xl p-6 sm:p-7 space-y-4">
             <button
               type="button"
-              onClick={() => onNavigate({ name: 'home' })}
+              onClick={() =>
+                parentGroup
+                  ? onNavigate({ name: 'group', groupId: parentGroup.id })
+                  : onNavigate({ name: 'home' })
+              }
               className="inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
-              <span>{t.common.backToHome}</span>
+              <span>
+                {parentGroup
+                  ? t.branches.backToGroup(isRTL ? parentGroup.titleAr : parentGroup.title)
+                  : t.common.backToHome}
+              </span>
             </button>
 
             <div className="flex flex-wrap items-center gap-2 text-xs">

@@ -24,6 +24,7 @@ import { getSkillById } from '../data/registry';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useMascot } from '../context/MascotContext';
 import { DifficultyBadge } from './DifficultyBadge';
+import { MathText } from './MathText';
 import { ReportIssueButton } from './ReportIssueButton';
 
 interface QuizRunnerProps {
@@ -648,12 +649,13 @@ export function QuizRunner({
       </div>
 
       {/* Prompt (questions are academic English so isolate LTR cleanly) */}
+      <div key={currentQ.id} className="space-y-6 animate-panel-enter">
       <div className="space-y-3">
         <p
           dir="ltr"
           className="ltr-isolate text-base sm:text-lg font-semibold text-[#F8FAFC] leading-relaxed text-left"
         >
-          {currentQ.prompt}
+          <MathText text={currentQ.prompt} />
         </p>
 
         {currentQ.codeSnippet && (
@@ -728,7 +730,9 @@ export function QuizRunner({
                   >
                     {displayLetter}
                   </span>
-                  <span className="font-mono break-words">{opt.text}</span>
+                  <span className="font-mono break-words">
+                    <MathText text={opt.text} />
+                  </span>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
@@ -838,6 +842,7 @@ export function QuizRunner({
           </div>
         </div>
       )}
+      </div>
 
       {/* Instant Feedback Explanation Card */}
       {isAnswered && (
@@ -875,7 +880,7 @@ export function QuizRunner({
               <span className="text-xs px-2 py-0.5 rounded-md bg-[#070B14] border border-[#10B981]/35 text-[#34D399]">
                 {t.quiz.correctAnswer}:{' '}
                 <span dir="ltr" className="ltr-isolate font-mono">
-                  {currentQ.correctAnswer}
+                  <MathText text={currentQ.correctAnswer} />
                 </span>
               </span>
             )}
@@ -885,7 +890,7 @@ export function QuizRunner({
             dir="auto"
             className="text-sm text-[#F8FAFC]/90 leading-relaxed"
           >
-            {currentQ.explanation}
+            <MathText text={currentQ.explanation} />
           </p>
 
           <div className="pt-1 flex justify-end">

@@ -16,6 +16,7 @@ import {
 } from '../data/registry';
 import { getSkillStatus } from '../engine/assessmentEngine';
 import { ProgressRing } from '../components/ProgressRing';
+import { MathFormula, MathText } from '../components/MathText';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { StudentProgress } from '../types/progress';
 import type { RouteView } from '../engine/router';
@@ -207,6 +208,7 @@ export function ExplorePage({
         </div>
       </header>
 
+      <div key={filter} className="space-y-8 animate-panel-enter">
       {(filter === 'all' || filter === 'formulas') && (
         <section aria-label={isRTL ? 'ملخص القوانين' : 'Formula Cheat-Sheet'} className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -249,11 +251,11 @@ export function ExplorePage({
                       dir="ltr"
                       className="ltr-isolate rounded-xl border border-[#06B6D4]/25 bg-[#070B14] px-4 py-3 font-mono text-xs sm:text-sm text-[#F8FAFC] overflow-x-auto text-left"
                     >
-                      {formula.expression}
+                      <MathFormula expression={formula.expression} />
                     </div>
                     {formula.note && (
                       <p dir="auto" className="text-xs text-[#94A3B8] leading-relaxed">
-                        {formula.note}
+                        <MathText text={formula.note} />
                       </p>
                     )}
                   </div>
@@ -325,7 +327,7 @@ export function ExplorePage({
                         {isRTL ? '− المكتوب في السلايد' : '− Written in Slide'}
                       </span>
                       <p className="font-mono text-xs text-[#FCA5A5] mt-2 break-words">
-                        {errata.written}
+                        <MathText text={errata.written} />
                       </p>
                     </div>
                     <div className="rounded-xl border border-[#10B981]/35 bg-[#070B14] p-3.5 text-left">
@@ -336,12 +338,12 @@ export function ExplorePage({
                         {isRTL ? '+ التصحيح' : '+ Correction'}
                       </span>
                       <p className="font-mono text-xs text-[#86EFAC] mt-2 break-words">
-                        {errata.correct}
+                        <MathText text={errata.correct} />
                       </p>
                     </div>
                   </div>
                   <p dir="auto" className="text-xs sm:text-sm text-[#E2E8F0] leading-relaxed">
-                    {errata.note}
+                    <MathText text={errata.note} />
                   </p>
                 </div>
               ))}
@@ -424,6 +426,7 @@ export function ExplorePage({
           )}
         </section>
       )}
+      </div>
     </div>
   );
 }

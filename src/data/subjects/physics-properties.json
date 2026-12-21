@@ -1,0 +1,13 @@
+{
+  "id": "physics-properties",
+  "title": "Properties of Matter",
+  "titleAr": "خواص المادة",
+  "code": "04170105",
+  "description": "Elasticity, stress and strain, fluid statics and dynamics, viscosity, and surface tension.",
+  "descriptionAr": "المرونة، الإجهاد والانفعال، استاتيكا وديناميكا الموائع، اللزوجة، والتوتر السطحي.",
+  "status": "coming_soon",
+  "accentColor": "#F59E0B",
+  "skills": [],
+  "modules": [],
+  "questionBank": []
+}

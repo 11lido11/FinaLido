@@ -1,0 +1,13 @@
+{
+  "id": "math-1",
+  "title": "Math 1",
+  "titleAr": "رياضيات 1 — التفاضل والتكامل",
+  "code": "04170101",
+  "description": "Calculus, limits, continuity, derivatives, differentiation rules, and integration fundamentals.",
+  "descriptionAr": "التفاضل والتكامل، النهايات، الاتصال، المشتقات، قواعد الاشتقاق، وأساسيات التكامل.",
+  "status": "coming_soon",
+  "accentColor": "#10B981",
+  "skills": [],
+  "modules": [],
+  "questionBank": []
+}

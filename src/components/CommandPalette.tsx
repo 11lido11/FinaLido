@@ -19,9 +19,10 @@ import {
 import {
   getAllErrata,
   getAllFormulas,
-  getAllSubjects,
+  getCatalogSubjects,
   getOrderedLessons,
 } from '../data/registry';
+import { getAllSubjectGroups } from '../data/subjectGroups';
 import type { RouteView } from '../engine/router';
 import { getWeakSkillIds } from '../engine/assessmentEngine';
 import { useAnimatedMount } from '../hooks/useAnimatedMount';
@@ -71,7 +72,8 @@ export function CommandPalette({
   }, [open]);
 
   const entries = useMemo<PaletteEntry[]>(() => {
-    const subjects = getAllSubjects();
+    const subjects = getCatalogSubjects();
+    const groups = getAllSubjectGroups();
     const weakCount = getWeakSkillIds(progress).length;
     const gActions = t.palette.groupActions;
     const gSubjects = t.palette.groupSubjects;
@@ -176,6 +178,19 @@ export function CommandPalette({
         searchExtra: 'weak skills remediation review ضعيفة مراجعة',
         icon: 'errata',
         onSelect: () => onNavigate({ name: 'assessment', mode: 'weak' }),
+      });
+    }
+
+    for (const g of groups) {
+      list.push({
+        id: `grp-${g.id}`,
+        group: gSubjects,
+        title: g.title,
+        titleDir: 'ltr',
+        subtitle: `${g.code} · ${t.branches.openBranches}`,
+        searchExtra: `${g.titleAr} ${g.description} ${g.descriptionAr} ${g.aliasSubjectIds.join(' ')}`,
+        icon: 'subject',
+        onSelect: () => onNavigate({ name: 'group', groupId: g.id }),
       });
     }
 
@@ -342,7 +357,7 @@ export function CommandPalette({
   return (
     <div
       dir={isRTL ? 'rtl' : 'ltr'}
-      className={`fixed inset-0 z-50 flex items-start justify-center pt-[10vh] px-4 bg-[#070B14]/90 md:bg-[#070B14]/84 md:backdrop-blur-sm ${
+      className={`fixed inset-0 z-50 flex items-start justify-center pt-[10vh] px-4 bg-[#070B14]/90 ${
         closing ? 'animate-modal-backdrop-out' : 'animate-modal-backdrop-in'
       }`}
       role="dialog"

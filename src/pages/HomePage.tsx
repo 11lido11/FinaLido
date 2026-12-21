@@ -17,9 +17,14 @@ import {
 } from 'lucide-react';
 import {
   getAllSubjects,
+  getHomeStandaloneSubjects,
   getOrderedLessons,
   getSubjectById,
 } from '../data/registry';
+import {
+  computeGroupStats,
+  getAllSubjectGroups,
+} from '../data/subjectGroups';
 import { DashboardStrip } from '../components/DashboardStrip';
 import { NextExamBanner } from '../components/NextExamBanner';
 import { ProgressRing } from '../components/ProgressRing';
@@ -58,7 +63,7 @@ function getSubjectTheme(subjectId: string, isActive: boolean) {
       progressBar: 'bg-gradient-to-r from-[#06B6D4] to-[#10B981]',
     };
   }
-  if (subjectId === 'calculus') {
+  if (subjectId === 'calculus' || subjectId === 'math') {
     return {
       icon: Sigma,
       box: isActive
@@ -102,6 +107,8 @@ export function HomePage({
 }: HomePageProps) {
   const { lang, isRTL, t } = useLanguage();
   const subjects = getAllSubjects();
+  const homeStandaloneSubjects = getHomeStandaloneSubjects();
+  const subjectGroups = getAllSubjectGroups();
   const nowMs = useNow(60_000);
 
   const firstActiveEntry = useMemo(() => {
@@ -179,7 +186,8 @@ export function HomePage({
         {/* Hero Card */}
         <div
           onMouseMove={handleCardSpotlight}
-          className="lg:col-span-7 surface-card spotlight-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between gap-6 relative overflow-hidden"
+          style={{ '--stagger': 0 } as React.CSSProperties}
+          className="animate-stagger-item lg:col-span-7 surface-card spotlight-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between gap-6 relative overflow-hidden"
         >
           <div
             aria-hidden="true"
@@ -257,7 +265,8 @@ export function HomePage({
         {/* Continue Studying Card */}
         <div
           onMouseMove={handleCardSpotlight}
-          className="lg:col-span-5 surface-card spotlight-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 relative overflow-hidden"
+          style={{ '--stagger': 1 } as React.CSSProperties}
+          className="animate-stagger-item lg:col-span-5 surface-card spotlight-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 relative overflow-hidden"
         >
           <div className="relative flex items-start justify-between gap-3.5">
             <div className="space-y-1.5 min-w-0">
@@ -371,14 +380,18 @@ export function HomePage({
       </section>
 
       {/* Stats Strip + Remediation Banner */}
-      <DashboardStrip
-        progress={progress}
-        onOpenSkillRemediation={onOpenSkillRemediation}
-        onStartWeakQuiz={() => onNavigate({ name: 'assessment', mode: 'weak' })}
-      />
+      <div style={{ '--stagger': 2 } as React.CSSProperties} className="animate-stagger-item">
+        <DashboardStrip
+          progress={progress}
+          onOpenSkillRemediation={onOpenSkillRemediation}
+          onStartWeakQuiz={() => onNavigate({ name: 'assessment', mode: 'weak' })}
+        />
+      </div>
 
       {/* Next Exam Countdown Spotlight */}
-      <NextExamBanner hiddenExamIds={hiddenExamIds} onNavigate={onNavigate} />
+      <div style={{ '--stagger': 3 } as React.CSSProperties} className="animate-stagger-item">
+        <NextExamBanner hiddenExamIds={hiddenExamIds} onNavigate={onNavigate} />
+      </div>
 
       {/* Quick Tools Strip */}
       <section aria-label={t.quickTools.sectionTitle} className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -386,7 +399,8 @@ export function HomePage({
           type="button"
           onMouseMove={handleCardSpotlight}
           onClick={() => onNavigate({ name: 'exam' })}
-          className={`group spotlight-card surface-card-interactive rounded-2xl p-5 ${
+          style={{ '--stagger': 4 } as React.CSSProperties}
+          className={`group animate-stagger-item spotlight-card surface-card-interactive rounded-2xl p-5 ${
             isRTL ? 'text-right' : 'text-left'
           } flex items-start gap-3.5 h-full cursor-pointer`}
         >
@@ -411,7 +425,8 @@ export function HomePage({
           type="button"
           onMouseMove={handleCardSpotlight}
           onClick={() => onNavigate({ name: 'mistakes' })}
-          className={`group spotlight-card surface-card-interactive rounded-2xl p-5 ${
+          style={{ '--stagger': 5 } as React.CSSProperties}
+          className={`group animate-stagger-item spotlight-card surface-card-interactive rounded-2xl p-5 ${
             isRTL ? 'text-right' : 'text-left'
           } flex items-start gap-3.5 h-full cursor-pointer hover:border-[#F59E0B]/40`}
         >
@@ -445,7 +460,8 @@ export function HomePage({
           type="button"
           onMouseMove={handleCardSpotlight}
           onClick={() => onNavigate({ name: 'lab', tab: 'converter' })}
-          className={`group spotlight-card surface-card-interactive rounded-2xl p-5 ${
+          style={{ '--stagger': 6 } as React.CSSProperties}
+          className={`group animate-stagger-item spotlight-card surface-card-interactive rounded-2xl p-5 ${
             isRTL ? 'text-right' : 'text-left'
           } flex items-start gap-3.5 h-full cursor-pointer hover:border-[#10B981]/45`}
         >
@@ -487,7 +503,7 @@ export function HomePage({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {subjects.map((subject, idx) => {
+          {homeStandaloneSubjects.map((subject, idx) => {
             const orderedLessons = getOrderedLessons(subject);
             const totalLessons = orderedLessons.length;
             const completedLessons = orderedLessons.filter(({ lesson }) =>
@@ -510,7 +526,7 @@ export function HomePage({
                   onMouseMove={handleCardSpotlight}
                   onClick={() => onNavigate({ name: 'subject', subjectId: subject.id })}
                   style={{ '--stagger': idx } as React.CSSProperties}
-                  className={`group animate-stagger-item spotlight-card h-full rounded-2xl border border-dashed border-white/[0.11] bg-[#0B111E]/95 md:bg-[#0B111E]/85 md:backdrop-blur-sm p-5 sm:p-6 flex flex-col justify-between gap-5 transition-[transform,border-color] ${theme.hoverBorder} hover:-translate-y-0.5 cursor-pointer`}
+                  className={`group animate-stagger-item spotlight-card card-interactive-dashed h-full rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5 ${theme.hoverBorder} cursor-pointer`}
                 >
                   <div className="space-y-3.5">
                     <div className="flex items-start justify-between gap-3">
@@ -708,6 +724,150 @@ export function HomePage({
                     </button>
                   </div>
                 </div>
+              </article>
+            );
+          })}
+
+          {subjectGroups.map((group, gIdx) => {
+            const stats = computeGroupStats(group, subjects, progress.completedLessonIds);
+            const isActive = stats.status === 'active';
+            const theme = getSubjectTheme(group.id, isActive);
+            const GroupIcon = theme.icon;
+            const linkedExam = getExamForSubject(group.legacySubjectId, hiddenExamIds);
+            const examCd = linkedExam ? getExamCountdown(linkedExam, nowMs, lang) : null;
+            const examFields = linkedExam ? getExamLocalizedFields(linkedExam, lang) : null;
+            const branchPreview =
+              group.id === 'math' ? t.branches.mathPreview : t.branches.physicsPreview;
+
+            return (
+              <article
+                key={group.id}
+                onMouseMove={handleCardSpotlight}
+                onClick={() => onNavigate({ name: 'group', groupId: group.id })}
+                style={{ '--stagger': homeStandaloneSubjects.length + gIdx } as React.CSSProperties}
+                className={`group animate-stagger-item spotlight-card h-full rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5 cursor-pointer ${
+                  isActive
+                    ? `surface-card-interactive ${theme.hoverBorder}`
+                    : `card-interactive-dashed ${theme.hoverBorder}`
+                }`}
+              >
+                <div className="space-y-3.5">
+                  <div className="flex items-start justify-between gap-3">
+                    <span
+                      className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 ${theme.box}`}
+                    >
+                      <GroupIcon className="w-5 h-5" aria-hidden="true" />
+                    </span>
+
+                    <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+                      {examCd && examFields && (
+                        <span
+                          title={`${examFields.day}${lang === 'ar' ? '، ' : ', '}${examFields.dateDisplay} · ${examFields.timeDisplay}`}
+                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${examCd.accentSoftBg} ${examCd.accentBorderClass} ${examCd.accentTextClass}`}
+                        >
+                          {examCd.compactLabel}
+                        </span>
+                      )}
+                      <span className="ltr-isolate font-mono text-[11px] px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.07] text-[#94A3B8]">
+                        {group.code}
+                      </span>
+                      <span
+                        className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-md border ${
+                          isActive
+                            ? 'bg-[#10B981]/12 border-[#10B981]/28 text-[#34D399]'
+                            : 'bg-white/[0.04] border-white/[0.08] text-[#94A3B8]'
+                        }`}
+                      >
+                        {isActive ? t.home.active : t.common.comingSoon}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <h3
+                      dir="ltr"
+                      className={`ltr-isolate text-base sm:text-lg font-display font-bold leading-snug ${
+                        isActive ? 'text-[#F8FAFC]' : 'text-[#E2E8F0]'
+                      } ${isRTL ? 'text-right' : 'text-left'}`}
+                    >
+                      {group.title}
+                    </h3>
+
+                    <p className="text-xs text-[#94A3B8] font-medium tabular-nums">
+                      <span dir="ltr" className="ltr-isolate font-mono text-[#CBD5E1]">
+                        {branchPreview}
+                      </span>
+                      {isActive && (
+                        <>
+                          <span aria-hidden="true" className="mx-1.5 opacity-50">·</span>
+                          <span>{t.common.lessonsCount(stats.totalLessons)}</span>
+                          <span aria-hidden="true" className="mx-1.5 opacity-50">·</span>
+                          <span>{t.common.questionsCount(stats.totalQuestions)}</span>
+                        </>
+                      )}
+                    </p>
+
+                    <p
+                      dir={isRTL ? 'rtl' : 'ltr'}
+                      className={`text-xs sm:text-sm text-[#94A3B8] leading-relaxed line-clamp-2 ${
+                        isRTL ? 'text-right' : 'text-left'
+                      }`}
+                    >
+                      {isRTL ? group.descriptionAr : group.description}
+                    </p>
+                  </div>
+                </div>
+
+                {isActive ? (
+                  <div className="pt-3.5 border-t border-white/[0.07] flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5 flex-1 max-w-[155px] min-w-[60px]">
+                      <div className="flex-1 h-1.5 rounded-full bg-[#070B14] overflow-hidden">
+                        <div
+                          className={`h-full rounded-full progress-fill-animated ${theme.progressBar}`}
+                          style={{ width: `${stats.completionPct}%` }}
+                        />
+                      </div>
+                      <span className="ltr-isolate text-xs font-mono text-[#94A3B8] tabular-nums shrink-0">
+                        {stats.completionPct}%
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onNavigate({ name: 'group', groupId: group.id });
+                      }}
+                      className="active:scale-[0.97] inline-flex items-center gap-1 text-xs font-bold text-[#E2E8F0] group-hover:text-[#22D3EE] transition-colors whitespace-nowrap shrink-0 cursor-pointer ps-1"
+                    >
+                      <span>{t.branches.openBranches}</span>
+                      <ArrowRight
+                        className="w-3.5 h-3.5 rtl:rotate-180 transition-transform duration-150 group-hover:translate-x-[3px] rtl:group-hover:-translate-x-[3px]"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="pt-3.5 border-t border-white/[0.06] flex items-center justify-between gap-3">
+                    <span className="text-xs text-[#64748B]">
+                      {t.branches.branchesCount(group.childIds.length)}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onNavigate({ name: 'group', groupId: group.id });
+                      }}
+                      className="active:scale-[0.97] inline-flex items-center gap-1 text-xs font-medium text-[#94A3B8] group-hover:text-[#F8FAFC] transition-colors cursor-pointer"
+                    >
+                      <span>{t.branches.openBranches}</span>
+                      <ArrowRight
+                        className="w-3.5 h-3.5 rtl:rotate-180 transition-transform duration-150 group-hover:translate-x-[3px] rtl:group-hover:-translate-x-[3px]"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
+                )}
               </article>
             );
           })}

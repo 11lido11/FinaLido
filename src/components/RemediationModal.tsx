@@ -50,7 +50,7 @@ export function RemediationModal({
   return (
     <div
       dir={isRTL ? 'rtl' : 'ltr'}
-      className={`fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070B14]/92 md:bg-[#070B14]/84 md:backdrop-blur-sm ${
+      className={`fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070B14]/92 ${
         closing ? 'animate-modal-backdrop-out' : 'animate-modal-backdrop-in'
       }`}
       role="dialog"

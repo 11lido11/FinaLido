@@ -1,9 +1,12 @@
 import { useEffect, useState, useCallback } from 'react';
 
+import { getGroupForLegacySubjectId } from '../data/subjectGroups';
+
 export type LabTabId = 'converter' | 'binary' | 'huffman';
 
 export type RouteView =
   | { name: 'home' }
+  | { name: 'group'; groupId: string }
   | { name: 'subject'; subjectId: string }
   | { name: 'lesson'; subjectId: string; lessonId: string; tab?: string }
   | { name: 'explore'; query?: string; filter?: 'all' | 'formulas' | 'errata' | 'skills' }
@@ -29,6 +32,13 @@ export function parseHash(hash: string): RouteView {
     return { name: 'home' };
   }
 
+  if (segments[0] === 'group' && segments[1]) {
+    return {
+      name: 'group',
+      groupId: segments[1],
+    };
+  }
+
   if (segments[0] === 'subject' && segments[1]) {
     if (segments[2] === 'lesson' && segments[3]) {
       return {
@@ -36,6 +46,13 @@ export function parseHash(hash: string): RouteView {
         subjectId: segments[1],
         lessonId: segments[3],
         tab: params.get('tab') || undefined,
+      };
+    }
+    const legacyGroup = getGroupForLegacySubjectId(segments[1]);
+    if (legacyGroup) {
+      return {
+        name: 'group',
+        groupId: legacyGroup.id,
       };
     }
     return {
@@ -99,6 +116,8 @@ export function buildHash(route: RouteView): string {
   switch (route.name) {
     case 'home':
       return '#/';
+    case 'group':
+      return `#/group/${encodeURIComponent(route.groupId)}`;
     case 'subject':
       return `#/subject/${encodeURIComponent(route.subjectId)}`;
     case 'lesson': {

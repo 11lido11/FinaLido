@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check, Copy, Info, Lightbulb, AlertTriangle, AlertCircle } from 'lucide-react';
 import type { ContentBlock } from '../types/curriculum';
 import { useLanguage } from '../i18n/LanguageContext';
+import { MathFormula, MathText } from './MathText';
 
 interface BlockRendererProps {
   blocks: readonly ContentBlock[];
@@ -77,7 +78,8 @@ function CodeBlockView({
 }
 
 /**
- * Safe declarative content block renderer. Never uses dangerouslySetInnerHTML.
+ * Safe declarative content block renderer with fail-safe KaTeX math support
+ * (`$...$`, `$$...$$`, and auto-detected LaTeX in `formula` blocks).
  * Educational content stays bilingual (EN + AR) regardless of UI language toggle.
  */
 export function BlockRenderer({
@@ -107,7 +109,7 @@ export function BlockRenderer({
             const Tag = block.level === 2 ? 'h2' : block.level === 3 ? 'h3' : 'h4';
             return (
               <Tag key={key} dir={effectiveDir} id={block.id} className={cls}>
-                {block.text}
+                <MathText text={block.text} />
               </Tag>
             );
           }
@@ -121,7 +123,7 @@ export function BlockRenderer({
                   effectiveDir === 'rtl' ? 'text-right font-arabic' : effectiveDir === 'ltr' ? 'text-left' : 'text-start'
                 }`}
               >
-                {block.text}
+                {block.text ? <MathText text={block.text} /> : null}
               </p>
             );
 
@@ -137,7 +139,7 @@ export function BlockRenderer({
               >
                 {block.items.map((item, i) => (
                   <li key={i} className="ps-1">
-                    {item}
+                    <MathText text={item} />
                   </li>
                 ))}
               </ListTag>
@@ -168,11 +170,11 @@ export function BlockRenderer({
                   </p>
                 )}
                 <div className="font-mono text-sm sm:text-base font-medium text-[#F8FAFC] overflow-x-auto py-1">
-                  {block.expression}
+                  <MathFormula expression={block.expression} />
                 </div>
                 {block.explanation && (
                   <p dir="auto" className="text-xs text-[#94A3B8] leading-relaxed">
-                    {block.explanation}
+                    <MathText text={block.explanation} />
                   </p>
                 )}
               </div>
@@ -210,7 +212,7 @@ export function BlockRenderer({
                                   : 'text-sm text-[#E2E8F0]'
                               } tabular-nums`}
                             >
-                              {cell}
+                              {cell ? <MathText text={cell} /> : cell}
                             </td>
                           ))}
                         </tr>
@@ -254,10 +256,12 @@ export function BlockRenderer({
                 {styles.icon}
                 <div className="space-y-1 min-w-0">
                   {block.title && (
-                    <p className={`text-sm font-semibold ${styles.titleColor}`}>{block.title}</p>
+                    <p className={`text-sm font-semibold ${styles.titleColor}`}>
+                      <MathText text={block.title} />
+                    </p>
                   )}
                   <p dir="auto" className="text-sm leading-relaxed text-[#E2E8F0]">
-                    {block.text}
+                    <MathText text={block.text} />
                   </p>
                 </div>
               </div>
@@ -282,7 +286,7 @@ export function BlockRenderer({
                       <ul className="space-y-1.5 text-sm text-[#94A3B8]">
                         {col.items.map((it, ii) => (
                           <li key={ii} dir="auto" className="leading-relaxed">
-                            {it}
+                            <MathText text={it} />
                           </li>
                         ))}
                       </ul>

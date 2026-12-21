@@ -1,0 +1,13 @@
+{
+  "id": "math-0",
+  "title": "Math 0",
+  "titleAr": "رياضيات 0 — تأسيس",
+  "code": "04170100",
+  "description": "Foundational algebra, functions, trigonometry, and pre-calculus preparation.",
+  "descriptionAr": "أساسيات الجبر، الدوال، حساب المثلثات، والتمهيد للتفاضل والتكامل.",
+  "status": "coming_soon",
+  "accentColor": "#10B981",
+  "skills": [],
+  "modules": [],
+  "questionBank": []
+}

@@ -117,7 +117,7 @@ export function NextExamBanner({ hiddenExamIds, onNavigate }: NextExamBannerProp
             >
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  countdown.urgency === 'critical' ? 'md:animate-pulse' : ''
+                  countdown.urgency === 'critical' ? 'animate-pulse' : ''
                 }`}
                 style={{ backgroundColor: countdown.accentColor }}
                 aria-hidden="true"

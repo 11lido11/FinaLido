@@ -1,0 +1,13 @@
+{
+  "id": "physics-heat",
+  "title": "Heat",
+  "titleAr": "الحرارة والديناميكا الحرارية",
+  "code": "04170105",
+  "description": "Temperature scales, thermal expansion, calorimetry, heat transfer, and thermodynamics.",
+  "descriptionAr": "مقاييس الحرارة، التمدد الحراري، السعرات، انتقال الحرارة، وقوانين الديناميكا الحرارية.",
+  "status": "coming_soon",
+  "accentColor": "#F59E0B",
+  "skills": [],
+  "modules": [],
+  "questionBank": []
+}

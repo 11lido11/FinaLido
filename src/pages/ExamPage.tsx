@@ -31,10 +31,12 @@ import {
 import type { Question } from '../types/curriculum';
 import type { QuizAnswerRecord, StudentProgress } from '../types/progress';
 import { DifficultyBadge } from '../components/DifficultyBadge';
+import { MathText } from '../components/MathText';
 import { QuizRunner } from '../components/QuizRunner';
 import { SectionPicker } from '../components/SectionPicker';
 import { ReportIssueButton } from '../components/ReportIssueButton';
 import { handleCardSpotlight } from '../utils/spotlight';
+import { useAnimatedMount } from '../hooks/useAnimatedMount';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useMascot } from '../context/MascotContext';
 import type { RouteView } from '../engine/router';
@@ -124,6 +126,7 @@ export function ExamPage({
   const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
   const [examStartedAt, setExamStartedAt] = useState<number>(0);
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
+  const submitModal = useAnimatedMount(confirmSubmitOpen, 180);
   const [mobilePaletteOpen, setMobilePaletteOpen] = useState(false);
   const [reviewFilter, setReviewFilter] = useState<ReviewFilter>('all');
 
@@ -809,7 +812,7 @@ export function ExamPage({
                 dir="ltr"
                 className="ltr-isolate text-base sm:text-lg font-semibold text-[#F8FAFC] leading-relaxed text-left"
               >
-                {currentQ.prompt}
+                <MathText text={currentQ.prompt} />
               </p>
               {currentQ.codeSnippet && (
                 <pre
@@ -855,7 +858,9 @@ export function ExamPage({
                       >
                         {letter}
                       </span>
-                      <span className="font-mono break-words">{opt.text}</span>
+                      <span className="font-mono break-words">
+                        <MathText text={opt.text} />
+                      </span>
                     </button>
                   );
                 })}
@@ -983,14 +988,20 @@ export function ExamPage({
         )}
 
         {/* Submit Confirmation Modal */}
-        {confirmSubmitOpen && (
+        {submitModal.rendered && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070B14]/90 md:bg-[#070B14]/84 md:backdrop-blur-sm animate-modal-backdrop-in"
+            className={`fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070B14]/90 ${
+              submitModal.closing ? 'animate-modal-backdrop-out' : 'animate-modal-backdrop-in'
+            }`}
             role="dialog"
             aria-modal="true"
             aria-labelledby="submit-exam-title"
           >
-            <div className="animate-modal-spring-in surface-card rounded-2xl p-6 max-w-sm w-full space-y-4">
+            <div
+              className={`surface-card rounded-2xl p-6 max-w-sm w-full space-y-4 ${
+                submitModal.closing ? 'animate-modal-spring-out' : 'animate-modal-spring-in'
+              }`}
+            >
               <h2 id="submit-exam-title" className="text-lg font-bold text-[#F8FAFC]">
                 {t.exam.confirmSubmitTitle}
               </h2>
@@ -1259,7 +1270,7 @@ export function ExamPage({
                     dir="ltr"
                     className="ltr-isolate text-sm font-semibold text-[#F8FAFC] leading-relaxed text-left"
                   >
-                    {question.prompt}
+                    <MathText text={question.prompt} />
                   </p>
 
                   {question.codeSnippet && (
@@ -1281,13 +1292,13 @@ export function ExamPage({
                     >
                       <span className="block text-[10px] opacity-85 mb-0.5">{t.quiz.yourAnswer}</span>
                       <span dir="ltr" className="ltr-isolate font-mono break-words block text-left">
-                        {readableAnswer(question, record?.userAnswer ?? '', t.exam.noAnswer)}
+                        <MathText text={readableAnswer(question, record?.userAnswer ?? '', t.exam.noAnswer)} />
                       </span>
                     </div>
                     <div className="rounded-lg border border-[#10B981]/30 bg-[#10B981]/8 p-2.5 text-[#86EFAC]">
                       <span className="block text-[10px] opacity-85 mb-0.5">{t.quiz.correctAnswer}</span>
                       <span dir="ltr" className="ltr-isolate font-mono break-words block text-left">
-                        {readableAnswer(question, question.correctAnswer, t.exam.noAnswer)}
+                        <MathText text={readableAnswer(question, question.correctAnswer, t.exam.noAnswer)} />
                       </span>
                     </div>
                   </div>
@@ -1296,7 +1307,7 @@ export function ExamPage({
                     dir="auto"
                     className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed"
                   >
-                    {question.explanation}
+                    <MathText text={question.explanation} />
                   </p>
 
                   <div className="pt-2 border-t border-white/[0.06] flex justify-end">

@@ -624,7 +624,7 @@ export function BreakSnakeModal({ open, onClose }: BreakSnakeModalProps) {
     <div
       dir={isRTL ? 'rtl' : 'ltr'}
       data-testid="break-snake-modal"
-      className={`fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/90 md:backdrop-blur-sm ${
+      className={`fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/90 ${
         closing ? 'animate-modal-backdrop-out' : 'animate-modal-backdrop-in'
       }`}
       role="dialog"

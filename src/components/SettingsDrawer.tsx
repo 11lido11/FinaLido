@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { StudentProgress, UILanguage } from '../types/progress';
 import { exportProgressJSON, parseImportedProgress } from '../engine/storage';
+import { useAnimatedMount } from '../hooks/useAnimatedMount';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -43,9 +44,10 @@ export function SettingsDrawer({
   } | null>(null);
 
   const pwa = usePWAInstall();
+  const { rendered, closing } = useAnimatedMount(open, 180);
   const soundEnabled = progress.preferences.soundEnabled !== false;
 
-  if (!open) return null;
+  if (!rendered) return null;
 
   const handleExport = () => {
     const json = exportProgressJSON(progress);
@@ -82,15 +84,19 @@ export function SettingsDrawer({
   return (
     <div
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="fixed inset-0 z-50 flex justify-end bg-[#070B14]/90 md:bg-[#070B14]/84 md:backdrop-blur-sm"
+      className={`fixed inset-0 z-50 flex justify-end bg-[#070B14]/90 ${
+        closing ? 'animate-modal-backdrop-out' : 'animate-modal-backdrop-in'
+      }`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="settings-drawer-title"
     >
       <div className="flex-1" onClick={onClose} aria-hidden="true" />
       <aside
-        className={`w-full max-w-sm bg-[#0F1624] h-full flex flex-col ${
-          isRTL ? 'border-r border-white/[0.08]' : 'border-l border-white/[0.08]'
+        className={`w-full max-w-sm bg-[#0F1624] h-full flex flex-col shadow-2xl shadow-black/60 ${
+          isRTL
+            ? `border-r border-white/[0.08] ${closing ? 'animate-drawer-out-left' : 'animate-drawer-in-left'}`
+            : `border-l border-white/[0.08] ${closing ? 'animate-drawer-out-right' : 'animate-drawer-in-right'}`
         }`}
       >
         <div className="flex items-center justify-between px-6 py-5 border-b border-white/[0.07]">

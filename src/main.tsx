@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { MascotProvider } from './context/MascotContext';
 import App from './App.tsx';
+import 'katex/dist/katex.min.css';
 import './index.css';
 
 createRoot(document.getElementById('root')!).render(
