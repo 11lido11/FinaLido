@@ -254,6 +254,7 @@ export function BlockRenderer({
                 titleColor: 'text-[#EF4444]',
               },
             }[block.variant];
+          }
 
             return (
               <div
