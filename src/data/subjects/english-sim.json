@@ -1212,7 +1212,7 @@
               "sourceRef": "Lec 2, Slides 6 & 15 & Summary PDF",
               "written": "The quite war / 'get on with a task = do a job successfully' / ينقذ الشغل / يحقف الألم",
               "correct": "quiet war (wrong collocation example for subtle war) / 'يستمر بجدية في المهمة' (التزم بتعريف السلايد في Matching) / ينجز الشغل / يخفف الألم",
-              "note": "تصحيح أخطاء إملائية وOCR في السلايد والملخص المطبوع."
+              "note": "تصحيح أخطاء إملائية و OCR في السلايد والملخص المطبوع."
             }
           ],
           "workedExamples": [
@@ -3284,8 +3284,8 @@
               "type": "heading",
               "level": 2,
               "text": "2. Top 10 Exam Traps You Must Not Fall For",
-              "dir": "rtl",
-              "lang": "ar"
+              "dir": "ltr",
+              "lang": "en"
             },
             {
               "type": "bullets",
@@ -3309,8 +3309,8 @@
               "type": "heading",
               "level": 2,
               "text": "3. Final Confidence Checklist (علامة الصح قبل دخول اللجنة)",
-              "dir": "rtl",
-              "lang": "ar"
+              "dir": "ltr",
+              "lang": "en"
             },
             {
               "type": "callout",
@@ -8576,7 +8576,7 @@
         },
         {
           "id": "c",
-          "text": "Both a and b."
+          "text": "Both your body language and your eye contact."
         },
         {
           "id": "d",
@@ -8982,7 +8982,7 @@
         },
         {
           "id": "c",
-          "text": "Both a and b."
+          "text": "Both the company and the industry."
         },
         {
           "id": "d",
@@ -10888,7 +10888,7 @@
         }
       ],
       "correctAnswer": "b",
-      "explanation": "b كلها صحيحة 100%: Actually (تصحيح مهذب)، look at (نناقش)، allocate resources، meet the deadline، moving on."
+      "explanation": "الإجابة الصحيحة كلها سليمة 100%: Actually (تصحيح مهذب)، look at (نناقش)، allocate resources، meet the deadline، moving on."
     },
     {
       "id": "eng-rev-q07",

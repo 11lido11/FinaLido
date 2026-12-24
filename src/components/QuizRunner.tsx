@@ -749,9 +749,12 @@ export function QuizRunner({
                     {displayLetter}
                   </span>
                   <span
+                    dir="auto"
                     className={
                       hasMathDelimiters(opt.text)
                         ? 'min-w-0 overflow-x-auto leading-relaxed'
+                        : /[\u0600-\u06FF]/.test(opt.text)
+                        ? 'min-w-0 break-words leading-relaxed'
                         : 'font-mono break-words'
                     }
                   >

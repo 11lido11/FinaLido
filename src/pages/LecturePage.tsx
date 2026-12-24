@@ -510,7 +510,12 @@ export function LecturePage({
                         >
                           {lang === 'ar' ? '− المكتوب في السلايد' : '− Written in Slide'}
                         </span>
-                        <p className="font-mono text-xs sm:text-sm text-[#FCA5A5] break-words leading-relaxed">
+                        <p
+                          dir="auto"
+                          className={`text-start text-xs sm:text-sm text-[#FCA5A5] break-words leading-relaxed ${
+                            /[\u0600-\u06FF]/.test(err.written) ? 'font-arabic' : 'font-mono'
+                          }`}
+                        >
                           <MathText text={err.written} />
                         </p>
                       </div>
@@ -521,7 +526,12 @@ export function LecturePage({
                         >
                           {lang === 'ar' ? '+ التصحيح' : '+ Correct'}
                         </span>
-                        <p className="font-mono text-xs sm:text-sm text-[#86EFAC] break-words leading-relaxed">
+                        <p
+                          dir="auto"
+                          className={`text-start text-xs sm:text-sm text-[#86EFAC] break-words leading-relaxed ${
+                            /[\u0600-\u06FF]/.test(err.correct) ? 'font-arabic' : 'font-mono'
+                          }`}
+                        >
                           <MathText text={err.correct} />
                         </p>
                       </div>
@@ -550,14 +560,12 @@ export function LecturePage({
                     <div key={ex.id} className="surface-card rounded-2xl overflow-hidden">
                       <div className="p-5 sm:p-6 space-y-3">
                         <h3
-                          dir="ltr"
-                          className={`ltr-isolate text-base font-bold text-[#F8FAFC] ${
-                            isRTL ? 'text-right' : 'text-left'
-                          }`}
+                          dir="auto"
+                          className="text-base font-bold text-[#F8FAFC] text-start"
                         >
                           {ex.title}
                         </h3>
-                        <p dir="ltr" className="ltr-isolate text-sm text-[#E2E8F0] leading-relaxed text-left">
+                        <p dir="auto" className="text-sm text-[#E2E8F0] leading-relaxed text-start">
                           <MathText text={ex.prompt} />
                         </p>
                         <button
@@ -598,8 +606,12 @@ export function LecturePage({
                                 {lang === 'ar' ? 'الناتج النهائي' : 'Final Answer'}
                               </span>
                               <span
-                                dir="ltr"
-                                className="ltr-isolate font-mono font-semibold text-[#34D399] px-3 py-1 rounded-lg bg-[#10B981]/12 border border-[#10B981]/30"
+                                dir="auto"
+                                className={`font-semibold text-[#34D399] px-3 py-1 rounded-lg bg-[#10B981]/12 border border-[#10B981]/30 ${
+                                  /[\u0600-\u06FF]/.test(ex.finalAnswer)
+                                    ? 'font-arabic'
+                                    : 'ltr-isolate font-mono'
+                                }`}
                               >
                                 <MathText text={ex.finalAnswer} />
                               </span>

@@ -207,6 +207,7 @@ export function BlockRenderer({
                         {block.headers.map((h, i) => (
                           <th
                             key={i}
+                            dir="auto"
                             className="px-4 py-3 text-xs font-semibold text-[#F8FAFC] whitespace-nowrap text-start"
                           >
                             <MathText text={h} />
@@ -220,6 +221,7 @@ export function BlockRenderer({
                           {row.map((cell, ci) => (
                             <td
                               key={ci}
+                              dir="auto"
                               className={`px-4 py-3 text-start tabular-nums ${
                                 ci === 0
                                   ? 'text-xs font-medium text-[#60A5FA] whitespace-nowrap'
@@ -275,7 +277,7 @@ export function BlockRenderer({
                       <MathText text={block.title} />
                     </p>
                   )}
-                  <p dir="auto" className="text-sm leading-relaxed text-[#E2E8F0]">
+                  <p dir="auto" className="text-sm leading-relaxed text-[#E2E8F0] whitespace-pre-line">
                     <MathText text={block.text} />
                   </p>
                 </div>
