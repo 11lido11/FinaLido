@@ -35,7 +35,7 @@ import { hasMathDelimiters, MathText } from '../components/MathText';
 import { QuizRunner } from '../components/QuizRunner';
 import { buildRetrySessionKey } from '../engine/quizSession';
 import { SectionPicker } from '../components/SectionPicker';
-import { ReportIssueButton } from '../components/ReportIssueButton';
+import { ReportQuestionButton } from '../components/ReportQuestionButton';
 import { handleCardSpotlight } from '../utils/spotlight';
 import { useAnimatedMount } from '../hooks/useAnimatedMount';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -968,6 +968,25 @@ export function ExamPage({
                 </button>
               )}
             </div>
+
+            {/* Subtle report row safely away from answer choices and Prev/Next controls */}
+            <div className="pt-2 border-t border-white/[0.05] flex items-center justify-end">
+              <ReportQuestionButton
+                compact
+                context={(() => {
+                  const qInfo = getSkillById(currentQ.skillId);
+                  return {
+                    subjectTitle: qInfo?.subject.title ?? examLabel,
+                    subjectId:
+                      qInfo?.subject.id ?? (subjectChoice !== 'all' ? subjectChoice : 'exam'),
+                    questionId: currentQ.id,
+                    location: currentQ.lessonId ? `Exam · ${currentQ.lessonId}` : 'Exam',
+                    stem: currentQ.prompt,
+                  };
+                })()}
+                onToast={onToast}
+              />
+            </div>
           </div>
 
           {/* Desktop Question Palette */}
@@ -1347,13 +1366,17 @@ export function ExamPage({
                   </p>
 
                   <div className="pt-2 border-t border-white/[0.06] flex justify-end">
-                    <ReportIssueButton
+                    <ReportQuestionButton
                       compact
                       context={{
-                        subject: info?.subject.title ?? examLabel,
-                        itemType: 'Exam Question',
-                        itemId: question.id,
-                        title: question.prompt.slice(0, 70),
+                        subjectTitle: info?.subject.title ?? examLabel,
+                        subjectId:
+                          info?.subject.id ?? (subjectChoice !== 'all' ? subjectChoice : 'exam'),
+                        questionId: question.id,
+                        location: question.lessonId
+                          ? `Exam Review · ${question.lessonId}`
+                          : 'Exam Review',
+                        stem: question.prompt,
                       }}
                       onToast={onToast}
                     />

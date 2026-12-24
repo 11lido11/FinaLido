@@ -571,6 +571,23 @@ export interface Translations {
     ariaLabel: string;
     tooltip: string;
   };
+  reportQuestion: {
+    triggerLabel: string;
+    triggerAria: string;
+    triggerTooltip: string;
+    modalTitle: string;
+    modalAria: string;
+    questionIdLabel: string;
+    issueTypeLabel: string;
+    typeWrongAnswer: string;
+    typeTextRtl: string;
+    typeExplanation: string;
+    typeOther: string;
+    noteLabel: string;
+    notePlaceholder: string;
+    sendCta: string;
+    openingToast: string;
+  };
   emptyState: {
     defaultTitle: string;
     defaultDesc: string;
@@ -1204,6 +1221,23 @@ export const translations: Record<UILang, Translations> = {
       ariaLabel: 'الإبلاغ عن خطأ أو ملاحظة عبر واتساب',
       tooltip: 'لقيت خطأ أو ملاحظة؟ ابعتلنا على واتساب',
     },
+    reportQuestion: {
+      triggerLabel: 'بلّغ عن غلطة',
+      triggerAria: 'بلّغ عن غلطة في السؤال ده على واتساب',
+      triggerTooltip: 'لقيت غلطة في السؤال أو الإجابة؟ بلّغنا بسرعة',
+      modalTitle: 'الإبلاغ عن غلطة في السؤال',
+      modalAria: 'نموذج الإبلاغ عن غلطة في السؤال عبر واتساب',
+      questionIdLabel: 'رقم السؤال',
+      issueTypeLabel: 'نوع المشكلة',
+      typeWrongAnswer: 'إجابة خاطئة',
+      typeTextRtl: 'لخبطة في الكلام أو الاتجاه',
+      typeExplanation: 'مشكلة في الشرح',
+      typeOther: 'أخرى',
+      noteLabel: 'ملاحظة قصيرة (اختياري)',
+      notePlaceholder: 'اكتب وصف مختصر للمشكلة...',
+      sendCta: 'إرسال على واتساب',
+      openingToast: 'بنفتح واتساب ومعاه تفاصيل السؤال',
+    },
     emptyState: {
       defaultTitle: 'مفيش محتوى هنا دلوقتي',
       defaultDesc: 'الجزء ده لسه بيتجهّز وهيتضاف قريب جداً.',
@@ -1833,6 +1867,23 @@ export const translations: Record<UILang, Translations> = {
       label: 'Report Issue',
       ariaLabel: 'Report an issue or typo via WhatsApp',
       tooltip: 'Spotted an issue or typo? Message us on WhatsApp',
+    },
+    reportQuestion: {
+      triggerLabel: 'Report issue',
+      triggerAria: 'Report an issue with this question on WhatsApp',
+      triggerTooltip: 'Spotted a typo, wrong answer, or RTL glitch? Report it',
+      modalTitle: 'Report Question Issue',
+      modalAria: 'Report an issue with this question on WhatsApp',
+      questionIdLabel: 'Question ID',
+      issueTypeLabel: 'Issue type',
+      typeWrongAnswer: 'Wrong answer',
+      typeTextRtl: 'Text / RTL issue',
+      typeExplanation: 'Explanation issue',
+      typeOther: 'Other',
+      noteLabel: 'Short note (optional)',
+      notePlaceholder: 'Add a brief detail about the issue...',
+      sendCta: 'Send on WhatsApp',
+      openingToast: 'Opening WhatsApp with question details',
     },
     emptyState: {
       defaultTitle: 'Nothing here yet',

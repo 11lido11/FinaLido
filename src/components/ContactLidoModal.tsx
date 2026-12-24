@@ -4,12 +4,13 @@ import { MessageCircle, X } from 'lucide-react';
 import { useAnimatedMount } from '../hooks/useAnimatedMount';
 import { useLanguage } from '../i18n/LanguageContext';
 
-export const LIDO_WHATSAPP_DIGITS = '201552376153';
-export const LIDO_WHATSAPP_DISPLAY = '+20 155 237 6153';
+import {
+  buildLidoWhatsAppUrl,
+  LIDO_WHATSAPP_DIGITS,
+  LIDO_WHATSAPP_DISPLAY,
+} from '../utils/whatsapp';
 
-export function buildLidoWhatsAppUrl(message: string): string {
-  return `https://wa.me/${LIDO_WHATSAPP_DIGITS}?text=${encodeURIComponent(message)}`;
-}
+export { buildLidoWhatsAppUrl, LIDO_WHATSAPP_DIGITS, LIDO_WHATSAPP_DISPLAY };
 
 interface ContactLidoModalProps {
   open: boolean;

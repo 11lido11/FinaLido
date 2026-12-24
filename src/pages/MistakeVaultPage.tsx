@@ -17,7 +17,7 @@ import { DifficultyBadge } from '../components/DifficultyBadge';
 import { hasMathDelimiters, MathText } from '../components/MathText';
 import { QuizRunner } from '../components/QuizRunner';
 import { buildRetrySessionKey } from '../engine/quizSession';
-import { ReportIssueButton } from '../components/ReportIssueButton';
+import { ReportQuestionButton } from '../components/ReportQuestionButton';
 import { handleCardSpotlight } from '../utils/spotlight';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { RouteView } from '../engine/router';
@@ -457,13 +457,16 @@ export function MistakeVaultPage({
                       )}
                     </button>
 
-                    <ReportIssueButton
+                    <ReportQuestionButton
                       compact
                       context={{
-                        subject: subject.title,
-                        itemType: 'Quiz Question',
-                        itemId: question.id,
-                        title: question.prompt.slice(0, 70),
+                        subjectTitle: subject.title,
+                        subjectId: subject.id,
+                        questionId: question.id,
+                        location: question.lessonId
+                          ? `Mistake Vault · ${question.lessonId}`
+                          : 'Mistake Vault',
+                        stem: question.prompt,
                       }}
                       onToast={onToast}
                     />

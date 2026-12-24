@@ -7,6 +7,7 @@ import {
   RotateCcw,
   Volume2,
   VolumeX,
+  XCircle,
 } from 'lucide-react';
 import type { Question } from '../types/curriculum';
 import type { QuizAnswerRecord, StudentProgress } from '../types/progress';
@@ -35,7 +36,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { useMascot } from '../context/MascotContext';
 import { DifficultyBadge } from './DifficultyBadge';
 import { hasMathDelimiters, MathText } from './MathText';
-import { ReportIssueButton } from './ReportIssueButton';
+import { ReportQuestionButton } from './ReportQuestionButton';
 
 interface QuizRunnerProps {
   questions: readonly Question[];
@@ -843,6 +844,97 @@ export function QuizRunner({
             })}
           </div>
         </div>
+
+        {/* Question-by-question Answer Review */}
+        {finalAnswers.length > 0 && (
+          <div className="space-y-3 pt-2 border-t border-white/[0.06]">
+            <h4 className="text-sm font-semibold text-[#F8FAFC]">
+              {t.exam.reviewAnswers}
+            </h4>
+            <div className="space-y-2.5 max-h-[55vh] overflow-y-auto pe-1">
+              {finalAnswers.map((rec, idx) => {
+                const q = deck.find((item) => item.id === rec.questionId);
+                if (!q) return null;
+                const qInfo = getSkillById(q.skillId);
+                const readable = (raw: string) => {
+                  if (!raw) return t.exam.noAnswer;
+                  if (q.type === 'mcq' && q.options) {
+                    const match = q.options.find(
+                      (o) => o.id.trim().toLowerCase() === raw.trim().toLowerCase()
+                    );
+                    if (match) return match.text;
+                  }
+                  if (q.type === 'tf') {
+                    const norm = normalizeBooleanAnswer(raw);
+                    if (norm === 'true') return 'True';
+                    if (norm === 'false') return 'False';
+                  }
+                  return raw;
+                };
+                return (
+                  <article
+                    key={rec.questionId}
+                    className={`rounded-xl border p-3.5 sm:p-4 space-y-2.5 bg-[#070B14]/75 ${
+                      rec.isCorrect
+                        ? 'border-[#10B981]/28'
+                        : 'border-[#EF4444]/30'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2.5">
+                      <div className="flex items-start gap-2 min-w-0">
+                        {rec.isCorrect ? (
+                          <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" aria-hidden="true" />
+                        ) : (
+                          <XCircle className="w-4 h-4 text-[#EF4444] shrink-0 mt-0.5" aria-hidden="true" />
+                        )}
+                        <div className="min-w-0 space-y-1">
+                          <span className="text-[11px] font-mono text-[#94A3B8] ltr-isolate">
+                            #{idx + 1}
+                          </span>
+                          <p
+                            dir="ltr"
+                            className="ltr-isolate text-xs sm:text-sm font-medium text-[#F8FAFC] leading-relaxed text-left"
+                          >
+                            <MathText text={q.prompt} />
+                          </p>
+                        </div>
+                      </div>
+
+                      <ReportQuestionButton
+                        compact
+                        context={{
+                          subjectTitle: qInfo?.subject.title ?? label,
+                          subjectId: qInfo?.subject.id ?? subjectId,
+                          questionId: q.id,
+                          location: q.lessonId ? `Quiz Review · ${q.lessonId}` : `Quiz Review · ${mode}`,
+                          stem: q.prompt,
+                        }}
+                        onToast={onToast}
+                      />
+                    </div>
+
+                    {!rec.isCorrect && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] ps-6">
+                        <div className="rounded-lg border border-[#EF4444]/25 bg-[#EF4444]/8 px-2.5 py-1.5 text-[#FCA5A5]">
+                          <span className="opacity-80">{t.quiz.yourAnswer}: </span>
+                          <span dir="ltr" className="ltr-isolate font-mono">
+                            <MathText text={readable(rec.userAnswer)} />
+                          </span>
+                        </div>
+                        <div className="rounded-lg border border-[#10B981]/25 bg-[#10B981]/8 px-2.5 py-1.5 text-[#86EFAC]">
+                          <span className="opacity-80">{t.quiz.correctAnswer}: </span>
+                          <span dir="ltr" className="ltr-isolate font-mono">
+                            <MathText text={readable(q.correctAnswer)} />
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
     );
   }
@@ -1205,19 +1297,6 @@ export function QuizRunner({
             <MathText text={currentQ.explanation} />
           </p>
 
-          <div className="pt-1 flex justify-end">
-            <ReportIssueButton
-              compact
-              context={{
-                subject: skillInfo?.subject.title ?? label,
-                itemType: 'Quiz Question',
-                itemId: currentQ.id,
-                title: currentQ.prompt.slice(0, 70),
-              }}
-              onToast={onToast}
-            />
-          </div>
-
           {pendingTriggerInfo && (
             <div className="remediation-inline-banner pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#EF4444]/20">
               <p className="remediation-inline-text text-xs font-medium text-[#FBBF24]">{t.quiz.remediationTriggered}</p>
@@ -1286,6 +1365,21 @@ export function QuizRunner({
             </button>
           )}
         </div>
+      </div>
+
+      {/* Subtle report row separated from answer choices and Next/Submit buttons */}
+      <div className="pt-2 border-t border-white/[0.05] flex items-center justify-end">
+        <ReportQuestionButton
+          compact
+          context={{
+            subjectTitle: skillInfo?.subject.title ?? label,
+            subjectId: skillInfo?.subject.id ?? subjectId,
+            questionId: currentQ.id,
+            location: currentQ.lessonId ? `Quiz · ${currentQ.lessonId}` : `Quiz · ${mode}`,
+            stem: currentQ.prompt,
+          }}
+          onToast={onToast}
+        />
       </div>
     </div>
   );
