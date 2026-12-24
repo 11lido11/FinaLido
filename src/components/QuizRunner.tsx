@@ -65,6 +65,8 @@ interface QuizRunnerProps {
   order?: QuestionOrder;
   /** Stable key identifying this quiz scope so unfinished sessions persist across reloads. */
   sessionKey?: string;
+  /** Optional callback invoked once when the learner finishes the quiz deck. */
+  onComplete?: () => void;
 }
 
 interface InitialQuizSnapshot {
@@ -235,6 +237,7 @@ export function QuizRunner({
   compact = false,
   order = 'random',
   sessionKey,
+  onComplete,
 }: QuizRunnerProps) {
   const { lang, isRTL, t } = useLanguage();
   const { acquireSession, reportAnswer, resetMascot } = useMascot();
@@ -638,6 +641,7 @@ export function QuizRunner({
       }
 
       setFinished(true);
+      onComplete?.();
       return;
     }
 

@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BookOpen,
   Flame,
+  MoonStar,
   Sigma,
   Zap,
 } from 'lucide-react';
@@ -16,6 +17,7 @@ import {
   getExamForSubject,
   getExamLocalizedFields,
 } from '../data/examSchedule';
+import { formatRescueHoursLeft, getRescueWindowState } from '../engine/rescueMode';
 import { EmptyContentState } from '../components/EmptyContentState';
 import { useNow } from '../hooks/useNow';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -180,6 +182,7 @@ export function SubjectGroupPage({
             const pct =
               totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
             const isActive = isBranchSubjectActive(branch);
+            const branchRescueWin = getRescueWindowState(branch.id, nowMs, hiddenExamIds);
 
             return (
               <article
@@ -203,7 +206,24 @@ export function SubjectGroupPage({
                       <BookOpen className="w-5 h-5" aria-hidden="true" />
                     </span>
 
-                    <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+                    <div className="flex flex-wrap items-center justify-end gap-1.5 min-w-0">
+                      {isActive && branchRescueWin.isActive && branchRescueWin.displayHours !== null && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onNavigate({ name: 'rescue', subjectId: branch.id });
+                          }}
+                          className="rescue-urgent-badge active:scale-[0.97] inline-flex items-center gap-1 text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border border-[#F43F5E]/45 bg-[#F43F5E]/16 text-[#FB7185] hover:bg-[#F43F5E]/25 transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          <MoonStar className="w-3 h-3 shrink-0" aria-hidden="true" />
+                          <span>
+                            {t.rescue.badgeWithHours(
+                              formatRescueHoursLeft(branchRescueWin.displayHours, lang)
+                            )}
+                          </span>
+                        </button>
+                      )}
                       {branch.code && (
                         <span className="ltr-isolate font-mono text-[11px] px-2 py-0.5 rounded-md bg-[#070B14] border border-white/[0.08] text-[#94A3B8]">
                           {branch.code}

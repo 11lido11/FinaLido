@@ -588,6 +588,65 @@ export interface Translations {
     sendCta: string;
     openingToast: string;
   };
+  rescue: {
+    title: string;
+    subtitle: string;
+    badgeLabel: string;
+    badgeWithHours: (hoursLabel: string) => string;
+    bannerTitle: string;
+    bannerDesc: (hoursLabel: string) => string;
+    bannerCta: string;
+    manualButton: string;
+    backToSubject: string;
+    stepsAria: string;
+    step1Short: string;
+    step2Short: string;
+    step3Short: string;
+    step1Title: string;
+    step1Desc: string;
+    formulasTitle: string;
+    errataTitle: string;
+    fallbackTitle: string;
+    fallbackDesc: string;
+    coreSkillsTitle: string;
+    keyLessonsTitle: string;
+    doneReviewing: string;
+    step2Title: string;
+    step2Desc: string;
+    zeroMistakesTitle: string;
+    zeroMistakesDesc: string;
+    openMistakesCount: (count: number) => string;
+    practiceInline: string;
+    openMistakeVault: string;
+    markStep2Done: string;
+    continueToStep3: string;
+    step3Title: string;
+    step3Desc: (count: number) => string;
+    noQuestionsTitle: string;
+    noQuestionsDesc: string;
+    breakdownMistakes: (count: number) => string;
+    breakdownWeak: (count: number) => string;
+    breakdownFill: (count: number) => string;
+    startMiniQuiz: string;
+    rebuildMiniQuiz: string;
+    markStep3Done: string;
+    exitQuiz: string;
+    allDoneTitle: string;
+    allDoneDesc: string;
+    resetPlan: string;
+    reviewStep: string;
+    stepCompleted: string;
+    stepCompletedCount: (done: number) => string;
+    mistakesInlineLabel: string;
+    quizSessionLabel: string;
+    revealAnswer: string;
+    hideAnswer: string;
+    yourWrongAnswer: string;
+    correctAnswer: string;
+    openLesson: string;
+    practiceSkill: string;
+    manualModeNote: string;
+  };
   emptyState: {
     defaultTitle: string;
     defaultDesc: string;
@@ -1238,6 +1297,66 @@ export const translations: Record<UILang, Translations> = {
       sendCta: 'إرسال على واتساب',
       openingToast: 'بنفتح واتساب ومعاه تفاصيل السؤال',
     },
+    rescue: {
+      title: 'وضع الإنقاذ — ليلة الامتحان',
+      subtitle: 'خطة مراجعة مركّزة من 3 خطوات عشان تلمّ المهم بسرعة وهدوء قبل الامتحان.',
+      badgeLabel: 'وضع الإنقاذ',
+      badgeWithHours: (hoursLabel) => `وضع الإنقاذ · ${hoursLabel}`,
+      bannerTitle: 'الامتحان قرّب! وضع الإنقاذ شغّال',
+      bannerDesc: (hoursLabel) => `${hoursLabel} على الامتحان — راجع الملخص السريع، صفّي غلطاتك، وحل كويز الطوارئ.`,
+      bannerCta: 'ابدأ خطة الإنقاذ',
+      manualButton: 'وضع الإنقاذ',
+      backToSubject: 'ارجع للمادة',
+      stepsAria: 'خطوات خطة الإنقاذ',
+      step1Short: 'الملخص السريع',
+      step2Short: 'تصفية الغلطات',
+      step3Short: 'كويز الطوارئ',
+      step1Title: 'ملخص الإنقاذ السريع',
+      step1Desc: 'عدّي بسرعة على القوانين وتصحيحات السلايدات عشان تسترجع أهم النقاط قبل ما تحل.',
+      formulasTitle: 'القوانين المهمة',
+      errataTitle: 'تصحيحات السلايدات',
+      fallbackTitle: 'أهم المهارات والمحاضرات',
+      fallbackDesc: 'المادة دي مفيهاش قوانين أو تصحيحات مسجّلة، فجمعنالك المهارات الأساسية والمحاضرات للمراجعة السريعة.',
+      coreSkillsTitle: 'المهارات الأساسية',
+      keyLessonsTitle: 'المحاضرات الأساسية',
+      doneReviewing: 'خلصت المراجعة',
+      step2Title: 'تصفية غلطاتك',
+      step2Desc: 'ركّز على الغلطات المفتوحة في المادة دي بس عشان متغلطش فيها تاني بكرا.',
+      zeroMistakesTitle: 'مفيش غلطات مفتوحة — جاهز للخطوة الجاية!',
+      zeroMistakesDesc: 'أداء ممتاز! خلّصت كل غلطاتك في المادة دي أو لسه مفيش غلطات مسجّلة.',
+      openMistakesCount: (count) =>
+        count === 1 ? 'عندك غلطة واحدة مفتوحة' : count === 2 ? 'عندك غلطتين مفتوحتين' : `عندك ${count} غلطات مفتوحة`,
+      practiceInline: 'تمرّن عليها هنا',
+      openMistakeVault: 'افتح بنك الغلطات المفلتر',
+      markStep2Done: 'خلصت تصفية الغلطات',
+      continueToStep3: 'كمّل لكويز الطوارئ',
+      step3Title: 'كويز الطوارئ',
+      step3Desc: (count) => `كويز مركّز من ${count} سؤال مختارين بالأولوية: غلطاتك، المهارات الأضعف، وأسئلة متنوعة.`,
+      noQuestionsTitle: 'مفيش أسئلة متاحة للمادة دي لسه',
+      noQuestionsDesc: 'راجع الملخص والمحاضرات، ولما تتضاف أسئلة الكويز هيظهر هنا تلقائي.',
+      breakdownMistakes: (count) => `${count} من غلطاتك`,
+      breakdownWeak: (count) => `${count} مهارات ضعيفة/جديدة`,
+      breakdownFill: (count) => `${count} أسئلة متنوعة`,
+      startMiniQuiz: 'ابدأ كويز الطوارئ',
+      rebuildMiniQuiz: 'اختيار أسئلة جديدة',
+      markStep3Done: 'اعتماد إنهاء الخطوة',
+      exitQuiz: 'رجوع لملخص الخطوة',
+      allDoneTitle: 'أنت جاهز للامتحان!',
+      allDoneDesc: 'خلّصت خطة الإنقاذ كلها. خد نفس عميق، ريّح شوية أو نام بدري، وبالتوفيق إن شاء الله!',
+      resetPlan: 'إعادة ضبط الخطة',
+      reviewStep: 'مراجعة الخطوة',
+      stepCompleted: 'تمت',
+      stepCompletedCount: (done) => `${done} / 3 خطوات مكتملة`,
+      mistakesInlineLabel: 'مراجعة غلطات الإنقاذ',
+      quizSessionLabel: 'كويز الطوارئ — ليلة الامتحان',
+      revealAnswer: 'اعرض الإجابة',
+      hideAnswer: 'اخفي الإجابة',
+      yourWrongAnswer: 'إجابتك السابقة',
+      correctAnswer: 'الإجابة الصح',
+      openLesson: 'افتح المحاضرة',
+      practiceSkill: 'تدرّب',
+      manualModeNote: 'مراجعة مبكرة (تقدر تستخدم وضع الإنقاذ في أي وقت)',
+    },
     emptyState: {
       defaultTitle: 'مفيش محتوى هنا دلوقتي',
       defaultDesc: 'الجزء ده لسه بيتجهّز وهيتضاف قريب جداً.',
@@ -1884,6 +2003,66 @@ export const translations: Record<UILang, Translations> = {
       notePlaceholder: 'Add a brief detail about the issue...',
       sendCta: 'Send on WhatsApp',
       openingToast: 'Opening WhatsApp with question details',
+    },
+    rescue: {
+      title: 'Night-Before Rescue Mode',
+      subtitle: 'A calm, focused 3-step emergency review plan to lock in the essentials before your exam.',
+      badgeLabel: 'Rescue Mode',
+      badgeWithHours: (hoursLabel) => `Rescue Mode · ${hoursLabel}`,
+      bannerTitle: 'Exam is within 48 hours — Rescue Mode is active',
+      bannerDesc: (hoursLabel) => `${hoursLabel} until your exam — run the quick sheet, clear open mistakes, and take the emergency mini-quiz.`,
+      bannerCta: 'Open Rescue Mode',
+      manualButton: 'Rescue Mode',
+      backToSubject: 'Back to Subject',
+      stepsAria: 'Rescue plan steps',
+      step1Short: 'Quick Sheet',
+      step2Short: 'Mistakes',
+      step3Short: 'Mini-Quiz',
+      step1Title: 'Quick Sheet Review',
+      step1Desc: 'Skim the key formulas and slide errata to refresh what matters most before practicing.',
+      formulasTitle: 'Key Formulas',
+      errataTitle: 'Slide Errata',
+      fallbackTitle: 'Core Skills & Key Lessons',
+      fallbackDesc: 'This subject has no formulas or slide errata yet, so here is your quick checklist of core skills and lessons.',
+      coreSkillsTitle: 'Core Skills Checklist',
+      keyLessonsTitle: 'Key Lessons',
+      doneReviewing: 'Done reviewing',
+      step2Title: 'Clear Your Mistakes',
+      step2Desc: 'Focus only on unresolved mistakes for this subject so you stop repeating them tomorrow.',
+      zeroMistakesTitle: 'No open mistakes — ready for the next step!',
+      zeroMistakesDesc: 'Great job! You have cleared every mistake for this subject or none are logged yet.',
+      openMistakesCount: (count) =>
+        count === 1 ? '1 open mistake left' : `${count} open mistakes left`,
+      practiceInline: 'Practice inline',
+      openMistakeVault: 'Open filtered Mistake Vault',
+      markStep2Done: 'Done clearing mistakes',
+      continueToStep3: 'Continue to Mini-Quiz',
+      step3Title: 'Emergency Mini-Quiz',
+      step3Desc: (count) => `A targeted ${count}-question drill prioritized by your mistakes, weak skills, and fresh coverage.`,
+      noQuestionsTitle: 'No questions available yet',
+      noQuestionsDesc: 'Review the quick sheet and lessons; once questions are added they will appear here automatically.',
+      breakdownMistakes: (count) => `${count} from mistakes`,
+      breakdownWeak: (count) => `${count} weak/unattempted skills`,
+      breakdownFill: (count) => `${count} random fill`,
+      startMiniQuiz: 'Start Emergency Mini-Quiz',
+      rebuildMiniQuiz: 'Shuffle a fresh set',
+      markStep3Done: 'Mark step complete',
+      exitQuiz: 'Back to step overview',
+      allDoneTitle: "You're ready for the exam!",
+      allDoneDesc: 'All 3 rescue steps are complete. Take a breath, get some sleep, and walk in confident.',
+      resetPlan: 'Reset Plan',
+      reviewStep: 'Review step',
+      stepCompleted: 'Done',
+      stepCompletedCount: (done) => `${done} / 3 steps done`,
+      mistakesInlineLabel: 'Rescue Mistake Review',
+      quizSessionLabel: 'Night-Before Emergency Mini-Quiz',
+      revealAnswer: 'Show answer',
+      hideAnswer: 'Hide answer',
+      yourWrongAnswer: 'Your last answer',
+      correctAnswer: 'Correct answer',
+      openLesson: 'Open lesson',
+      practiceSkill: 'Practice',
+      manualModeNote: 'Early prep mode — Rescue Mode is always available here.',
     },
     emptyState: {
       defaultTitle: 'Nothing here yet',

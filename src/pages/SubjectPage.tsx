@@ -10,6 +10,8 @@ import {
   Clock,
   Cpu,
   FileText,
+  Flame,
+  MoonStar,
   Play,
   Printer,
   Sigma,
@@ -23,6 +25,8 @@ import {
 } from '../data/subjectGroups';
 import { getSkillStatus } from '../engine/assessmentEngine';
 import type { MistakeVaultMap } from '../engine/mistakeVault';
+import { formatRescueHoursLeft, getRescueWindowState } from '../engine/rescueMode';
+import { useNow } from '../hooks/useNow';
 import { EmptyContentState } from '../components/EmptyContentState';
 import { SubjectSidebar } from '../components/SubjectSidebar';
 import { ProgressRing } from '../components/ProgressRing';
@@ -37,14 +41,26 @@ interface SubjectPageProps {
   subjectId: string;
   progress: StudentProgress;
   vault?: MistakeVaultMap;
+  hiddenExamIds?: readonly string[];
   onNavigate: (route: RouteView) => void;
 }
 
-export function SubjectPage({ subjectId, progress, vault = {}, onNavigate }: SubjectPageProps) {
-  const { isRTL, t } = useLanguage();
+export function SubjectPage({
+  subjectId,
+  progress,
+  vault = {},
+  hiddenExamIds = [],
+  onNavigate,
+}: SubjectPageProps) {
+  const { lang, isRTL, t } = useLanguage();
+  const nowMs = useNow(60_000);
   const legacyGroup = getGroupForLegacySubjectId(subjectId);
   const parentGroup = getGroupForChildSubjectId(subjectId);
   const subject = getSubjectById(subjectId);
+  const rescueWindow = useMemo(
+    () => getRescueWindowState(subjectId, nowMs, hiddenExamIds),
+    [subjectId, nowMs, hiddenExamIds]
+  );
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [activeTab, setActiveTab] = useState<SubjectTab>('lectures');
 
@@ -231,7 +247,9 @@ export function SubjectPage({ subjectId, progress, vault = {}, onNavigate }: Sub
               </p>
             </div>
 
-            {(subject.questionBank.length > 0 || subject.id === 'intro-computing-tech') && (
+            {(subject.questionBank.length > 0 ||
+              subject.id === 'intro-computing-tech' ||
+              allLessons.length > 0) && (
               <div className="pt-1 flex flex-wrap items-center gap-2.5">
                 {subject.questionBank.length > 0 && (
                   <>
@@ -269,9 +287,56 @@ export function SubjectPage({ subjectId, progress, vault = {}, onNavigate }: Sub
                     <span>{t.subject.openLab}</span>
                   </button>
                 )}
+
+                {(allLessons.length > 0 || subject.questionBank.length > 0) && (
+                  <button
+                    type="button"
+                    onClick={() => onNavigate({ name: 'rescue', subjectId: subject.id })}
+                    className="active:scale-[0.97] inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold border border-[#F59E0B]/30 bg-[#F59E0B]/[0.08] text-[#FBBF24] hover:border-[#F59E0B]/60 hover:bg-[#F59E0B]/14 transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <MoonStar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{t.rescue.manualButton}</span>
+                  </button>
+                )}
               </div>
             )}
           </div>
+
+          {/* 48-Hour Auto-Activated Night-Before Rescue Mode Banner */}
+          {rescueWindow.isActive && rescueWindow.displayHours !== null && (
+            <section
+              aria-label={t.rescue.bannerTitle}
+              className="print-hide rescue-banner rounded-2xl border border-[#F43F5E]/40 bg-gradient-to-br from-[#F43F5E]/15 via-[#F59E0B]/10 to-[#0F1624]/95 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div className="flex items-start gap-3 min-w-0">
+                <span className="w-10 h-10 rounded-xl border border-[#F43F5E]/40 bg-[#F43F5E]/16 flex items-center justify-center text-[#FB7185] shrink-0">
+                  <Flame className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <div className="space-y-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="text-sm sm:text-base font-extrabold text-[#F8FAFC]">
+                      {t.rescue.bannerTitle}
+                    </h2>
+                    <span className="rescue-urgent-badge inline-flex items-center px-2 py-0.5 rounded-full border border-[#F43F5E]/40 bg-[#F43F5E]/20 text-[#FDA4AF] text-[10.5px] font-bold">
+                      {formatRescueHoursLeft(rescueWindow.displayHours, lang)}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
+                    {t.rescue.bannerDesc(formatRescueHoursLeft(rescueWindow.displayHours, lang))}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate({ name: 'rescue', subjectId: subject.id })}
+                className="active:scale-[0.97] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#F43F5E] text-white hover:bg-[#E11D48] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-[0_6px_20px_-8px_rgba(244,63,94,0.75)]"
+              >
+                <MoonStar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{t.rescue.bannerCta}</span>
+                <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180 shrink-0" aria-hidden="true" />
+              </button>
+            </section>
+          )}
 
           {/* Subject Section Tabs + Mistakes Shortcut */}
           {(tabs.length > 1 || subjectMistakesCount > 0 || subject.questionBank.length > 0) && (

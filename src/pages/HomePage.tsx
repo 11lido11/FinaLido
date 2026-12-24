@@ -9,6 +9,7 @@ import {
   Cpu,
   Flame,
   GraduationCap,
+  MoonStar,
   Play,
   Search,
   Sigma,
@@ -30,6 +31,7 @@ import { DashboardStrip } from '../components/DashboardStrip';
 import { NextExamBanner } from '../components/NextExamBanner';
 import { ProgressRing } from '../components/ProgressRing';
 import { getExamCountdown, getExamForSubject, getExamLocalizedFields } from '../data/examSchedule';
+import { formatRescueHoursLeft, getRescueWindowState } from '../engine/rescueMode';
 import { useNow } from '../hooks/useNow';
 import { useLanguage } from '../i18n/LanguageContext';
 import { handleCardSpotlight } from '../utils/spotlight';
@@ -538,6 +540,7 @@ export function HomePage({
             const linkedExam = getExamForSubject(subject.id, hiddenExamIds);
             const examCd = linkedExam ? getExamCountdown(linkedExam, nowMs, lang) : null;
             const examFields = linkedExam ? getExamLocalizedFields(linkedExam, lang) : null;
+            const rescueWin = getRescueWindowState(subject.id, nowMs, hiddenExamIds);
             const displayTitle = isRTL && subject.titleAr ? subject.titleAr : subject.title;
             const displayDesc =
               isRTL && subject.descriptionAr ? subject.descriptionAr : subject.description;
@@ -558,7 +561,7 @@ export function HomePage({
                       >
                         <SubjectIcon className="w-5 h-5" aria-hidden="true" />
                       </span>
-                      <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+                      <div className="flex flex-wrap items-center justify-end gap-1.5 min-w-0">
                         {examCd && examFields && (
                           <span
                             title={`${examFields.day}${lang === 'ar' ? '، ' : ', '}${examFields.dateDisplay} · ${examFields.timeDisplay}`}
@@ -635,14 +638,32 @@ export function HomePage({
                       <SubjectIcon className="w-5 h-5" aria-hidden="true" />
                     </span>
 
-                    <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
-                      {examCd && examFields && (
-                        <span
-                          title={`${examFields.day}${lang === 'ar' ? '، ' : ', '}${examFields.dateDisplay} · ${examFields.timeDisplay}`}
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${examCd.accentSoftBg} ${examCd.accentBorderClass} ${examCd.accentTextClass}`}
+                    <div className="flex flex-wrap items-center justify-end gap-1.5 min-w-0">
+                      {rescueWin.isActive && rescueWin.displayHours !== null ? (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onNavigate({ name: 'rescue', subjectId: subject.id });
+                          }}
+                          className="rescue-urgent-badge active:scale-[0.97] inline-flex items-center gap-1 text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border border-[#F43F5E]/45 bg-[#F43F5E]/16 text-[#FB7185] hover:bg-[#F43F5E]/25 transition-colors cursor-pointer whitespace-nowrap"
                         >
-                          {examCd.compactLabel}
-                        </span>
+                          <MoonStar className="w-3 h-3 shrink-0" aria-hidden="true" />
+                          <span>
+                            {t.rescue.badgeWithHours(
+                              formatRescueHoursLeft(rescueWin.displayHours, lang)
+                            )}
+                          </span>
+                        </button>
+                      ) : (
+                        examCd && examFields && (
+                          <span
+                            title={`${examFields.day}${lang === 'ar' ? '، ' : ', '}${examFields.dateDisplay} · ${examFields.timeDisplay}`}
+                            className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${examCd.accentSoftBg} ${examCd.accentBorderClass} ${examCd.accentTextClass}`}
+                          >
+                            {examCd.compactLabel}
+                          </span>
+                        )
                       )}
                       {subject.code && (
                         <span className="ltr-isolate font-mono text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#070B14] border border-white/[0.08] text-[#94A3B8]">
@@ -759,6 +780,12 @@ export function HomePage({
             const linkedExam = getExamForSubject(group.legacySubjectId, hiddenExamIds);
             const examCd = linkedExam ? getExamCountdown(linkedExam, nowMs, lang) : null;
             const examFields = linkedExam ? getExamLocalizedFields(linkedExam, lang) : null;
+            const groupRescueWin = getRescueWindowState(group.legacySubjectId, nowMs, hiddenExamIds);
+            const activeChildBranches = group.childIds
+              .map((id) => getSubjectById(id))
+              .filter((s): s is NonNullable<typeof s> => Boolean(s && s.status === 'active'));
+            const rescueTargetSubjectId =
+              activeChildBranches.length === 1 ? activeChildBranches[0].id : null;
             const branchPreview =
               group.id === 'math' ? t.branches.mathPreview : t.branches.physicsPreview;
 
@@ -782,14 +809,36 @@ export function HomePage({
                       <GroupIcon className="w-5 h-5" aria-hidden="true" />
                     </span>
 
-                    <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
-                      {examCd && examFields && (
-                        <span
-                          title={`${examFields.day}${lang === 'ar' ? '، ' : ', '}${examFields.dateDisplay} · ${examFields.timeDisplay}`}
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${examCd.accentSoftBg} ${examCd.accentBorderClass} ${examCd.accentTextClass}`}
+                    <div className="flex flex-wrap items-center justify-end gap-1.5 min-w-0">
+                      {isActive && groupRescueWin.isActive && groupRescueWin.displayHours !== null ? (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (rescueTargetSubjectId) {
+                              onNavigate({ name: 'rescue', subjectId: rescueTargetSubjectId });
+                            } else {
+                              onNavigate({ name: 'group', groupId: group.id });
+                            }
+                          }}
+                          className="rescue-urgent-badge active:scale-[0.97] inline-flex items-center gap-1 text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border border-[#F43F5E]/45 bg-[#F43F5E]/16 text-[#FB7185] hover:bg-[#F43F5E]/25 transition-colors cursor-pointer whitespace-nowrap"
                         >
-                          {examCd.compactLabel}
-                        </span>
+                          <MoonStar className="w-3 h-3 shrink-0" aria-hidden="true" />
+                          <span>
+                            {t.rescue.badgeWithHours(
+                              formatRescueHoursLeft(groupRescueWin.displayHours, lang)
+                            )}
+                          </span>
+                        </button>
+                      ) : (
+                        examCd && examFields && (
+                          <span
+                            title={`${examFields.day}${lang === 'ar' ? '، ' : ', '}${examFields.dateDisplay} · ${examFields.timeDisplay}`}
+                            className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${examCd.accentSoftBg} ${examCd.accentBorderClass} ${examCd.accentTextClass}`}
+                          >
+                            {examCd.compactLabel}
+                          </span>
+                        )
                       )}
                       <span className="ltr-isolate font-mono text-[11px] px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.07] text-[#94A3B8]">
                         {group.code}

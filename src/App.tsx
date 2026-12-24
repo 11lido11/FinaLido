@@ -63,6 +63,7 @@ import { MistakeVaultPage } from './pages/MistakeVaultPage';
 import { ExamPage } from './pages/ExamPage';
 import { LabPage } from './pages/LabPage';
 import { SchedulePage } from './pages/SchedulePage';
+import { RescueModePage } from './pages/RescueModePage';
 
 interface RemediationState {
   open: boolean;
@@ -354,6 +355,23 @@ export default function App() {
       crumbs.push({ label: found?.lesson.title ?? route.lessonId });
       return crumbs;
     }
+    if (route.name === 'rescue') {
+      const sub = getSubjectById(route.subjectId);
+      const parentGrp = getGroupForChildSubjectId(route.subjectId);
+      const crumbs: Array<{ label: string; onClick?: () => void }> = [];
+      if (parentGrp) {
+        crumbs.push({
+          label: isRTL ? parentGrp.titleAr : parentGrp.title,
+          onClick: () => navigate({ name: 'group', groupId: parentGrp.id }),
+        });
+      }
+      crumbs.push({
+        label: sub?.code ?? sub?.title ?? route.subjectId,
+        onClick: () => navigate({ name: 'subject', subjectId: route.subjectId }),
+      });
+      crumbs.push({ label: t.rescue.badgeLabel });
+      return crumbs;
+    }
     return null;
   }, [route, navigate, t, isRTL]);
 
@@ -553,7 +571,23 @@ export default function App() {
               subjectId={route.subjectId}
               progress={progress}
               vault={mistakeVault}
+              hiddenExamIds={hiddenExamIds}
               onNavigate={navigate}
+            />
+          )}
+
+          {route.name === 'rescue' && (
+            <RescueModePage
+              subjectId={route.subjectId}
+              progress={progress}
+              vault={mistakeVault}
+              hiddenExamIds={hiddenExamIds}
+              onUpdateProgress={updateProgress}
+              onRecordVaultAnswer={handleRecordVaultAnswer}
+              onTriggerRemediation={handleTriggerRemediation}
+              onNavigate={navigate}
+              onToast={pushToast}
+              onCelebrate={triggerCelebration}
             />
           )}
 
@@ -715,7 +749,11 @@ export default function App() {
           {
             label: t.nav.subjects,
             icon: BookOpen,
-            active: route.name === 'group' || route.name === 'subject' || route.name === 'lesson',
+            active:
+              route.name === 'group' ||
+              route.name === 'subject' ||
+              route.name === 'lesson' ||
+              route.name === 'rescue',
             onClick: handleSubjectsNav,
           },
           { label: t.nav.schedule, icon: CalendarDays, active: route.name === 'schedule', onClick: () => navigate({ name: 'schedule' }) },
