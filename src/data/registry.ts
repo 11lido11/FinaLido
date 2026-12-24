@@ -16,6 +16,7 @@ import physicsHeat from './subjects/physics-heat.json';
 import physicsProperties from './subjects/physics-properties.json';
 import psychology from './subjects/psychology.json';
 import selfManagement from './subjects/self-management.json';
+import englishSim from './subjects/english-sim.json';
 import {
   CHILD_BRANCH_IDS,
   LEGACY_GROUP_SUBJECT_IDS,
@@ -38,6 +39,7 @@ export const SUBJECT_REGISTRY: readonly Subject[] = [
   physicsProperties as Subject,
   psychology as Subject,
 selfManagement as Subject,
+  englishSim as Subject,
 ];
 
 export function getAllSubjects(): readonly Subject[] {

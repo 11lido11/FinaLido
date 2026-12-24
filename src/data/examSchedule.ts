@@ -112,6 +112,7 @@ export const EXAM_SCHEDULE: ExamEntry[] = [
     timeDisplayAr: '11:30 AM – 1:30 PM',
     startIso: '2026-12-27T11:30:00+02:00',
     endIso: '2026-12-27T13:30:00+02:00',
+    linkedSubjectId: 'english-sim',
   },
   {
     id: 'psychology-sim',
