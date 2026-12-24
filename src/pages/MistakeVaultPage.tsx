@@ -24,6 +24,7 @@ import type { RouteView } from '../engine/router';
 
 interface MistakeVaultPageProps {
   vault: MistakeVaultMap;
+  initialSubjectId?: string;
   progress: StudentProgress;
   onUpdateProgress: (next: StudentProgress) => void;
   onRecordVaultAnswer: (payload: {
@@ -63,6 +64,7 @@ function formatReadableAnswer(q: Question, rawAnswer: string): string {
 
 export function MistakeVaultPage({
   vault,
+  initialSubjectId,
   progress,
   onUpdateProgress,
   onRecordVaultAnswer,
@@ -74,7 +76,7 @@ export function MistakeVaultPage({
 }: MistakeVaultPageProps) {
   const { lang, isRTL, t } = useLanguage();
   const subjects = getAllSubjects();
-  const [subjectFilter, setSubjectFilter] = useState<string>('all');
+  const [subjectFilter, setSubjectFilter] = useState<string>(initialSubjectId || 'all');
   const [skillFilter, setSkillFilter] = useState<string>('all');
   const [revealedMap, setRevealedMap] = useState<Record<string, boolean>>({});
   const [confirmClear, setConfirmClear] = useState(false);
@@ -103,8 +105,9 @@ export function MistakeVaultPage({
 
   const subjectOptions = useMemo(() => {
     const ids = new Set(enriched.map((e) => e.subject.id));
+    if (subjectFilter !== 'all') ids.add(subjectFilter);
     return subjects.filter((s) => ids.has(s.id));
-  }, [enriched, subjects]);
+  }, [enriched, subjects, subjectFilter]);
 
   const skillOptions = useMemo(() => {
     const map = new Map<string, string>();
@@ -359,8 +362,25 @@ export function MistakeVaultPage({
           </div>
 
           {/* Question Cards */}
-          <div className="space-y-4">
-            {filtered.map(({ entry, subject, question, skillName }, idx) => {
+          {filtered.length === 0 ? (
+            <div className="surface-card rounded-2xl p-8 text-center space-y-3">
+              <CheckCircle2 className="w-9 h-9 text-[#10B981] mx-auto" aria-hidden="true" />
+              <h2 className="text-base font-bold text-[#F8FAFC]">{t.mistakes.subjectEmptyTitle}</h2>
+              <p className="text-sm text-[#94A3B8] max-w-md mx-auto">{t.mistakes.subjectEmptyDesc}</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSubjectFilter('all');
+                  setSkillFilter('all');
+                }}
+                className="btn-primary-tech active:scale-[0.97] mt-1 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+              >
+                <span>{t.mistakes.showAllSubjects}</span>
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {filtered.map(({ entry, subject, question, skillName }, idx) => {
               const isRevealed = Boolean(revealedMap[entry.questionId]);
               return (
                 <article
@@ -500,8 +520,9 @@ export function MistakeVaultPage({
                   )}
                 </article>
               );
-            })}
-          </div>
+              })}
+            </div>
+          )}
         </>
       )}
     </div>

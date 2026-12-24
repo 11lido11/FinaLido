@@ -43,8 +43,8 @@ export interface Translations {
     schedule: string;
     lab: string;
     exam: string;
+    path: string;
     mistakes: string;
-    explore: string;
     search: string;
     settings: string;
     menu: string;
@@ -105,26 +105,6 @@ export interface Translations {
     openSubject: string;
     quizButton: string;
   };
-  explore: {
-    title: string;
-    subtitle: string;
-    searchLabel: string;
-    searchPlaceholder: string;
-    allSubjects: string;
-    scheduleCta: string;
-    noResultsTitle: string;
-    noResultsDesc: string;
-    clearFilters: string;
-    resultsCount: (n: number) => string;
-    tabLectures: string;
-    tabSkills: string;
-    openLesson: string;
-    practiceSkill: string;
-    statusMastered: string;
-    statusWeak: string;
-    statusLearning: string;
-    statusNew: string;
-  };
   subject: {
     backToSubjects: string;
     courseProgress: string;
@@ -145,6 +125,23 @@ export interface Translations {
     needsReview: string;
     inProgress: string;
     examCountdownLabel: string;
+    tabsAria: string;
+    tabLectures: string;
+    tabFormulas: string;
+    tabErrata: string;
+    tabSkills: string;
+    mistakesShortcut: string;
+    formulasSheetTitle: string;
+    errataSheetTitle: string;
+    skillsSheetTitle: string;
+    errataWrittenLabel: string;
+    errataCorrectionLabel: string;
+    openLesson: string;
+    practiceSkill: string;
+    statusMastered: string;
+    statusWeak: string;
+    statusLearning: string;
+    statusNew: string;
   };
   lecture: {
     bilingualPill: string;
@@ -326,6 +323,9 @@ export interface Translations {
     hintText: string;
     masteredToast: string;
     backToList: string;
+    subjectEmptyTitle: string;
+    subjectEmptyDesc: string;
+    showAllSubjects: string;
   };
   lab: {
     titlePrefix: string;
@@ -532,6 +532,8 @@ export interface Translations {
     groupSubjects: string;
     groupLectures: string;
     groupSkills: string;
+    groupFormulas: string;
+    groupErrata: string;
     actionHome: string;
     actionSchedule: string;
     actionLab: string;
@@ -544,6 +546,7 @@ export interface Translations {
     hintNavigate: string;
     hintSelect: string;
     hintClose: string;
+    resultsCount: (n: number) => string;
   };
   remediation: {
     title: string;
@@ -642,8 +645,8 @@ export const translations: Record<UILang, Translations> = {
       schedule: 'الجدول',
       lab: 'المختبر',
       exam: 'الامتحان',
+      path: 'المسار',
       mistakes: 'الغلطات',
-      explore: 'تصفح',
       search: 'بحث',
       settings: 'الإعدادات',
       menu: 'المزيد',
@@ -704,26 +707,6 @@ export const translations: Record<UILang, Translations> = {
       openSubject: 'افتح المادة',
       quizButton: 'كويز',
     },
-    explore: {
-      title: 'تصفح المواد والمحاضرات',
-      subtitle: 'دوّر بسرعة في كل المحاضرات والمهارات المتاحة للترم الأول.',
-      searchLabel: 'ابحث في المحتوى',
-      searchPlaceholder: 'اكتب اسم محاضرة، مهارة، أو كود...',
-      allSubjects: 'كل المواد',
-      scheduleCta: 'جدول الامتحانات',
-      noResultsTitle: 'مفيش نتائج مطابقة للبحث ده',
-      noResultsDesc: 'جرّب كلمات أبسط أو امسح الفلاتر عشان تشوف كل المحتوى.',
-      clearFilters: 'مسح الفلاتر',
-      resultsCount: (n) => (n === 1 ? 'نتيجة واحدة' : n === 2 ? 'نتيجتان' : n <= 10 ? `${n} نتائج` : `${n} نتيجة`),
-      tabLectures: 'المحاضرات',
-      tabSkills: 'المهارات',
-      openLesson: 'افتح الشرح',
-      practiceSkill: 'اتدرب',
-      statusMastered: 'متقن ✓',
-      statusWeak: 'يحتاج مراجعة',
-      statusLearning: 'بتتعلّمه',
-      statusNew: 'جديد',
-    },
     subject: {
       backToSubjects: 'رجوع لكل المواد',
       courseProgress: 'تقدمك في المادة',
@@ -744,6 +727,23 @@ export const translations: Record<UILang, Translations> = {
       needsReview: 'مراجعة',
       inProgress: 'جاري',
       examCountdownLabel: 'موعد الامتحان',
+      tabsAria: 'أقسام المادة ومراجعها',
+      tabLectures: 'المحاضرات',
+      tabFormulas: 'القوانين',
+      tabErrata: 'أخطاء السلايدات',
+      tabSkills: 'المهارات',
+      mistakesShortcut: 'بنك الغلطات',
+      formulasSheetTitle: 'ملخص قوانين المادة',
+      errataSheetTitle: 'أخطاء السلايدات وتصحيحاتها',
+      skillsSheetTitle: 'تدريب مباشر حسب المهارة',
+      errataWrittenLabel: '− المكتوب في السلايد',
+      errataCorrectionLabel: '+ التصحيح',
+      openLesson: 'افتح الشرح',
+      practiceSkill: 'اتدرب',
+      statusMastered: 'متقن ✓',
+      statusWeak: 'يحتاج مراجعة',
+      statusLearning: 'بتتعلّمه',
+      statusNew: 'جديد',
     },
     lecture: {
       bilingualPill: 'شرح ثنائي اللغة: EN + AR',
@@ -951,6 +951,9 @@ export const translations: Record<UILang, Translations> = {
       hintText: 'كل إجابة صح على سؤال في البنك بتقرّبه خطوة من الإتقان (مرتين ورا بعض = تثبيت).',
       masteredToast: 'عاش! ثبّت السؤال واتشال من بنك الغلطات ✓',
       backToList: 'رجوع لقائمة الغلطات',
+      subjectEmptyTitle: 'مفيش غلطات مسجلة في المادة دي حالياً ✓',
+      subjectEmptyDesc: 'ممتاز! تقدر تعرض غلطات باقي المواد أو تحل كويز جديد.',
+      showAllSubjects: 'عرض كل المواد',
     },
     lab: {
       titlePrefix: 'مختبر',
@@ -1162,6 +1165,8 @@ export const translations: Record<UILang, Translations> = {
       groupSubjects: 'المواد',
       groupLectures: 'المحاضرات',
       groupSkills: 'المهارات',
+      groupFormulas: 'القوانين',
+      groupErrata: 'أخطاء السلايدات',
       actionHome: 'الرئيسية',
       actionSchedule: 'جدول الامتحانات',
       actionLab: 'مختبر الحاسوب',
@@ -1174,6 +1179,7 @@ export const translations: Record<UILang, Translations> = {
       hintNavigate: 'للتنقل',
       hintSelect: 'للاختيار',
       hintClose: 'للإغلاق',
+      resultsCount: (n) => (n === 1 ? 'نتيجة واحدة' : n === 2 ? 'نتيجتان' : n <= 10 ? `${n} نتائج` : `${n} نتيجة`),
     },
     remediation: {
       title: 'مراجعة سريعة للمهارة دي',
@@ -1270,8 +1276,8 @@ export const translations: Record<UILang, Translations> = {
       schedule: 'Schedule',
       lab: 'Lab',
       exam: 'Exam',
+      path: 'Path',
       mistakes: 'Mistakes',
-      explore: 'Explore',
       search: 'Search',
       settings: 'Settings',
       menu: 'More',
@@ -1332,26 +1338,6 @@ export const translations: Record<UILang, Translations> = {
       openSubject: 'Open',
       quizButton: 'Quiz',
     },
-    explore: {
-      title: 'Explore Subjects & Lectures',
-      subtitle: 'Search across all available Term 1 lectures and skills.',
-      searchLabel: 'Search content',
-      searchPlaceholder: 'Search by lecture, skill, or course code...',
-      allSubjects: 'All Subjects',
-      scheduleCta: 'Exam Schedule',
-      noResultsTitle: 'No matching results found',
-      noResultsDesc: 'Try a shorter keyword or clear your filters to browse everything.',
-      clearFilters: 'Clear Filters',
-      resultsCount: (n) => (n === 1 ? '1 result' : `${n} results`),
-      tabLectures: 'Lectures',
-      tabSkills: 'Skills',
-      openLesson: 'Open Guide',
-      practiceSkill: 'Practice',
-      statusMastered: 'Mastered ✓',
-      statusWeak: 'Needs Review',
-      statusLearning: 'Learning',
-      statusNew: 'New',
-    },
     subject: {
       backToSubjects: 'Back to Subjects',
       courseProgress: 'Course Progress',
@@ -1372,6 +1358,23 @@ export const translations: Record<UILang, Translations> = {
       needsReview: 'Review',
       inProgress: 'Learning',
       examCountdownLabel: 'Exam Date',
+      tabsAria: 'Course sections and references',
+      tabLectures: 'Lectures',
+      tabFormulas: 'Formulas',
+      tabErrata: 'Slide Errata',
+      tabSkills: 'Skills',
+      mistakesShortcut: 'Mistake Vault',
+      formulasSheetTitle: 'Subject Formula Sheet',
+      errataSheetTitle: 'Slide Errata & Corrections',
+      skillsSheetTitle: 'Direct Practice by Skill',
+      errataWrittenLabel: '− Written in Slide',
+      errataCorrectionLabel: '+ Correction',
+      openLesson: 'Open Guide',
+      practiceSkill: 'Practice',
+      statusMastered: 'Mastered ✓',
+      statusWeak: 'Needs Review',
+      statusLearning: 'Learning',
+      statusNew: 'New',
     },
     lecture: {
       bilingualPill: 'Bilingual Guide: EN + AR',
@@ -1578,6 +1581,9 @@ export const translations: Record<UILang, Translations> = {
       hintText: 'Every correct answer moves an item closer to mastery (2 in a row clears it).',
       masteredToast: 'Mastered! Removed from Mistake Vault ✓',
       backToList: 'Back to Vault',
+      subjectEmptyTitle: 'No mistakes recorded for this subject ✓',
+      subjectEmptyDesc: 'Nice work! View mistakes from other subjects or practice a new quiz.',
+      showAllSubjects: 'Show All Subjects',
     },
     lab: {
       titlePrefix: '',
@@ -1789,6 +1795,8 @@ export const translations: Record<UILang, Translations> = {
       groupSubjects: 'Subjects',
       groupLectures: 'Lectures',
       groupSkills: 'Skills',
+      groupFormulas: 'Formulas',
+      groupErrata: 'Slide Errata',
       actionHome: 'Home',
       actionSchedule: 'Exam Schedule',
       actionLab: 'Computing Tech Lab',
@@ -1801,6 +1809,7 @@ export const translations: Record<UILang, Translations> = {
       hintNavigate: 'to navigate',
       hintSelect: 'to open',
       hintClose: 'to close',
+      resultsCount: (n) => (n === 1 ? '1 result' : `${n} results`),
     },
     remediation: {
       title: 'Quick Skill Review',

@@ -9,7 +9,6 @@ export type RouteView =
   | { name: 'group'; groupId: string }
   | { name: 'subject'; subjectId: string }
   | { name: 'lesson'; subjectId: string; lessonId: string; tab?: string }
-  | { name: 'explore'; query?: string; filter?: 'all' | 'formulas' | 'errata' | 'skills' }
   | {
       name: 'assessment';
       subjectId?: string;
@@ -17,10 +16,16 @@ export type RouteView =
       skillId?: string;
       mode?: 'subject' | 'lesson' | 'skill' | 'weak';
     }
-  | { name: 'mistakes' }
+  | { name: 'mistakes'; subjectId?: string }
   | { name: 'exam'; subjectId?: string }
   | { name: 'lab'; tab?: LabTabId }
   | { name: 'schedule' };
+
+function isLegacyExploreHash(hash: string): boolean {
+  const pathPart = hash.replace(/^#/, '').split('?')[0] || '';
+  const firstSegment = pathPart.split('/').filter(Boolean)[0];
+  return firstSegment === 'explore';
+}
 
 export function parseHash(hash: string): RouteView {
   const raw = hash.replace(/^#/, '') || '/';
@@ -62,14 +67,7 @@ export function parseHash(hash: string): RouteView {
   }
 
   if (segments[0] === 'explore') {
-    const f = params.get('filter');
-    const filter =
-      f === 'formulas' || f === 'errata' || f === 'skills' ? f : 'all';
-    return {
-      name: 'explore',
-      query: params.get('q') || undefined,
-      filter,
-    };
+    return { name: 'home' };
   }
 
   if (segments[0] === 'assessment') {
@@ -88,7 +86,10 @@ export function parseHash(hash: string): RouteView {
   }
 
   if (segments[0] === 'mistakes') {
-    return { name: 'mistakes' };
+    return {
+      name: 'mistakes',
+      subjectId: params.get('subject') || undefined,
+    };
   }
 
   if (segments[0] === 'exam') {
@@ -124,13 +125,6 @@ export function buildHash(route: RouteView): string {
       const qs = route.tab ? `?tab=${encodeURIComponent(route.tab)}` : '';
       return `#/subject/${encodeURIComponent(route.subjectId)}/lesson/${encodeURIComponent(route.lessonId)}${qs}`;
     }
-    case 'explore': {
-      const params = new URLSearchParams();
-      if (route.query) params.set('q', route.query);
-      if (route.filter && route.filter !== 'all') params.set('filter', route.filter);
-      const qs = params.toString();
-      return `#/explore${qs ? `?${qs}` : ''}`;
-    }
     case 'assessment': {
       const params = new URLSearchParams();
       if (route.mode) params.set('mode', route.mode);
@@ -141,7 +135,7 @@ export function buildHash(route: RouteView): string {
       return `#/assessment${qs ? `?${qs}` : ''}`;
     }
     case 'mistakes':
-      return '#/mistakes';
+      return `#/mistakes${route.subjectId ? `?subject=${encodeURIComponent(route.subjectId)}` : ''}`;
     case 'exam':
       return `#/exam${route.subjectId ? `?subject=${encodeURIComponent(route.subjectId)}` : ''}`;
     case 'lab':
@@ -169,8 +163,20 @@ export function useHashRoute(): {
   );
 
   useEffect(() => {
+    const normalizeLegacyExplore = () => {
+      if (isLegacyExploreHash(window.location.hash)) {
+        window.history.replaceState(null, '', '#/');
+      }
+    };
+    normalizeLegacyExplore();
+
     const onHashChange = () => {
-      setRoute(parseHash(window.location.hash));
+      if (isLegacyExploreHash(window.location.hash)) {
+        window.history.replaceState(null, '', '#/');
+        setRoute({ name: 'home' });
+      } else {
+        setRoute(parseHash(window.location.hash));
+      }
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     };
     window.addEventListener('hashchange', onHashChange);

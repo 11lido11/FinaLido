@@ -864,7 +864,7 @@ export function LecturePage({
                             ? t.subject.mastered
                             : status === 'needs_review'
                             ? t.subject.needsReview
-                            : t.explore.practiceSkill}
+                            : t.subject.practiceSkill}
                         </p>
                       </div>
                     </button>

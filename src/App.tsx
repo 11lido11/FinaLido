@@ -38,12 +38,11 @@ import {
 } from './data/subjectGroups';
 import { loadHiddenExamIds, saveHiddenExamIds } from './data/examSchedule';
 import { useLanguage } from './i18n/LanguageContext';
-import type { StudentProgress, StudyMode, UILanguage } from './types/progress';
+import type { StudentProgress, UILanguage } from './types/progress';
 import { BrandLogo } from './components/BrandLogo';
 import { CelebrationBurst } from './components/CelebrationBurst';
 import { LanguageSwitch } from './components/LanguageSwitch';
 import { ThemeToggle } from './components/ThemeToggle';
-import { ModeSwitch } from './components/ModeSwitch';
 import { CommandPalette } from './components/CommandPalette';
 import { CreatorModal } from './components/CreatorModal';
 import { ContactLidoModal } from './components/ContactLidoModal';
@@ -59,7 +58,6 @@ import { HomePage } from './pages/HomePage';
 import { SubjectGroupPage } from './pages/SubjectGroupPage';
 import { SubjectPage } from './pages/SubjectPage';
 import { LecturePage } from './pages/LecturePage';
-import { ExplorePage } from './pages/ExplorePage';
 import { AssessmentPage } from './pages/AssessmentPage';
 import { MistakeVaultPage } from './pages/MistakeVaultPage';
 import { ExamPage } from './pages/ExamPage';
@@ -170,31 +168,6 @@ export default function App() {
   const handleShowAllHiddenExams = useCallback(() => {
     setHiddenExamIds(saveHiddenExamIds([]));
   }, []);
-
-  const handleModeChange = useCallback(
-    (studyMode: StudyMode) => {
-      updateProgress({
-        ...progress,
-        preferences: { ...progress.preferences, studyMode },
-      });
-      pushToast(
-        studyMode === 'explore'
-          ? isRTL
-            ? 'تم التبديل لوضع الاستكشاف'
-            : 'Switched to Explore mode'
-          : isRTL
-          ? 'تم التبديل لوضع المسار'
-          : 'Switched to Course mode',
-        'info'
-      );
-      if (studyMode === 'explore' && route.name !== 'explore') {
-        navigate({ name: 'explore' });
-      } else if (studyMode === 'course' && route.name === 'explore') {
-        navigate({ name: 'home' });
-      }
-    },
-    [progress, updateProgress, pushToast, route.name, navigate, isRTL]
-  );
 
   const handleLanguageChange = useCallback(
     (language: UILanguage) => {
@@ -331,9 +304,6 @@ export default function App() {
 
   const breadcrumb = useMemo(() => {
     if (route.name === 'home') return null;
-    if (route.name === 'explore') {
-      return [{ label: t.nav.explore }];
-    }
     if (route.name === 'assessment') {
       return [{ label: t.assessment.title }];
     }
@@ -463,14 +433,37 @@ export default function App() {
             )}
           </div>
 
-          {/* Center Mode Switch (desktop) */}
-          <div className="hidden md:flex items-center justify-center shrink-0">
-            <ModeSwitch
-              mode={progress.preferences.studyMode}
-              onChange={handleModeChange}
-              language={progress.preferences.language}
-            />
-          </div>
+          {/* Center Direct Nav Links (desktop) */}
+          <nav
+            aria-label={t.nav.primaryNavAria}
+            className="hidden md:flex items-center justify-center gap-0.5 lg:gap-1 shrink-0"
+          >
+            {[
+              { label: t.nav.path, active: route.name === 'home', onClick: () => navigate({ name: 'home' }) },
+              { label: t.nav.schedule, active: route.name === 'schedule', onClick: () => navigate({ name: 'schedule' }) },
+              { label: t.nav.exam, active: route.name === 'exam', onClick: () => navigate({ name: 'exam' }) },
+              { label: t.nav.mistakes, active: route.name === 'mistakes', badge: vaultCount, onClick: () => navigate({ name: 'mistakes' }) },
+              { label: t.nav.lab, active: route.name === 'lab', onClick: () => navigate({ name: 'lab', tab: 'converter' }) },
+            ].map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                onClick={item.onClick}
+                className={`relative inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  item.active
+                    ? 'bg-[#06B6D4]/15 text-[#22D3EE] border border-[#06B6D4]/30'
+                    : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.05] border border-transparent'
+                }`}
+              >
+                <span>{item.label}</span>
+                {item.badge !== undefined && item.badge > 0 && (
+                  <span className="ltr-isolate min-w-[16px] h-[16px] px-1 rounded-full bg-[#F59E0B] text-[#070B14] font-mono text-[9.5px] font-bold inline-flex items-center justify-center tabular-nums leading-none">
+                    {item.badge > 99 ? '99' : item.badge}
+                  </span>
+                )}
+              </button>
+            ))}
+          </nav>
 
           {/* Actions: AR/EN switcher + Ctrl+K + Settings + Mobile Sheet */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -559,6 +552,7 @@ export default function App() {
             <SubjectPage
               subjectId={route.subjectId}
               progress={progress}
+              vault={mistakeVault}
               onNavigate={navigate}
             />
           )}
@@ -581,16 +575,6 @@ export default function App() {
             />
           )}
 
-          {route.name === 'explore' && (
-            <ExplorePage
-              initialQuery={route.query}
-              initialFilter={route.filter}
-              progress={progress}
-              vaultCount={vaultCount}
-              onNavigate={navigate}
-            />
-          )}
-
           {route.name === 'assessment' && (
             <AssessmentPage
               key={`${route.mode ?? 'default'}-${route.subjectId ?? ''}-${route.lessonId ?? ''}-${route.skillId ?? ''}`}
@@ -610,7 +594,9 @@ export default function App() {
 
           {route.name === 'mistakes' && (
             <MistakeVaultPage
+              key={route.subjectId ?? 'all'}
               vault={mistakeVault}
+              initialSubjectId={route.subjectId}
               progress={progress}
               onUpdateProgress={updateProgress}
               onRecordVaultAnswer={handleRecordVaultAnswer}
@@ -789,13 +775,10 @@ export default function App() {
       <MobileBottomSheet
         open={mobileSheetOpen}
         activeRoute={route}
-        studyMode={progress.preferences.studyMode}
-        language={progress.preferences.language}
         vaultCount={vaultCount}
         onClose={() => setMobileSheetOpen(false)}
         onNavigate={navigate}
         onSubjectsClick={handleSubjectsNav}
-        onModeChange={handleModeChange}
         onOpenCommandPalette={() => setPaletteOpen(true)}
         onOpenSettings={() => setSettingsOpen(true)}
       />

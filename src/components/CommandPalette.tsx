@@ -79,8 +79,8 @@ export function CommandPalette({
     const gSubjects = t.palette.groupSubjects;
     const gLectures = t.palette.groupLectures;
     const gSkills = t.palette.groupSkills;
-    const gFormulas = isRTL ? 'القوانين' : 'Formulas';
-    const gErrata = isRTL ? 'أخطاء السلايدات' : 'Slide Errata';
+    const gFormulas = t.palette.groupFormulas;
+    const gErrata = t.palette.groupErrata;
 
     const list: PaletteEntry[] = [
       {
@@ -118,15 +118,6 @@ export function CommandPalette({
         searchExtra: 'lab computing tech base binary hex huffman entropy complement مختبر',
         icon: 'lab',
         onSelect: () => onNavigate({ name: 'lab' }),
-      },
-      {
-        id: 'act-explore',
-        group: gActions,
-        title: t.nav.explore,
-        subtitle: t.explore.subtitle,
-        searchExtra: 'explore library formulas errata skills استكشاف',
-        icon: 'action',
-        onSelect: () => onNavigate({ name: 'explore' }),
       },
       {
         id: 'act-assessment',
@@ -226,7 +217,7 @@ export function CommandPalette({
           group: gSkills,
           title: sk.name,
           titleDir: 'ltr',
-          subtitle: `${s.title} · ${t.explore.practiceSkill}`,
+          subtitle: `${s.title} · ${t.subject.practiceSkill}`,
           searchExtra: sk.nameAr ?? '',
           icon: 'skill',
           onSelect: () =>
@@ -247,7 +238,7 @@ export function CommandPalette({
         title: formula.title,
         titleDir: 'ltr',
         subtitle: `${subject.title} · ${formula.expression}`,
-        searchExtra: `${formula.titleAr ?? ''} ${formula.expression}`,
+        searchExtra: `${formula.titleAr ?? ''} ${formula.expression} ${formula.note ?? ''} ${formula.skillId ?? ''} ${subject.titleAr ?? ''} ${lesson.title} ${lesson.titleAr ?? ''}`,
         icon: 'formula',
         onSelect: () =>
           onNavigate({
@@ -266,7 +257,7 @@ export function CommandPalette({
         title: errata.sourceRef,
         titleDir: 'ltr',
         subtitle: `${subject.title} · ${errata.correct}`,
-        searchExtra: `${errata.written} ${errata.correct} ${errata.note}`,
+        searchExtra: `${errata.written} ${errata.correct} ${errata.note} ${subject.titleAr ?? ''} ${lesson.title} ${lesson.titleAr ?? ''}`,
         icon: 'errata',
         onSelect: () =>
           onNavigate({
@@ -474,7 +465,7 @@ export function CommandPalette({
               <span>{t.palette.hintClose}</span>
             </span>
           </div>
-          <span className="tabular-nums">{t.explore.resultsCount(filtered.length)}</span>
+          <span className="tabular-nums">{t.palette.resultsCount(filtered.length)}</span>
         </div>
       </div>
     </div>

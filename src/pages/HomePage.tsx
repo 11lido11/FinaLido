@@ -3,6 +3,7 @@ import {
   Archive,
   ArrowRight,
   BookOpen,
+  CalendarDays,
   Clock,
   Code2,
   Cpu,
@@ -164,10 +165,6 @@ export function HomePage({
   }, [progress.lastLesson, progress.completedLessonIds, firstActiveEntry]);
 
   const handlePrimaryStart = () => {
-    if (progress.preferences.studyMode === 'explore') {
-      onNavigate({ name: 'explore' });
-      return;
-    }
     if (resumeTarget) {
       onNavigate({
         name: 'lesson',
@@ -395,113 +392,134 @@ export function HomePage({
         <NextExamBanner hiddenExamIds={hiddenExamIds} onNavigate={onNavigate} />
       </div>
 
-      {/* Quick Tools Strip */}
-      <section aria-label={t.quickTools.sectionTitle} className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <button
-          type="button"
-          onMouseMove={handleCardSpotlight}
-          onClick={() => onNavigate({ name: 'exam' })}
-          style={{ '--stagger': 4 } as React.CSSProperties}
-          className={`group animate-stagger-item spotlight-card surface-card-interactive rounded-2xl p-5 ${
-            isRTL ? 'text-right' : 'text-left'
-          } flex items-start gap-3.5 h-full cursor-pointer`}
-        >
-          <span className="w-11 h-11 rounded-xl bg-[#06B6D4]/12 border border-[#06B6D4]/30 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:shadow-[0_0_20px_-4px_rgba(6,182,212,0.5)]">
-            <Timer className="w-5 h-5 text-[#22D3EE]" aria-hidden="true" />
-          </span>
-          <div className="min-w-0 flex-1 space-y-1">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm sm:text-[15px] font-bold text-[#F8FAFC]">
-                {t.quickTools.examTitle}
-              </h3>
-              <ArrowRight
-                className="w-3.5 h-3.5 rtl:rotate-180 text-[#64748B] group-hover:text-[#22D3EE] transition-[color,transform] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 shrink-0"
-                aria-hidden="true"
-              />
-            </div>
-            <p className="text-xs text-[#94A3B8] leading-relaxed">{t.quickTools.examDesc}</p>
-          </div>
-        </button>
-
-        <button
-          type="button"
-          onMouseMove={handleCardSpotlight}
-          onClick={() => onNavigate({ name: 'mistakes' })}
-          style={{ '--stagger': 5 } as React.CSSProperties}
-          className={`group animate-stagger-item spotlight-card surface-card-interactive rounded-2xl p-5 ${
-            isRTL ? 'text-right' : 'text-left'
-          } flex items-start gap-3.5 h-full cursor-pointer hover:border-[#F59E0B]/40`}
-        >
-          <span className="w-11 h-11 rounded-xl bg-[#F59E0B]/12 border border-[#F59E0B]/30 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:shadow-[0_0_20px_-4px_rgba(245,158,11,0.45)]">
-            <Archive className="w-5 h-5 text-[#FBBF24]" aria-hidden="true" />
-          </span>
-          <div className="min-w-0 flex-1 space-y-1">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <h3 className="text-sm sm:text-[15px] font-bold text-[#F8FAFC] truncate">
-                  {t.quickTools.mistakesTitle}
+      {/* Quick Tools Strip (All 4 global study tools) */}
+      <section aria-label={t.quickTools.sectionTitle} className="space-y-3">
+        <h2 className="text-sm sm:text-base font-bold text-[#F8FAFC] tracking-tight">
+          {t.quickTools.sectionTitle}
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <button
+            type="button"
+            onMouseMove={handleCardSpotlight}
+            onClick={() => onNavigate({ name: 'schedule' })}
+            style={{ '--stagger': 4 } as React.CSSProperties}
+            className={`group animate-stagger-item spotlight-card surface-card-interactive rounded-2xl p-4 sm:p-5 ${
+              isRTL ? 'text-right' : 'text-left'
+            } flex items-start gap-3 h-full cursor-pointer hover:border-[#3B82F6]/45`}
+          >
+            <span className="w-10 h-10 rounded-xl bg-[#3B82F6]/12 border border-[#3B82F6]/30 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:shadow-[0_0_20px_-4px_rgba(59,130,246,0.5)]">
+              <CalendarDays className="w-4.5 h-4.5 text-[#60A5FA]" aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1 space-y-1">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-sm font-bold text-[#F8FAFC] truncate">
+                  {t.quickTools.scheduleTitle}
                 </h3>
-                {vaultCount > 0 && (
-                  <span className="ltr-isolate px-2 py-0.5 rounded-full bg-[#F59E0B] text-[#070B14] font-mono text-[10px] font-bold tabular-nums leading-none shrink-0">
-                    {vaultCount}
-                  </span>
-                )}
+                <ArrowRight
+                  className="w-3.5 h-3.5 rtl:rotate-180 text-[#64748B] group-hover:text-[#60A5FA] transition-[color,transform] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 shrink-0"
+                  aria-hidden="true"
+                />
               </div>
-              <ArrowRight
-                className="w-3.5 h-3.5 rtl:rotate-180 text-[#64748B] group-hover:text-[#FBBF24] transition-[color,transform] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 shrink-0"
-                aria-hidden="true"
-              />
+              <p className="text-xs text-[#94A3B8] leading-relaxed">{t.quickTools.scheduleDesc}</p>
             </div>
-            <p className="text-xs text-[#94A3B8] leading-relaxed">
-              {vaultCount > 0 ? t.quickTools.mistakesDue(vaultCount) : t.quickTools.mistakesZero}
-            </p>
-          </div>
-        </button>
+          </button>
 
-        <button
-          type="button"
-          onMouseMove={handleCardSpotlight}
-          onClick={() => onNavigate({ name: 'lab', tab: 'converter' })}
-          style={{ '--stagger': 6 } as React.CSSProperties}
-          className={`group animate-stagger-item spotlight-card surface-card-interactive rounded-2xl p-5 ${
-            isRTL ? 'text-right' : 'text-left'
-          } flex items-start gap-3.5 h-full cursor-pointer hover:border-[#10B981]/45`}
-        >
-          <span className="w-11 h-11 rounded-xl bg-[#10B981]/12 border border-[#10B981]/30 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:shadow-[0_0_20px_-4px_rgba(16,185,129,0.5)]">
-            <Cpu className="w-5 h-5 text-[#34D399]" aria-hidden="true" />
-          </span>
-          <div className="min-w-0 flex-1 space-y-1">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm sm:text-[15px] font-bold text-[#F8FAFC] truncate">
-                {t.quickTools.labTitle}
-              </h3>
-              <ArrowRight
-                className="w-3.5 h-3.5 rtl:rotate-180 text-[#64748B] group-hover:text-[#34D399] transition-[color,transform] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 shrink-0"
-                aria-hidden="true"
-              />
+          <button
+            type="button"
+            onMouseMove={handleCardSpotlight}
+            onClick={() => onNavigate({ name: 'exam' })}
+            style={{ '--stagger': 5 } as React.CSSProperties}
+            className={`group animate-stagger-item spotlight-card surface-card-interactive rounded-2xl p-4 sm:p-5 ${
+              isRTL ? 'text-right' : 'text-left'
+            } flex items-start gap-3 h-full cursor-pointer`}
+          >
+            <span className="w-10 h-10 rounded-xl bg-[#06B6D4]/12 border border-[#06B6D4]/30 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:shadow-[0_0_20px_-4px_rgba(6,182,212,0.5)]">
+              <Timer className="w-4.5 h-4.5 text-[#22D3EE]" aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1 space-y-1">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-sm font-bold text-[#F8FAFC] truncate">
+                  {t.quickTools.examTitle}
+                </h3>
+                <ArrowRight
+                  className="w-3.5 h-3.5 rtl:rotate-180 text-[#64748B] group-hover:text-[#22D3EE] transition-[color,transform] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 shrink-0"
+                  aria-hidden="true"
+                />
+              </div>
+              <p className="text-xs text-[#94A3B8] leading-relaxed">{t.quickTools.examDesc}</p>
             </div>
-            <p className="text-xs text-[#94A3B8] leading-relaxed">{t.quickTools.labDesc}</p>
-          </div>
-        </button>
+          </button>
+
+          <button
+            type="button"
+            onMouseMove={handleCardSpotlight}
+            onClick={() => onNavigate({ name: 'mistakes' })}
+            style={{ '--stagger': 6 } as React.CSSProperties}
+            className={`group animate-stagger-item spotlight-card surface-card-interactive rounded-2xl p-4 sm:p-5 ${
+              isRTL ? 'text-right' : 'text-left'
+            } flex items-start gap-3 h-full cursor-pointer hover:border-[#F59E0B]/40`}
+          >
+            <span className="w-10 h-10 rounded-xl bg-[#F59E0B]/12 border border-[#F59E0B]/30 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:shadow-[0_0_20px_-4px_rgba(245,158,11,0.45)]">
+              <Archive className="w-4.5 h-4.5 text-[#FBBF24]" aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1 space-y-1">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <h3 className="text-sm font-bold text-[#F8FAFC] truncate">
+                    {t.quickTools.mistakesTitle}
+                  </h3>
+                  {vaultCount > 0 && (
+                    <span className="ltr-isolate px-1.5 py-0.5 rounded-full bg-[#F59E0B] text-[#070B14] font-mono text-[10px] font-bold tabular-nums leading-none shrink-0">
+                      {vaultCount}
+                    </span>
+                  )}
+                </div>
+                <ArrowRight
+                  className="w-3.5 h-3.5 rtl:rotate-180 text-[#64748B] group-hover:text-[#FBBF24] transition-[color,transform] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 shrink-0"
+                  aria-hidden="true"
+                />
+              </div>
+              <p className="text-xs text-[#94A3B8] leading-relaxed">
+                {vaultCount > 0 ? t.quickTools.mistakesDue(vaultCount) : t.quickTools.mistakesZero}
+              </p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onMouseMove={handleCardSpotlight}
+            onClick={() => onNavigate({ name: 'lab', tab: 'converter' })}
+            style={{ '--stagger': 7 } as React.CSSProperties}
+            className={`group animate-stagger-item spotlight-card surface-card-interactive rounded-2xl p-4 sm:p-5 ${
+              isRTL ? 'text-right' : 'text-left'
+            } flex items-start gap-3 h-full cursor-pointer hover:border-[#10B981]/45`}
+          >
+            <span className="w-10 h-10 rounded-xl bg-[#10B981]/12 border border-[#10B981]/30 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:shadow-[0_0_20px_-4px_rgba(16,185,129,0.5)]">
+              <Cpu className="w-4.5 h-4.5 text-[#34D399]" aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1 space-y-1">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-sm font-bold text-[#F8FAFC] truncate">
+                  {t.quickTools.labTitle}
+                </h3>
+                <ArrowRight
+                  className="w-3.5 h-3.5 rtl:rotate-180 text-[#64748B] group-hover:text-[#34D399] transition-[color,transform] group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 shrink-0"
+                  aria-hidden="true"
+                />
+              </div>
+              <p className="text-xs text-[#94A3B8] leading-relaxed">{t.quickTools.labDesc}</p>
+            </div>
+          </button>
+        </div>
       </section>
 
       {/* First-Year Subjects Grid */}
       <section id="subjects-section" aria-label={t.home.subjectsTitle} className="space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <div>
-            <h2 className="text-lg sm:text-xl font-bold text-[#F8FAFC] tracking-tight">
-              {t.home.subjectsTitle}
-            </h2>
-            <p className="text-sm text-[#94A3B8] mt-0.5">{t.home.subjectsSubtitle}</p>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate({ name: 'explore' })}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#22D3EE] hover:text-[#67E8F9] transition-colors self-start sm:self-auto whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <span>{t.home.viewAll}</span>
-            <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
-          </button>
+        <div>
+          <h2 className="text-lg sm:text-xl font-bold text-[#F8FAFC] tracking-tight">
+            {t.home.subjectsTitle}
+          </h2>
+          <p className="text-sm text-[#94A3B8] mt-0.5">{t.home.subjectsSubtitle}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
