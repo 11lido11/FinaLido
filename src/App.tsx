@@ -8,6 +8,7 @@ import {
   Gamepad2,
   Home,
   Menu,
+  MessageCircle,
   Search,
   SlidersHorizontal,
   Sparkles,
@@ -45,6 +46,7 @@ import { ThemeToggle } from './components/ThemeToggle';
 import { ModeSwitch } from './components/ModeSwitch';
 import { CommandPalette } from './components/CommandPalette';
 import { CreatorModal } from './components/CreatorModal';
+import { ContactLidoModal } from './components/ContactLidoModal';
 import { MobileBottomSheet } from './components/MobileBottomSheet';
 import { RemediationModal } from './components/RemediationModal';
 import { SettingsDrawer } from './components/SettingsDrawer';
@@ -82,6 +84,7 @@ export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [creatorOpen, setCreatorOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
   const [breakOpen, setBreakOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [celebrationKey, setCelebrationKey] = useState(0);
@@ -681,6 +684,24 @@ export default function App() {
               <span>{t.footer.creatorLink}</span>
             </button>
 
+            <button
+              type="button"
+              onClick={() => setContactOpen(true)}
+              aria-label={t.contact.triggerAria}
+              className="contact-lido-pill active:scale-[0.97] inline-flex items-center gap-1.5 bg-[#10B981]/10 border border-[#10B981]/30 text-[#6EE7B7] hover:border-[#10B981]/60 hover:bg-[#10B981]/18 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <MessageCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>
+                {isRTL ? (
+                  t.contact.triggerLabel
+                ) : (
+                  <>
+                    Text <span dir="ltr" className="ltr-isolate">LIDO</span>
+                  </>
+                )}
+              </span>
+            </button>
+
             {route.name !== 'exam' && (
               <button
                 type="button"
@@ -758,6 +779,7 @@ export default function App() {
       />
 
       <CreatorModal open={creatorOpen} onClose={() => setCreatorOpen(false)} />
+      <ContactLidoModal open={contactOpen} onClose={() => setContactOpen(false)} />
       {breakOpen && (
         <Suspense fallback={null}>
           <BreakSnakeModal open={breakOpen} onClose={() => setBreakOpen(false)} />

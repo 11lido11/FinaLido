@@ -226,6 +226,11 @@ export interface Translations {
     orderLeveled: string;
     remediationTriggered: string;
     answerRequiredHint: string;
+    resumeBannerTitle: string;
+    resumeBannerText: (current: number, total: number, answered: number) => string;
+    startOver: string;
+    continueQuiz: string;
+    progressBadge: (answered: number, total: number) => string;
   };
   assessment: {
     title: string;
@@ -471,6 +476,16 @@ export interface Translations {
     highlight2: string;
     highlight3: string;
     closeBtn: string;
+  };
+  contact: {
+    triggerLabel: string;
+    triggerAria: string;
+    modalAria: string;
+    title: string;
+    message: string;
+    phoneLabel: string;
+    ctaLabel: string;
+    prefillMessage: string;
   };
   settings: {
     title: string;
@@ -811,6 +826,12 @@ export const translations: Record<UILang, Translations> = {
       orderLeveled: 'متدرّج (سهل ← صعب)',
       remediationTriggered: 'أخطأت مرتين في المهارة دي — جهّزنالك مراجعة سريعة!',
       answerRequiredHint: 'اختار أو اكتب إجابة الأول قبل التحقق.',
+      resumeBannerTitle: 'تم استكمال الجلسة',
+      resumeBannerText: (current, total, answered) =>
+        `كمّلت من سؤال ${current} من ${total} (${answered} محلول)`,
+      startOver: 'ابدأ من الأول',
+      continueQuiz: 'كمّل الكويز',
+      progressBadge: (answered, total) => `${answered} / ${total}`,
     },
     assessment: {
       title: 'التقييم الذكي',
@@ -1085,6 +1106,16 @@ export const translations: Record<UILang, Translations> = {
       highlight2: 'امتحانات ومختبر تفاعلي',
       highlight3: 'شغالة بدون حساب وبدون نت',
       closeBtn: 'تمام، تسلم!',
+    },
+    contact: {
+      triggerLabel: 'كلم ليدو',
+      triggerAria: 'افتح بطاقة التواصل مع ليدو على واتساب',
+      modalAria: 'التواصل مع ليدو عبر واتساب',
+      title: 'كلم ليدو',
+      message: 'لو عندك اقتراح أو سؤال، ابعتلنا رسالة على واتساب.',
+      phoneLabel: 'رقم واتساب',
+      ctaLabel: 'تواصل على واتساب',
+      prefillMessage: 'أهلاً ليدو، عندي اقتراح أو سؤال بخصوص الموقع:',
     },
     settings: {
       title: 'الإعدادات',
@@ -1422,6 +1453,12 @@ export const translations: Record<UILang, Translations> = {
       orderLeveled: 'Leveled (Easy → Hard)',
       remediationTriggered: 'Missed twice in this skill — quick review unlocked!',
       answerRequiredHint: 'Select or enter an answer first.',
+      resumeBannerTitle: 'Session resumed',
+      resumeBannerText: (current, total, answered) =>
+        `Resumed from question ${current} of ${total} (${answered} answered)`,
+      startOver: 'Start Over',
+      continueQuiz: 'Continue Quiz',
+      progressBadge: (answered, total) => `${answered} / ${total}`,
     },
     assessment: {
       title: 'Smart Assessment',
@@ -1696,6 +1733,16 @@ export const translations: Record<UILang, Translations> = {
       highlight2: 'Exam simulator & Computing Lab',
       highlight3: 'Offline-friendly, zero sign-up',
       closeBtn: 'Got it, thanks!',
+    },
+    contact: {
+      triggerLabel: 'Text LIDO',
+      triggerAria: 'Open WhatsApp contact card for LIDO',
+      modalAria: 'Contact LIDO on WhatsApp',
+      title: 'Text LIDO',
+      message: 'If you have a suggestion or a question, send us a message on WhatsApp.',
+      phoneLabel: 'WhatsApp number',
+      ctaLabel: 'Chat on WhatsApp',
+      prefillMessage: 'Hi LIDO, I have a suggestion or question about the site:',
     },
     settings: {
       title: 'Settings',

@@ -33,6 +33,7 @@ import type { QuizAnswerRecord, StudentProgress } from '../types/progress';
 import { DifficultyBadge } from '../components/DifficultyBadge';
 import { hasMathDelimiters, MathText } from '../components/MathText';
 import { QuizRunner } from '../components/QuizRunner';
+import { buildRetrySessionKey } from '../engine/quizSession';
 import { SectionPicker } from '../components/SectionPicker';
 import { ReportIssueButton } from '../components/ReportIssueButton';
 import { handleCardSpotlight } from '../utils/spotlight';
@@ -659,6 +660,10 @@ export function ExamPage({
           subjectId={deckSubjectMap[missedQuestions[0]?.id ?? ''] ?? ''}
           mode="weak"
           label={`${t.exam.filterWrongOnly} · ${examLabel}`}
+          sessionKey={buildRetrySessionKey(
+            'exam-retry',
+            missedQuestions.map((q) => q.id)
+          )}
           progress={progress}
           onUpdateProgress={onUpdateProgress}
           onRecordVaultAnswer={onRecordVaultAnswer}

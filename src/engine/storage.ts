@@ -194,6 +194,7 @@ export function resetProgress(storage: StorageLike | null = getBrowserStorage())
   if (storage) {
     try {
       storage.removeItem(PROGRESS_STORAGE_KEY);
+      storage.removeItem(`${STORAGE_PREFIX}quiz_sessions`);
     } catch {
       // Ignore
     }

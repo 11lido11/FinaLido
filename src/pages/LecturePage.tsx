@@ -13,6 +13,10 @@ import {
 } from 'lucide-react';
 import { getLessonByIds, getOrderedLessons } from '../data/registry';
 import { getSkillStatus } from '../engine/assessmentEngine';
+import {
+  buildLectureSessionKey,
+  getQuizSessionSummary,
+} from '../engine/quizSession';
 import { BlockRenderer } from '../components/BlockRenderer';
 import { MathFormula, MathText } from '../components/MathText';
 import { QuizRunner } from '../components/QuizRunner';
@@ -183,7 +187,10 @@ export function LecturePage({
   const prevEntry = currentIdx > 0 ? ordered[currentIdx - 1] : null;
   const nextEntry = currentIdx >= 0 && currentIdx + 1 < ordered.length ? ordered[currentIdx + 1] : null;
 
-  const tabs: Array<{ id: LessonTab; label: string; count?: number }> = [
+  const lectureSessionKey = buildLectureSessionKey(subject.id, lesson.id);
+  const lectureQuizSummary = getQuizSessionSummary(lectureSessionKey, lessonQuestions);
+
+  const tabs: Array<{ id: LessonTab; label: string; count?: number; resumeText?: string }> = [
     { id: 'explanation', label: t.lecture.tabBreakdown },
     {
       id: 'formulas',
@@ -192,7 +199,14 @@ export function LecturePage({
     },
     { id: 'errata', label: t.lecture.tabErrata, count: lesson.errata?.length ?? 0 },
     { id: 'examples', label: t.lecture.tabExamples, count: lesson.workedExamples?.length ?? 0 },
-    { id: 'quiz', label: t.lecture.tabQuiz, count: lessonQuestions.length },
+    {
+      id: 'quiz',
+      label: t.lecture.tabQuiz,
+      count: lessonQuestions.length,
+      resumeText: lectureQuizSummary
+        ? t.quiz.progressBadge(lectureQuizSummary.answeredCount, lectureQuizSummary.totalCount)
+        : undefined,
+    },
   ];
 
   const activeTabLabel = tabs.find((tb) => tb.id === activeTab)?.label ?? t.lecture.tabBreakdown;
@@ -384,7 +398,13 @@ export function LecturePage({
                     }`}
                   >
                     <span>{tab.label}</span>
-                    {typeof tab.count === 'number' && tab.count > 0 && (
+                    {tab.resumeText ? (
+                      <span
+                        className="quiz-resume-banner quiz-resume-text ltr-isolate tabular-nums text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md border border-[#06B6D4]/30 bg-[#06B6D4]/12 text-[#67E8F9]"
+                      >
+                        {tab.resumeText}
+                      </span>
+                    ) : typeof tab.count === 'number' && tab.count > 0 ? (
                       <span
                         className={`ltr-isolate tabular-nums text-[10px] font-mono px-1.5 py-0.5 rounded-md transition-colors ${
                           tab.id === 'errata'
@@ -396,7 +416,7 @@ export function LecturePage({
                       >
                         {tab.count}
                       </span>
-                    )}
+                    ) : null}
                   </button>
                 );
               })}
@@ -633,6 +653,7 @@ export function LecturePage({
                 subjectId={subject.id}
                 mode="lesson"
                 label={lesson.title}
+                sessionKey={lectureSessionKey}
                 progress={progress}
                 onUpdateProgress={onUpdateProgress}
                 onRecordVaultAnswer={onRecordVaultAnswer}

@@ -16,6 +16,7 @@ import type { StudentProgress } from '../types/progress';
 import { DifficultyBadge } from '../components/DifficultyBadge';
 import { hasMathDelimiters, MathText } from '../components/MathText';
 import { QuizRunner } from '../components/QuizRunner';
+import { buildRetrySessionKey } from '../engine/quizSession';
 import { ReportIssueButton } from '../components/ReportIssueButton';
 import { handleCardSpotlight } from '../utils/spotlight';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -143,6 +144,10 @@ export function MistakeVaultPage({
           subjectId={retryDeck.subjectId}
           mode="weak"
           label={retryDeck.label}
+          sessionKey={buildRetrySessionKey(
+            'mistakes',
+            retryDeck.questions.map((q) => q.id)
+          )}
           progress={progress}
           onUpdateProgress={onUpdateProgress}
           onRecordVaultAnswer={onRecordVaultAnswer}

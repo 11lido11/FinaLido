@@ -19,6 +19,16 @@ import {
   type QuestionOrder,
   type ShuffledQuestion,
 } from '../engine/assessmentEngine';
+import {
+  buildRetrySessionKey,
+  clearQuizSession,
+  extractOptionOrder,
+  loadQuizSession,
+  restoreDeckFromSession,
+  saveQuizSession,
+  type SavedQuizAnswer,
+  type SavedRemediationTrigger,
+} from '../engine/quizSession';
 import { playCorrectTone, playWrongTone } from '../engine/soundEffects';
 import { getSkillById } from '../data/registry';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -52,6 +62,85 @@ interface QuizRunnerProps {
   onCelebrate?: () => void;
   compact?: boolean;
   order?: QuestionOrder;
+  /** Stable key identifying this quiz scope so unfinished sessions persist across reloads. */
+  sessionKey?: string;
+}
+
+interface InitialQuizSnapshot {
+  deck: ShuffledQuestion[];
+  currentIndex: number;
+  answers: QuizAnswerRecord[];
+  answersById: Record<string, SavedQuizAnswer>;
+  triggeredByQuestionId: Record<string, SavedRemediationTrigger>;
+  sessionStreak: number;
+  selectedOption: string;
+  shortInput: string;
+  submittedAnswer: string | null;
+  lastOutcomeCorrect: boolean | null;
+  pendingTriggerInfo: SavedRemediationTrigger | null;
+  resumedBanner: { current: number; total: number; answered: number } | null;
+}
+
+function buildInitialQuizSnapshot(
+  resolvedKey: string,
+  questions: readonly Question[],
+  order: QuestionOrder,
+  forceFresh: boolean
+): InitialQuizSnapshot {
+  if (!forceFresh && questions.length > 0) {
+    const saved = loadQuizSession(resolvedKey);
+    if (saved) {
+      const restored = restoreDeckFromSession(saved, questions);
+      if (restored && restored.answersList.length > 0) {
+        const resumeQ = restored.deck[restored.resumeIndex];
+        const existingAnswer = resumeQ ? restored.answers[resumeQ.id] : undefined;
+        const isShort = resumeQ?.type === 'short';
+        return {
+          deck: restored.deck,
+          currentIndex: restored.resumeIndex,
+          answers: restored.answersList.map((a) => ({
+            questionId: a.questionId,
+            skillId: a.skillId,
+            userAnswer: a.userAnswer,
+            isCorrect: a.isCorrect,
+          })),
+          answersById: restored.answers,
+          triggeredByQuestionId: restored.triggeredRemediationByQuestionId,
+          sessionStreak: restored.sessionStreak,
+          selectedOption: existingAnswer && !isShort ? existingAnswer.userAnswer : '',
+          shortInput: existingAnswer && isShort ? existingAnswer.userAnswer : '',
+          submittedAnswer: existingAnswer ? existingAnswer.userAnswer : null,
+          lastOutcomeCorrect: existingAnswer ? existingAnswer.isCorrect : null,
+          pendingTriggerInfo:
+            resumeQ && existingAnswer
+              ? restored.triggeredRemediationByQuestionId[resumeQ.id] ?? null
+              : null,
+          resumedBanner: {
+            current: restored.resumeIndex + 1,
+            total: restored.deck.length,
+            answered: restored.answersList.length,
+          },
+        };
+      }
+      // Clean up stale/empty session safely without crashing
+      clearQuizSession(resolvedKey);
+    }
+  }
+
+  return {
+    deck: orderQuizQuestions(questions, order),
+    currentIndex: 0,
+    answers: [],
+    answersById: {},
+    triggeredByQuestionId: {},
+    sessionStreak: 0,
+    selectedOption: '',
+    shortInput: '',
+    submittedAnswer: null,
+    lastOutcomeCorrect: null,
+    pendingTriggerInfo: null,
+    resumedBanner: null,
+  };
 }
 
 const SPARKS = [
@@ -144,10 +233,10 @@ export function QuizRunner({
   onCelebrate,
   compact = false,
   order = 'random',
+  sessionKey,
 }: QuizRunnerProps) {
   const { lang, isRTL, t } = useLanguage();
   const { acquireSession, reportAnswer, resetMascot } = useMascot();
-  const [shuffleSeed, setShuffleSeed] = useState(0);
 
   // Stable order-independent question-set signature so parent re-renders never wipe an active quiz
   const questionSetKey = useMemo(
@@ -155,43 +244,113 @@ export function QuizRunner({
     [questions]
   );
 
-  const deck: ShuffledQuestion[] = useMemo(() => {
-    void shuffleSeed;
-    void questionSetKey;
-    return orderQuizQuestions(questions, order);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [questionSetKey, shuffleSeed, order]);
+  const resolvedSessionKey = useMemo(
+    () =>
+      sessionKey ??
+      buildRetrySessionKey(
+        'fallback',
+        questionSetKey ? questionSetKey.split('|') : [],
+        `${mode}:${subjectId}`
+      ),
+    [sessionKey, questionSetKey, mode, subjectId]
+  );
 
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [selectedOption, setSelectedOption] = useState('');
-  const [shortInput, setShortInput] = useState('');
-  const [submittedAnswer, setSubmittedAnswer] = useState<string | null>(null);
-  const [lastOutcomeCorrect, setLastOutcomeCorrect] = useState<boolean | null>(null);
-  const [pendingTriggerInfo, setPendingTriggerInfo] = useState<{
-    subjectId: string;
-    skillId: string;
-    consecutiveWrong: number;
-    questionId?: string;
-  } | null>(null);
+  const initSignature = `${resolvedSessionKey}::${questionSetKey}::${order}`;
+
+  // Synchronous initial snapshot avoids flashing Question 1 before resuming saved progress
+  const initialSnapshotRef = useRef<InitialQuizSnapshot | null>(null);
+  if (initialSnapshotRef.current === null) {
+    initialSnapshotRef.current = buildInitialQuizSnapshot(
+      resolvedSessionKey,
+      questions,
+      order,
+      false
+    );
+  }
+  const initial = initialSnapshotRef.current;
+
+  const [deck, setDeck] = useState<ShuffledQuestion[]>(() => initial.deck);
+  const [currentIndex, setCurrentIndex] = useState(() => initial.currentIndex);
+  const [selectedOption, setSelectedOption] = useState(() => initial.selectedOption);
+  const [shortInput, setShortInput] = useState(() => initial.shortInput);
+  const [submittedAnswer, setSubmittedAnswer] = useState<string | null>(() => initial.submittedAnswer);
+  const [lastOutcomeCorrect, setLastOutcomeCorrect] = useState<boolean | null>(
+    () => initial.lastOutcomeCorrect
+  );
+  const [pendingTriggerInfo, setPendingTriggerInfo] = useState<SavedRemediationTrigger | null>(
+    () => initial.pendingTriggerInfo
+  );
+  const [resumedBanner, setResumedBanner] = useState<{
+    current: number;
+    total: number;
+    answered: number;
+  } | null>(() => initial.resumedBanner);
   const [burstKey, setBurstKey] = useState<number | null>(null);
-  const [sessionStreak, setSessionStreak] = useState(0);
+  const [sessionStreak, setSessionStreak] = useState(() => initial.sessionStreak);
   const [streakPulseKey, setStreakPulseKey] = useState(0);
-  const [answers, setAnswers] = useState<QuizAnswerRecord[]>([]);
+  const [answers, setAnswers] = useState<QuizAnswerRecord[]>(() => initial.answers);
   const [finished, setFinished] = useState(false);
 
   // Refs prevent double-submissions, stale closures, and leaked timers
-  const submissionLockRef = useRef(false);
+  const submissionLockRef = useRef(initial.submittedAnswer !== null);
   const remediationTimerRef = useRef<number | null>(null);
   const burstTimerRef = useRef<number | null>(null);
   const shortInputRef = useRef<HTMLInputElement>(null);
   const latestProgressRef = useRef<StudentProgress>(progress);
-  const answersRef = useRef<QuizAnswerRecord[]>([]);
+  const answersRef = useRef<QuizAnswerRecord[]>(initial.answers);
+  const answersByIdRef = useRef<Record<string, SavedQuizAnswer>>(initial.answersById);
+  const triggeredByQRef = useRef<Record<string, SavedRemediationTrigger>>(
+    initial.triggeredByQuestionId
+  );
+  const deckRef = useRef<ShuffledQuestion[]>(initial.deck);
+  const currentIndexRef = useRef<number>(initial.currentIndex);
+  const sessionStreakRef = useRef<number>(initial.sessionStreak);
+  const finishedRef = useRef<boolean>(false);
+  const initSignatureRef = useRef<string>(initSignature);
+  const resolvedKeyRef = useRef<string>(resolvedSessionKey);
+  const metaRef = useRef({ subjectId, mode, label });
 
   const soundEnabled = progress.preferences.soundEnabled !== false;
 
   useEffect(() => {
     latestProgressRef.current = progress;
   }, [progress]);
+
+  useEffect(() => {
+    metaRef.current = { subjectId, mode, label };
+  }, [subjectId, mode, label]);
+
+  useEffect(() => {
+    resolvedKeyRef.current = resolvedSessionKey;
+  }, [resolvedSessionKey]);
+
+  const persistSnapshot = useCallback(
+    (overrides?: {
+      currentIndex?: number;
+      sessionStreak?: number;
+      deck?: ShuffledQuestion[];
+    }) => {
+      if (finishedRef.current) return;
+      const activeDeck = overrides?.deck ?? deckRef.current;
+      if (activeDeck.length === 0) return;
+      const savedAnswers = answersByIdRef.current;
+      if (Object.keys(savedAnswers).length === 0) return;
+
+      saveQuizSession({
+        key: resolvedKeyRef.current,
+        subjectId: metaRef.current.subjectId,
+        mode: metaRef.current.mode,
+        label: metaRef.current.label,
+        questionIds: activeDeck.map((q) => q.id),
+        optionOrderByQuestionId: extractOptionOrder(activeDeck),
+        currentIndex: overrides?.currentIndex ?? currentIndexRef.current,
+        answers: savedAnswers,
+        sessionStreak: overrides?.sessionStreak ?? sessionStreakRef.current,
+        triggeredRemediationByQuestionId: triggeredByQRef.current,
+      });
+    },
+    []
+  );
 
   const clearTimers = useCallback(() => {
     if (remediationTimerRef.current !== null) {
@@ -216,6 +375,33 @@ export function QuizRunner({
     setBurstKey(null);
   }, []);
 
+  const applySnapshot = useCallback(
+    (snap: InitialQuizSnapshot) => {
+      finishedRef.current = false;
+      deckRef.current = snap.deck;
+      currentIndexRef.current = snap.currentIndex;
+      answersRef.current = snap.answers;
+      answersByIdRef.current = snap.answersById;
+      triggeredByQRef.current = snap.triggeredByQuestionId;
+      sessionStreakRef.current = snap.sessionStreak;
+      submissionLockRef.current = snap.submittedAnswer !== null;
+
+      setDeck(snap.deck);
+      setCurrentIndex(snap.currentIndex);
+      setAnswers(snap.answers);
+      setFinished(false);
+      setSessionStreak(snap.sessionStreak);
+      setSelectedOption(snap.selectedOption);
+      setShortInput(snap.shortInput);
+      setSubmittedAnswer(snap.submittedAnswer);
+      setLastOutcomeCorrect(snap.lastOutcomeCorrect);
+      setPendingTriggerInfo(snap.pendingTriggerInfo);
+      setResumedBanner(snap.resumedBanner);
+      setBurstKey(null);
+    },
+    []
+  );
+
   useEffect(() => {
     const release = acquireSession();
     return () => {
@@ -224,17 +410,46 @@ export function QuizRunner({
     };
   }, [acquireSession, resetMascot]);
 
-  // Reset full session cleanly whenever the incoming question set changes
+  // Save on exit / refresh / tab hide / unmount so no answered question is lost
   useEffect(() => {
+    const flushSave = () => persistSnapshot();
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        flushSave();
+      }
+    };
+    window.addEventListener('beforeunload', flushSave);
+    window.addEventListener('pagehide', flushSave);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      flushSave();
+      window.removeEventListener('beforeunload', flushSave);
+      window.removeEventListener('pagehide', flushSave);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, [persistSnapshot]);
+
+  // Re-initialize only when the quiz scope (sessionKey / question set / order) actually changes
+  useEffect(() => {
+    if (initSignatureRef.current === initSignature) return;
+    // Flush the previous quiz session before switching to a different one
+    persistSnapshot();
+    initSignatureRef.current = initSignature;
+    resolvedKeyRef.current = resolvedSessionKey;
     clearTimers();
     resetMascot();
-    answersRef.current = [];
-    setCurrentIndex(0);
-    setAnswers([]);
-    setFinished(false);
-    setSessionStreak(0);
-    resetQuestionInputs();
-  }, [questionSetKey, clearTimers, resetMascot, resetQuestionInputs]);
+    const snap = buildInitialQuizSnapshot(resolvedSessionKey, questions, order, false);
+    applySnapshot(snap);
+  }, [
+    initSignature,
+    resolvedSessionKey,
+    questions,
+    order,
+    persistSnapshot,
+    clearTimers,
+    resetMascot,
+    applySnapshot,
+  ]);
 
   const currentQ = deck[currentIndex];
   const isAnswered = submittedAnswer !== null;
@@ -266,14 +481,10 @@ export function QuizRunner({
   const restartQuiz = useCallback(() => {
     clearTimers();
     resetMascot();
-    answersRef.current = [];
-    setShuffleSeed((s) => s + 1);
-    setCurrentIndex(0);
-    setAnswers([]);
-    setFinished(false);
-    setSessionStreak(0);
-    resetQuestionInputs();
-  }, [clearTimers, resetMascot, resetQuestionInputs]);
+    clearQuizSession(resolvedSessionKey);
+    const fresh = buildInitialQuizSnapshot(resolvedSessionKey, questions, order, true);
+    applySnapshot(fresh);
+  }, [clearTimers, resetMascot, resolvedSessionKey, questions, order, applySnapshot]);
 
   const skillInfo = currentQ ? getSkillById(currentQ.skillId) : undefined;
   const currentAnswerValue = currentQ
@@ -285,6 +496,8 @@ export function QuizRunner({
   const handleCheck = useCallback(() => {
     if (!currentQ) return;
     if (submissionLockRef.current || submittedAnswer !== null) return;
+    // Hard guard against double-counting any question already recorded in a resumed session
+    if (answersByIdRef.current[currentQ.id]) return;
     if (!currentAnswerValue.trim()) return;
 
     // Synchronously lock immediately so rapid clicks / Enter presses never double-record
@@ -308,11 +521,19 @@ export function QuizRunner({
 
     const nextAnswers = [...answersRef.current, record];
     answersRef.current = nextAnswers;
+    answersByIdRef.current = {
+      ...answersByIdRef.current,
+      [currentQ.id]: record,
+    };
     latestProgressRef.current = outcome.updatedProgress;
+
+    const nextStreak = outcome.isCorrect ? sessionStreakRef.current + 1 : 0;
+    sessionStreakRef.current = nextStreak;
 
     setAnswers(nextAnswers);
     setSubmittedAnswer(currentAnswerValue);
     setLastOutcomeCorrect(outcome.isCorrect);
+    setSessionStreak(nextStreak);
     onUpdateProgress(outcome.updatedProgress);
     onRecordVaultAnswer?.({
       questionId: currentQ.id,
@@ -324,8 +545,6 @@ export function QuizRunner({
     reportAnswer(outcome.isCorrect, currentQ.skillId);
 
     if (outcome.isCorrect) {
-      const nextStreak = sessionStreak + 1;
-      setSessionStreak(nextStreak);
       if (nextStreak >= 3) {
         setStreakPulseKey((k) => k + 1);
       }
@@ -337,16 +556,19 @@ export function QuizRunner({
         playCorrectTone();
       }
     } else {
-      setSessionStreak(0);
       if (soundEnabled) {
         playWrongTone();
       }
       if (outcome.triggeredRemediation) {
-        const triggerPayload = {
+        const triggerPayload: SavedRemediationTrigger = {
           subjectId: resolvedSubjectId,
           skillId: currentQ.skillId,
           consecutiveWrong: outcome.updatedMetric.consecutiveWrong,
           questionId: currentQ.id,
+        };
+        triggeredByQRef.current = {
+          ...triggeredByQRef.current,
+          [currentQ.id]: triggerPayload,
         };
         setPendingTriggerInfo(triggerPayload);
         // Delay modal ~850ms so wrong-answer shake, reveal, and explanation are clearly seen first
@@ -361,6 +583,9 @@ export function QuizRunner({
         }, 850);
       }
     }
+
+    // Persist immediately after grading and updating remediation trigger state
+    persistSnapshot({ currentIndex: currentIndexRef.current, sessionStreak: nextStreak });
   }, [
     currentQ,
     submittedAnswer,
@@ -371,9 +596,9 @@ export function QuizRunner({
     onUpdateProgress,
     onRecordVaultAnswer,
     reportAnswer,
-    sessionStreak,
     soundEnabled,
     onTriggerRemediation,
+    persistSnapshot,
   ]);
 
   const handleNext = useCallback(() => {
@@ -381,7 +606,12 @@ export function QuizRunner({
     clearTimers();
 
     if (currentIndex + 1 >= deck.length) {
-      const finalList = answersRef.current;
+      const seen = new Set<string>();
+      const finalList = answersRef.current.filter((a) => {
+        if (seen.has(a.questionId)) return false;
+        seen.add(a.questionId);
+        return true;
+      });
       const saved = appendQuizSession(latestProgressRef.current, {
         subjectId,
         mode,
@@ -390,6 +620,10 @@ export function QuizRunner({
       });
       latestProgressRef.current = saved;
       onUpdateProgress(saved);
+
+      finishedRef.current = true;
+      clearQuizSession(resolvedSessionKey);
+      setResumedBanner(null);
 
       const finalCorrect = finalList.filter((a) => a.isCorrect).length;
       const finalPct =
@@ -406,18 +640,36 @@ export function QuizRunner({
       return;
     }
 
-    setCurrentIndex((i) => i + 1);
-    resetQuestionInputs();
+    const nextIdx = currentIndex + 1;
+    currentIndexRef.current = nextIdx;
+    persistSnapshot({ currentIndex: nextIdx });
+    setCurrentIndex(nextIdx);
+    const nextQ = deck[nextIdx];
+    const existing = nextQ ? answersByIdRef.current[nextQ.id] : undefined;
+    if (nextQ && existing) {
+      const isShort = nextQ.type === 'short';
+      submissionLockRef.current = true;
+      setSelectedOption(isShort ? '' : existing.userAnswer);
+      setShortInput(isShort ? existing.userAnswer : '');
+      setSubmittedAnswer(existing.userAnswer);
+      setLastOutcomeCorrect(existing.isCorrect);
+      setPendingTriggerInfo(triggeredByQRef.current[nextQ.id] ?? null);
+      setBurstKey(null);
+    } else {
+      resetQuestionInputs();
+    }
   }, [
     currentQ,
     submittedAnswer,
     clearTimers,
     currentIndex,
-    deck.length,
+    deck,
     subjectId,
     mode,
     label,
     lang,
+    resolvedSessionKey,
+    persistSnapshot,
     onUpdateProgress,
     onCelebrate,
     onToast,
@@ -609,6 +861,34 @@ export function QuizRunner({
         compact ? 'p-5 sm:p-6' : 'p-6 sm:p-8'
       } space-y-6 relative`}
     >
+      {/* Subtle resume banner when continuing an unfinished saved session */}
+      {resumedBanner && (
+        <div
+          role="status"
+          className="quiz-resume-banner flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border border-[#06B6D4]/30 bg-[#06B6D4]/10 text-xs"
+        >
+          <p className="quiz-resume-text text-[#67E8F9] font-medium tabular-nums">
+            <span className="font-semibold">{t.quiz.resumeBannerTitle}</span>
+            <span className="mx-1.5 opacity-60">·</span>
+            <span>
+              {t.quiz.resumeBannerText(
+                resumedBanner.current,
+                resumedBanner.total,
+                resumedBanner.answered
+              )}
+            </span>
+          </p>
+          <button
+            type="button"
+            onClick={restartQuiz}
+            className="quiz-resume-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-white/[0.12] bg-[#070B14]/70 text-[#F8FAFC] font-semibold hover:border-[#06B6D4]/55 transition-colors cursor-pointer shrink-0"
+          >
+            <RotateCcw className="w-3 h-3" aria-hidden="true" />
+            <span>{t.quiz.startOver}</span>
+          </button>
+        </div>
+      )}
+
       {/* Top progress metadata + streak pill + sound toggle */}
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#94A3B8]">

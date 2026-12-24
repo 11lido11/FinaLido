@@ -16,6 +16,10 @@ import {
 } from '../engine/assessmentEngine';
 import { QuizRunner } from '../components/QuizRunner';
 import { SectionPicker } from '../components/SectionPicker';
+import {
+  buildAssessmentSessionKey,
+  getQuizSessionSummary,
+} from '../engine/quizSession';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { StudentProgress } from '../types/progress';
 
@@ -192,6 +196,34 @@ export function AssessmentPage({
   } | null>(() =>
     sessionActive && previewGenerated.questions.length > 0 ? previewGenerated : null
   );
+
+  const currentSessionKey = useMemo(
+    () =>
+      buildAssessmentSessionKey({
+        mode,
+        subjectId,
+        lessonId: mode === 'lesson' ? resolvedLessonId : undefined,
+        skillId: mode === 'skill' ? resolvedSkillId : undefined,
+        sectionFilter: effectiveSectionFilter,
+        difficultyFilter: effectiveDifficultyFilter,
+        order: questionOrder,
+      }),
+    [
+      mode,
+      subjectId,
+      resolvedLessonId,
+      resolvedSkillId,
+      effectiveSectionFilter,
+      effectiveDifficultyFilter,
+      questionOrder,
+    ]
+  );
+
+  const savedSessionSummary = useMemo(() => {
+    void sessionActive;
+    void progress.updatedAt;
+    return getQuizSessionSummary(currentSessionKey, previewGenerated.questions);
+  }, [currentSessionKey, previewGenerated.questions, sessionActive, progress.updatedAt]);
 
   const startSession = () => {
     const fresh = selectQuizQuestions(subjects, progress, {
@@ -498,12 +530,22 @@ export function AssessmentPage({
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/[0.08]">
-              <p className="text-xs text-[#94A3B8] tabular-nums">
-                {t.common.questionsCount(previewGenerated.questions.length)} ·{' '}
-                {poolHasDifficulty && questionOrder === 'leveled'
-                  ? t.quiz.orderLeveled
-                  : t.exam.shuffleLabel}
-              </p>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#94A3B8] tabular-nums">
+                <span>
+                  {t.common.questionsCount(previewGenerated.questions.length)} ·{' '}
+                  {poolHasDifficulty && questionOrder === 'leveled'
+                    ? t.quiz.orderLeveled
+                    : t.exam.shuffleLabel}
+                </span>
+                {savedSessionSummary && (
+                  <span className="quiz-resume-banner quiz-resume-text inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-[#06B6D4]/30 bg-[#06B6D4]/10 text-[11px] font-semibold text-[#67E8F9] font-mono ltr-isolate">
+                    {t.quiz.progressBadge(
+                      savedSessionSummary.answeredCount,
+                      savedSessionSummary.totalCount
+                    )}
+                  </span>
+                )}
+              </div>
               <button
                 type="button"
                 disabled={previewGenerated.questions.length === 0}
@@ -511,7 +553,7 @@ export function AssessmentPage({
                 className="btn-primary-tech inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-                <span>{t.assessment.startQuiz}</span>
+                <span>{savedSessionSummary ? t.quiz.continueQuiz : t.assessment.startQuiz}</span>
               </button>
             </div>
           </div>
@@ -587,6 +629,7 @@ export function AssessmentPage({
             mode={mode}
             label={sessionLabel}
             order={questionOrder}
+            sessionKey={currentSessionKey}
             progress={progress}
             onUpdateProgress={onUpdateProgress}
             onRecordVaultAnswer={onRecordVaultAnswer}
