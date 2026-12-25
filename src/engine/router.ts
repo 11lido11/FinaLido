@@ -20,7 +20,8 @@ export type RouteView =
   | { name: 'exam'; subjectId?: string }
   | { name: 'lab'; tab?: LabTabId }
   | { name: 'schedule' }
-  | { name: 'rescue'; subjectId: string };
+  | { name: 'rescue'; subjectId: string }
+  | { name: 'duel'; payload: string };
 
 function isLegacyExploreHash(hash: string): boolean {
   const pathPart = hash.replace(/^#/, '').split('?')[0] || '';
@@ -117,6 +118,10 @@ export function parseHash(hash: string): RouteView {
     return { name: 'schedule' };
   }
 
+  if (segments[0] === 'duel') {
+    return { name: 'duel', payload: segments[1] ?? '' };
+  }
+
   return { name: 'home' };
 }
 
@@ -151,6 +156,8 @@ export function buildHash(route: RouteView): string {
       return '#/schedule';
     case 'rescue':
       return `#/subject/${encodeURIComponent(route.subjectId)}/rescue`;
+    case 'duel':
+      return `#/duel/${encodeURIComponent(route.payload)}`;
   }
 }
 

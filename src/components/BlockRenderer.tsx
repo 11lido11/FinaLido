@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { Check, Copy, Info, Lightbulb, AlertTriangle, AlertCircle } from 'lucide-react';
 import type { ContentBlock } from '../types/curriculum';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -10,7 +10,7 @@ interface BlockRendererProps {
   onCopied?: (label: string) => void;
 }
 
-function CodeBlockView({
+const CodeBlockView = memo(function CodeBlockView({
   code,
   language,
   title,
@@ -75,14 +75,14 @@ function CodeBlockView({
       </pre>
     </div>
   );
-}
+});
 
 /**
  * Safe declarative content block renderer with fail-safe KaTeX math support
  * (`$...$`, `$$...$$`, and auto-detected LaTeX in `formula` blocks).
  * Educational content stays bilingual (EN + AR) regardless of UI language toggle.
  */
-export function BlockRenderer({
+export const BlockRenderer = memo(function BlockRenderer({
   blocks,
   language = 'bilingual',
   onCopied,
@@ -324,4 +324,4 @@ export function BlockRenderer({
       })}
     </div>
   );
-}
+});

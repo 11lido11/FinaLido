@@ -117,7 +117,7 @@ export function LecturePage({
     };
     updateScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    window.addEventListener('resize', onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
@@ -138,7 +138,7 @@ export function LecturePage({
     };
     updateIndicator();
     const raf = requestAnimationFrame(updateIndicator);
-    window.addEventListener('resize', updateIndicator);
+    window.addEventListener('resize', updateIndicator, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', updateIndicator);

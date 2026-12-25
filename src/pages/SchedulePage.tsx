@@ -67,7 +67,7 @@ export function SchedulePage({
     };
     update();
     const raf = requestAnimationFrame(update);
-    window.addEventListener('resize', update);
+    window.addEventListener('resize', update, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', update);

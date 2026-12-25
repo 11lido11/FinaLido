@@ -647,6 +647,52 @@ export interface Translations {
     practiceSkill: string;
     manualModeNote: string;
   };
+  duel: {
+    challengeCta: string;
+    modalTitle: string;
+    modalAria: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    trimmedNote: (original: number, included: number) => string;
+    linkLabel: string;
+    copyLink: string;
+    copiedLink: string;
+    copyFailed: string;
+    shareWhatsapp: string;
+    shareNative: string;
+    whatsappMessage: (name: string, score: number, total: number, time: string, url: string) => string;
+    introBadge: string;
+    introHeadline: (name: string, score: number, total: number, time: string) => string;
+    introSub: string;
+    questionsCount: (count: number) => string;
+    startDuel: string;
+    backToPath: string;
+    invalidTitle: string;
+    invalidDesc: string;
+    missingTitle: string;
+    missingDesc: (missing: number, total: number) => string;
+    playingLabel: (name: string) => string;
+    winTitle: string;
+    lossTitle: string;
+    drawTitle: string;
+    winSub: (name: string) => string;
+    lossSub: (name: string) => string;
+    drawSub: (name: string) => string;
+    youLabel: string;
+    challengerLabel: string;
+    scoreLabel: string;
+    accuracyLabel: string;
+    timeLabel: string;
+    breakdownTitle: string;
+    clientNote: string;
+    sendRematch: string;
+    playAgain: string;
+    reviewMissed: string;
+    hideMissed: string;
+    correctAnswer: string;
+    defaultPlayerName: string;
+    breadcrumbLabel: string;
+  };
   emptyState: {
     defaultTitle: string;
     defaultDesc: string;
@@ -1357,6 +1403,56 @@ export const translations: Record<UILang, Translations> = {
       practiceSkill: 'تدرّب',
       manualModeNote: 'مراجعة مبكرة (تقدر تستخدم وضع الإنقاذ في أي وقت)',
     },
+    duel: {
+      challengeCta: 'تحدّى صاحبك',
+      modalTitle: 'ابعت تحدي 1 ضد 1 لصاحبك',
+      modalAria: 'إنشاء رابط تحدي 1 ضد 1 ومشاركته',
+      nameLabel: 'اسمك اللي هيظهر لصاحبك',
+      namePlaceholder: 'مثال: أحمد، سارة...',
+      trimmedNote: (original, included) =>
+        `المحاولة دي كان فيها ${original} سؤال، عشان اللينك يفضل شغّال وخفيف أخدنا أول ${included} سؤال وحسبنا نتيجتك فيهم بس.`,
+      linkLabel: 'رابط التحدي',
+      copyLink: 'نسخ اللينك',
+      copiedLink: 'اتنسخ!',
+      copyFailed: 'معرفناش ننسخ اللينك — انسخه يدوي',
+      shareWhatsapp: 'ابعته على واتساب',
+      shareNative: 'مشاركة',
+      whatsappMessage: (name, score, total, time, url) =>
+        `تحدي FINALIDO! «${name}» جاب ${score}/${total} في ${time} — تقدر تكسبه؟\n${url}`,
+      introBadge: 'تحدي 1 ضد 1',
+      introHeadline: (name, score, total, time) =>
+        `«${name}» جاب ${score}/${total} في ${time} — تقدر تكسبه؟`,
+      introSub: 'نفس الأسئلة بالظبط وبنفس الترتيب. أول ما تضغط ابدأ التايمر هيشتغل.',
+      questionsCount: (count) => `${count} سؤال`,
+      startDuel: 'ابدأ التحدي',
+      backToPath: 'رجوع للمسار',
+      invalidTitle: 'لينك التحدي بايظ أو ناقص',
+      invalidDesc: 'مقدرناش نقرأ بيانات التحدي ده. اطلب من صاحبك يبعتلك لينك جديد.',
+      missingTitle: 'الأسئلة اتعدّلت أو مش موجودة',
+      missingDesc: (missing, total) =>
+        `في ${missing} من ${total} سؤال اتغيّروا أو اتشالوا من بنك الأسئلة. ارجع للمسار وجرّب تحدي جديد.`,
+      playingLabel: (name) => `تحدي ضد «${name}»`,
+      winTitle: 'كسبت التحدي!',
+      lossTitle: 'قريبة المرة دي!',
+      drawTitle: 'تعادل جامد!',
+      winSub: (name) => `عدّيت نتيجة «${name}». ابعتله رد التحدي!`,
+      lossSub: (name) => `«${name}» سبقك المرة دي. راجع غلطاتك وجرّب تاني!`,
+      drawSub: (name) => `نفس النتيجة ونفس الوقت بالظبط مع «${name}»!`,
+      youLabel: 'أنت',
+      challengerLabel: 'المتحدّي',
+      scoreLabel: 'النتيجة',
+      accuracyLabel: 'الدقة',
+      timeLabel: 'الوقت',
+      breakdownTitle: 'مقارنة سؤال بسؤال',
+      clientNote: 'النتائج متسجّلة جوه الرابط فقط بدون سيرفر أو قاعدة بيانات.',
+      sendRematch: 'اعمل لينك رد تحدي',
+      playAgain: 'إعادة المحاولة',
+      reviewMissed: 'مراجعة الأسئلة اللي غلطت فيها',
+      hideMissed: 'إخفاء الأسئلة',
+      correctAnswer: 'الإجابة الصح',
+      defaultPlayerName: 'طالب',
+      breadcrumbLabel: 'تحدي 1v1',
+    },
     emptyState: {
       defaultTitle: 'مفيش محتوى هنا دلوقتي',
       defaultDesc: 'الجزء ده لسه بيتجهّز وهيتضاف قريب جداً.',
@@ -2063,6 +2159,56 @@ export const translations: Record<UILang, Translations> = {
       openLesson: 'Open lesson',
       practiceSkill: 'Practice',
       manualModeNote: 'Early prep mode — Rescue Mode is always available here.',
+    },
+    duel: {
+      challengeCta: 'Challenge a Friend',
+      modalTitle: 'Send a 1v1 Quiz Duel',
+      modalAria: 'Create and share a 1v1 quiz duel link',
+      nameLabel: 'Your display name',
+      namePlaceholder: 'e.g. Lido, Sara...',
+      trimmedNote: (original, included) =>
+        `This attempt had ${original} questions, so to keep the link compact and reliable this duel uses the first ${included} questions with recomputed score.`,
+      linkLabel: 'Shareable duel link',
+      copyLink: 'Copy Link',
+      copiedLink: 'Copied!',
+      copyFailed: 'Could not copy automatically — copy manually',
+      shareWhatsapp: 'Share on WhatsApp',
+      shareNative: 'Share',
+      whatsappMessage: (name, score, total, time, url) =>
+        `FINALIDO 1v1 Duel! ${name} scored ${score}/${total} in ${time} — Can you beat them?\n${url}`,
+      introBadge: '1v1 Quiz Duel',
+      introHeadline: (name, score, total, time) =>
+        `${name} scored ${score}/${total} in ${time} — Can you beat them?`,
+      introSub: 'Exact same questions in the exact same order. The timer starts as soon as you begin.',
+      questionsCount: (count) => `${count} questions`,
+      startDuel: 'Start Duel',
+      backToPath: 'Back to Path',
+      invalidTitle: 'Invalid or broken duel link',
+      invalidDesc: 'We could not read this challenge payload. Ask your friend to send a fresh link.',
+      missingTitle: 'Some duel questions changed',
+      missingDesc: (missing, total) =>
+        `${missing} of ${total} questions in this duel are no longer in the question bank. Return to Path and start a new challenge.`,
+      playingLabel: (name) => `Duel vs ${name}`,
+      winTitle: 'You won the duel!',
+      lossTitle: 'Close one!',
+      drawTitle: "It's a tie!",
+      winSub: (name) => `You beat ${name}. Send a rematch link right back!`,
+      lossSub: (name) => `${name} edged you out this time. Review your misses and try again.`,
+      drawSub: (name) => `Exact same score and time as ${name}!`,
+      youLabel: 'You',
+      challengerLabel: 'Challenger',
+      scoreLabel: 'Score',
+      accuracyLabel: 'Accuracy',
+      timeLabel: 'Time',
+      breakdownTitle: 'Question-by-Question',
+      clientNote: 'Scores travel inside the link itself — 100% client-side, no server or database.',
+      sendRematch: 'Send Rematch Link',
+      playAgain: 'Play Again',
+      reviewMissed: 'Review missed questions',
+      hideMissed: 'Hide missed questions',
+      correctAnswer: 'Correct answer',
+      defaultPlayerName: 'Student',
+      breadcrumbLabel: '1v1 Duel',
     },
     emptyState: {
       defaultTitle: 'Nothing here yet',

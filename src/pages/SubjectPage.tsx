@@ -601,7 +601,7 @@ export function SubjectPage({
                 {subjectFormulas.map(({ lesson, formula }) => (
                   <article
                     key={formula.id}
-                    className="surface-card rounded-xl p-3.5 sm:p-4 flex flex-col justify-between gap-2.5"
+                    className="cv-auto surface-card rounded-xl p-3.5 sm:p-4 flex flex-col justify-between gap-2.5"
                   >
                     <div className="space-y-2 min-w-0">
                       <h3
@@ -682,7 +682,7 @@ export function SubjectPage({
                 {subjectErrata.map(({ lesson, errata }) => (
                   <article
                     key={errata.id}
-                    className={`rounded-2xl border border-[#F59E0B]/35 ${
+                    className={`cv-auto rounded-2xl border border-[#F59E0B]/35 ${
                       isRTL ? 'border-r-4 border-r-[#F59E0B]' : 'border-l-4 border-l-[#F59E0B]'
                     } bg-gradient-to-br from-[#F59E0B]/12 via-[#0F1624]/92 to-[#0F1624]/96 p-4 sm:p-5 space-y-3`}
                   >

@@ -29,7 +29,7 @@ export function LanguageSwitch({ compact = false, className = '' }: LanguageSwit
     };
     update();
     const raf = requestAnimationFrame(update);
-    window.addEventListener('resize', update);
+    window.addEventListener('resize', update, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', update);

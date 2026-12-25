@@ -102,7 +102,7 @@ export function LabPage({ initialTab = 'converter', onNavigate, onToast }: LabPa
     };
     update();
     const raf = requestAnimationFrame(update);
-    window.addEventListener('resize', update);
+    window.addEventListener('resize', update, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', update);

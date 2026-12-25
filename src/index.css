@@ -72,10 +72,23 @@
     unicode-bidi: isolate;
   }
 
+  button,
+  a,
+  [role="tab"],
+  [role="radio"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   :focus-visible {
     outline: 2px solid #06B6D4;
     outline-offset: 2px;
   }
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
 }
 
 /* Protect KaTeX math typography from Tailwind font-mono, Arabic fonts, uppercase, tracking, and RTL alignment */
@@ -695,15 +708,17 @@ th:has(.katex) {
 }
 
 .animate-modal-backdrop-out {
-  animation: modal-backdrop-out 180ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  animation: modal-backdrop-out 160ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
 }
 
 .animate-modal-spring-in {
-  animation: modal-spring-in 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: modal-spring-in 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-modal-spring-out {
-  animation: modal-spring-out 180ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  animation: modal-spring-out 150ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
 }
 
 /* Side drawer enter/exit transitions (RTL & LTR aware) */
@@ -756,15 +771,17 @@ th:has(.katex) {
 }
 
 .animate-drawer-out-right {
-  animation: drawer-out-right 180ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  animation: drawer-out-right 160ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
 }
 
 .animate-drawer-in-left {
-  animation: drawer-in-left 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: drawer-in-left 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-drawer-out-left {
-  animation: drawer-out-left 180ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  animation: drawer-out-left 160ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
 }
 
 /* Celebration confetti burst (Mark Complete / quiz >= 75%) */
@@ -1612,6 +1629,11 @@ html[data-theme="light"] .code-surface pre code {
   .btn-shimmer::after,
   .progress-fill-animated::after {
     display: none !important;
+  }
+
+  .cv-auto {
+    content-visibility: visible !important;
+    contain-intrinsic-size: none !important;
   }
 
   .animate-page-enter,

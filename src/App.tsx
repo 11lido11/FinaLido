@@ -55,15 +55,36 @@ const BreakSnakeModal = lazy(() =>
   import('./components/BreakSnakeModal').then((m) => ({ default: m.BreakSnakeModal }))
 );
 import { HomePage } from './pages/HomePage';
-import { SubjectGroupPage } from './pages/SubjectGroupPage';
-import { SubjectPage } from './pages/SubjectPage';
-import { LecturePage } from './pages/LecturePage';
-import { AssessmentPage } from './pages/AssessmentPage';
-import { MistakeVaultPage } from './pages/MistakeVaultPage';
-import { ExamPage } from './pages/ExamPage';
-import { LabPage } from './pages/LabPage';
-import { SchedulePage } from './pages/SchedulePage';
-import { RescueModePage } from './pages/RescueModePage';
+const SubjectGroupPage = lazy(() =>
+  import('./pages/SubjectGroupPage').then((m) => ({ default: m.SubjectGroupPage }))
+);
+const SubjectPage = lazy(() =>
+  import('./pages/SubjectPage').then((m) => ({ default: m.SubjectPage }))
+);
+const LecturePage = lazy(() =>
+  import('./pages/LecturePage').then((m) => ({ default: m.LecturePage }))
+);
+const AssessmentPage = lazy(() =>
+  import('./pages/AssessmentPage').then((m) => ({ default: m.AssessmentPage }))
+);
+const MistakeVaultPage = lazy(() =>
+  import('./pages/MistakeVaultPage').then((m) => ({ default: m.MistakeVaultPage }))
+);
+const ExamPage = lazy(() =>
+  import('./pages/ExamPage').then((m) => ({ default: m.ExamPage }))
+);
+const LabPage = lazy(() =>
+  import('./pages/LabPage').then((m) => ({ default: m.LabPage }))
+);
+const SchedulePage = lazy(() =>
+  import('./pages/SchedulePage').then((m) => ({ default: m.SchedulePage }))
+);
+const RescueModePage = lazy(() =>
+  import('./pages/RescueModePage').then((m) => ({ default: m.RescueModePage }))
+);
+const DuelPage = lazy(() =>
+  import('./pages/DuelPage').then((m) => ({ default: m.DuelPage }))
+);
 
 interface RemediationState {
   open: boolean;
@@ -372,6 +393,9 @@ export default function App() {
       crumbs.push({ label: t.rescue.badgeLabel });
       return crumbs;
     }
+    if (route.name === 'duel') {
+      return [{ label: t.duel.breadcrumbLabel }];
+    }
     return null;
   }, [route, navigate, t, isRTL]);
 
@@ -540,10 +564,13 @@ export default function App() {
               ? `lesson-${route.subjectId}-${route.lessonId}`
               : route.name === 'assessment'
               ? `assessment-${route.mode ?? 'default'}-${route.subjectId ?? ''}-${route.lessonId ?? ''}-${route.skillId ?? ''}`
+              : route.name === 'duel'
+              ? `duel-${route.payload.slice(0, 24)}`
               : route.name
           }
           className="animate-page-enter"
         >
+          <Suspense fallback={<div className="min-h-[42vh]" aria-busy="true" />}>
           {route.name === 'home' && (
             <HomePage
               progress={progress}
@@ -672,6 +699,21 @@ export default function App() {
               onNavigate={navigate}
             />
           )}
+
+          {route.name === 'duel' && (
+            <DuelPage
+              key={route.payload}
+              encodedPayload={route.payload}
+              progress={progress}
+              onUpdateProgress={updateProgress}
+              onRecordVaultAnswer={handleRecordVaultAnswer}
+              onTriggerRemediation={handleTriggerRemediation}
+              onNavigate={navigate}
+              onToast={pushToast}
+              onCelebrate={triggerCelebration}
+            />
+          )}
+          </Suspense>
         </div>
       </main>
 

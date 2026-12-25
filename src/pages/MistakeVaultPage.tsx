@@ -386,7 +386,7 @@ export function MistakeVaultPage({
                 <article
                   key={entry.questionId}
                   style={{ '--stagger': Math.min(idx, 6) } as React.CSSProperties}
-                  className="animate-stagger-item surface-card rounded-2xl p-5 sm:p-6 space-y-4"
+                  className="cv-auto animate-stagger-item surface-card rounded-2xl p-5 sm:p-6 space-y-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div className="flex flex-wrap items-center gap-2">

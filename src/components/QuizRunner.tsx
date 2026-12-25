@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Flame,
   RotateCcw,
+  Swords,
   Volume2,
   VolumeX,
   XCircle,
@@ -14,6 +15,7 @@ import type { QuizAnswerRecord, StudentProgress } from '../types/progress';
 import {
   appendQuizSession,
   evaluateAndRecordAnswer,
+  gradeQuestionAnswer,
   normalizeBooleanAnswer,
   orderQuizQuestions,
   summarizeSessionBySkill,
@@ -31,10 +33,11 @@ import {
   type SavedRemediationTrigger,
 } from '../engine/quizSession';
 import { playCorrectTone, playWrongTone } from '../engine/soundEffects';
-import { getSkillById } from '../data/registry';
+import { getSkillById, getSubjectById } from '../data/registry';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useMascot } from '../context/MascotContext';
 import { DifficultyBadge } from './DifficultyBadge';
+import { DuelShareModal } from './DuelShareModal';
 import { hasMathDelimiters, MathText } from './MathText';
 import { ReportQuestionButton } from './ReportQuestionButton';
 
@@ -63,10 +66,14 @@ interface QuizRunnerProps {
   onCelebrate?: () => void;
   compact?: boolean;
   order?: QuestionOrder;
+  /** When true, keep the exact question & option order passed in (used by 1v1 Quiz Duel). */
+  preserveOrder?: boolean;
+  /** When true, grade locally without appending to progress/mastery/vault history (e.g. Duel rematches). */
+  skipProgressStats?: boolean;
   /** Stable key identifying this quiz scope so unfinished sessions persist across reloads. */
   sessionKey?: string;
   /** Optional callback invoked once when the learner finishes the quiz deck. */
-  onComplete?: () => void;
+  onComplete?: (summary?: { answers: QuizAnswerRecord[]; elapsedSeconds: number }) => void;
 }
 
 interface InitialQuizSnapshot {
@@ -88,7 +95,8 @@ function buildInitialQuizSnapshot(
   resolvedKey: string,
   questions: readonly Question[],
   order: QuestionOrder,
-  forceFresh: boolean
+  forceFresh: boolean,
+  preserveOrder = false
 ): InitialQuizSnapshot {
   if (!forceFresh && questions.length > 0) {
     const saved = loadQuizSession(resolvedKey);
@@ -131,7 +139,12 @@ function buildInitialQuizSnapshot(
   }
 
   return {
-    deck: orderQuizQuestions(questions, order),
+    deck: preserveOrder
+      ? questions.map((q) => ({
+          ...q,
+          shuffledOptions: q.type === 'mcq' && q.options ? [...q.options] : undefined,
+        }))
+      : orderQuizQuestions(questions, order),
     currentIndex: 0,
     answers: [],
     answersById: {},
@@ -236,6 +249,8 @@ export function QuizRunner({
   onCelebrate,
   compact = false,
   order = 'random',
+  preserveOrder = false,
+  skipProgressStats = false,
   sessionKey,
   onComplete,
 }: QuizRunnerProps) {
@@ -268,7 +283,8 @@ export function QuizRunner({
       resolvedSessionKey,
       questions,
       order,
-      false
+      false,
+      preserveOrder
     );
   }
   const initial = initialSnapshotRef.current;
@@ -294,6 +310,9 @@ export function QuizRunner({
   const [streakPulseKey, setStreakPulseKey] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswerRecord[]>(() => initial.answers);
   const [finished, setFinished] = useState(false);
+  const [finishedElapsedSeconds, setFinishedElapsedSeconds] = useState(0);
+  const [duelShareOpen, setDuelShareOpen] = useState(false);
+  const startedAtRef = useRef<number>(Date.now());
 
   // Refs prevent double-submissions, stale closures, and leaked timers
   const submissionLockRef = useRef(initial.submittedAnswer !== null);
@@ -394,6 +413,9 @@ export function QuizRunner({
       setCurrentIndex(snap.currentIndex);
       setAnswers(snap.answers);
       setFinished(false);
+      setFinishedElapsedSeconds(0);
+      setDuelShareOpen(false);
+      startedAtRef.current = Date.now();
       setSessionStreak(snap.sessionStreak);
       setSelectedOption(snap.selectedOption);
       setShortInput(snap.shortInput);
@@ -442,13 +464,20 @@ export function QuizRunner({
     resolvedKeyRef.current = resolvedSessionKey;
     clearTimers();
     resetMascot();
-    const snap = buildInitialQuizSnapshot(resolvedSessionKey, questions, order, false);
+    const snap = buildInitialQuizSnapshot(
+      resolvedSessionKey,
+      questions,
+      order,
+      false,
+      preserveOrder
+    );
     applySnapshot(snap);
   }, [
     initSignature,
     resolvedSessionKey,
     questions,
     order,
+    preserveOrder,
     persistSnapshot,
     clearTimers,
     resetMascot,
@@ -486,9 +515,15 @@ export function QuizRunner({
     clearTimers();
     resetMascot();
     clearQuizSession(resolvedSessionKey);
-    const fresh = buildInitialQuizSnapshot(resolvedSessionKey, questions, order, true);
+    const fresh = buildInitialQuizSnapshot(
+      resolvedSessionKey,
+      questions,
+      order,
+      true,
+      preserveOrder
+    );
     applySnapshot(fresh);
-  }, [clearTimers, resetMascot, resolvedSessionKey, questions, order, applySnapshot]);
+  }, [clearTimers, resetMascot, resolvedSessionKey, questions, order, preserveOrder, applySnapshot]);
 
   const skillInfo = currentQ ? getSkillById(currentQ.skillId) : undefined;
   const currentAnswerValue = currentQ
@@ -509,18 +544,54 @@ export function QuizRunner({
     clearTimers();
 
     const resolvedSubjectId = skillInfo?.subject.id ?? subjectId;
-    const outcome = evaluateAndRecordAnswer(
-      latestProgressRef.current,
-      resolvedSubjectId,
-      currentQ,
-      currentAnswerValue
-    );
+    const isCorrect = skipProgressStats
+      ? gradeQuestionAnswer(currentQ, currentAnswerValue)
+      : (() => {
+          const res = evaluateAndRecordAnswer(
+            latestProgressRef.current,
+            resolvedSubjectId,
+            currentQ,
+            currentAnswerValue
+          );
+          latestProgressRef.current = res.updatedProgress;
+          onUpdateProgress(res.updatedProgress);
+          onRecordVaultAnswer?.({
+            questionId: currentQ.id,
+            subjectId: resolvedSubjectId,
+            skillId: currentQ.skillId,
+            isCorrect: res.isCorrect,
+            userAnswer: currentAnswerValue,
+          });
+          if (!res.isCorrect && res.triggeredRemediation) {
+            const triggerPayload: SavedRemediationTrigger = {
+              subjectId: resolvedSubjectId,
+              skillId: currentQ.skillId,
+              consecutiveWrong: res.updatedMetric.consecutiveWrong,
+              questionId: currentQ.id,
+            };
+            triggeredByQRef.current = {
+              ...triggeredByQRef.current,
+              [currentQ.id]: triggerPayload,
+            };
+            setPendingTriggerInfo(triggerPayload);
+            remediationTimerRef.current = window.setTimeout(() => {
+              remediationTimerRef.current = null;
+              onTriggerRemediation(
+                triggerPayload.subjectId,
+                triggerPayload.skillId,
+                triggerPayload.consecutiveWrong,
+                triggerPayload.questionId
+              );
+            }, 850);
+          }
+          return res.isCorrect;
+        })();
 
     const record: QuizAnswerRecord = {
       questionId: currentQ.id,
       skillId: currentQ.skillId,
       userAnswer: currentAnswerValue,
-      isCorrect: outcome.isCorrect,
+      isCorrect,
     };
 
     const nextAnswers = [...answersRef.current, record];
@@ -529,26 +600,17 @@ export function QuizRunner({
       ...answersByIdRef.current,
       [currentQ.id]: record,
     };
-    latestProgressRef.current = outcome.updatedProgress;
 
-    const nextStreak = outcome.isCorrect ? sessionStreakRef.current + 1 : 0;
+    const nextStreak = isCorrect ? sessionStreakRef.current + 1 : 0;
     sessionStreakRef.current = nextStreak;
 
     setAnswers(nextAnswers);
     setSubmittedAnswer(currentAnswerValue);
-    setLastOutcomeCorrect(outcome.isCorrect);
+    setLastOutcomeCorrect(isCorrect);
     setSessionStreak(nextStreak);
-    onUpdateProgress(outcome.updatedProgress);
-    onRecordVaultAnswer?.({
-      questionId: currentQ.id,
-      subjectId: resolvedSubjectId,
-      skillId: currentQ.skillId,
-      isCorrect: outcome.isCorrect,
-      userAnswer: currentAnswerValue,
-    });
-    reportAnswer(outcome.isCorrect, currentQ.skillId);
+    reportAnswer(isCorrect, currentQ.skillId);
 
-    if (outcome.isCorrect) {
+    if (isCorrect) {
       if (nextStreak >= 3) {
         setStreakPulseKey((k) => k + 1);
       }
@@ -559,33 +621,8 @@ export function QuizRunner({
       if (soundEnabled) {
         playCorrectTone();
       }
-    } else {
-      if (soundEnabled) {
-        playWrongTone();
-      }
-      if (outcome.triggeredRemediation) {
-        const triggerPayload: SavedRemediationTrigger = {
-          subjectId: resolvedSubjectId,
-          skillId: currentQ.skillId,
-          consecutiveWrong: outcome.updatedMetric.consecutiveWrong,
-          questionId: currentQ.id,
-        };
-        triggeredByQRef.current = {
-          ...triggeredByQRef.current,
-          [currentQ.id]: triggerPayload,
-        };
-        setPendingTriggerInfo(triggerPayload);
-        // Delay modal ~850ms so wrong-answer shake, reveal, and explanation are clearly seen first
-        remediationTimerRef.current = window.setTimeout(() => {
-          remediationTimerRef.current = null;
-          onTriggerRemediation(
-            triggerPayload.subjectId,
-            triggerPayload.skillId,
-            triggerPayload.consecutiveWrong,
-            triggerPayload.questionId
-          );
-        }, 850);
-      }
+    } else if (soundEnabled) {
+      playWrongTone();
     }
 
     // Persist immediately after grading and updating remediation trigger state
@@ -597,6 +634,7 @@ export function QuizRunner({
     clearTimers,
     skillInfo?.subject.id,
     subjectId,
+    skipProgressStats,
     onUpdateProgress,
     onRecordVaultAnswer,
     reportAnswer,
@@ -616,15 +654,18 @@ export function QuizRunner({
         seen.add(a.questionId);
         return true;
       });
-      const saved = appendQuizSession(latestProgressRef.current, {
-        subjectId,
-        mode,
-        label,
-        answers: finalList,
-      });
-      latestProgressRef.current = saved;
-      onUpdateProgress(saved);
+      if (!skipProgressStats) {
+        const saved = appendQuizSession(latestProgressRef.current, {
+          subjectId,
+          mode,
+          label,
+          answers: finalList,
+        });
+        latestProgressRef.current = saved;
+        onUpdateProgress(saved);
+      }
 
+      const elapsed = Math.max(0, Math.round((Date.now() - startedAtRef.current) / 1000));
       finishedRef.current = true;
       clearQuizSession(resolvedSessionKey);
       setResumedBanner(null);
@@ -632,7 +673,7 @@ export function QuizRunner({
       const finalCorrect = finalList.filter((a) => a.isCorrect).length;
       const finalPct =
         finalList.length > 0 ? Math.round((finalCorrect / finalList.length) * 100) : 0;
-      if (finalList.length > 0 && finalPct >= 75) {
+      if (finalList.length > 0 && finalPct >= 75 && !skipProgressStats) {
         onCelebrate?.();
         onToast?.(
           lang === 'ar' ? `أداء جامد! دقة ${finalPct}%` : `Awesome work! ${finalPct}% accuracy`,
@@ -640,8 +681,9 @@ export function QuizRunner({
         );
       }
 
+      setFinishedElapsedSeconds(elapsed);
       setFinished(true);
-      onComplete?.();
+      onComplete?.({ answers: finalList, elapsedSeconds: elapsed });
       return;
     }
 
@@ -670,6 +712,7 @@ export function QuizRunner({
     currentIndex,
     deck,
     subjectId,
+    skipProgressStats,
     mode,
     label,
     lang,
@@ -678,6 +721,7 @@ export function QuizRunner({
     onUpdateProgress,
     onCelebrate,
     onToast,
+    onComplete,
     resetQuestionInputs,
   ]);
 
@@ -753,11 +797,21 @@ export function QuizRunner({
               <span className="ltr-isolate font-mono text-[#22D3EE]">{scorePct}%</span>)
             </h3>
           </div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            {finalAnswers.length > 0 && Boolean(getSubjectById(subjectId)) && (
+              <button
+                type="button"
+                onClick={() => setDuelShareOpen(true)}
+                className="active:scale-[0.97] inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold border border-[#06B6D4]/45 bg-[#06B6D4]/15 text-[#67E8F9] hover:border-[#22D3EE] hover:bg-[#06B6D4]/22 transition-colors cursor-pointer"
+              >
+                <Swords className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{t.duel.challengeCta}</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={restartQuiz}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold border border-white/[0.08] bg-[#070B14] text-[#F8FAFC] hover:border-[#06B6D4] transition-colors cursor-pointer"
+              className="active:scale-[0.97] inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold border border-white/[0.08] bg-[#070B14] text-[#F8FAFC] hover:border-[#06B6D4] transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t.quiz.retryQuiz}</span>
@@ -766,7 +820,7 @@ export function QuizRunner({
               <button
                 type="button"
                 onClick={onExit}
-                className="btn-primary-tech px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer"
+                className="btn-primary-tech active:scale-[0.97] px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer"
               >
                 {t.common.done}
               </button>
@@ -878,7 +932,7 @@ export function QuizRunner({
                 return (
                   <article
                     key={rec.questionId}
-                    className={`rounded-xl border p-3.5 sm:p-4 space-y-2.5 bg-[#070B14]/75 ${
+                    className={`cv-auto rounded-xl border p-3.5 sm:p-4 space-y-2.5 bg-[#070B14]/75 ${
                       rec.isCorrect
                         ? 'border-[#10B981]/28'
                         : 'border-[#EF4444]/30'
@@ -938,6 +992,17 @@ export function QuizRunner({
               })}
             </div>
           </div>
+        )}
+
+        {finalAnswers.length > 0 && Boolean(getSubjectById(subjectId)) && (
+          <DuelShareModal
+            open={duelShareOpen}
+            subjectId={subjectId}
+            answers={finalAnswers}
+            elapsedSeconds={finishedElapsedSeconds}
+            onClose={() => setDuelShareOpen(false)}
+            onToast={onToast}
+          />
         )}
       </div>
     );

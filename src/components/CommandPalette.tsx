@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -59,6 +59,7 @@ export function CommandPalette({
 }: CommandPaletteProps) {
   const { lang, isRTL, toggleLang, t } = useLanguage();
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const { rendered, closing } = useAnimatedMount(open, 180);
@@ -273,7 +274,7 @@ export function CommandPalette({
   }, [onNavigate, onOpenSettings, onOpenCreator, progress, t, isRTL, lang, toggleLang]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     if (!q) return entries.slice(0, 16);
     return entries
       .filter(
@@ -284,7 +285,7 @@ export function CommandPalette({
           (e.searchExtra ?? '').toLowerCase().includes(q)
       )
       .slice(0, 18);
-  }, [entries, query]);
+  }, [entries, deferredQuery]);
 
   useEffect(() => {
     setActiveIndex(0);

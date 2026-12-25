@@ -77,6 +77,60 @@ function formatClock(totalSeconds: number): string {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
+/**
+ * Isolated countdown badge so ticking every second never re-renders the live question card or KaTeX math.
+ */
+function ExamCountdownBadge({
+  startedAt,
+  durationSeconds,
+  label,
+  onExpire,
+}: {
+  startedAt: number;
+  durationSeconds: number;
+  label: string;
+  onExpire: () => void;
+}) {
+  const [remaining, setRemaining] = useState<number>(() =>
+    Math.max(0, durationSeconds - Math.floor((Date.now() - startedAt) / 1000))
+  );
+  const expiredRef = useRef(false);
+  const onExpireRef = useRef(onExpire);
+  onExpireRef.current = onExpire;
+
+  useEffect(() => {
+    expiredRef.current = false;
+    const tick = () => {
+      const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+      const next = Math.max(0, durationSeconds - elapsed);
+      setRemaining(next);
+      if (next === 0 && !expiredRef.current) {
+        expiredRef.current = true;
+        onExpireRef.current();
+      }
+    };
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, [startedAt, durationSeconds]);
+
+  const isLowTime = remaining <= 120;
+  return (
+    <div
+      aria-live="off"
+      title={label}
+      className={`ltr-isolate inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-mono text-xs sm:text-sm font-bold tabular-nums ${
+        isLowTime
+          ? 'amber-review-pulse border-[#F59E0B] bg-[#F59E0B]/15 text-[#FBBF24]'
+          : 'border-white/[0.1] bg-[#070B14] text-[#22D3EE]'
+      }`}
+    >
+      <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+      <span>{formatClock(remaining)}</span>
+    </div>
+  );
+}
+
 function readableAnswer(q: Question, raw: string, noAnswerLabel: string): string {
   if (!raw || !raw.trim()) return noAnswerLabel;
   if (q.type === 'mcq' && q.options) {
@@ -128,7 +182,6 @@ export function ExamPage({
   const [currentIdx, setCurrentIdx] = useState(0);
   const [userAnswers, setUserAnswers] = useState<Record<string, string>>({});
   const [flagged, setFlagged] = useState<Record<string, boolean>>({});
-  const [remainingSeconds, setRemainingSeconds] = useState<number>(0);
   const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
   const [examStartedAt, setExamStartedAt] = useState<number>(0);
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
@@ -328,26 +381,11 @@ export function ExamPage({
     ]
   );
 
-  // Live countdown timer
-  useEffect(() => {
-    if (phase !== 'live' || timerChoice <= 0) return;
-    const id = window.setInterval(() => {
-      setRemainingSeconds((prev) => {
-        if (prev <= 1) {
-          window.clearInterval(id);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [phase, timerChoice]);
-
-  useEffect(() => {
-    if (phase === 'live' && timerChoice > 0 && remainingSeconds === 0 && !committedRef.current) {
+  const handleTimerExpire = useCallback(() => {
+    if (!committedRef.current) {
       submitExam(true);
     }
-  }, [phase, timerChoice, remainingSeconds, submitExam]);
+  }, [submitExam]);
 
   const startExam = () => {
     if (pool.length === 0) return;
@@ -368,7 +406,6 @@ export function ExamPage({
     setMobilePaletteOpen(false);
     setReviewFilter('all');
     setExamStartedAt(Date.now());
-    setRemainingSeconds(timerChoice > 0 ? timerChoice * 60 : 0);
     setElapsedSeconds(0);
     resetMascot();
     setPhase('live');
@@ -682,7 +719,6 @@ export function ExamPage({
     const answeredCount = deck.filter((q) => (userAnswers[q.id] ?? '').trim().length > 0).length;
     const unansweredCount = deck.length - answeredCount;
     const flaggedCount = deck.filter((q) => flagged[q.id]).length;
-    const isLowTime = timerChoice > 0 && remainingSeconds <= 120;
     const currentVal = userAnswers[currentQ.id] ?? '';
     const isCurrentFlagged = Boolean(flagged[currentQ.id]);
     const displayOptions = currentQ.shuffledOptions ?? currentQ.options ?? [];
@@ -754,18 +790,12 @@ export function ExamPage({
 
           <div className="flex items-center gap-2.5 shrink-0">
             {timerChoice > 0 && (
-              <div
-                aria-live="off"
-                title={t.exam.timeRemaining}
-                className={`ltr-isolate inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-mono text-xs sm:text-sm font-bold tabular-nums ${
-                  isLowTime
-                    ? 'amber-review-pulse border-[#F59E0B] bg-[#F59E0B]/15 text-[#FBBF24]'
-                    : 'border-white/[0.1] bg-[#070B14] text-[#22D3EE]'
-                }`}
-              >
-                <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{formatClock(remainingSeconds)}</span>
-              </div>
+              <ExamCountdownBadge
+                startedAt={examStartedAt}
+                durationSeconds={timerChoice * 60}
+                label={t.exam.timeRemaining}
+                onExpire={handleTimerExpire}
+              />
             )}
 
             <button
@@ -1266,7 +1296,7 @@ export function ExamPage({
               return (
                 <article
                   key={question.id}
-                  className={`surface-card rounded-2xl p-5 space-y-3 ${
+                  className={`cv-auto surface-card rounded-2xl p-5 space-y-3 ${
                     isRTL ? 'border-r-4' : 'border-l-4'
                   } ${
                     record?.isCorrect

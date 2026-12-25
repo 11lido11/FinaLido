@@ -1,4 +1,4 @@
-import { Fragment, useMemo } from 'react';
+import { Fragment, memo, useMemo } from 'react';
 import katex from 'katex';
 
 export type MathSegment =
@@ -122,22 +122,41 @@ function findClosingDelimiter(str: string, start: number, delim: '$' | '$$'): nu
   return -1;
 }
 
+const MAX_KATEX_CACHE_SIZE = 500;
+const katexHtmlCache = new Map<string, string | null>();
+
 function renderKatexHtml(tex: string, displayMode: boolean): string | null {
+  const key = `${displayMode ? 'D' : 'I'}:${tex}`;
+  if (katexHtmlCache.has(key)) {
+    const cached = katexHtmlCache.get(key) ?? null;
+    // Refresh insertion order for simple LRU behavior
+    katexHtmlCache.delete(key);
+    katexHtmlCache.set(key, cached);
+    return cached;
+  }
+  let result: string | null;
   try {
-    const html = katex.renderToString(tex, {
+    result = katex.renderToString(tex, {
       displayMode,
       throwOnError: true,
       strict: 'ignore',
       trust: false,
       output: 'html',
     });
-    return html;
   } catch {
-    return null;
+    result = null;
   }
+  if (katexHtmlCache.size >= MAX_KATEX_CACHE_SIZE) {
+    const oldestKey = katexHtmlCache.keys().next().value;
+    if (oldestKey !== undefined) {
+      katexHtmlCache.delete(oldestKey);
+    }
+  }
+  katexHtmlCache.set(key, result);
+  return result;
 }
 
-function KatexNode({ tex, displayMode }: { tex: string; displayMode: boolean }) {
+const KatexNode = memo(function KatexNode({ tex, displayMode }: { tex: string; displayMode: boolean }) {
   const html = useMemo(() => renderKatexHtml(tex, displayMode), [tex, displayMode]);
 
   if (html === null) {
@@ -175,7 +194,7 @@ function KatexNode({ tex, displayMode }: { tex: string; displayMode: boolean }) 
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );
-}
+});
 
 interface MathTextProps {
   text: string;
@@ -185,7 +204,7 @@ interface MathTextProps {
  * Renders mixed plain text with optional inline `$...$` and display `$$...$$` KaTeX equations.
  * Falls back safely to plain text if no delimiters exist or if KaTeX fails to parse an expression.
  */
-export function MathText({ text }: MathTextProps) {
+export const MathText = memo(function MathText({ text }: MathTextProps) {
   const segments = useMemo(() => splitMathSegments(text), [text]);
 
   if (segments.length === 0) return null;
@@ -209,7 +228,7 @@ export function MathText({ text }: MathTextProps) {
       })}
     </>
   );
-}
+});
 
 interface MathFormulaProps {
   expression: string;
@@ -221,7 +240,7 @@ interface MathFormulaProps {
  * Uses KaTeX when wrapped in $...$ / $$...$$ or when LaTeX syntax is detected;
  * otherwise renders plain text untouched.
  */
-export function MathFormula({ expression, displayMode = true }: MathFormulaProps) {
+export const MathFormula = memo(function MathFormula({ expression, displayMode = true }: MathFormulaProps) {
   const trimmed = expression.trim();
 
   if (trimmed.includes('$')) {
@@ -233,4 +252,4 @@ export function MathFormula({ expression, displayMode = true }: MathFormulaProps
   }
 
   return <>{expression}</>;
-}
+});
