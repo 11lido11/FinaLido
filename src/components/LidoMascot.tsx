@@ -10,6 +10,7 @@ interface LidoMascotProps {
 
 const BUBBLE_ACCENT_CLASS: Record<MascotMode, string> = {
   sleep: 'border-white/[0.12] bg-[#0F1624]',
+  thinking: 'border-[#38BDF8]/40 bg-[#0F1624]/97',
   notice: 'border-[#06B6D4]/45 bg-[#0F1624]',
   clap: 'border-[#10B981]/45 bg-[#0F1624]',
   wow: 'border-[#F59E0B]/50 bg-[#0F1624]',
@@ -18,11 +19,29 @@ const BUBBLE_ACCENT_CLASS: Record<MascotMode, string> = {
 
 const MODE_EMOJI_FALLBACK: Record<MascotMode, string> = {
   sleep: '😴',
+  thinking: '🤔',
   notice: '👀',
   clap: '👏',
   wow: '🤩',
   alert: '🚨',
 };
+
+const LATIN_TOKEN_RE = /(\b(?:GPA|Streak)\b|\d+%)/g;
+
+function renderBubbleMessage(text: string, isRTL: boolean) {
+  if (!isRTL || !LATIN_TOKEN_RE.test(text)) return text;
+  LATIN_TOKEN_RE.lastIndex = 0;
+  const parts = text.split(LATIN_TOKEN_RE);
+  return parts.map((part, i) =>
+    part && (part === 'GPA' || part === 'Streak' || /^\d+%$/.test(part)) ? (
+      <span key={i} dir="ltr" className="ltr-isolate">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  );
+}
 
 export const LidoMascot = memo(function LidoMascot({
   onReviewConcept,
@@ -49,8 +68,9 @@ export const LidoMascot = memo(function LidoMascot({
   const imageFailed = Boolean(failedSrcs[imageSrc]);
 
   const isAlert = mode === 'alert' && Boolean(activeSkillId);
-  const showBubble = !suppressBubble && Boolean(message) && mode !== 'sleep';
-  const showStreakBadge = streak >= 2 && mode !== 'alert';
+  const showBubble = !suppressBubble && Boolean(message);
+  const showStreakBadge =
+    streak >= 2 && mode !== 'alert' && mode !== 'thinking' && mode !== 'sleep';
   const reviewBtnLabel = lang === 'ar' ? 'راجع الشرح المبسّط' : 'Review Concept';
   const dismissAria = lang === 'ar' ? 'إغلاق رسالة ليدو' : 'Dismiss Lido message';
   const avatarAlt = lang === 'ar' ? 'ليدو مساعد المذاكرة' : 'Lido study mascot';
@@ -85,8 +105,8 @@ export const LidoMascot = memo(function LidoMascot({
           </button>
 
           <div className={`${isRTL ? 'pl-6' : 'pr-6'} space-y-2`}>
-            <p className="text-xs sm:text-[13px] font-semibold text-[#F8FAFC] leading-snug">
-              {message}
+            <p className="text-xs sm:text-[13px] font-semibold text-[#F8FAFC] leading-snug break-words">
+              {message ? renderBubbleMessage(message, isRTL) : null}
             </p>
 
             {showStreakBadge && (
@@ -126,9 +146,11 @@ export const LidoMascot = memo(function LidoMascot({
           if (showBubble) dismissBubble();
         }}
         aria-label={showBubble ? dismissAria : avatarAlt}
-        className={`pointer-events-auto relative shrink-0 w-24 h-24 sm:w-32 sm:h-32 lg:w-36 lg:h-36 flex items-center justify-center bg-transparent border-0 p-0 shadow-none focus-visible:rounded-xl will-change-transform origin-bottom transition-[transform,opacity] duration-300 ease-out hover:scale-105 cursor-pointer ${
+        className={`pointer-events-auto relative shrink-0 w-24 h-24 sm:w-32 sm:h-32 lg:w-36 lg:h-36 flex items-center justify-center bg-transparent border-0 p-0 shadow-none focus-visible:rounded-xl will-change-transform origin-bottom transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-none motion-reduce:animate-none hover:scale-105 cursor-pointer ${
           mode === 'sleep'
             ? 'scale-[0.84] opacity-90 hover:opacity-100'
+            : mode === 'thinking'
+            ? 'scale-100 opacity-100'
             : 'scale-100 animate-mascot-pop opacity-100'
         }`}
       >

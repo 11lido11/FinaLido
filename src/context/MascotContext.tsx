@@ -11,9 +11,11 @@ import {
 import { useLanguage } from '../i18n/LanguageContext';
 import type { UILang } from '../i18n/translations';
 
-export type MascotMode = 'sleep' | 'notice' | 'wow' | 'alert' | 'clap';
+export type MascotMode = 'sleep' | 'thinking' | 'notice' | 'wow' | 'alert' | 'clap';
 export type MascotImageKey = MascotMode | 'peak';
 export type MascotCommentPool =
+  | 'thinking'
+  | 'wrongSleep'
   | 'notice'
   | 'clapStreak'
   | 'clapMastery'
@@ -27,6 +29,7 @@ const BASE_URL =
 
 export const MASCOT_IMAGES: Record<MascotImageKey, string> = {
   sleep: `${BASE_URL}mascot/lido-sleep.png`,
+  thinking: `${BASE_URL}mascot/lido-thinking.png`,
   notice: `${BASE_URL}mascot/lido-notice.png`,
   wow: `${BASE_URL}mascot/lido-wow.png`,
   alert: `${BASE_URL}mascot/lido-alert.png`,
@@ -35,78 +38,136 @@ export const MASCOT_IMAGES: Record<MascotImageKey, string> = {
 };
 
 export const MASCOT_COMMENTS = {
-  notice: {
+  thinking: {
     ar: [
-      'أوبّا.. بدأنا نصحصح؟',
-      'تمام كده، بدأنا نفوق!',
-      'حلو أوي، البداية مبشّرة!',
-      'أيووه، كده دخلنا في المود!',
-      'صحيت من النوم عشان أشوفك بتبدأ صح!',
+      'اممم… بفكر معاك، خد وقتك 🤔',
+      'ثانية واحدة… خلينا نركز فيها',
+      'اقرأ السؤال تاني بالراحة قبل ما تختار',
+      'حاسس إنها قريبة، ركز بس!',
+      'استبعد الغلط الأول وهتبان لوحدها',
+      'بص على الكلمة المفتاحية في السؤال',
+      'أنا صاحي معاك أهو… هتختار إيه؟',
+      'متستعجلش، الفكرة في التفاصيل',
+      'يلا بينا، مستني قرارك!',
+      'مركزين… يا ترى إيه الإجابة؟',
     ],
     en: [
-      "Wait.. you're cooking?",
-      "Oh, you're actually awake!",
-      'Nice start — keep it moving!',
-      'Okay, I see you warming up!',
-      'Woke up just in time for that one!',
+      'Hmm… thinking this through with you.',
+      'Take your time, read it carefully.',
+      'Rule out the obvious fakes first.',
+      "Wide awake and watching — what's the pick?",
+      'Focus on the keyword in the question.',
+      'No rush, trust the process.',
+      'Processing… your move!',
+      'Check the wording twice before tapping.',
+    ],
+  },
+  wrongSleep: {
+    ar: [
+      'أنا هنام، ولما تذاكر صحيني 😴',
+      'لأ كده كتير على أعصابي… تصبح على خير',
+      'واضح إن السلايدات لسه ما اتفتحتش، أنا رايح في النوم',
+      'هرجع آخد غفوة، ابقى ندّيني لما تركز',
+      'غلطة زي دي محتاجة كوباية شاي… وأنا هناملك شوية',
+      'لا لا، النوم أريحلي من المشهد ده 😴',
+      'افتح الشرح الأول، وصحيني بعدين',
+      'خلاص أنا فصلت شحن، راجع الحتة دي وتعالالي',
+      'إجابة من كوكب تاني… أنا هقفل النور وأنام',
+      'تصبح على خير، لما تشوف التصحيح صحيني',
+      'خمس دقايق غفوة على ما تقرأ الشرح اللي تحت',
+      'هغمّض عيني بس ثانية، يمكن المعلومة تدخل لوحدها',
+      'السؤال ده زعّلني بصراحة، هنام شوية وهرجعلك',
+      'لما تكون جاهز تعوضها صحيني، أنا تحت البطانية',
+      'بلاش تسرّع المرة الجاية… هنام بقى!',
+    ],
+    en: [
+      "I'm going to sleep — wake me up when you've studied. 😴",
+      'Yeah, I need a nap after that one.',
+      'Let me rest my eyes while you check that explanation.',
+      "Wake me when you're ready for a comeback.",
+      'Going back into sleep mode… read the slides first.',
+      'Battery drained. Ping me after a quick review.',
+      'Curling up for a nap — shake it off and hit the next one.',
+      'Oof, lights out for me. Catch that one next time.',
+      'Taking five… check the explanation below.',
+      'Powering down to dream about correct answers.',
+      'That guess just sent me straight back to bed.',
+      "I'll snooze here until you lock in.",
+    ],
+  },
+  notice: {
+    ar: [
+      'عاش يا بطل، بداية رايقة!',
+      'تمام كده، دخلنا في المود!',
+      'حلو أوي، دماغك صاحية أهو!',
+      'دخول جامد في السؤال، كمل!',
+      'صح! يلا نسخن ع اللي بعده',
+    ],
+    en: [
+      'Clean hit! Nice start.',
+      'Warming up nicely — keep rolling!',
+      "Locked in early. What's next?",
+      'Spot on! Great opener.',
+      'Sharp start — bring on the next one.',
     ],
   },
   clapStreak: {
     ar: [
-      'دا انت مذاكر بقا !',
-      'اتنين ورا بعض.. شكلها جد!',
-      'تسقيفة ليك، مكملين!',
-      'أهو ده الكلام، اتنين صح!',
+      'سقفولَه يا جماعة، اتنين ورا بعض 👏',
+      'شغل فاخر من الآخر ✨',
+      'بالملّي! ولا غلطة 🔥',
+      'شكلك مذاكر بجد المرة دي، عاش!',
+      'في الجون يا نجم، كمل! ⚽',
       'التركيز اشتغل رسمي!',
     ],
     en: [
-      'Oh, you actually studied!',
-      'Nice! Back-to-back clean hits!',
-      'Clapping for that — keep pushing!',
-      'Two straight! Focus mode ON.',
-      "Clean double! What's next?",
+      'Back-to-back clean hits! 👏',
+      'Textbook answer. Zero hesitation!',
+      'Double streak — momentum is building!',
+      'Wait, are you actually locked in today? Nice!',
+      'My clap muscles are getting a workout.',
     ],
   },
   clapMastery: {
     ar: [
-      'أيوه كده! لمّيت النقطة دي',
-      'رجوع فخم في المهارة دي!',
-      'اتصلحت! كده خلاص مش هتغلط فيها تاني',
-      'تسقيفة جامدة.. قفّلت نقطة الضعف!',
-      'برافو عليك، فهمت الفكرة صح!',
+      'أيوه كده! عوّضتها زي الكتاب',
+      'ضربة معلم! النقطة دي ثبتت خلاص',
+      'رجوع فخم! قفّلت نقطة الضعف 👏',
+      'فهمتها صح، عاش على التركيز!',
+      'اتصلحت في وقتها! كمل بنفس القوة',
     ],
     en: [
-      'Clean recovery!',
-      'Nailed it! Skill locked down.',
-      'Bounce back complete!',
-      'Weakness turned into a strength!',
-      "That's how you fix a mistake!",
+      'Clean recovery! Skill locked down.',
+      'Turned that weakness into a strength!',
+      "That's how you bounce back!",
+      'Redeemed it cleanly — well played.',
+      'Mistake fixed for good!',
     ],
   },
   wow: {
     ar: [
-      'إيه الجمدان ده؟!',
-      'لا كده الامتحان هيخاف منك!',
-      'عظمة على عظمة!',
-      'يا عم اهدى علينا شوية!',
-      'ده أنت ناوي تقفّل المادة بجد!',
-      'مستوى تاني خالص النهارده!',
-      'لا خلاص، أنا أرجع أنام وأنا مطمّن!',
-      'استمر، الأرقام بتتكلم عن نفسها!',
-      'إنت مش طبيعي، فلتة الدفعة!',
-      'الـ Streak ده يدرّس!',
+      'إيه الروقان ده؟ كمل بنفس الفولت!',
+      'الله عليك، كده الفاينال بيخاف منك',
+      'دماغك شغالة أوتوماتيك النهارده!',
+      'شياكة والله، صفر توتر وصح 100%',
+      'مظبوط! الـ GPA بيبتسم في صمت',
+      'إنت متأكد إنك بتحل ولا بتسخّن؟ عاش!',
+      'صح! لو كملت كده هتخليني أقعد أتفرج بس',
+      'كده الكلام! خلي السلسلة مولّعة 🔥',
+      'فلتة الدفعة يا عم، اهدى علينا!',
+      'الـ Streak ده لازم يدرّس!',
     ],
     en: [
-      'WHOA! Slow down genius!',
-      'No way — locked in!',
-      'Absolute beast mode!',
+      'Look at that focus — finals should be nervous.',
+      'Bullseye! Next question won’t know what hit it.',
+      'Sharp thinking — 10/10 execution.',
+      'Smooth operator. Keep the streak alive!',
+      'Spot on! Making this look easy.',
+      'Accurate and effortless. Respect.',
       'Somebody call the professor!',
-      'Okay, full marks incoming!',
-      'Unstoppable right now!',
-      'Honestly, I can go back to sleep peacefully.',
+      'Unstoppable right now — don’t slow down!',
+      'Pure mastery — keep it lit! 🔥',
       'Different level today!',
-      "Pure mastery — don't stop!",
-      'That streak is actually insane!',
     ],
   },
   alert: {
@@ -137,6 +198,7 @@ export interface MascotEngineState {
   reactionTick: number;
   shownCategories: Partial<Record<MascotCommentPool, boolean>>;
   lastCommentByCategory: Partial<Record<MascotCommentPool, string>>;
+  bagByCategory: Partial<Record<MascotCommentPool, number[]>>;
 }
 
 export function createInitialMascotState(): MascotEngineState {
@@ -152,7 +214,30 @@ export function createInitialMascotState(): MascotEngineState {
     reactionTick: 0,
     shownCategories: {},
     lastCommentByCategory: {},
+    bagByCategory: {},
   };
+}
+
+function createShuffledBag(
+  length: number,
+  avoidFirstIndex: number,
+  rng: () => number
+): number[] {
+  const bag = Array.from({ length }, (_, i) => i);
+  for (let i = bag.length - 1; i > 0; i -= 1) {
+    const j = Math.min(i, Math.max(0, Math.floor(rng() * (i + 1))));
+    const tmp = bag[i];
+    bag[i] = bag[j];
+    bag[j] = tmp;
+  }
+  if (length > 1 && avoidFirstIndex >= 0 && bag[0] === avoidFirstIndex) {
+    const swapIdx =
+      1 + Math.min(length - 2, Math.max(0, Math.floor(rng() * (length - 1))));
+    const tmp = bag[0];
+    bag[0] = bag[swapIdx];
+    bag[swapIdx] = tmp;
+  }
+  return bag;
 }
 
 export function pickComment(
@@ -160,47 +245,98 @@ export function pickComment(
   lang: UILang,
   shownCategories: Partial<Record<MascotCommentPool, boolean>>,
   lastCommentByCategory: Partial<Record<MascotCommentPool, string>>,
-  rng: () => number = Math.random
+  rng: () => number = Math.random,
+  bagByCategory: Partial<Record<MascotCommentPool, number[]>> = {}
 ): {
   comment: string;
   index: number;
   shownCategories: Partial<Record<MascotCommentPool, boolean>>;
   lastCommentByCategory: Partial<Record<MascotCommentPool, string>>;
+  bagByCategory: Partial<Record<MascotCommentPool, number[]>>;
 } {
   const pool: readonly string[] = MASCOT_COMMENTS[poolKey][lang];
-  const hasShown = Boolean(shownCategories[poolKey]);
-
-  let chosenIndex = 0;
-  if (!hasShown || pool.length <= 1) {
-    chosenIndex = 0;
-  } else {
-    const previousComment = lastCommentByCategory[poolKey];
-    const candidateIndices: number[] = [];
-    for (let i = 0; i < pool.length; i += 1) {
-      if (pool[i] !== previousComment) {
-        candidateIndices.push(i);
-      }
-    }
-    const poolToPick = candidateIndices.length > 0 ? candidateIndices : pool.map((_, i) => i);
-    const pickPos = Math.min(
-      poolToPick.length - 1,
-      Math.max(0, Math.floor(rng() * poolToPick.length))
-    );
-    chosenIndex = poolToPick[pickPos];
+  if (pool.length === 0) {
+    return {
+      comment: '',
+      index: 0,
+      shownCategories,
+      lastCommentByCategory,
+      bagByCategory,
+    };
   }
 
+  const existingBag = bagByCategory[poolKey];
+  let bag = existingBag ? existingBag.filter((idx) => idx >= 0 && idx < pool.length) : [];
+
+  if (bag.length === 0) {
+    const previousComment = lastCommentByCategory[poolKey];
+    const lastIndex =
+      previousComment !== undefined ? pool.indexOf(previousComment) : -1;
+    bag = createShuffledBag(pool.length, lastIndex, rng);
+  }
+
+  const chosenIndex = bag[0];
+  const remainingBag = bag.slice(1);
   const comment = pool[chosenIndex];
+
   return {
     comment,
     index: chosenIndex,
     shownCategories: { ...shownCategories, [poolKey]: true },
     lastCommentByCategory: { ...lastCommentByCategory, [poolKey]: comment },
+    bagByCategory: { ...bagByCategory, [poolKey]: remainingBag },
   };
 }
 
 export interface MascotTransitionResult {
   nextState: MascotEngineState;
   autoSleepMs: number | null;
+}
+
+export function applyMascotThinking(
+  state: MascotEngineState,
+  lang: UILang,
+  rng: () => number = Math.random,
+  options?: { showMessage?: boolean }
+): MascotEngineState {
+  const showMessage = options?.showMessage ?? true;
+  const nextTick = state.reactionTick + 1;
+
+  if (!showMessage) {
+    return {
+      ...state,
+      mode: 'thinking',
+      activeSkillId: null,
+      messagePoolKey: null,
+      messageIndex: null,
+      message: null,
+      messageKey: null,
+      reactionTick: nextTick,
+    };
+  }
+
+  const picked = pickComment(
+    'thinking',
+    lang,
+    state.shownCategories,
+    state.lastCommentByCategory,
+    rng,
+    state.bagByCategory
+  );
+
+  return {
+    ...state,
+    mode: 'thinking',
+    activeSkillId: null,
+    messagePoolKey: 'thinking',
+    messageIndex: picked.index,
+    message: picked.comment,
+    messageKey: `thinking-${picked.index}-${nextTick}`,
+    reactionTick: nextTick,
+    shownCategories: picked.shownCategories,
+    lastCommentByCategory: picked.lastCommentByCategory,
+    bagByCategory: picked.bagByCategory,
+  };
 }
 
 export function applyMascotAnswer(
@@ -219,27 +355,37 @@ export function applyMascotAnswer(
       nextWrongMap[normalizedSkillId] = (nextWrongMap[normalizedSkillId] ?? 0) + 1;
     }
 
-    // Separate RemediationModal (with lido-alert.png) handles the 2-mistakes warning,
-    // so the floating corner mascot always returns quietly to sleep on any wrong answer.
+    // Wrong answers put the floating mascot to sleep with a funny sleepy comment.
+    // Separate RemediationModal (lido-alert.png) still handles repeated mistakes on a skill.
+    const picked = pickComment(
+      'wrongSleep',
+      lang,
+      state.shownCategories,
+      state.lastCommentByCategory,
+      rng,
+      state.bagByCategory
+    );
+
     return {
       nextState: {
         mode: 'sleep',
         streak: 0,
         wrongCountBySkill: nextWrongMap,
         activeSkillId: null,
-        messagePoolKey: null,
-        messageIndex: null,
-        message: null,
-        messageKey: null,
+        messagePoolKey: 'wrongSleep',
+        messageIndex: picked.index,
+        message: picked.comment,
+        messageKey: `wrongSleep-${picked.index}-${nextTick}`,
         reactionTick: nextTick,
-        shownCategories: state.shownCategories,
-        lastCommentByCategory: state.lastCommentByCategory,
+        shownCategories: picked.shownCategories,
+        lastCommentByCategory: picked.lastCommentByCategory,
+        bagByCategory: picked.bagByCategory,
       },
       autoSleepMs: null,
     };
   }
 
-  // Correct answer
+  // Correct answer — never auto-sleep during an active quiz
   const nextStreak = state.streak + 1;
   const nextWrongMap: Record<string, number> = { ...state.wrongCountBySkill };
 
@@ -251,7 +397,8 @@ export function applyMascotAnswer(
       lang,
       state.shownCategories,
       state.lastCommentByCategory,
-      rng
+      rng,
+      state.bagByCategory
     );
     return {
       nextState: {
@@ -266,27 +413,24 @@ export function applyMascotAnswer(
         reactionTick: nextTick,
         shownCategories: picked.shownCategories,
         lastCommentByCategory: picked.lastCommentByCategory,
+        bagByCategory: picked.bagByCategory,
       },
-      autoSleepMs: 5000,
+      autoSleepMs: null,
     };
   }
 
-  let poolKey: Exclude<MascotCommentPool, 'alert' | 'clapMastery'>;
+  let poolKey: 'notice' | 'clapStreak' | 'wow';
   let mode: MascotMode;
-  let autoSleepMs: number;
 
   if (nextStreak === 1) {
     poolKey = 'notice';
     mode = 'notice';
-    autoSleepMs = 4500;
   } else if (nextStreak === 2) {
     poolKey = 'clapStreak';
     mode = 'clap';
-    autoSleepMs = 4500;
   } else {
     poolKey = 'wow';
     mode = 'wow';
-    autoSleepMs = 5000;
   }
 
   const picked = pickComment(
@@ -294,7 +438,8 @@ export function applyMascotAnswer(
     lang,
     state.shownCategories,
     state.lastCommentByCategory,
-    rng
+    rng,
+    state.bagByCategory
   );
 
   return {
@@ -310,8 +455,9 @@ export function applyMascotAnswer(
       reactionTick: nextTick,
       shownCategories: picked.shownCategories,
       lastCommentByCategory: picked.lastCommentByCategory,
+      bagByCategory: picked.bagByCategory,
     },
-    autoSleepMs,
+    autoSleepMs: null,
   };
 }
 
@@ -324,6 +470,7 @@ export interface MascotContextValue {
   messageKey: string | null;
   reactionTick: number;
   isSessionActive: boolean;
+  enterThinking: (options?: { showMessage?: boolean }) => void;
   reportAnswer: (isCorrect: boolean, skillId?: string) => void;
   dismissBubble: () => void;
   resetMascot: () => void;
@@ -381,6 +528,14 @@ export function MascotProvider({ children }: { children: ReactNode }) {
     setState(next);
   }, []);
 
+  const enterThinking = useCallback(
+    (options?: { showMessage?: boolean }) => {
+      clearSleepTimer();
+      commitState(applyMascotThinking(stateRef.current, langRef.current, Math.random, options));
+    },
+    [clearSleepTimer, commitState]
+  );
+
   const reportAnswer = useCallback(
     (isCorrect: boolean, skillId?: string) => {
       clearSleepTimer();
@@ -412,9 +567,11 @@ export function MascotProvider({ children }: { children: ReactNode }) {
 
   const dismissBubble = useCallback(() => {
     clearSleepTimer();
+    const current = stateRef.current;
     commitState({
-      ...stateRef.current,
-      mode: 'sleep',
+      ...current,
+      // Keep awake mascot awake (in thinking) when dismissing praise/thinking bubbles
+      mode: current.mode === 'sleep' ? 'sleep' : 'thinking',
       activeSkillId: null,
       messagePoolKey: null,
       messageIndex: null,
@@ -457,6 +614,7 @@ export function MascotProvider({ children }: { children: ReactNode }) {
       messageKey: state.messageKey,
       reactionTick: state.reactionTick,
       isSessionActive: sessionCount > 0,
+      enterThinking,
       reportAnswer,
       dismissBubble,
       resetMascot,
@@ -471,6 +629,7 @@ export function MascotProvider({ children }: { children: ReactNode }) {
       state.messageKey,
       state.reactionTick,
       sessionCount,
+      enterThinking,
       reportAnswer,
       dismissBubble,
       resetMascot,

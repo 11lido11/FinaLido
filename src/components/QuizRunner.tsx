@@ -255,7 +255,7 @@ export function QuizRunner({
   onComplete,
 }: QuizRunnerProps) {
   const { lang, isRTL, t } = useLanguage();
-  const { acquireSession, reportAnswer, resetMascot } = useMascot();
+  const { acquireSession, enterThinking, reportAnswer, resetMascot } = useMascot();
 
   // Stable order-independent question-set signature so parent re-renders never wipe an active quiz
   const questionSetKey = useMemo(
@@ -428,13 +428,28 @@ export function QuizRunner({
     []
   );
 
+  const initialMascotSyncedRef = useRef(false);
+
   useEffect(() => {
     const release = acquireSession();
+    if (!initialMascotSyncedRef.current) {
+      initialMascotSyncedRef.current = true;
+      if (deckRef.current.length > 0) {
+        const current = deckRef.current[currentIndexRef.current];
+        const existing = current ? answersByIdRef.current[current.id] : undefined;
+        if (!existing) {
+          enterThinking();
+        } else if (existing.isCorrect) {
+          enterThinking({ showMessage: false });
+        }
+      }
+    }
     return () => {
       release();
+      initialMascotSyncedRef.current = false;
       resetMascot();
     };
-  }, [acquireSession, resetMascot]);
+  }, [acquireSession, enterThinking, resetMascot]);
 
   // Save on exit / refresh / tab hide / unmount so no answered question is lost
   useEffect(() => {
@@ -472,6 +487,13 @@ export function QuizRunner({
       preserveOrder
     );
     applySnapshot(snap);
+    if (snap.deck.length > 0) {
+      if (snap.submittedAnswer === null) {
+        enterThinking();
+      } else if (snap.lastOutcomeCorrect === true) {
+        enterThinking({ showMessage: false });
+      }
+    }
   }, [
     initSignature,
     resolvedSessionKey,
@@ -481,6 +503,7 @@ export function QuizRunner({
     persistSnapshot,
     clearTimers,
     resetMascot,
+    enterThinking,
     applySnapshot,
   ]);
 
@@ -523,7 +546,19 @@ export function QuizRunner({
       preserveOrder
     );
     applySnapshot(fresh);
-  }, [clearTimers, resetMascot, resolvedSessionKey, questions, order, preserveOrder, applySnapshot]);
+    if (fresh.deck.length > 0) {
+      enterThinking();
+    }
+  }, [
+    clearTimers,
+    resetMascot,
+    enterThinking,
+    resolvedSessionKey,
+    questions,
+    order,
+    preserveOrder,
+    applySnapshot,
+  ]);
 
   const skillInfo = currentQ ? getSkillById(currentQ.skillId) : undefined;
   const currentAnswerValue = currentQ
@@ -681,6 +716,7 @@ export function QuizRunner({
         );
       }
 
+      resetMascot();
       setFinishedElapsedSeconds(elapsed);
       setFinished(true);
       onComplete?.({ answers: finalList, elapsedSeconds: elapsed });
@@ -704,6 +740,7 @@ export function QuizRunner({
       setBurstKey(null);
     } else {
       resetQuestionInputs();
+      enterThinking();
     }
   }, [
     currentQ,
@@ -723,6 +760,8 @@ export function QuizRunner({
     onToast,
     onComplete,
     resetQuestionInputs,
+    resetMascot,
+    enterThinking,
   ]);
 
   // Global Enter key flow: submit first, then advance (ignored while a modal dialog is open)
