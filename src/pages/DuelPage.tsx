@@ -185,11 +185,30 @@ export function DuelPage({
 
           <div className="space-y-2.5">
             <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#F8FAFC] leading-snug">
-              {t.duel.introHeadline(
-                payload.n,
-                payload.sc,
-                payload.q.length,
-                challengerTimeFormatted
+              {isRTL ? (
+                <>
+                  «<span dir="auto">{payload.n}</span>» جاب{' '}
+                  <span dir="ltr" className="ltr-isolate font-mono">
+                    {payload.sc}/{payload.q.length}
+                  </span>{' '}
+                  في{' '}
+                  <span dir="ltr" className="ltr-isolate font-mono">
+                    {challengerTimeFormatted}
+                  </span>{' '}
+                  — تقدر تكسبه؟
+                </>
+              ) : (
+                <>
+                  <span dir="auto">{payload.n}</span> scored{' '}
+                  <span dir="ltr" className="ltr-isolate font-mono">
+                    {payload.sc}/{payload.q.length}
+                  </span>{' '}
+                  in{' '}
+                  <span dir="ltr" className="ltr-isolate font-mono">
+                    {challengerTimeFormatted}
+                  </span>{' '}
+                  — Can you beat them?
+                </>
               )}
             </h1>
             <p className="text-sm text-[#94A3B8] leading-relaxed max-w-lg mx-auto">
@@ -450,7 +469,9 @@ export function DuelPage({
             <h2 className="text-sm font-bold text-[#F8FAFC]">{t.duel.breakdownTitle}</h2>
             <div className="flex items-center gap-3 text-[11px] text-[#94A3B8]">
               <span className="text-[#22D3EE] font-semibold">{t.duel.youLabel}</span>
-              <span className="text-[#FBBF24] font-semibold">{payload.n}</span>
+              <span dir="auto" className="text-[#FBBF24] font-semibold">
+                {payload.n}
+              </span>
             </div>
           </div>
           <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5" dir="ltr">
@@ -465,14 +486,26 @@ export function DuelPage({
                   <span className="block font-mono text-[10px] text-[#64748B]">#{idx + 1}</span>
                   <div className="flex items-center justify-center gap-1">
                     {youOk ? (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" aria-label="You correct" />
+                      <CheckCircle2
+                        className="w-3.5 h-3.5 text-[#10B981]"
+                        aria-label={`${t.duel.youLabel}: ${t.quiz.correct}`}
+                      />
                     ) : (
-                      <XCircle className="w-3.5 h-3.5 text-[#EF4444]" aria-label="You wrong" />
+                      <XCircle
+                        className="w-3.5 h-3.5 text-[#EF4444]"
+                        aria-label={`${t.duel.youLabel}: ${t.quiz.wrong}`}
+                      />
                     )}
                     {themOk ? (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399]/70" aria-label="Challenger correct" />
+                      <CheckCircle2
+                        className="w-3.5 h-3.5 text-[#34D399]/70"
+                        aria-label={`${payload.n}: ${t.quiz.correct}`}
+                      />
                     ) : (
-                      <XCircle className="w-3.5 h-3.5 text-[#F59E0B]/70" aria-label="Challenger wrong" />
+                      <XCircle
+                        className="w-3.5 h-3.5 text-[#F59E0B]/70"
+                        aria-label={`${payload.n}: ${t.quiz.wrong}`}
+                      />
                     )}
                   </div>
                 </div>
