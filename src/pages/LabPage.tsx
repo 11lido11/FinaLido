@@ -212,7 +212,7 @@ export function LabPage({ initialTab = 'converter', onNavigate, onToast }: LabPa
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
-                className={`active:scale-[0.97] px-4 py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`active:scale-[0.97] px-4 py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
                   active ? 'text-[#F8FAFC]' : 'text-[#94A3B8] hover:text-[#E2E8F0]'
                 }`}
               >
@@ -225,7 +225,7 @@ export function LabPage({ initialTab = 'converter', onNavigate, onToast }: LabPa
             aria-hidden="true"
             className={`pointer-events-none absolute bottom-0 left-0 h-[2px] rounded-full bg-gradient-to-r from-[#3B82F6] via-[#06B6D4] to-[#10B981] shadow-[0_0_10px_rgba(6,182,212,0.85)] ${
               indicator.ready
-                ? 'opacity-100 transition-[transform,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]'
+                ? 'opacity-100 transition-[transform,width] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]'
                 : 'opacity-0'
             }`}
             style={{
@@ -236,7 +236,7 @@ export function LabPage({ initialTab = 'converter', onNavigate, onToast }: LabPa
         </div>
       </header>
 
-      <div key={activeTab} className="animate-page-enter">
+      <div key={activeTab} className="animate-panel-enter">
         {activeTab === 'converter' && <BaseConverterTab onCopy={copyText} />}
         {activeTab === 'binary' && <BinaryComplementTab onCopy={copyText} />}
         {activeTab === 'huffman' && <HuffmanLabTab onCopy={copyText} />}

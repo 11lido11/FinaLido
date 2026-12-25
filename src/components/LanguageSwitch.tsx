@@ -48,7 +48,7 @@ export function LanguageSwitch({ compact = false, className = '' }: LanguageSwit
         aria-hidden="true"
         className={`pointer-events-none absolute top-0.5 bottom-0.5 left-0 rounded-full bg-gradient-to-r from-[#2563EB] via-[#06B6D4] to-[#10B981] shadow-[0_0_12px_-2px_rgba(6,182,212,0.55)] ${
           pill.ready
-            ? 'opacity-100 transition-[transform,width] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]'
+            ? 'opacity-100 transition-[transform,width] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]'
             : 'opacity-0'
         }`}
         style={{

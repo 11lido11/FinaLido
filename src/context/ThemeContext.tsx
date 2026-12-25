@@ -32,9 +32,19 @@ function readInitialTheme(): ThemeMode {
   return 'dark';
 }
 
-function applyDocumentTheme(theme: ThemeMode) {
+let themeSwitchRaf1 = 0;
+let themeSwitchRaf2 = 0;
+
+function applyDocumentTheme(theme: ThemeMode, disableTransitions = false) {
   if (typeof document === 'undefined') return;
   const html = document.documentElement;
+
+  if (disableTransitions) {
+    window.cancelAnimationFrame(themeSwitchRaf1);
+    window.cancelAnimationFrame(themeSwitchRaf2);
+    html.classList.add('theme-switching');
+  }
+
   html.classList.toggle('dark', theme === 'dark');
   html.dataset.theme = theme;
   html.style.colorScheme = theme;
@@ -43,30 +53,62 @@ function applyDocumentTheme(theme: ThemeMode) {
   if (meta) {
     meta.content = theme === 'light' ? '#F4F7FB' : '#070B14';
   }
+
+  if (disableTransitions) {
+    // Lift the kill-switch after the browser paints the flipped frame (double-rAF).
+    themeSwitchRaf1 = window.requestAnimationFrame(() => {
+      themeSwitchRaf2 = window.requestAnimationFrame(() => {
+        html.classList.remove('theme-switching');
+      });
+    });
+  }
 }
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>(() => {
-    const initial = readInitialTheme();
-    applyDocumentTheme(initial);
-    return initial;
-  });
-
-  useEffect(() => {
-    applyDocumentTheme(theme);
+function persistThemeAsync(theme: ThemeMode) {
+  const write = () => {
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
       // Ignore quota / privacy errors
     }
-  }, [theme]);
+  };
+  if (typeof window !== 'undefined') {
+    const win = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+    if (typeof win.requestIdleCallback === 'function') {
+      win.requestIdleCallback(write);
+    } else {
+      globalThis.setTimeout(write, 0);
+    }
+  }
+}
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const [theme, setThemeState] = useState<ThemeMode>(() => {
+    const initial = readInitialTheme();
+    applyDocumentTheme(initial, false);
+    return initial;
+  });
+
+  useEffect(() => {
+    return () => {
+      window.cancelAnimationFrame(themeSwitchRaf1);
+      window.cancelAnimationFrame(themeSwitchRaf2);
+      document.documentElement.classList.remove('theme-switching');
+    };
+  }, []);
 
   const setTheme = useCallback((next: ThemeMode) => {
+    applyDocumentTheme(next, true);
+    persistThemeAsync(next);
     setThemeState(next);
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    const current = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+    const next: ThemeMode = current === 'dark' ? 'light' : 'dark';
+    applyDocumentTheme(next, true);
+    persistThemeAsync(next);
+    setThemeState(next);
   }, []);
 
   const value = useMemo<ThemeContextValue>(

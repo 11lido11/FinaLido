@@ -100,6 +100,31 @@ export function SubjectPage({
     return Object.values(vault).filter((entry) => entry.subjectId === subject.id).length;
   }, [subject, vault]);
 
+  const sortedModules = useMemo(() => {
+    if (!subject) return [];
+    return [...subject.modules]
+      .sort((a, b) => a.order - b.order)
+      .map((mod) => ({
+        ...mod,
+        sortedLessons: [...mod.lessons].sort((a, b) => a.order - b.order),
+      }));
+  }, [subject]);
+
+  const allLessons = useMemo(
+    () => (subject ? subject.modules.flatMap((m) => m.lessons) : []),
+    [subject]
+  );
+
+  const skillLinkedLessonMap = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const { lesson } of orderedLessons) {
+      for (const sid of lesson.skillIds) {
+        if (!map.has(sid)) map.set(sid, lesson.id);
+      }
+    }
+    return map;
+  }, [orderedLessons]);
+
   if (legacyGroup) {
     return null;
   }
@@ -117,7 +142,6 @@ export function SubjectPage({
     );
   }
 
-  const allLessons = subject.modules.flatMap((m) => m.lessons);
   const displayTitle = isRTL && subject.titleAr ? subject.titleAr : subject.title;
   const secondaryTitle = isRTL ? (subject.titleAr ? subject.title : null) : subject.titleAr;
   const displayDesc =
@@ -356,7 +380,7 @@ export function SubjectPage({
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveTab(tab.id)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border whitespace-nowrap shrink-0 cursor-pointer ${
                         isActive
                           ? tab.id === 'errata'
                             ? 'bg-[#F59E0B]/15 border-[#F59E0B]/40 text-[#FBBF24]'
@@ -422,15 +446,13 @@ export function SubjectPage({
                 />
               ) : (
                 <div className="space-y-4">
-                  {[...subject.modules]
-                    .sort((a, b) => a.order - b.order)
-                    .map((mod, modIdx) => {
-                      const modCompleted = mod.lessons.filter((l) =>
+                  {sortedModules.map((mod, modIdx) => {
+                      const modCompleted = mod.sortedLessons.filter((l) =>
                         progress.completedLessonIds.includes(lessonKey(subject.id, l.id))
                       ).length;
                       const modPct =
-                        mod.lessons.length > 0
-                          ? Math.round((modCompleted / mod.lessons.length) * 100)
+                        mod.sortedLessons.length > 0
+                          ? Math.round((modCompleted / mod.sortedLessons.length) * 100)
                           : 0;
 
                       return (
@@ -468,13 +490,13 @@ export function SubjectPage({
                                 />
                               </div>
                               <span dir="ltr" className="ltr-isolate text-xs font-mono text-[#94A3B8] tabular-nums">
-                                {modCompleted}/{mod.lessons.length}
+                                {modCompleted}/{mod.sortedLessons.length}
                               </span>
                             </div>
                           </div>
 
                           <div className="p-4 sm:p-5">
-                            {mod.lessons.length === 0 ? (
+                            {mod.sortedLessons.length === 0 ? (
                               <EmptyContentState
                                 compact
                                 title={t.common.comingSoon}
@@ -482,9 +504,7 @@ export function SubjectPage({
                               />
                             ) : (
                               <div className="space-y-2">
-                                {[...mod.lessons]
-                                  .sort((a, b) => a.order - b.order)
-                                  .map((lesson) => {
+                                {mod.sortedLessons.map((lesson) => {
                                     const key = lessonKey(subject.id, lesson.id);
                                     const isDone = progress.completedLessonIds.includes(key);
                                     const isSaved = progress.bookmarkedLessonIds.includes(key);
@@ -779,9 +799,7 @@ export function SubjectPage({
                       : status === 'in_progress'
                       ? '#06B6D4'
                       : '#475569';
-                  const linkedLessonId = orderedLessons.find(({ lesson }) =>
-                    lesson.skillIds.includes(skill.id)
-                  )?.lesson.id;
+                  const linkedLessonId = skillLinkedLessonMap.get(skill.id);
                   return (
                     <div
                       key={skill.id}

@@ -1,6 +1,6 @@
 // FINALIDO zero-dependency Service Worker (v6 Bilingual AR/EN UI Switcher & Exam Schedule)
 // Network-first for HTML, JSON, and brand logos; cache-first / SWR for hashed assets.
-const CACHE_NAME = 'finalido-v22';
+const CACHE_NAME = 'finalido-v23';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -52,12 +52,15 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname === '/sw.js') return;
 
   const accept = request.headers.get('accept') || '';
   const isHTML = request.mode === 'navigate' || accept.includes('text/html');
   const isJSON = url.pathname.endsWith('.json');
   const isBrandAsset =
-    url.pathname === '/logo-icon.png' || url.pathname === '/logo-full.jpeg';
+    url.pathname === '/logo-icon.png' ||
+    url.pathname === '/logo-nav.png' ||
+    url.pathname === '/logo-full.jpeg';
 
   // Network-first for HTML, curriculum/manifest JSON, and brand logo assets
   if (isHTML || isJSON || isBrandAsset) {

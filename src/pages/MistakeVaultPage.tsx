@@ -277,7 +277,7 @@ export function MistakeVaultPage({
                     setSubjectFilter('all');
                     setSkillFilter('all');
                   }}
-                  className={`active:scale-[0.97] px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                  className={`active:scale-[0.97] px-3 py-1.5 rounded-full text-xs font-medium border cursor-pointer ${
                     subjectFilter === 'all'
                       ? 'bg-gradient-to-r from-[#3B82F6] to-[#06B6D4] border-transparent text-[#F8FAFC]'
                       : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC]'
@@ -294,7 +294,7 @@ export function MistakeVaultPage({
                       setSubjectFilter(sub.id);
                       setSkillFilter('all');
                     }}
-                    className={`ltr-isolate active:scale-[0.97] px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                    className={`ltr-isolate active:scale-[0.97] px-3 py-1.5 rounded-full text-xs font-medium border cursor-pointer ${
                       subjectFilter === sub.id
                         ? 'bg-gradient-to-r from-[#3B82F6] to-[#06B6D4] border-transparent text-[#F8FAFC]'
                         : 'border-white/[0.08] bg-[#070B14] text-[#94A3B8] hover:text-[#F8FAFC]'
@@ -334,7 +334,7 @@ export function MistakeVaultPage({
                 <button
                   type="button"
                   onClick={() => setSkillFilter('all')}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-md text-[11px] font-medium border cursor-pointer ${
                     skillFilter === 'all'
                       ? 'bg-[#10B981]/15 border-[#10B981]/40 text-[#34D399]'
                       : 'border-white/[0.07] bg-transparent text-[#94A3B8] hover:text-[#F8FAFC]'

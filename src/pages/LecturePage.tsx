@@ -393,7 +393,7 @@ export function LecturePage({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`active:scale-[0.97] relative inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    className={`active:scale-[0.97] relative inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer ${
                       active ? 'text-[#F8FAFC]' : 'text-[#94A3B8] hover:text-[#E2E8F0]'
                     }`}
                   >
@@ -406,7 +406,7 @@ export function LecturePage({
                       </span>
                     ) : typeof tab.count === 'number' && tab.count > 0 ? (
                       <span
-                        className={`ltr-isolate tabular-nums text-[10px] font-mono px-1.5 py-0.5 rounded-md transition-colors ${
+                        className={`ltr-isolate tabular-nums text-[10px] font-mono px-1.5 py-0.5 rounded-md ${
                           tab.id === 'errata'
                             ? 'bg-[#F59E0B]/15 text-[#F59E0B]'
                             : active
@@ -426,7 +426,7 @@ export function LecturePage({
                 aria-hidden="true"
                 className={`pointer-events-none absolute bottom-0 left-0 h-[2px] rounded-full bg-gradient-to-r from-[#3B82F6] via-[#06B6D4] to-[#10B981] shadow-[0_0_10px_rgba(6,182,212,0.85)] ${
                   indicator.ready
-                    ? 'opacity-100 transition-[transform,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]'
+                    ? 'opacity-100 transition-[transform,width] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]'
                     : 'opacity-0'
                 }`}
                 style={{

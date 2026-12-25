@@ -251,7 +251,7 @@ export function SchedulePage({
                   aria-hidden="true"
                   className={`pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#06B6D4] shadow-[0_2px_10px_-2px_rgba(6,182,212,0.55)] ${
                     pillStyle.ready
-                      ? 'opacity-100 transition-[transform,width] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]'
+                      ? 'opacity-100 transition-[transform,width] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]'
                       : 'opacity-0'
                   }`}
                   style={{
@@ -266,7 +266,7 @@ export function SchedulePage({
                   role="tab"
                   aria-selected={viewMode === 'cards'}
                   onClick={() => setViewMode('cards')}
-                  className={`relative z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`relative z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer ${
                     viewMode === 'cards' ? 'text-[#F8FAFC]' : 'text-[#94A3B8] hover:text-[#F8FAFC]'
                   }`}
                 >
@@ -280,7 +280,7 @@ export function SchedulePage({
                   role="tab"
                   aria-selected={viewMode === 'table'}
                   onClick={() => setViewMode('table')}
-                  className={`relative z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`relative z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer ${
                     viewMode === 'table' ? 'text-[#F8FAFC]' : 'text-[#94A3B8] hover:text-[#F8FAFC]'
                   }`}
                 >

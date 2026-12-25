@@ -145,6 +145,32 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  // Warm secondary lazy route chunks during browser idle so first tab click is instant
+  useEffect(() => {
+    const prefetch = () => {
+      void import('./pages/SubjectPage');
+      void import('./pages/LecturePage');
+      void import('./pages/SchedulePage');
+      void import('./pages/ExamPage');
+      void import('./pages/MistakeVaultPage');
+      void import('./pages/LabPage');
+      void import('./pages/AssessmentPage');
+      void import('./pages/SubjectGroupPage');
+    };
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(prefetch, { timeout: 1500 });
+      return () => {
+        win.cancelIdleCallback?.(id);
+      };
+    }
+    const tid = globalThis.setTimeout(prefetch, 600);
+    return () => globalThis.clearTimeout(tid);
+  }, []);
+
   const updateProgress = useCallback((next: StudentProgress) => {
     const saved = saveProgress(next);
     setProgress(saved);
@@ -419,11 +445,11 @@ export default function App() {
 
       <div
         aria-hidden="true"
-        className="print-hide pointer-events-none fixed inset-0 bg-tech-grid opacity-60"
+        className="print-hide pointer-events-none fixed inset-0 bg-tech-grid opacity-60 [contain:strict]"
       />
       <div
         aria-hidden="true"
-        className="print-hide pointer-events-none fixed inset-x-0 top-0 h-[660px] overflow-hidden"
+        className="print-hide pointer-events-none fixed inset-x-0 top-0 h-[660px] overflow-hidden [contain:layout_style_paint]"
       >
         <div className="aurora-blob-blue absolute -top-44 left-[6%] w-[520px] h-[520px] rounded-full" />
         <div className="aurora-blob-indigo absolute -top-52 right-[4%] w-[500px] h-[500px] rounded-full" />
@@ -491,7 +517,7 @@ export default function App() {
                 key={item.label}
                 type="button"
                 onClick={item.onClick}
-                className={`relative inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
                   item.active
                     ? 'bg-[#06B6D4]/15 text-[#22D3EE] border border-[#06B6D4]/30'
                     : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.05] border border-transparent'
@@ -815,7 +841,7 @@ export default function App() {
               key={item.label}
               type="button"
               onClick={item.onClick}
-              className={`app-bottom-nav-tab relative flex flex-col items-center justify-center gap-0.5 py-2 text-[9.5px] font-semibold transition-colors cursor-pointer ${
+              className={`app-bottom-nav-tab relative flex flex-col items-center justify-center gap-0.5 py-2 text-[9.5px] font-semibold cursor-pointer ${
                 item.active
                   ? 'app-bottom-nav-tab-active text-[#22D3EE]'
                   : 'text-[#94A3B8] hover:text-[#F8FAFC]'
